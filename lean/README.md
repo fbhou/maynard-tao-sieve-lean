@@ -12,7 +12,7 @@ All continuous-analysis, Hilbert-space operator, spectral-theory, real-analytici
 - **Zero `sorry` / `admit`**, **zero custom `axiom` declarations**, **zero `native_decide`** (all finite verifications run directly inside the Lean 4 kernel via `decide` / `rfl`, never invoking `Lean.ofReduceBool`).
 - **Zero external dependencies**: builds purely against Lean 4 core (`v4.36.0`) in ~35 seconds from a clean checkout with zero compiler warnings.
 - **Explicit preprint discipline**: the Dickson–Hardy–Littlewood statements `DHL k` are defined as ordinary mathematical propositions (`def DHL (k : Nat) : Prop`) and passed as explicit theorem hypotheses — **never** asserted as axioms.
-- **Scope summary**: this library contains **236** total theorems and lemmas across **5** zero-dependency modules (**5,072** lines), of which **69** headline discrete, combinatorial, polyhedral, fractional-chromatic, algebraic, and rational-certificate declarations are audited in `AuditAxioms.lean` (mapped one-to-one in Paper II Table 5). A verbatim clean build and `#print axioms` transcript is recorded in `BUILD_AND_AXIOM_AUDIT.log`.
+- **Scope summary**: this library contains **236** total theorems and lemmas across **5** zero-dependency modules (**5,072** lines), of which **69** headline discrete, combinatorial, polyhedral, fractional-chromatic, algebraic, and rational-certificate declarations are audited in `AuditAxioms.lean` (mapped one-to-one in Paper II Table 6). A verbatim clean build and `#print axioms` transcript is recorded in `BUILD_AND_AXIOM_AUDIT.log`.
 
 ## Module Structure
 
