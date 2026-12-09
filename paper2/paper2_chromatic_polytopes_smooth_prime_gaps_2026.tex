@@ -1,0 +1,1400 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,
+  pdftitle={Chromatic Obstructions, Detector Polytopes, and Clique Collapse in the Maynard-Tao Sieve, with Applications to Smooth Prime Differences},
+  pdfauthor={Quanxi Ju}]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\DHL}{\mathrm{DHL}}
+\newcommand{\EH}{\mathrm{EH}}
+\newcommand{\GEH}{\mathrm{GEH}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ext}{\operatorname{ext}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf{1}}
+
+\title[Chromatic Obstructions, Clique Collapse, and Smooth Prime Differences]{%
+Chromatic Obstructions, Detector Polytopes,\\
+and Clique Collapse in the Maynard--Tao Sieve,\\
+with Applications to Smooth Prime Differences}
+
+\author{Quanxi Ju}
+\thanks{Primarily AI-generated research work produced under the author's direction using Gemini~4~Neon and GPT-6.2~Sol; see the AI Disclosure and Attribution statement in Section~\ref{sec:lean}.}
+\date{December 9, 2026}
+
+\subjclass[2020]{Primary 11N36, 11N05; Secondary 05C15, 52B12, 11R18, 68V20.}
+\keywords{Maynard--Tao sieve, fractional chromatic number, detector polytope, antiblocking duality, clique collapse, graph homomorphisms, smooth prime differences, parity barrier, Lean 4.}
+
+\begin{document}
+
+\begin{abstract}
+We develop a unified chromatic and polyhedral obstruction theory for the multidimensional Maynard--Tao sieve equipped with arbitrary \emph{linear} prime-edge detectors $\cL(n) = \sum_{i=1}^k c_i \one_{\PP}(n+h_i) - \tau$ ($\tau > 0$) on a target difference graph $\Gamma$, centered on the \emph{detector polytope} $P_\Gamma$ and the \emph{Clique-Collapse Conjecture} $\cM(\Gamma) = M_{\omega(\Gamma)}$, with explicit applications to $S$-smooth prime differences $q - p \in I_S$ for arbitrary primes $p < q$ (\textbf{Problem WCNT 96:12} and its dyadic case \textbf{WCNT 019:06}).
+
+First, for $\chi_f(\Gamma) = r + \eta$ ($r = \lfloor\chi_f(\Gamma)\rfloor$, $\eta \in [0,1)$), coordinate slicing, $L^2$-symmetrization, and Minkowski's integral inequality show that every nonzero $F \in L^2(\Delta_k)$ obeys $\frac{\theta}{2}\sum_{i=1}^k \frac{c_i}{\tau}\frac{J_i^{(k)}(F)}{I_k(F)} \le \frac{\theta}{2}\bigl((1 - \eta) M_r + \eta M_{r+1}\bigr)$, strictly when $k > \chi_f(\Gamma)$. On the standard simplex $\Delta_k$ (where the Maynard--Tao asymptotic is an equality), this proves that $S = \{2,3,5\}$ is exact under full $\EH$ ($\theta = 1$) \emph{within this fixed-tuple, linear-detector, standard-simplex Maynard--Tao sieve mechanism} across all dimensions $k \ge 2$ (characterizing the capability boundary of the sieve mechanism rather than obstructing twin primes or fixed even prime differences as arithmetic statements). On the $\EH$-type enlarged simplex $(1+\varepsilon)\Delta_k$ whenever $\theta(1+\varepsilon) \le 1$, rescaling extends the variational inequality to the truncated-integral ratio of Polymath~8b~\cite[Theorem~26]{Polymath8b}, showing that this enlarged-simplex \emph{sufficient positivity criterion} likewise cannot cross the threshold~$> 1$ whenever $p \in \{2,3,5\} \setminus S$. An existential sub-tuple dimension reduction holds more generally for arbitrary nonnegative linear sieves.
+
+Second, for the normalized detector polytope $P_\Gamma$ and exact graph variational constant $\cM(\Gamma) := \sup_{u \in P_\Gamma} M(u)$, combining Fulkerson's antiblocking duality with the analytic-spectral theory of $M(u)$ established in the companion paper~\cite{Ju2026I} yields $\cM(\Gamma) = \max_{u \in \ext(P_\Gamma)} M(u)$, $\cM(\Gamma) = \max_j M(a^{(j)})$, and the fully strictly separated four-level sandwich $M_r < M(1,\dots,1,\eta) < (1-\eta)M_r + \eta M_{r+1} < M_{r+1}$ for every $r \ge 1$ and $\eta \in (0,1)$. Moreover, strict coordinate monotonicity and strict subadditivity from~\cite{Ju2026I} sharpen the fractional-chromatic ceiling unconditionally: $\cM(\Gamma) < M(1,\dots,1,\eta)$ \emph{strictly} whenever $\chi_f(\Gamma) = r + \eta$ is non-integer ($\eta \in (0, 1)$), whereas for integer $\chi_f(\Gamma) = r$, equality $\cM(\Gamma) = M_r$ holds if and only if $\omega(\Gamma) = r$. This framework establishes \emph{clique collapse} $\cM(\Gamma) = M_{\omega(\Gamma)}$ for all $h$-perfect graphs (including all odd cycles $C_{2r+1}$), all odd anticycles $\overline{C_{2r+1}}$ ($r \ge 2$), all odd-hole/odd-antihole stable-set polytopes, and the non-$h$-perfect $5$-wheel $W_5$. We further prove clique-cutset closure, graph homomorphism monotonicity, graph-core invariance, admissible $S$-smooth realizability of every finite simple graph, and the dual $\mathrm{STAB}(\Gamma)$ characterization of our central \textbf{Clique-Collapse Conjecture} ($\cM(\Gamma) = M_{\omega(\Gamma)}$ for all finite graphs $\Gamma$), narrowing any $k$-vertex minimal counterexample to a non-perfect, clique-cutset-free graph core with a strictly exposed full-support optimal detector $u^* \in \ext(P_\Gamma)$ obeying the quantitative excess bound $0 < \cM(\Gamma) - M_{\omega(\Gamma)} < M_{\omega(\Gamma)}/(k - 1)$.
+
+Finally, applying this framework to WCNT 96:12, an explicit $47$-smooth admissible $50$-tuple $\cH_{50}$ of diameter $35{,}280$ proves \textbf{unconditionally} (via Polymath 8b's $\DHL[50,2]$) infinitely many prime pairs with $P^+(q-p) \le 47$ and $q - p \le 35{,}280$---and hence, by the pigeonhole principle, a fixed $47$-smooth positive even integer $d \le 35{,}280$ such that $p, p+d \in \PP$ infinitely often---alongside conditional $37$- and $31$-smooth families and a bipartite fractional-chromatic ($\chi_f(\Gamma) \le 2$) Liouville parity model (with exploratory dyadic arithmetic on non-CM Kummer fields and a quadratic nonresidue $W$-trick separated into Appendix~\ref{app:dyadic}). Across this work and~\cite{Ju2026I}, $160$ headline declarations are kernel-verified in Lean~4: $69$ discrete, polyhedral, and algebraic declarations with zero dependencies and $91$ continuous-analysis declarations in Mathlib4 (covering continuous $L^2(\Delta_k)$ slicing, symmetrization, and enlarged-simplex rescaling, Hahn--Banach antiblocking and bipolar duality, Cantelli, continuous weighted strict separation, strict fractional-chromatic and integer-$\chi_f$ clique characterization, and the complete analytic, regularity, spectral, complexified essential-spectrum, power-iteration optimality, perturbation, Hessian-rank, and 2D operator-spectrum foundations of~\cite{Ju2026I}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+A central question in modern sieve theory is how the combinatorial structure of a target relation between primes restricts the capability of multidimensional sieves. Given an admissible $k$-tuple $\cH = \{h_1 < \dots < h_k\} \subset \ZZ_{\ge 0}$ (meaning that $\cH \bmod p$ omits at least one residue class for every prime $p$) and a target set of permitted gaps $D \subset \ZZ_{>0}$, form the \emph{target difference graph} $\Gamma = (V, E)$ on $V = \{1, \dots, k\}$ with an edge $(i, j) \in E$ whenever $|h_i - h_j| \in D$. When $D$ is unrestricted ($D = \ZZ_{>0}$), $\Gamma = K_k$ is complete, and the Maynard--Tao sieve~\cite{Maynard2015,Polymath8b} exploits arbitrary dimension $k \to \infty$ because the variational constant $M_k$ grows like $\log k$. When $D$ is arithmetically sparse, however, $\Gamma$ is far from complete.
+
+A particularly concrete and natural testbed is provided by $S$-smooth prime differences. Following Walsh~\cite{Walsh1996} and Wu~\cite{Wu2025}, throughout this paper \emph{prime differences} (as distinct from consecutive prime gaps $p_{n+1} - p_n$) refer to differences $q - p$ between \emph{arbitrary} primes $p < q$. For a finite set of primes $S \subset \PP$, let
+\[
+I_S := \left\{\prod_{p \in S} p^{e_p} : e_p \in \ZZ_{\ge 0}\right\}, \qquad
+D_S := \bigl\{(p, q) \in \PP^2 : q > p,\ q - p \in I_S\bigr\},
+\]
+and write $G_S[\cH]$ for the difference graph on $\cH$ with edge set $\{(i,j) : |h_i - h_j| \in I_S\}$. (Representations of finite graphs as difference graphs of $S$-units without admissibility were established by Ruzsa~\cite{Ruzsa2011} and Gy\H{o}ry--Hajdu--Tijdeman~\cite[Theorem~2.1]{GHT2014}; Proposition~\ref{prop:admissible-realize} adapts this to admissible tuples, showing that \emph{every} finite simple graph $\Gamma$ arises as $G_S[\cH]$ for an admissible tuple $\cH$ and a finite prime set $S$ containing any preassigned finite $S_0 \subset \PP$.) At the 1996 West Coast Number Theory conference, Walsh~\cite{Walsh1996} posed \textbf{Problem WCNT 96:12}: determine the smallest finite set of primes $S$ such that $D_S$ is infinite. The extremal case $S = \{2\}$ ($q - p = 2^k$) is the Erd\H{o}s--Polignac dyadic prime-difference conjecture (\textbf{Problem WCNT 019:06}). Combining Polymath 8b's unconditional Dickson--Hardy--Littlewood theorem $\DHL[50,2]$~\cite[Theorem~16(i)]{Polymath8b} with smooth admissible tuples, Wu~\cite{Wu2025} established unconditionally that $|D_S| = \infty$ for $S = \{p \le 47\}$ ($|S| = 15$).
+
+In this paper we show that the chromatic number $\chi(\Gamma)$, the fractional chromatic number $\chi_f(\Gamma)$, and more finely the \emph{independent-set-constrained detector polytope} $P_\Gamma$ govern the exact variational capability of fixed-tuple standard-simplex Maynard--Tao sieves with linear prime-edge detectors across \emph{all} finite dimensions $k$. This framework unifies three closely linked threads: (i) sharp chromatic sieve-mechanism barriers (showing that $S = \{2,3,5\}$ is exact under full $\EH$ within the fixed-tuple linear-detector standard-simplex model, and that the $\EH$-type enlarged-simplex sufficient positivity criterion of~\cite[Theorem~26]{Polymath8b} obeys the same ceiling), (ii) the polyhedral theory of $\cM(\Gamma)$ centered on the \textbf{Clique-Collapse Conjecture} $\cM(\Gamma) = M_{\omega(\Gamma)}$ (Conjecture~\ref{conj:clique-collapse}), and (iii) explicit smooth admissible-tuple realizations compressing the unconditional $47$-smooth prime-difference bound to $35{,}280$, together with a bipartite fractional-chromatic parity model for the dyadic boundary $\chi_f(\Gamma) \le 2$.
+
+\subsection{Sieve Setup and Linear Prime-Edge Detectors}
+
+Write $\Delta_k := \{t \in \RR_{\ge 0}^k : \sum_{j=1}^k t_j \le 1\}$ for the standard $k$-simplex, and for any $F \in L^2(\Delta_k)$ define the Maynard--Tao functionals
+\[
+I_k(F) := \int_{\Delta_k} F(t)^2\, dt, \qquad
+J_i^{(k)}(F) := \int_{\Delta_{k-1}} \!\left(\int_0^{1 - \sum_{j \ne i} t_j} F(t)\, dt_i\right)^2 \prod_{j \ne i} dt_j
+\]
+(for $k = 1$, $I_1(g) = \int_0^1 g(t)^2\, dt$ and $J_1^{(1)}(g) = (\int_0^1 g(t)\, dt)^2$, giving $M_1 = 1$ by Cauchy--Schwarz). For $m \ge 1$, let $M_m := \sup_{g \in L^2_{\mathrm{sym}}(\Delta_m) \setminus \{0\}} \frac{\sum_{j=1}^m J_j^{(m)}(g)}{I_m(g)}$ denote the symmetric $m$-dimensional Maynard--Tao variational constant (with convention $M_0 := 0$).
+
+Let $\Gamma = (V, E)$ be a target difference graph on an admissible $k$-tuple $\cH$, and let $\mathcal{I}(\Gamma)$ denote the collection of all independent sets of $\Gamma$ (including $\emptyset$). A \emph{valid linear prime-edge detector} for $\Gamma$ is a linear form
+\[
+\cL(n) := \sum_{i=1}^k c_i \one_{\PP}(n + h_i) - \tau
+\qquad (c_1, \dots, c_k \in \RR,\ \tau > 0)
+\]
+satisfying the independent-set constraint
+\begin{equation}\label{eq:indep-constraint}
+\sum_{i \in I} c_i \;\le\; \tau \qquad \text{for every } I \in \mathcal{I}(\Gamma).
+\end{equation}
+Condition~\eqref{eq:indep-constraint} guarantees that whenever $\cL(n) > 0$, the active prime subset $\{i : n + h_i \in \PP\}$ cannot be independent in $\Gamma$ and therefore contains at least one target prime edge $(i, j) \in E$. Note that coefficients $c_i$ are allowed to be negative or unequal; requiring $\tau > 0$ excludes degenerate non-positive forms (such as $c_1 = -1$, $c_2 = \dots = c_k = 0$, $\tau = 0$) and ensures that the normalized ratio $c_i/\tau$ is well-defined. By contrast, block-separation arguments such as Banks--Freiberg--Maynard~\cite[Theorem~4.3]{BFM2016} (targeting prime pairs across distinct blocks of a partition, i.e.\ complete multipartite target graphs) employ \emph{nonlinear} quadratic prime-indicator subtractions $-\sum \one_{\PP}(n+h_i)\one_{\PP}(n+h_j)$ inside each block; restricting to~\eqref{eq:indep-constraint} isolates the exact boundary of linear prime-edge detectors and motivates nonlinear graph detectors as a distinct direction.
+
+In the standard-simplex Maynard--Tao sieve with level of prime distribution $\theta \in (0, 1]$ and any smooth compactly supported (or piecewise-smooth) test function $F \in C_c^\infty(\Delta_k^\circ) \setminus \{0\}$, the arithmetic Selberg/Maynard--Tao weight $w_F(n)$ is well-defined via discrete divisor evaluations~\cite{Maynard2015,Polymath8b}, and the weighted detector sum $\sum_{n \sim X} w_F(n) \cL(n)$ is asymptotically positive whenever the variational ratio satisfies
+\[
+\frac{\theta}{2} \sum_{i=1}^k \frac{c_i}{\tau} \frac{J_i^{(k)}(F)}{I_k(F)} \;>\; 1.
+\]
+As verified in Lemma~\ref{lem:slicing}(a), each marginal-integral operator $T_i : L^2(\Delta_k) \to L^2(\Delta_{k-1})$ obeys $J_i^{(k)}(F) = \|T_i F\|_{L^2(\Delta_{k-1})}^2 \le I_k(F)$ by Cauchy--Schwarz, so $I_k$ and $J_i^{(k)}$ are continuous on $L^2(\Delta_k)$. By density of $C_c^\infty(\Delta_k^\circ)$ in $L^2(\Delta_k)$, the variational suprema over $C_c^\infty(\Delta_k^\circ) \setminus \{0\}$ and $L^2(\Delta_k) \setminus \{0\}$ coincide: any $F \in L^2(\Delta_k)$ satisfying the strict positivity inequality can be approximated by a regular test function $F_0 \in C_c^\infty(\Delta_k^\circ)$ satisfying the same strict inequality, while upper bounds proved over all of $L^2(\Delta_k)$ automatically obstruct every admissible sieve weight $w_{F_0}$.
+
+\subsection{Main Results}
+
+Recall that a \emph{fractional coloring} of $\Gamma = (V, E)$ assigns weights $x_I \ge 0$ to $I \in \mathcal{I}(\Gamma)$ such that $\sum_{I \ni i} x_I \ge 1$ for every $i \in V$; the \emph{fractional chromatic number} $\chi_f(\Gamma)$ is the minimum total weight $\sum_{I \in \mathcal{I}(\Gamma)} x_I$, satisfying $\omega(\Gamma) \le \chi_f(\Gamma) \le \chi(\Gamma) \le k$, where $\omega(\Gamma)$ is the clique number and $\chi(\Gamma)$ is the chromatic number.
+
+\begin{theorem}[Fractional Chromatic Reduction of Standard-Simplex Maynard--Tao Sieves]\label{thm:chromatic}
+Let $\cH$ be an admissible $k$-tuple, let $\Gamma = (V, E)$ be a target difference graph on $\cH$ with fractional chromatic number $\chi_f(\Gamma) = r + \eta$ ($r := \lfloor \chi_f(\Gamma) \rfloor \in \ZZ_{\ge 1}$, $\eta \in [0, 1)$), and let $\cL(n) = \sum_{i=1}^k c_i \one_{\PP}(n + h_i) - \tau$ ($\tau > 0$) be any valid linear prime-edge detector for $\Gamma$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{Fractional capacity bound:} Setting $u_i := \max(c_i, 0)/\tau \in [0, 1]$, we have $\sum_{i=1}^k u_i \le \chi_f(\Gamma)$ (in particular, $\sum_{c_i > 0} c_i \le m \tau$ whenever $\chi(\Gamma) \le m$).
+\item \emph{Fractional chromatic variational reduction:} For every $\theta \in (0, 1]$ and every nonzero (not necessarily symmetric) $F \in L^2(\Delta_k)$,
+\begin{equation}\label{eq:frac-chromatic-reduction}
+\frac{\theta}{2} \sum_{i=1}^k \frac{c_i}{\tau} \frac{J_i^{(k)}(F)}{I_k(F)}
+\;\le\; \frac{\theta}{2} \bigl((1 - \eta) M_r + \eta M_{r+1}\bigr),
+\end{equation}
+with \textbf{strict inequality} whenever $k > \chi_f(\Gamma)$. In particular, whenever $\chi(\Gamma) \le m$ (e.g.\ $\Gamma = G_S[\cH]$ for $p \notin S$ with $m = p - 1$),
+\begin{equation}\label{eq:chromatic-reduction}
+\frac{\theta}{2} \sum_{i=1}^k \frac{c_i}{\tau} \frac{J_i^{(k)}(F)}{I_k(F)} \;\le\; \frac{\theta}{2} M_m
+\qquad \text{(strict whenever $k > m$)}.
+\end{equation}
+\item \emph{Sharpness of $S = \{2,3,5\}$ under full $\EH$ and $\EH$-type enlarged-simplex sufficient-criterion obstruction:} Every admissible $k$-tuple is constant modulo $2$, so all positive pairwise differences are even; thus $2 \notin S$ renders $G_S[\cH]$ edgeless ($\chi = 1$, $\frac{1}{2}M_1 = \frac{1}{2} < 1$, reflecting that no prime pair $2 < p < q$ has odd difference and leaving only fixed-endpoint pairs $(2, q)$ outside fixed-tuple admissible sieves). By Polymath 8b~\cite[Corollary~37]{Polymath8b} (arXiv Corollary~6.4), $M_m \le \frac{m}{m-1}\log m$ for every $m \ge 2$, giving $\frac{1}{2}M_2 \le \log 2 = 0.693147\dots < 1$ and $\frac{1}{2}M_4 \le \frac{2}{3}\log 4 = 0.924196\dots < 1$. Hence on the standard simplex $\Delta_k$ (where the Maynard--Tao sieve asymptotic is an equality), under full $\EH$ ($\theta = 1$), no fixed-tuple Maynard--Tao sieve using a linear prime-edge detector~\eqref{eq:indep-constraint} and standard-simplex weight support $F \in L^2(\Delta_k)$ of any dimension $k \ge 2$ can eliminate $p = 2$, $p = 3$, or $p = 5$ (establishing sharpness of $S = \{2,3,5\}$ specifically as the boundary of this linear sieve mechanism, rather than an arithmetic obstruction to twin primes or fixed even prime differences themselves). Moreover, on the $\EH$ branch of Polymath 8b's enlarged simplex $(1+\varepsilon)\Delta_k$~\cite[Theorem~26]{Polymath8b}---which furnishes a \emph{lower bound} on the prime-weighted sieve sum via the truncated marginal integrals $J_{i,1-\varepsilon}^{(k)}(F)$ over $(1-\varepsilon)\Delta_{k-1}$ subject to $\theta(1+\varepsilon) \le 1$ ($0 \le \varepsilon < 1$)---rescaling $G(s) := F((1+\varepsilon)s)$ yields
+\begin{equation}\label{eq:enlarged-simplex}
+\frac{\theta}{2}\sum_{i=1}^k \frac{c_i}{\tau}\frac{J_{i,1-\varepsilon}^{(k)}(F)}{I_k^{(1+\varepsilon)}(F)}
+\;\le\; \frac{\theta(1+\varepsilon)}{2}\cM(\Gamma)
+\;\le\; \frac{1}{2}\cM(\Gamma)
+\;\le\; \frac{1}{2}\bigl((1 - \eta) M_r + \eta M_{r+1}\bigr)
+\end{equation}
+(with strict inequality between the leftmost and rightmost expressions whenever $k > \chi_f(\Gamma)$, although intermediate inequalities may hold with equality, e.g.\ on $K_{2,2}$ when $\theta(1+\varepsilon) = 1$). Therefore, whenever $p \in \{2,3,5\} \setminus S$ and $\theta(1+\varepsilon) \le 1$, the enlarged-simplex truncated-integral \emph{sufficient positivity criterion} of~\cite[Theorem~26]{Polymath8b} also cannot exceed the threshold~$1$ (see Remark~\ref{rem:sieve-scope} regarding the distinction between obstructing this lower-bound criterion and obstructing the unapproximated enlarged-simplex sieve sum itself). By contrast, under $\GEH$, the same integral structure of Polymath 8b~\cite[Theorem~26]{Polymath8b} relaxes $\theta(1+\varepsilon) \le 1$ to $\varepsilon \le \frac{1}{k-1}$ (which establishes $\DHL[4,2]$), whereas the published proof of $\DHL[3,2]$ (and the benchmark $S = \{2,3\}$) under $\GEH$ uses the further enlarged support and vanishing marginal-integral conditions of Polymath 8b~\cite[Theorems~28--29]{Polymath8b}. Conversely, an explicit degree-$3$ polynomial on $\Delta_5$ provides a self-contained Lean~4 rational re-verification of Polymath 8b's lower bound $M_5 > 2$~\cite{Polymath8b}:
+\begin{gather*}
+I_5(F) = \frac{63{,}097}{1{,}995{,}840} > 0, \qquad
+\sum_{i=1}^5 J_i^{(5)}(F) = 5 J_1^{(5)}(F) = \frac{1{,}516{,}381}{23{,}950{,}080}, \\
+\frac{\sum_{i=1}^5 J_i^{(5)}(F)}{2 I_5(F)} = \frac{1{,}516{,}381}{1{,}514{,}328} \approx 1.001356 > 1.
+\end{gather*}
+\item \emph{Exactness of the supremum and asymptotic attainability:} Whenever $\omega(\Gamma) = \chi(\Gamma) = m$, the supremum of $\sum_{i=1}^k \frac{c_i}{\tau}\frac{J_i^{(k)}(F)}{I_k(F)}$ over all valid linear prime-edge detectors $\cL$ ($\tau > 0$) and all nonzero $F \in L^2(\Delta_k)$ equals $M_m$ exactly (asymptotically attained via thin-collar functions $F_\delta$ as $\delta \to 0^+$, while strictly unattained by any single nonzero $F \in L^2(\Delta_k)$ whenever $k > m$).
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:chromatic} uses only the total weight capacity $\sum_{i=1}^k u_i \le \chi_f(\Gamma)$ of a detector. Retaining the full system of independent-set constraints reveals a substantially sharper polyhedral invariant. For any finite graph $\Gamma = (V, E)$ on $k$ vertices, define the \emph{normalized detector polytope}
+\begin{equation}\label{eq:detector-polytope}
+P_\Gamma := \Bigl\{u \in \RR_{\ge 0}^k : \sum_{i \in I} u_i \le 1 \text{ for all } I \in \mathcal{I}(\Gamma)\Bigr\}
+\end{equation}
+(equivalently, the clique relaxation polytope $\mathrm{QSTAB}(\overline{\Gamma})$ of the complement graph $\overline{\Gamma}$). For any $u \in \RR_{\ge 0}^k$, define the weighted standard-simplex variational constant
+\[
+M(u) := \sup_{F \in L^2(\Delta_k) \setminus \{0\}} \frac{\sum_{i=1}^k u_i J_i^{(k)}(F)}{I_k(F)},
+\]
+and define the \emph{exact standard-simplex Maynard--Tao variational constant of $\Gamma$} by
+\[
+\cM(\Gamma) := \sup_{\substack{\cL = \sum c_i \one_{\PP} - \tau\text{ valid}\\ \tau > 0}}\; \sup_{F \in L^2(\Delta_k)\setminus\{0\}} \frac{\sum_{i=1}^k c_i J_i^{(k)}(F)}{\tau I_k(F)}
+\;=\; \sup_{u \in P_\Gamma} M(u).
+\]
+
+The analysis of $P_\Gamma$ and $\cM(\Gamma)$ makes direct use of the analytic, spectral, and convex-geometric theory of the weighted functional $M(u)$ and its self-adjoint operator $A_u = \sum_{i=1}^k u_i A_i$ on $L^2(\Delta_k)$ (where $(A_i F)(x) := \int_0^{1 - \sum_{\ell \ne i} x_\ell} F(x_1,\dots,t,\dots,x_k)\, dt$, so $\langle F, A_u F \rangle = \sum_{i=1}^k u_i J_i^{(k)}(F)$ and $\|A_u\| = M(u)$) established in our companion paper~\cite{Ju2026I}. For convenient reference, we summarize the exact results from~\cite{Ju2026I} invoked below.
+
+\begin{theorem}[Analytic and Spectral Properties of $M(u)$ and $A_u$,~\cite{Ju2026I}]\label{thm:companion-spectral}
+Let $k \ge 1$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{Real-analytic positive maximizers:} Every $u \in (0, \infty)^k$ admits a unique (up to nonzero scalar) maximizer $F_u \in C^\omega(\Delta_k)$ that is strictly positive everywhere on closed $\Delta_k$, solves $(A_u F_u)(x) = M(u) F_u(x)$ pointwise on $\Delta_k$, and is uniformly strictly decreasing in every coordinate ($\partial_j F_u < 0$ on $\Delta_k$) whenever $k \ge 2$.
+\item \emph{Strict monotonicity and attainability dichotomy:} For all $u \in \RR_{\ge 0}^k$ and $b > 0$, $M(u, b) > M(u)$; more generally, $u \le v$ with $u \ne v$ implies $M(u) < M(v)$ (in particular $1 = M_1 < M_2 < M_3 < \cdots$). Moreover, for any nonzero $u \in \RR_{\ge 0}^k$, $M(u)$ is attained in $L^2(\Delta_k) \setminus \{0\}$ if and only if $u \in (0, \infty)^k$.
+\item \emph{Real analyticity, Hellmann--Feynman gradient, and strict convexity/subadditivity:} The map $u \mapsto M(u)$ is real-analytic on $(0, \infty)^k$ with gradient $\frac{\partial M}{\partial u_i}(u) = J_i^{(k)}(F_u)/I_k(F_u) > 0$ and Hessian $\nabla^2 M(u) \succeq 0$ of nullspace $\ker \nabla^2 M(u) = \RR u$. For any nonzero $u, v \in \RR_{\ge 0}^k$, $M(u + v) = M(u) + M(v)$ iff $u = c v$ ($c > 0$); consequently, the Abel layer-cake bound $M(u) \le \sum_{m=1}^k (u_{(m)} - u_{(m+1)}) M_m$ is strict whenever $u$ takes at least two distinct positive values. Furthermore, if $u, v \in (0, \infty)^k$ satisfy $A_v \hat{F}_u = M(u) \hat{F}_u$, then evaluating at the simplex vertices $e_1, \dots, e_k$ (where $(A_i \hat{F}_u)(e_j) = 0$ for $i \ne j$ and $\hat{F}_u(e_j) > 0$) forces $v = u$. Finally, for $k \ge 2$ and $u \in (0, \infty)^k$, writing $B(u) := \max_{1 \le j \le k} M(u_{\setminus j})$, we have the universal spectral-gap upper bound $M(u) - B(u) < \min_{1 \le j \le k} u_j \partial_{u_j} M(u) \le M(u)/k < B(u)/(k - 1)$ (\cite[Corollary~5.1]{Ju2026I}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Detector Polytope, Antiblocking Duality, and Exact Graph Constants]\label{thm:polytope}
+Let $\Gamma = (V, E)$ be any finite graph on $k \ge 1$ vertices with $\chi_f(\Gamma) = r + \eta$ ($r = \lfloor\chi_f(\Gamma)\rfloor$, $\eta \in [0,1)$), and let $\mathrm{STAB}(\Gamma) := \operatorname{conv}\{\one_I : I \in \mathcal{I}(\Gamma)\} \subset \RR_{\ge 0}^k$ denote its stable-set polytope.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{Extreme-point representation, sublinearity, support invariance, and Abel layer-cake bound:} The functional $u \mapsto M(u)$ on $\RR_{\ge 0}^k$ is strictly coordinatewise increasing (Theorem~\ref{thm:companion-spectral}(b)), positively homogeneous, subadditive ($M(u+v) \le M(u) + M(v)$, with equality for nonzero $u, v$ iff $u = cv$), and support-invariant ($M(u) = M(u|_S)$ for $S = \{i : u_i > 0\}$; in particular $M(c \cdot \one_S) = c M_{|S|}$ for $c > 0$). Denoting the decreasing rearrangement of $u$ by $u_{(1)} \ge \dots \ge u_{(k)} \ge u_{(k+1)} := 0$,
+\begin{equation}\label{eq:polytope-abel}
+\cM(\Gamma)
+\;=\; \max_{u \in \ext(P_\Gamma)} M(u)
+\;\le\; \max_{u \in \ext(P_\Gamma)} \sum_{m=1}^k \bigl(u_{(m)} - u_{(m+1)}\bigr) M_m,
+\end{equation}
+and universally the four-level sandwich
+\begin{equation}\label{eq:universal-sandwich}
+M_{\omega(\Gamma)}
+\;\le\; \cM(\Gamma)
+\;\le\; M\bigl(\underbrace{1, \dots, 1}_{r},\, \eta\bigr)
+\;\le\; (1 - \eta) M_r + \eta M_{r+1}
+\;\le\; M_{\chi(\Gamma)},
+\end{equation}
+with full strict separation $M_r < M(1,\dots,1,\eta) < (1-\eta) M_r + \eta M_{r+1} < M_{r+1}$ for \textbf{every} $r \ge 1$ and $\eta \in (0, 1)$ (Theorem~\ref{thm:companion-spectral}(b) and Proposition~\ref{prop:weighted-strict}). Moreover (Proposition~\ref{prop:strict-frac-chromatic}), the middle inequality $\cM(\Gamma) \le M(1,\dots,1,\eta)$ is \textbf{strict whenever $\chi_f(\Gamma)$ is non-integer} ($\eta \in (0, 1)$), while for integer $\chi_f(\Gamma) = r$ ($\eta = 0$, where $M(1,\dots,1,0) = M_r$), equality $\cM(\Gamma) = M_r$ holds \textbf{if and only if $\omega(\Gamma) = r$} (equivalently, $\cM(\Gamma) = M(1,\dots,1,\eta) \iff \omega(\Gamma) = \chi_f(\Gamma)$, recovering $\cM(\Gamma) = M_{\omega(\Gamma)}$ whenever $\omega(\Gamma) = \chi(\Gamma)$).
+\item \emph{Antiblocking duality and universal clique collapse for $h$-perfect and odd-hole/odd-antihole graphs:} Suppose $\mathrm{STAB}(\Gamma)$ is described by $x \ge 0$ together with valid linear inequalities $\langle a^{(j)}, x \rangle \le 1$ ($a^{(j)} \in \RR_{\ge 0}^k$, $1 \le j \le N$). Then Fulkerson's antiblocking duality~\cite{Fulkerson1972} gives the exact identity
+\begin{equation}\label{eq:antiblocking-exact}
+\cM(\Gamma) \;=\; \max_{1 \le j \le N} M\bigl(a^{(j)}\bigr).
+\end{equation}
+In particular:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+\item For \textbf{every $h$-perfect graph} $\Gamma$~\cite{GLS1988} (meaning $\mathrm{STAB}(\Gamma)$ is defined by nonnegativity, clique inequalities $\sum_{i \in K} x_i \le 1$, and odd-cycle inequalities $\sum_{i \in C} x_i \le r$ for $|C| = 2r+1$, $r \ge 2$---which includes all perfect graphs, all $t$-perfect and series-parallel graphs, and \textbf{every odd cycle} $C_{2r+1}$, $r \ge 2$),
+\[
+\cM(\Gamma) \;=\; M_{\omega(\Gamma)}.
+\]
+In particular, $\cM(C_{2r+1}) = \max\{M_2, \frac{1}{r} M_{2r+1}\} = M_2 < M(1, 1, \frac{1}{r}) < \bigl(1 - \frac{1}{r}\bigr)M_2 + \frac{1}{r}M_3 < M_3$ for every $r \ge 2$.
+\item More generally, whenever $\mathrm{STAB}(\Gamma)$ is defined by nonnegativity, cliques, odd holes, and odd-antihole inequalities $\sum_{i \in A} x_i \le 2$ ($A \cong \overline{C_{2r+1}}$, $r \ge 2$), we still have $\cM(\Gamma) = M_{\omega(\Gamma)}$.
+\end{enumerate}
+\item \emph{Half-integrality ($\alpha(\Gamma) \le 2$), all odd anticycles, and the non-$h$-perfect $5$-wheel $W_5$:} Whenever $\alpha(\Gamma) \le 2$ (equivalently, $\overline{\Gamma}$ is triangle-free), every extreme point $u \in \ext(P_\Gamma)$ satisfies $u \in \{0, \frac{1}{2}, 1\}^k$ (Nemhauser--Trotter~\cite{NemhauserTrotter1974}), yielding
+\begin{equation}\label{eq:half-integral-bound}
+\cM(\Gamma) \;\le\; \max_{\one_A + \frac{1}{2}\one_B \in \ext(P_\Gamma)} \left(\frac{1}{2} M_{|A|} + \frac{1}{2} M_{|A| + |B|}\right),
+\end{equation}
+where $A = \{i : u_i = 1\}$ is a clique completely joined to $B = \{j : u_j = \frac{1}{2}\}$. Consequently:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+\item For \textbf{every odd anticycle} $\Gamma = \overline{C_{2r+1}}$ ($r \ge 2$, $\omega = r$, $\chi_f = r + \frac{1}{2}$, $\chi = r + 1$), $\cM(\overline{C_{2r+1}}) = \max\{M_r, \frac{1}{2} M_{2r+1}\} = M_r < M(1, \dots, 1, \frac{1}{2}) < \frac{1}{2}(M_r + M_{r+1}) < M_{r+1}$.
+\item For the \textbf{$5$-wheel} $W_5 := K_1 \vee C_5$ ($\omega = 3$, $\chi_f = \frac{7}{2}$, $\chi = 4$; non-$h$-perfect, possessing the non-rank wheel facet $(1, \frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2})$), $\cM(W_5) = M_3 < M(1, 1, 1, \frac{1}{2}) < \frac{1}{2}(M_3 + M_4) < M_4$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+Three further structural properties reinforce Theorem~\ref{thm:polytope} in Section~\ref{sec:polytope}: Corollary~\ref{cor:clique-cutset} proves closure under clique-cutset gluing, $\cM(\Gamma_1 \cup_K \Gamma_2) = \max\{\cM(\Gamma_1), \cM(\Gamma_2)\}$; Theorem~\ref{thm:hom-mono} establishes \emph{graph homomorphism monotonicity} ($\phi : \Gamma \to \Lambda \implies \cM(\Gamma) \le \cM(\Lambda)$) and \emph{graph-core invariance} ($\cM(\Gamma) = \cM(\mathrm{core}(\Gamma))$ with $\omega(\Gamma) = \omega(\mathrm{core}(\Gamma))$); and Proposition~\ref{prop:admissible-realize} adapts Gy\H{o}ry--Hajdu--Tijdeman~\cite[Theorem~2.1]{GHT2014} to show that every finite simple graph $\Gamma$ is arithmetically realized as $G_S[\cH]$ for an admissible tuple $\cH$ and a finite prime set $S$ containing any preassigned finite $S_0 \subset \PP$. Together, these results motivate the central conjecture of this paper.
+
+\begin{conjecture}[Universal Clique Collapse]\label{conj:clique-collapse}
+For every finite simple graph $\Gamma = (V, E)$, the exact standard-simplex Maynard--Tao variational constant collapses to the clique number:
+\begin{equation}\label{eq:clique-collapse-conj}
+\cM(\Gamma) \;=\; M_{\omega(\Gamma)}.
+\end{equation}
+Equivalently \textup{(}Proposition~\ref{prop:stab-dual}\textup{)}, for every finite simple graph $\Gamma$ on $k \ge 1$ vertices and every nonzero $F \in L^2(\Delta_k)$, the normalized marginal-integral vector belongs to the stable-set polytope:
+\[
+\frac{1}{M_{\omega(\Gamma)} I_k(F)}\bigl(J_1^{(k)}(F), \dots, J_k^{(k)}(F)\bigr) \;\in\; \mathrm{STAB}(\Gamma).
+\]
+\end{conjecture}
+
+Theorem~\ref{thm:polytope}, Corollary~\ref{cor:clique-cutset}, and Theorem~\ref{thm:hom-mono} verify Conjecture~\ref{conj:clique-collapse} for all $h$-perfect graphs (including all perfect graphs and odd cycles $C_{2r+1}$), all odd anticycles $\overline{C_{2r+1}}$ ($r \ge 2$), all graphs whose stable-set polytope is defined by cliques, odd holes, and odd antiholes, the non-$h$-perfect $5$-wheel $W_5$, and all graphs built from these via clique-cutset gluing or homomorphic equivalence. Moreover, combining these structural theorems with Theorem~\ref{thm:companion-spectral}~\cite{Ju2026I} narrows any \emph{vertex-minimal} counterexample to Conjecture~\ref{conj:clique-collapse} to a non-perfect, clique-cutset-free graph core whose optimal detector $u^* \in \ext(P_\Gamma)$ has full positive support $u^* \in (0, 1]^k$, is strictly exposed by its gradient $\nabla M(u^*)$ ($\langle \nabla M(u^*), v \rangle < \langle \nabla M(u^*), u^* \rangle = \cM(\Gamma)$ for all $v \in P_\Gamma \setminus \{u^*\}$) with $\nabla M(u^*)/M_{\omega(\Gamma)} \notin \mathrm{STAB}(\Gamma)$, and admits a unique real-analytic positive eigenfunction $F^* \in C^\omega(\Delta_k)$ strictly decreasing in every coordinate, while obeying the quantitative excess bound $M_{\omega(\Gamma)} < \cM(\Gamma) < \frac{1}{k - 1}\sum_{j=1}^k M_{\omega(\Gamma - j)} \le \frac{k}{k - 1} M_{\omega(\Gamma)}$ (Proposition~\ref{prop:minimal-excess} in Section~\ref{sec:polytope}). Whether~\eqref{eq:clique-collapse-conj} holds universally or admits a fractional counterexample surpassing every clique represents a core open problem at the intersection of polyhedral combinatorics, operator theory, and sieve methods.
+
+The chromatic principle behind Theorems~\ref{thm:chromatic}--\ref{thm:polytope} also operates at the level of arbitrary nonnegative linear sieves (without assuming a Maynard--Tao weight structure). Writing $\alpha_c(\Gamma) := \max_{I \in \mathcal{I}(\Gamma)} \sum_{i \in I} c_i$ for the maximum independent-set weight, we obtain the following existential sub-tuple reduction.
+
+\begin{theorem}[Linear-Sieve Chromatic Dimension Reduction]\label{thm:sharpness}
+Let $\cH = \{h_1, \dots, h_k\}$ be an admissible $k$-tuple, let $S$ be a finite set of primes, and suppose $p \notin S$ is a prime. If $w : \NN \to \RR_{\ge 0}$ is any nonnegative sieve weight and $c_1, \dots, c_k \ge 0$ satisfy the linear prime-edge excess inequality
+\begin{equation}\label{eq:linear-excess}
+\sum_{n \sim X} w(n) \sum_{i=1}^k c_i \one_{\PP}(n + h_i) \;>\; \alpha_c(G_S[\cH]) \sum_{n \sim X} w(n),
+\end{equation}
+then there exists a specific admissible sub-tuple $\cH' \subseteq \cH$ of cardinality $|\cH'| \le p - 1$ satisfying
+\begin{equation}\label{eq:subtuple-excess}
+\sum_{n \sim X} w(n) \sum_{h \in \cH'} \one_{\PP}(n + h) \;>\; \sum_{n \sim X} w(n).
+\end{equation}
+\end{theorem}
+
+Turning to explicit applications to Problem WCNT 96:12, recall the strict distinction between a \emph{concrete bounded prime-gap record} ($H_1 := \liminf_{n\to\infty}(p_{n+1} - p_n) \le B$, which requires only a single narrow admissible tuple) and the \emph{universal Dickson--Hardy--Littlewood statement} $\DHL[k_0,2]$ (which asserts that for \emph{every} admissible $k_0$-tuple $\cH$, there are infinitely many $n \ge 1$ with at least two primes among $n+h_1, \dots, n+h_{k_0}$). In this paper, universal $\DHL[k_0,2]$ serves as a convenient sufficient condition for deriving smooth prime-difference bounds from any explicit smooth admissible $k_0$-tuple (logically, proving infinitely many prime pairs for a single structured smooth tuple would already suffice, pointing to an open direction for tuple-tailored sieve weights). Between August and December 2026, several preprints have reported bounded prime-gap improvements below Polymath 8b's peer-reviewed $\DHL[50,2]$~\cite[Theorem~16(i)]{Polymath8b} (including additional preprints reporting intermediate concrete bounds such as $H_1 \le 180$); Table~\ref{tab:provenance} records the four representative preprints directly relevant to the sharp thresholds $k_0 \in \{49, 40, 39, 38\}$ used below. Because none of these 2026 preprints has completed journal peer review, we keep strict logical separation: our unconditional bound relies \emph{exclusively} on Polymath 8b's peer-reviewed Theorem~16(i), while every conditional bound takes universal $\DHL[k_0,2]$ as an explicit hypothesis. Moreover, we separate two distinct performance metrics: (i) the minimum prime-factor set size $|S|$ (governed by Lemma~\ref{lem:smooth-tuple-char}: $S_{\min}(k_0) = \{p \le k_0\}$), and (ii) the numerical smooth prime-difference upper bound $\diam(\cH)$.
+
+\begin{table}[htbp]
+\centering
+\caption{Provenance and peer-review status of representative universal $\DHL[k_0,2]$ hypotheses used in this paper, strictly distinguished from concrete bounded prime-gap records (such as $H_1 \le 246$, $186$, $182$, $180$, $176$).}
+\label{tab:provenance}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+Hypothesis & Source (date) & Peer-review status & Role in this paper \\
+\midrule
+$\DHL[50,2]$ & Polymath 8b~\cite[Thm.~16(i)]{Polymath8b}; Wu~\cite{Wu2025} & \textbf{Published, peer-reviewed} & Unconditional Thm.~\ref{thm:tuples}(a) ($|S|=15$, diff.\ $\le 35{,}280$) \\
+$\DHL[49,2]$ & Stadlmann~\cite{Stadlmann2026} (Aug.~2026) & Preprint (\texttt{arXiv:2608.31126v1}) & Conditional $\cH_{49} \subset \cH_{50}$ ($|S|=15$, diff.\ $\le 32{,}760$) \\
+\midrule
+$\DHL[40,2]$ & OpenAI~\cite{OpenAI2026} (Aug.~2026) & Provisional preprint / artifact & Conditional hypothesis only ($\cH_{40}$, diff.\ $\le 21{,}600$) \\
+$\DHL[39,2]$ & GPT-6 Astra / Sharifi~\cite{Sharifi2026} (Sep.~2026) & Provisional preprint (UCLA) & Conditional hypothesis only ($\cH_{39}$, diff.\ $\le 4{,}320$) \\
+$\DHL[38,2]$ & Song--Yue~\cite{SongYue2026} (Dec.~2026) & Provisional preprint (\texttt{arXiv:2612.03693}) & Conditional hypothesis only ($\cH_{38}$, diff.\ $\le 3{,}960$) \\
+\midrule
+$\DHL[5,2]$ & Conditional on $\EH$~\cite[Sec.~6]{Polymath8b} & Published conditional theorem & Benchmark $\cH_5 = \{0,2,6,8,12\}$ ($|S|=3$) \\
+$\DHL[3,2]$ & Conditional on $\GEH$~\cite[Thms.~28--29]{Polymath8b} & Published conditional theorem & Benchmark $\cH_3 = \{0,2,6\}$ ($|S|=2$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Explicit Smooth Admissible Tuples: Unconditional and Conditional Prime-Difference Bounds]\label{thm:tuples}
+The six explicit strictly increasing tuples $\cH_{50}, \cH_{49}, \cH_{40}, \cH_{39}, \cH_{38}, \cH_{36} \subset \ZZ_{\ge 0}$ constructed in Section~\ref{sec:tuples} are all-prime admissible and pairwise smooth over all $5{,}255$ differences:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{Unconditional $47$-smooth bound (via peer-reviewed $\DHL[50,2]$~\cite[Theorem~16(i)]{Polymath8b}):} $\cH_{50}$ ($k = 50$, $\diam = 35{,}280$, $\gcd = 210$, ambient-optimal in $\cS_7[-84,84]$) has all $1{,}225$ pairwise differences $47$-smooth. Combining $\cH_{50}$ with Polymath 8b's unconditional $\DHL[50,2]$ proves \textbf{unconditionally} that there exist infinitely many prime pairs $p < q$ (not necessarily consecutive) with
+\[
+P^+(q - p) \;\le\; 47 \qquad \text{and} \qquad q - p \;\le\; 35{,}280,
+\]
+and hence, by the pigeonhole principle over the finitely many pairwise differences of $\cH_{50}$, there exists a \textbf{fixed} $47$-smooth positive even integer $d \le 35{,}280$ (a multiple of $210$) such that $p$ and $p + d$ are simultaneously prime for infinitely many primes $p$ (keeping $|S| = 15$ while compressing the smooth prime-difference bound from Wu's published primorial AP baseline $49 \times 47\# \approx 3.01 \times 10^{19}$~\cite[Proposition~1]{Wu2025}, and from our internal $17\#$-scaled baseline $30{,}630{,}600$, down to $35{,}280$). Its literal prefix $\cH_{49} := \cH_{50} \setminus \{35{,}280\}$ ($\diam = 32{,}760$) yields a fixed $47$-smooth positive even prime difference $d \le 32{,}760$ infinitely often conditionally on Stadlmann's $\DHL[49,2]$~\cite{Stadlmann2026}.
+\item \emph{Conditional $37$-smooth family ($|S| = 12$):} $\cH_{40}$ ($k = 40$, palindromic, $\diam = 21{,}600$, $\gcd = 30$), $\cH_{39}$ ($k = 39$, affinely nested via deleting $+12$, $\diam = 4{,}320$, $\gcd = 6$), and its literal subset $\cH_{38} = \cH_{39} \setminus \{4320\}$ ($k = 38$, $\diam = 3{,}960$, $\gcd = 6$) all have every pairwise difference $37$-smooth (ambient-optimal within $\cS_5[-360,360]$). Conditionally on $\DHL[k_0,2]$ for $k_0 \in \{40, 39, 38\}$, $D_{\{p \le 37\}}$ is infinite ($|S| = 12$), with a fixed $37$-smooth positive even integer $d$ bounded by $21{,}600$, $4{,}320$, or $3{,}960$, respectively, occurring infinitely often as a difference $q - p$ of two primes.
+\item \emph{Next prime-elimination threshold ($31$-smooth, $|S| = 11$):} $\cH_{36}$ ($k = 36$, $\diam = 18{,}000$, $\gcd = 30$) has all $630$ pairwise differences $31$-smooth; conditionally on $\DHL[36,2]$, $D_{\{p \le 31\}}$ is infinite, with a fixed $31$-smooth positive even prime difference $d \le 18{,}000$ occurring infinitely often.
+\end{enumerate}
+\end{theorem}
+
+Finally, to connect our fractional chromatic obstruction directly with classical parity-barrier models (Polymath 8b~\cite[Section~8]{Polymath8b}) at the bipartite boundary $\chi_f(\Gamma) \le 2$ (which governs dyadic prime differences $q - p = 2^k$), we establish the following theorem in Section~\ref{sec:parity}. (Two complementary exploratory dyadic arithmetic results---non-CM status of Kummer fields $\QQ(\zeta_q, 2^{1/q})$ and a quadratic nonresidue $W$-trick separating unconditional modular avoidance from Dirichlet-GRH rough-target mean-degree bounds---are placed in Appendix~\ref{app:dyadic} so that the main body remains focused on chromatic obstructions, detector polytopes, and smooth prime differences.)
+
+\begin{theorem}[Fractional-Chromatic Bipartiteness and Bipartite Liouville Parity Weights]\label{thm:wbip}
+Let $\Gamma = (V, E)$ be a finite graph on an admissible $k$-tuple $\cH$, and let $\lambda(m) = (-1)^{\Omega(m)}$ denote the Liouville function.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{Fractional chromatic characterization:} The following are equivalent: (i) $\Gamma$ is bipartite ($\chi(\Gamma) \le 2$); (ii) $\chi_f(\Gamma) \le 2$; (iii) there exists a probability distribution $\mu$ on $\mathcal{I}(\Gamma)$ whose vertex marginals satisfy $\Pr_{I \sim \mu}[i \in I] = \frac{1}{2}$ for every $i \in V$.
+\item \emph{Exact algebraic identities of $W_{\mathrm{bip}}$:} If $\Gamma$ is bipartite with bipartition $V = A \sqcup B$, define
+\[
+W_{\mathrm{bip}}(n) := \frac{1}{2}\!\left(
+\prod_{i \in A}\frac{1 - \lambda(n+h_i)}{2} \prod_{j \in B}\frac{1 + \lambda(n+h_j)}{2}
++ \prod_{i \in A}\frac{1 + \lambda(n+h_i)}{2} \prod_{j \in B}\frac{1 - \lambda(n+h_j)}{2}
+\right).
+\]
+Then for every $n \in \ZZ_{\ge 1}$: (1) $W_{\mathrm{bip}}(n) \ge 0$; (2) $W_{\mathrm{bip}}(n) = 0$ whenever $n + h_i, n + h_j$ are both prime (or more generally $\lambda(n+h_i) = \lambda(n+h_j) = -1$) for some edge $(i, j) \in E$; and (3) setting $s_r := +1$ for $r \in A$ and $s_r := -1$ for $r \in B$, we have the exact multilinear expansion for arbitrary $k$:
+\begin{equation}\label{eq:wbip-expansion}
+2^k W_{\mathrm{bip}}(n) \;=\; 1 \;+\; \sum_{\substack{S \subseteq V \\ |S| \ge 2\text{ even}}} \!\left(\prod_{r \in S} s_r\right) \prod_{r \in S} \lambda(n + h_r),
+\end{equation}
+in which every singleton term $|S| = 1$ (and every odd-cardinality correlation) vanishes identically.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Organization of the Paper}
+Section~\ref{sec:sharpness} records the smooth-tuple prime-set characterization (Lemma~\ref{lem:smooth-tuple-char}) and proves Theorem~\ref{thm:sharpness}. Section~\ref{sec:chromatic} proves the $L^2$-continuity, coordinate-slicing, and $L^2$-symmetrization lemma (Lemma~\ref{lem:slicing}), the fractional chromatic variational reduction, and the $\EH$-type enlarged-simplex sufficient-criterion bound (Theorem~\ref{thm:chromatic}) together with the rational lower bound $M_3 \ge 51/32$ (referring to~\cite{Ju2026I} for Theorem~\ref{thm:companion-spectral}). Section~\ref{sec:polytope} develops the detector polytope, antiblocking duality, and clique-cutset closure theory (Theorem~\ref{thm:polytope} and Corollary~\ref{cor:clique-cutset}), proves full strict four-level separation (Proposition~\ref{prop:weighted-strict}), the strict fractional-chromatic inequality and integer-$\chi_f$ clique characterization (Proposition~\ref{prop:strict-frac-chromatic}), graph homomorphism monotonicity and graph-core invariance (Theorem~\ref{thm:hom-mono}), admissible $S$-smooth realizability of arbitrary finite graphs (Proposition~\ref{prop:admissible-realize}), and clique collapse for all $h$-perfect graphs, odd cycles, odd anticycles, $W_5$, and their clique-sums, and develops the minimal-counterexample exposedness reduction, quantitative excess bound (Proposition~\ref{prop:minimal-excess}), and dual $\mathrm{STAB}(\Gamma)$ characterization (Proposition~\ref{prop:stab-dual}) of our central Conjecture~\ref{conj:clique-collapse}. Section~\ref{sec:tuples} constructs and audits the explicit smooth admissible tuples and fixed prime-difference consequences of Theorem~\ref{thm:tuples}. Section~\ref{sec:parity} proves Theorem~\ref{thm:wbip}, linking $\chi_f(\Gamma) \le 2$ to bipartite Liouville parity weights. Section~\ref{sec:lean} documents the two-tier Lean~4 formalization ($69$ zero-dependency discrete/polyhedral/algebraic declarations and $91$ Mathlib4 continuous-analysis declarations shared across this paper and~\cite{Ju2026I}) and concludes with an outlook centered on Conjecture~\ref{conj:clique-collapse}. Appendix~\ref{app:dyadic} records the separate exploratory dyadic arithmetic results (Propositions~\ref{prop:non-cm}--\ref{prop:qnr}).
+
+\section{Combinatorial Foundations and Linear-Sieve Dimension Reduction}\label{sec:sharpness}
+
+Wu~\cite[Theorem~5 and Proposition~1]{Wu2025} established the primorial arithmetic-progression construction for smooth admissible tuples and proved via the pigeonhole principle that the largest prime factor of pairwise differences in an admissible $k_0$-tuple must be at least the largest prime $\le k_0$. The following lemma is a direct prime-by-prime restatement and refinement of Wu's pigeonhole argument for arbitrary finite prime sets $S$, providing the combinatorial baseline for Theorems~\ref{thm:sharpness} and~\ref{thm:tuples}.
+
+\begin{lemma}[Exact Smooth-Tuple Prime Set Characterization]\label{lem:smooth-tuple-char}
+For any integer $k_0 \ge 2$ and any finite set of primes $S \subset \PP$, there exists an admissible $k_0$-tuple $\cH$ whose pairwise differences all lie in $I_S$ if and only if
+\[
+S \;\supseteq\; \{p \in \PP : p \le k_0\}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Necessity:} Suppose $\cH$ is a strictly increasing admissible $k_0$-tuple with all pairwise differences in $I_S$, and let $p \le k_0$ be prime. Admissibility modulo $p$ implies that $\cH \bmod p$ occupies at most $p - 1 < k_0$ residue classes. By the pigeonhole principle, there exist $x < y$ in $\cH$ with $x \equiv y \pmod p$, so $p \mid (y - x) \in I_S$ and thus $p \in S$ (\nolinkurl{smooth_admissible_tuple_requires_all_primes_le_len}).
+
+\emph{Sufficiency:} If $S \supseteq \{p \le k_0\}$, set $q := \max\{r \in \PP : r \le k_0\}$ and define $\cH := \{0, q\#, 2q\#, \dots, (k_0 - 1)q\#\}$. Every prime $r \le q$ divides $q\#$ (omitting $1 \pmod r$), while every prime $r > q$ satisfies $r > k_0$ (admissible by pigeonhole). Every pairwise difference $(j - i)q\#$ obeys $1 \le j - i \le k_0 - 1 < \min\{r \in \PP : r > k_0\}$, so all prime factors of $j - i$ are $\le q$, whence $(j - i)q\# \in I_S$ (\nolinkurl{primorialAP_admissible_and_smooth}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharpness}]
+Partition $\cH = \bigsqcup_{r=1}^m V_r$ into its nonempty residue classes modulo $p$. Admissibility modulo $p$ forces $m \le p - 1$. Since $p \notin S$, any $h, h' \in V_r$ satisfy $p \mid (h - h')$ and therefore $|h - h'| \notin I_S$; thus each $V_r$ is an independent set of $G_S[\cH]$, giving $\sum_{i \in V_r} c_i \le \alpha_c(G_S[\cH])$ for all $1 \le r \le m$.
+
+Note that $\alpha_c(G_S[\cH]) > 0$ (otherwise $c_i = 0$ for all $i$, contradicting~\eqref{eq:linear-excess}) and $\sum_{n \sim X} w(n) > 0$. Define the normalized prime-detection marginals $w_i := \bigl(\sum_{n \sim X} w(n) \one_{\PP}(n+h_i)\bigr)/\bigl(\sum_{n \sim X} w(n)\bigr) \ge 0$, select $i_r \in \arg\max_{i \in V_r} w_i$ for each $r$, and set $\cH' := \{h_{i_1}, \dots, h_{i_m}\}$. Then $\cH' \subseteq \cH$ inherits admissibility at every prime (\nolinkurl{isAdmissible_of_subset}), $|\cH'| = m \le p - 1$, and dividing~\eqref{eq:linear-excess} by $\sum_{n \sim X} w(n)$ gives
+\[
+\alpha_c(G_S[\cH]) \;<\; \sum_{i=1}^k c_i w_i
+= \sum_{r=1}^m \sum_{i \in V_r} c_i w_i
+\;\le\; \sum_{r=1}^m w_{i_r} \sum_{i \in V_r} c_i
+\;\le\; \alpha_c(G_S[\cH]) \sum_{r=1}^m w_{i_r}.
+\]
+Canceling $\alpha_c(G_S[\cH]) > 0$ yields $\sum_{r=1}^m w_{i_r} > 1$, which is~\eqref{eq:subtuple-excess} (\nolinkurl{method_independent_linear_sieve_sharpness}).
+\end{proof}
+
+\begin{remark}[Quantifier Scope: Existential Sub-Tuple vs.\ Universal $\DHL$]\label{rem:quantifier}
+In Theorem~\ref{thm:sharpness}, the extracted sub-tuple $\cH' \subseteq \cH$ of size $\le p - 1$ is \emph{existential} (a specific sub-tuple of $\cH$), not universal over all admissible $(p-1)$-tuples as in $\DHL[p-1,2]$. Consequently, for an arbitrary sieve weight $w(n)$ tuned to $\cH$,~\eqref{eq:subtuple-excess} does not logically imply universal $\DHL[p-1,2]$. For tuple-uniform variational sieve families whose asymptotic prime-detection ratio depends solely on dimension and distribution level---notably standard-simplex Maynard--Tao sieves---Theorems~\ref{thm:chromatic} and~\ref{thm:polytope} convert this chromatic principle directly into sharp analytic upper bounds. Table~\ref{tab:ladder} records the resulting prime-elimination ladder from Lemma~\ref{lem:smooth-tuple-char}.
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\caption{Combinatorial prime-elimination ladder $S_{\min}(k_0) = \{p \le k_0\}$ from Lemma~\ref{lem:smooth-tuple-char}, with explicit smooth admissible tuples verified in Section~\ref{sec:tuples}.}
+\label{tab:ladder}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Regime / Hypothesis & $k_0$ & Eliminated primes & Minimal $S_{\min}(k_0)$ & Verified tuple (diam.) \\
+\midrule
+Unconditional: Polymath 8b~\cite{Polymath8b} & $50$ & $\{p \ge 53\}$ & $\{p \le 47\}$ ($15$) & $\cH_{50}$ ($35{,}280$; vs.\ $3.01\times 10^{19}$ Wu AP) \\
+Preprint: Stadlmann~\cite{Stadlmann2026} & $49$ & $\{p \ge 53\}$ & $\{p \le 47\}$ ($15$) & $\cH_{49} \subset \cH_{50}$ ($32{,}760$) \\
+Preprint: OpenAI~\cite{OpenAI2026} & $40$ & $47, 43, 41$ & $\{p \le 37\}$ ($12$) & $\cH_{40}$ ($21{,}600$, pal.) \\
+Preprint: GPT-6 Astra / Sharifi~\cite{Sharifi2026} & $39$ & $47, 43, 41$ & $\{p \le 37\}$ ($12$) & $\cH_{39}$ ($4{,}320$) \\
+Preprint: Song--Yue~\cite{SongYue2026} & $38$ & $47, 43, 41$ & $\{p \le 37\}$ ($12$) & $\cH_{38}$ ($3{,}960$) \\
+Next target ($2$ dims away) & $\le 36$ & $37$ & $\{p \le 31\}$ ($11$) & $\cH_{36}$ ($18{,}000$) \\
+Conditional on $\EH$ ($\theta = 1$) & $5$ & $p \ge 7$ & $\{2,3,5\}$ ($3$) & $\{0,2,6,8,12\}$ ($12$) \\
+Conditional on $\GEH$ & $3$ & $p \ge 5$ & $\{2,3\}$ ($2$) & $\{0,2,6\}$ ($6$) \\
+Dyadic differences ($S = \{2\}$) & $2$ & $3$ & $\{2\}$ ($1$) & Obstructed (Thm.~\ref{thm:chromatic}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Fractional Chromatic Reduction of Maynard--Tao Sieves}\label{sec:chromatic}
+
+We first record the fundamental coordinate-slicing and $L^2$-symmetrization lemma that powers both Theorem~\ref{thm:chromatic} and Theorem~\ref{thm:polytope}.
+
+\begin{lemma}[$L^2$-Continuity, Coordinate Slicing, and $L^2$-Symmetrization]\label{lem:slicing}
+Let $k \ge 1$ and $u = (u_1, \dots, u_k) \in \RR_{\ge 0}^k$ with nonempty positive support $S := \{i : u_i > 0\}$ of size $s := |S|$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{$L^2$-continuity and smooth approximation bridge:} For every $1 \le i \le k$ and $F \in L^2(\Delta_k)$, the marginal-integral operator $(T_i F)(t_{\setminus i}) := \int_0^{1-\sum_{j\ne i} t_j} F(t)\, dt_i$ satisfies $J_i^{(k)}(F) = \|T_i F\|_{L^2(\Delta_{k-1})}^2 \le I_k(F)$. Hence $I_k$ and $J_i^{(k)}$ are continuous on $L^2(\Delta_k)$, the suprema defining $M(u)$ and $\cM(\Gamma)$ over $L^2(\Delta_k) \setminus \{0\}$ coincide with those over $C_c^\infty(\Delta_k^\circ) \setminus \{0\}$, and any $F \in L^2(\Delta_k)$ satisfying a strict variational inequality is approximated by a smooth compactly supported $F_0 \in C_c^\infty(\Delta_k^\circ)$ satisfying the same strict inequality.
+\item \emph{Weighted coordinate slicing:} For every nonzero $F \in L^2(\Delta_k)$,
+\begin{equation}\label{eq:weighted-slice}
+\sum_{i \in S} u_i J_i^{(k)}(F) \;\le\; M(u|_S)\, I_k(F),
+\end{equation}
+with \textbf{strict inequality} whenever $s < k$.
+\item \emph{Asymmetric-to-symmetric equality:} For every $m \ge 1$ and every nonzero $g \in L^2(\Delta_m)$,
+\begin{equation}\label{eq:sym-equality}
+\sum_{j=1}^m J_j^{(m)}(g) \;\le\; M_m\, I_m(g);
+\end{equation}
+in particular, $M(\one_m) = M_m^{\mathrm{all}} = M_m$, and for any $1 \le m \le k$, any $m$-element subset $T \subseteq \{1,\dots,k\}$, and any nonzero $F \in L^2(\Delta_k)$,
+\begin{equation}\label{eq:m-slice-bound}
+\sum_{j \in T} J_j^{(k)}(F) \;\le\; M_m\, I_k(F) \qquad \text{(strict whenever $k > m$)}.
+\end{equation}
+\item \emph{Thin-collar asymptotic attainability:} For any $u \in \RR_{\ge 0}^k$ with positive support $S$ of size $s$, we have $M(u) = M(u|_S)$, asymptotically attained as $\delta \to 0^+$ by thin-collar functions $F_\delta \in L^2(\Delta_k)$ (and hence by $C_c^\infty(\Delta_k^\circ)$ functions via~(a)). In particular, $M_m \le M_{m+1}$ for all $m \ge 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(a)} By Cauchy--Schwarz on each fiber $[0, L_i]$ of length $L_i := 1 - \sum_{j \ne i} t_j \le 1$,
+\[
+J_i^{(k)}(F)
+= \int_{\Delta_{k-1}} \!\left(\int_0^{L_i} F(t)\, dt_i\right)^2 \prod_{j \ne i} dt_j
+\;\le\; \int_{\Delta_{k-1}} L_i \left(\int_0^{L_i} F(t)^2\, dt_i\right) \prod_{j \ne i} dt_j
+\;\le\; I_k(F).
+\]
+Thus each $T_i : L^2(\Delta_k) \to L^2(\Delta_{k-1})$ has operator norm $\le 1$, making $F \mapsto I_k(F) = \|F\|_2^2$ and $F \mapsto J_i^{(k)}(F) = \|T_i F\|_2^2$ continuous on $L^2(\Delta_k)$. Density of $C_c^\infty(\Delta_k^\circ)$ in $L^2(\Delta_k)$ immediately yields the equality of suprema and approximation of strict inequalities (the same bound holds on $(1+\varepsilon)\Delta_k$ with constant $1+\varepsilon$).
+
+\emph{(b)} If $s = k$,~\eqref{eq:weighted-slice} is the definition of $M(u)$. Suppose $s < k$, and relabel coordinates so $S = \{1,\dots,s\}$. Write $t = (t_{\mathrm{kept}}, t_{\mathrm{rest}})$ with $t_{\mathrm{rest}} = (t_{s+1},\dots,t_k) \in \Delta_{k-s}$ and $w := \sum_{j=s+1}^k t_j \in [0, 1)$, and set $g_{t_{\mathrm{rest}}}(v) := F((1 - w)v, t_{\mathrm{rest}}) \in L^2(\Delta_s)$. Substituting $t_{\mathrm{kept}} = (1 - w)v$ (Jacobian $(1-w)^s$ on $I_s$ and $(1-w)^{s-1}\cdot (1-w)^2 = (1-w)^{s+1}$ on each $J_i^{(s)}$) yields
+\begin{equation}\label{eq:slicing-identities}
+I_k(F) = \int_{\Delta_{k-s}} (1 - w)^s I_s(g_{t_{\mathrm{rest}}})\, dt_{\mathrm{rest}}, \qquad
+J_i^{(k)}(F) = \int_{\Delta_{k-s}} (1 - w)^{s+1} J_i^{(s)}(g_{t_{\mathrm{rest}}})\, dt_{\mathrm{rest}}
+\end{equation}
+for every $i \in S$. Multiplying by $u_i$, summing over $i \in S$, and noting $1 - w < 1$ almost everywhere on $\Delta_k$ (since $k > s$) while $M(u|_S) > 0$ (since $S \ne \emptyset$) gives
+\begin{align*}
+\sum_{i \in S} u_i J_i^{(k)}(F)
+&\;\le\; M(u|_S) \int_{\Delta_{k-s}} (1 - w)^{s+1} I_s(g_{t_{\mathrm{rest}}})\, dt_{\mathrm{rest}} \\
+&\;=\; M(u|_S) \int_{\Delta_k} (1 - w) F(t)^2\, dt
+\;<\; M(u|_S)\, I_k(F).
+\end{align*}
+
+\emph{(c)} For any nonzero $g \in L^2(\Delta_m)$ and $\sigma \in S_m$, define $(P_\sigma g)(v_1,\dots,v_m) := g(v_{\sigma(1)},\dots,v_{\sigma(m)})$ and form the symmetric nonnegative \emph{$L^2$-symmetrization}
+\[
+\tilde{g}(v) := \left(\frac{1}{m!}\sum_{\sigma \in S_m} |(P_\sigma g)(v)|^2\right)^{1/2} \in L^2_{\mathrm{sym}}(\Delta_m).
+\]
+Coordinate permutations preserve Lebesgue measure on $\Delta_m$, so $I_m(\tilde{g}) = \frac{1}{m!}\sum_{\sigma \in S_m} I_m(P_\sigma g) = I_m(g) > 0$. Fixing any $j \in \{1,\dots,m\}$ and $v' = (v_\ell)_{\ell \ne j} \in \Delta_{m-1}$ with fiber $L_j(v') := [0, 1 - \sum_{\ell \ne j} v_\ell]$, Minkowski's integral inequality for the Euclidean norm on $\RR^{m!}$ over $v_j \in L_j(v')$ (discrete core in \nolinkurl{discrete_minkowski_l2_bound}) gives
+\begin{align*}
+\left(\frac{1}{m!}\sum_{\sigma \in S_m} \left(\int_{L_j(v')} |(P_\sigma g)(v)|\, dv_j\right)^2\right)^{1/2}
+&\;\le\; \int_{L_j(v')} \left(\frac{1}{m!}\sum_{\sigma \in S_m} |(P_\sigma g)(v)|^2\right)^{1/2} dv_j \\
+&\;=\; \int_{L_j(v')} \tilde{g}(v)\, dv_j.
+\end{align*}
+Squaring and integrating over $v' \in \Delta_{m-1}$ yields $\frac{1}{m!}\sum_{\sigma \in S_m} J_j^{(m)}(|P_\sigma g|) \le J_j^{(m)}(\tilde{g})$. In $(P_\sigma g)(v)$, the variable $v_j$ occupies slot $q = \sigma^{-1}(j)$ while the remaining coordinates permute the other $m-1$ slots with Jacobian~$1$, so $J_j^{(m)}(|P_\sigma g|) = J_{\sigma^{-1}(j)}^{(m)}(|g|) \ge J_{\sigma^{-1}(j)}^{(m)}(g)$. Summing over $j = 1,\dots,m$ yields
+\begin{align*}
+\sum_{q=1}^m J_q^{(m)}(g)
+\;\le\; \sum_{q=1}^m J_q^{(m)}(|g|)
+&\;=\; \frac{1}{m!}\sum_{\sigma \in S_m}\sum_{j=1}^m J_j^{(m)}(|P_\sigma g|) \\
+&\;\le\; \sum_{j=1}^m J_j^{(m)}(\tilde{g})
+\;\le\; M_m\, I_m(\tilde{g}) = M_m\, I_m(g),
+\end{align*}
+proving~\eqref{eq:sym-equality}. Combining~\eqref{eq:sym-equality} with~(b) for $u = \one_T$ yields~\eqref{eq:m-slice-bound}.
+
+\emph{(d)} Part~(b) gives $M(u) \le M(u|_S)$. For the reverse inequality, if $s = k$ there is nothing to show. If $s < k$ (relabeling $S = \{1,\dots,s\}$), given any $\varepsilon > 0$, choose $g \in L^2(\Delta_s) \setminus \{0\}$ with $\sum_{i=1}^s u_i J_i^{(s)}(g)/I_s(g) > M(u|_S) - \varepsilon$. For any $\delta \in (0, 1)$, define the thin-collar test function $F_\delta \in L^2(\Delta_k)$ on $w := \sum_{j=s+1}^k t_j$ by
+\begin{equation}\label{eq:thin-collar}
+F_\delta(t_{\mathrm{kept}}, t_{\mathrm{rest}}) := \one_{w \le \delta}\, g\!\left(\frac{t_{\mathrm{kept}}}{1 - w}\right).
+\end{equation}
+By~\eqref{eq:slicing-identities},
+\[
+\frac{\sum_{i=1}^k u_i J_i^{(k)}(F_\delta)}{I_k(F_\delta)}
+= \frac{\sum_{i=1}^s u_i J_i^{(s)}(g)}{I_s(g)} \cdot \frac{\int_{\Delta_{k-s} \cap \{w \le \delta\}} (1 - w)^{s+1}\, dt_{\mathrm{rest}}}{\int_{\Delta_{k-s} \cap \{w \le \delta\}} (1 - w)^s\, dt_{\mathrm{rest}}}
+\;\ge\; (1 - \delta)\bigl(M(u|_S) - \varepsilon\bigr).
+\]
+Letting $\delta, \varepsilon \to 0^+$ yields $M(u) \ge M(u|_S)$, hence $M(u) = M(u|_S)$. Taking $k = m + 1$ and $u = (1,\dots,1,0)$ gives $M_m = M(u) \le M(\one_{m+1}) = M_{m+1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chromatic}]
+\emph{(a) Fractional capacity bound.} Since $\tau > 0$, set $u_i := \max(c_i, 0)/\tau \ge 0$. Applying~\eqref{eq:indep-constraint} to each singleton $I = \{i\}$ gives $0 \le u_i \le 1$, and for any independent set $I \in \mathcal{I}(\Gamma)$, the positive subset $I^+ := \{i \in I : c_i > 0\}$ is independent, so $\sum_{i \in I} u_i = \sum_{i \in I^+} c_i/\tau \le 1$ (thus $u \in P_\Gamma$). Let $(x_I)_{I \in \mathcal{I}(\Gamma)}$ be an optimal fractional coloring of $\Gamma$, with $x_I \ge 0$, $\sum_I x_I = \chi_f(\Gamma)$, and $\sum_{I \ni i} x_I \ge 1$ for all $i \in V$. Then
+\[
+\sum_{i=1}^k u_i
+\;\le\; \sum_{i=1}^k u_i \sum_{I \ni i} x_I
+\;=\; \sum_{I \in \mathcal{I}(\Gamma)} x_I \left(\sum_{i \in I} u_i\right)
+\;\le\; \sum_{I \in \mathcal{I}(\Gamma)} x_I
+\;=\; \chi_f(\Gamma)
+\]
+(\nolinkurl{fractional_chromatic_capacity_bound}). When $\chi(\Gamma) \le m$, this yields $\sum_{c_i > 0} c_i \le m \tau$ (\nolinkurl{linear_detector_capacity_bound}).
+
+\emph{(b) Fractional chromatic variational reduction.} Relabel coordinates so that $J_{(1)} \ge J_{(2)} \ge \dots \ge J_{(k)} \ge 0$, where $J_{(i)} := J_i^{(k)}(F)$. Since $\chi_f(\Gamma) = r + \eta \le k$, we have $r \le k$, and if $\eta > 0$ then $r + 1 \le k$. Set $J_* := J_{(r+1)}$ when $r < k$ and $J_* := 0$ when $r = k$ (in which case $\eta = 0$). Since $c_i/\tau \le u_i \in [0, 1]$, $\sum_{i=1}^k u_i \le r + \eta$, $J_{(i)} \ge J_*$ for $1 \le i \le r$, and $0 \le J_{(i)} \le J_*$ for $i > r$,
+\begin{align*}
+\sum_{i=1}^k \frac{c_i}{\tau} J_{(i)} - \left(\sum_{i=1}^r J_{(i)} + \eta J_*\right)
+&\;\le\; -\sum_{i=1}^r (1 - u_i) J_{(i)} + \sum_{i=r+1}^k u_i J_{(i)} - \eta J_* \\
+&\;\le\; -\sum_{i=1}^r (1 - u_i) J_* + \sum_{i=r+1}^k u_i J_* - \eta J_* \\
+&\;=\; J_*\!\left(\sum_{i=1}^k u_i - (r + \eta)\right) \;\le\; 0
+\end{align*}
+(\nolinkurl{greedy_fractional_linear_bound}). If $\eta = 0$, applying~\eqref{eq:m-slice-bound} gives $\sum_{i=1}^k \frac{c_i}{\tau} J_i^{(k)}(F) \le \sum_{i=1}^r J_{(i)} \le M_r I_k(F)$, strictly when $k > r = \chi_f(\Gamma)$. If $\eta > 0$ (so $k \ge r + 1 > r$ and $1 - \eta > 0$), rewriting
+\[
+\sum_{i=1}^r J_{(i)} + \eta J_{(r+1)}
+\;=\; (1 - \eta) \sum_{i=1}^r J_{(i)} + \eta \sum_{i=1}^{r+1} J_{(i)}
+\]
+and applying~\eqref{eq:m-slice-bound} to both sums gives
+\[
+\sum_{i=1}^k \frac{c_i}{\tau} J_i^{(k)}(F)
+\;<\; (1 - \eta) M_r I_k(F) + \eta M_{r+1} I_k(F),
+\]
+where strictness holds automatically since $k > r$ and $1 - \eta > 0$. Monotonicity $M_r \le M_{r+1} \le M_m$ (Lemma~\ref{lem:slicing}(d)) recovers~\eqref{eq:chromatic-reduction} whenever $\chi(\Gamma) \le m$.
+
+\emph{(c) Sharpness under full $\EH$, $\EH$-type enlarged-simplex sufficient-criterion obstruction, and rational re-verification of $M_5 > 2$.}
+Every admissible $k$-tuple is constant modulo $2$, so all positive pairwise differences are even; thus $2 \notin S$ forces $G_S[\cH]$ to have no edges ($\chi = 1$, $\frac{1}{2}M_1 = \frac{1}{2} < 1$, leaving only fixed-endpoint pairs $(2, q)$ outside fixed-tuple admissible sieves). By Polymath 8b~\cite[Corollary~37]{Polymath8b} (arXiv Corollary~6.4), $M_m \le \frac{m}{m-1}\log m$ for every $m \ge 2$, giving $\frac{1}{2} M_2 \le \log 2 = 0.693147\dots < 1$ for $3 \notin S$ ($m = 2$) and $\frac{1}{2} M_4 \le \frac{2}{3}\log 4 = 0.924196\dots < 1$ for $5 \notin S$ ($m = 4$). By~(b), because the standard-simplex Maynard--Tao asymptotic is an equality on $\Delta_k$, under full $\EH$ ($\theta = 1$) no standard-simplex Maynard--Tao sieve with a linear prime-edge detector of any dimension $k \ge 2$ can omit $p = 2$, $p = 3$, or $p = 5$.
+
+Moreover, this variational bound extends to the $\EH$-type enlarged-simplex integral functional appearing in the lower-bound sufficient criterion of Polymath 8b~\cite[Theorem~26]{Polymath8b}, where $F \in L^2((1+\varepsilon)\Delta_k) \setminus \{0\}$ ($0 \le \varepsilon < 1$) and the functionals are
+\[
+I_k^{(1+\varepsilon)}(F) := \int_{(1+\varepsilon)\Delta_k} F(t)^2\, dt, \qquad
+J_{i,1-\varepsilon}^{(k)}(F) := \int_{(1-\varepsilon)\Delta_{k-1}} \!\left(\int_0^{1+\varepsilon - \sum_{j \ne i} t_j} F(t)\, dt_i\right)^2 \prod_{j \ne i} dt_j,
+\]
+subject to the $\EH$ branch parameter condition $\theta(1 + \varepsilon) \le 1$. (By contrast, under $\GEH$, the same integral structure of~\cite[Theorem~26]{Polymath8b} relaxes $\theta(1+\varepsilon) \le 1$ to $\varepsilon \le \frac{1}{k-1}$, yielding $\DHL[4,2]$, while the published proof of $\DHL[3,2]$ and $S = \{2,3\}$ under $\GEH$ uses the further enlarged support and vanishing marginal-integral conditions of Polymath 8b~\cite[Theorems~28--29]{Polymath8b}.) Define $G(s) := F((1+\varepsilon)s) \in L^2(\Delta_k) \setminus \{0\}$. Substituting $t = (1+\varepsilon)s$ gives $I_k^{(1+\varepsilon)}(F) = (1+\varepsilon)^k I_k(G)$, while enlarging the outer integration domain $(1-\varepsilon)\Delta_{k-1} \subseteq (1+\varepsilon)\Delta_{k-1}$ (which can only increase the nonnegative integral) gives
+\[
+J_{i,1-\varepsilon}^{(k)}(F)
+\;\le\; \int_{(1+\varepsilon)\Delta_{k-1}} \!\left(\int_0^{1+\varepsilon - \sum_{j \ne i} t_j} F(t)\, dt_i\right)^2 \prod_{j \ne i} dt_j
+\;=\; (1 + \varepsilon)^{k+1} J_i^{(k)}(G),
+\]
+so $J_{i,1-\varepsilon}^{(k)}(F)/I_k^{(1+\varepsilon)}(F) \le (1 + \varepsilon) J_i^{(k)}(G)/I_k(G)$ for every $1 \le i \le k$. Replacing $c_i/\tau$ by $u_i := \max(c_i, 0)/\tau \in P_\Gamma$ and applying~(b) and $\theta(1+\varepsilon) \le 1$ yields the enlarged-simplex inequality~\eqref{eq:enlarged-simplex}, with strict inequality between the leftmost and rightmost expressions whenever $k > \chi_f(\Gamma)$ (since $\sum_{i=1}^k u_i J_i^{(k)}(G)/I_k(G) < (1-\eta) M_r + \eta M_{r+1}$ strictly by~(b) and $\theta(1+\varepsilon) \le 1$, whereas intermediate inequalities in~\eqref{eq:enlarged-simplex} can be equalities, e.g.\ for $\Gamma = K_{2,2}$ with $\theta(1+\varepsilon) = 1$). Consequently, whenever $\theta(1+\varepsilon) \le 1$ and $p \in \{2,3,5\} \setminus S$, the truncated-integral sufficient positivity criterion $\frac{\theta}{2}\sum_i \frac{c_i}{\tau} J_{i,1-\varepsilon}^{(k)}(F)/I_k^{(1+\varepsilon)}(F) > 1$ of Polymath~8b~\cite[Theorem~26]{Polymath8b} cannot hold.
+
+For a self-contained Lean~4 rational re-verification of Polymath 8b's lower bound $M_5 > 2$~\cite{Polymath8b}, let $e_\lambda(t)$ denote the monomial symmetric polynomial on $\Delta_5$ for the $7$ partitions of degree $\le 3$: $(0), (1), (2), (1,1), (3), (2,1), (1,1,1)$ ($56$ monomials), and set
+\[
+F(t) := 20 - 54 e_{(1)} + 79 e_{(2)} + 84 e_{(1,1)} - 42 e_{(3)} - 58 e_{(2,1)} - 53 e_{(1,1,1)}.
+\]
+Evaluating all $56 \times 56 = 3{,}136$ monomial pairs via the exact simplex and fiber integration formulas over common denominators $11! = 39{,}916{,}800$ and $144 \cdot 12! = 68{,}976{,}230{,}400$ (\nolinkurl{maynard_tao_M5_gt_two_certificate}) yields
+\[
+I_5(F) = \frac{1{,}261{,}940}{11!} = \frac{63{,}097}{1{,}995{,}840} > 0, \qquad
+\sum_{i=1}^5 J_i^{(5)}(F) = 5 J_1^{(5)}(F) = \frac{4{,}367{,}177{,}280}{144 \cdot 12!} = \frac{1{,}516{,}381}{23{,}950{,}080},
+\]
+so $\frac{\sum_{i=1}^5 J_i^{(5)}(F)}{2 I_5(F)} = \frac{1{,}516{,}381}{1{,}514{,}328} \approx 1.001356 > 1$, re-verifying $M_5 > 2$.
+
+\emph{(d) Exactness of the supremum and asymptotic attainability.} If $\Gamma$ contains an $m$-clique $K$ and $\chi(\Gamma) = m$, then $u = \one_K \in P_\Gamma$ (equivalently $c_i = \one_{i \in K}$, $\tau = 1$), so by Lemma~\ref{lem:slicing}(d) and~(b),
+\[
+M_m \;=\; M(\one_K) \;\le\; \cM(\Gamma) \;\le\; M_m.
+\]
+The supremum is asymptotically attained by the thin-collar functions $F_\delta$ in~\eqref{eq:thin-collar} as $\delta \to 0^+$, while by~\eqref{eq:chromatic-reduction} no single nonzero $F \in L^2(\Delta_k)$ attains $M_m$ when $k > m$.
+\end{proof}
+
+\begin{remark}[Scope of the Sieve Obstruction and Standard vs.\ Enlarged Simplex]\label{rem:sieve-scope}
+Theorem~\ref{thm:chromatic}(c) characterizes the exact capability boundary of a specific sieve mechanism---fixed-tuple Maynard--Tao sieves employing linear prime-edge detectors~\eqref{eq:indep-constraint} and the corresponding Maynard--Tao sieve asymptotics. On the \emph{standard simplex} $\Delta_k$ ($\varepsilon = 0$), the Maynard--Tao asymptotic for the prime-weighted sieve sum is an equality, so~\eqref{eq:frac-chromatic-reduction}--\eqref{eq:chromatic-reduction} directly obstruct the sieve sum itself under full $\EH$. By contrast, on the $\EH$-type \emph{enlarged simplex} $(1+\varepsilon)\Delta_k$ ($\theta(1+\varepsilon) \le 1$), Polymath~8b~\cite[Theorem~26]{Polymath8b} furnishes a \emph{lower bound} on the prime-weighted sieve sum via the truncated marginal integrals $J_{i,1-\varepsilon}^{(k)}(F)$; accordingly,~\eqref{eq:enlarged-simplex} proves that this truncated-integral sufficient positivity criterion cannot cross the threshold~$> 1$ whenever $p \in \{2,3,5\} \setminus S$. Ruling out the unapproximated enlarged-simplex arithmetic sieve sum itself would require either a matching asymptotic/upper bound on $(1+\varepsilon)\Delta_k$ or, under full $\EH$ ($\theta = 1$), rescaling the sieve level $R \mapsto R^{1+\varepsilon}$ back into the standard-simplex regime whenever the enlarged support remains within the admissible level of distribution. Finally, Theorem~\ref{thm:chromatic}(c) does not obstruct twin primes, Polignac's conjecture, or the infinitude of fixed even prime differences as arithmetic statements; rather, it pinpoints precisely which structural ingredients (nonlinear detectors, $\GEH$ support expansions with vanishing marginals, or non-fixed-tuple methods) are required to bypass the $S = \{2,3,5\}$ threshold.
+\end{remark}
+
+\begin{remark}[Explicit Lower Bound $M_3 \ge \frac{51}{32}$ and Fractional Improvement on $C_5$]\label{rem:c5-frac}
+For the $5$-cycle $\Gamma = C_5$, $\chi(C_5) = 3$ yields the integer ceiling $M_3 \le \frac{3}{2}\log 3 \approx 1.64792$, while $\chi_f(C_5) = \frac{5}{2}$ ($r = 2$, $\eta = \frac{1}{2}$) sharpens~\eqref{eq:frac-chromatic-reduction} to
+\[
+\frac{1}{2} M_2 + \frac{1}{2} M_3 \;\le\; \log 2 + \frac{3}{4}\log 3 \;\approx\; 1.51711.
+\]
+To certify rigorously that $1.51711 < M_3$, take the linear test function $F(t) := 1 - \frac{1}{2}(t_1 + t_2 + t_3)$ on $\Delta_3$ (equivalently $2 - (t_1 + t_2 + t_3)$): direct integration (\nolinkurl{maynard_tao_M3_ge_51_32_certificate}) gives
+\begin{equation}\label{eq:M3-cert}
+I_3(F) = \frac{1}{15}, \qquad
+J_1^{(3)}(F) = \frac{17}{480}, \qquad
+M_3 \;\ge\; \frac{3 J_1^{(3)}(F)}{I_3(F)} = \frac{51}{32} = 1.59375 \;>\; 1.51711.
+\end{equation}
+In Section~\ref{sec:polytope}, analyzing the detector polytope $P_{C_5}$ sharpens this even further to the exact equality $\cM(C_5) = M_2 \le 2\log 2 < 1.3863$.
+\end{remark}
+
+\section{Detector Polytope Theory and Exact Graph Variational Constants}\label{sec:polytope}
+
+We now prove Theorem~\ref{thm:polytope}, establishing how the extreme-point geometry of $P_\Gamma$ determines the exact graph variational constant $\cM(\Gamma)$.
+
+\subsection{Extreme Points, Sublinearity, Abel Bound, and Antiblocking Duality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polytope}(a)--(b)]
+\emph{(a)} First observe that for any valid detector $\cL(n) = \sum_{i=1}^k c_i \one_{\PP}(n+h_i) - \tau$ ($\tau > 0$), setting $u_i := \max(c_i, 0)/\tau$ gives $u \in P_\Gamma$ with $c_i/\tau \le u_i$ for all $i$; since $J_i^{(k)}(F) \ge 0$, replacing $c_i/\tau$ by $u_i$ can only increase $\sum_i (c_i/\tau) J_i^{(k)}(F)/I_k(F)$, while every $u \in P_\Gamma$ defines a valid detector with $c_i = u_i$ and $\tau = 1$. Hence $\cM(\Gamma) = \sup_{u \in P_\Gamma} M(u)$.
+
+Directly from the definition of $M(u)$ and $J_i^{(k)}(F) \ge 0$: if $0 \le u \le v$ coordinatewise, then $M(u) \le M(v)$; for $\lambda \ge 0$, $M(\lambda u) = \lambda M(u)$; and for $u, v \in \RR_{\ge 0}^k$,
+\[
+M(u + v)
+\;=\; \sup_{F \ne 0} \left(\frac{\sum_{i=1}^k u_i J_i^{(k)}(F)}{I_k(F)} + \frac{\sum_{i=1}^k v_i J_i^{(k)}(F)}{I_k(F)}\right)
+\;\le\; M(u) + M(v).
+\]
+Because every singleton $\{i\}$ is independent, $P_\Gamma \subseteq [0, 1]^k$ is a compact convex polytope, hence the convex hull of its finite set of extreme points $\ext(P_\Gamma)$. For any fixed nonzero $F \in L^2(\Delta_k)$, the linear map $u \mapsto \sum_{i=1}^k u_i J_i^{(k)}(F)/I_k(F)$ attains its maximum over $P_\Gamma$ at an extreme point $u \in \ext(P_\Gamma)$. Interchanging the supremum over $F$ and the finite maximum over $u \in \ext(P_\Gamma)$ yields $\cM(\Gamma) = \max_{u \in \ext(P_\Gamma)} M(u)$. Support invariance $M(u) = M(u|_S)$ was proved in Lemma~\ref{lem:slicing}(d) (with $M(0) = 0$); in particular, $M(c \cdot \one_S) = c M(\one_{|S|}) = c M_{|S|}$ for $c > 0$.
+
+For the Abel layer-cake bound in~\eqref{eq:polytope-abel}, fix any $u \in \RR_{\ge 0}^k$ and relabel coordinates so that $u_1 \ge u_2 \ge \dots \ge u_k \ge u_{k+1} := 0$. For any nonzero $F \in L^2(\Delta_k)$, summation by parts and~\eqref{eq:m-slice-bound} yield
+\[
+\sum_{i=1}^k u_i J_i^{(k)}(F)
+\;=\; \sum_{m=1}^k (u_m - u_{m+1}) \sum_{i=1}^m J_i^{(k)}(F)
+\;\le\; \left(\sum_{m=1}^k (u_m - u_{m+1}) M_m\right) I_k(F)
+\]
+(\nolinkurl{abel_layer_cake_variational_bound}). Dividing by $I_k(F)$ and taking the supremum over $F$ gives~\eqref{eq:polytope-abel}. For the four-level sandwich~\eqref{eq:universal-sandwich}, every clique $K$ obeys $\one_K \in P_\Gamma$, giving $M_{\omega(\Gamma)} \le \cM(\Gamma)$. Conversely, for any $u \in P_\Gamma$ and nonzero $F \in L^2(\Delta_k)$, choose a permutation $\sigma \in S_k$ with $J_{\sigma(1)}^{(k)}(F) \ge \dots \ge J_{\sigma(k)}^{(k)}(F) \ge 0$ and set $F^\sigma(t) := F(t_{\sigma^{-1}(1)}, \dots, t_{\sigma^{-1}(k)})$ (preserving $I_k(F^\sigma) = I_k(F)$ and giving $J_j^{(k)}(F^\sigma) = J_{\sigma(j)}^{(k)}(F)$). By the greedy capacity bound (proof of Theorem~\ref{thm:chromatic}(b); discrete core in \nolinkurl{intermediate_fractional_sandwich_bound}) and support invariance,
+\[
+\sum_{i=1}^k u_i J_i^{(k)}(F)
+\;\le\; \sum_{j=1}^r J_j^{(k)}(F^\sigma) + \eta J_{r+1}^{(k)}(F^\sigma)
+\;\le\; M\bigl(\underbrace{1, \dots, 1}_{r},\, \eta\bigr)\, I_k(F)
+\]
+(with the $\eta$-term absent when $\eta = 0$). Dividing by $I_k(F)$ and taking suprema yields $\cM(\Gamma) \le M(1,\dots,1,\eta)$, while decomposing $(1,\dots,1,\eta) = (1-\eta)(1,\dots,1,0) + \eta(1,\dots,1,1)$ and applying positive homogeneity, subadditivity, and support invariance gives $M(1,\dots,1,\eta) \le (1-\eta) M_r + \eta M_{r+1} \le M_{\chi(\Gamma)}$.
+
+\emph{(b) Antiblocking duality and universal clique collapse.}
+Notice that $P_\Gamma = \{u \in \RR_{\ge 0}^k : \langle u, x \rangle \le 1\ \forall x \in \mathrm{STAB}(\Gamma)\}$ is precisely the \emph{antiblocking polytope} of $\mathrm{STAB}(\Gamma)$~\cite{Fulkerson1972}. Suppose $\mathrm{STAB}(\Gamma) = \{x \in \RR_{\ge 0}^k : \langle a^{(j)}, x \rangle \le 1,\ 1 \le j \le N\}$ with $a^{(j)} \in \RR_{\ge 0}^k$. Each $a^{(j)}$ obeys $\langle a^{(j)}, \one_I \rangle \le 1$ for all $I \in \mathcal{I}(\Gamma)$, so $a^{(j)} \in P_\Gamma$ and hence $\cM(\Gamma) \ge \max_{1 \le j \le N} M(a^{(j)})$. Conversely, for any $u \in P_\Gamma$, the linear program $\max\{\langle u, x \rangle : x \ge 0,\ \langle a^{(j)}, x \rangle \le 1\ \forall j\}$ has optimal value $\le 1$. By linear programming duality (Farkas' lemma / Fulkerson's antiblocking theorem~\cite{Fulkerson1972}), there exist $\lambda_1, \dots, \lambda_N \ge 0$ with $\sum_{j=1}^N \lambda_j \le 1$ and the coordinatewise domination $u \le \sum_{j=1}^N \lambda_j a^{(j)}$. By monotonicity, positive homogeneity, and subadditivity of $M(\cdot)$ (discrete core mechanized in \nolinkurl{antiblocking_convex_domination_bound}),
+\[
+M(u) \;\le\; \sum_{j=1}^N \lambda_j M\bigl(a^{(j)}\bigr)
+\;\le\; \max_{1 \le j \le N} M\bigl(a^{(j)}\bigr),
+\]
+proving the exact antiblocking identity~\eqref{eq:antiblocking-exact}.
+
+\emph{(i) All $h$-perfect graphs and all odd cycles $C_{2r+1}$ ($r \ge 2$).}
+If $\Gamma$ is $h$-perfect~\cite{GLS1988}, then $\mathrm{STAB}(\Gamma)$ is defined by $x \ge 0$ together with clique inequalities $\langle \one_K, x \rangle \le 1$ and odd-cycle inequalities $\langle \frac{1}{r}\one_C, x \rangle \le 1$ ($|C| = 2r + 1$, $r \ge 2$). Every clique $K$ gives $M(\one_K) = M_{|K|} \le M_{\omega(\Gamma)}$. For every odd cycle $C$ of length $2r + 1$ ($r \ge 2$), $\Gamma$ has an edge (so $\omega(\Gamma) \ge 2$). Direct integration of $F \equiv 1$ on $\Delta_2$ gives $I_2(1) = \frac{1}{2}$ and $\sum_{i=1}^2 J_i^{(2)}(1) = \frac{2}{3}$, hence $M_2 \ge \frac{4}{3}$ (\nolinkurl{maynard_tao_M2_ge_4_3_certificate}). On the other hand, $\log(2r+1) < r$ for all $r \ge 2$ (at $r = 2$, $\log 5 \approx 1.6094 < 2$, and $\frac{d}{dr}(r - \log(2r+1)) = \frac{2r-1}{2r+1} > 0$), so Polymath 8b~\cite[Corollary~37]{Polymath8b} yields
+\[
+M\Bigl(\tfrac{1}{r}\one_C\Bigr)
+\;=\; \frac{1}{r} M_{2r+1}
+\;\le\; \frac{2r+1}{2r^2}\log(2r+1)
+\;<\; 1 + \frac{1}{2r}
+\;\le\; \frac{5}{4}
+\;<\; \frac{4}{3}
+\;\le\; M_2
+\;\le\; M_{\omega(\Gamma)}.
+\]
+Thus~\eqref{eq:antiblocking-exact} yields $\cM(\Gamma) = M_{\omega(\Gamma)}$ for every $h$-perfect graph $\Gamma$ (in particular every perfect graph, where Chv\'atal~\cite{Chvatal1975} and Lov\'asz~\cite{Lovasz1972} characterize $\mathrm{STAB}(\Gamma)$ by cliques alone, and every odd cycle $C_{2r+1}$, $r \ge 2$). For every $C_{2r+1}$ ($r \ge 2$), strictness $\cM(C_{2r+1}) = M_2 < (1 - \frac{1}{r})M_2 + \frac{1}{r}M_3$ follows from $M_2 \le 2\log 2 \approx 1.38629 < \frac{51}{32} = 1.59375 \le M_3$ (eq.~\eqref{eq:M3-cert}).
+
+\emph{(ii) Extension to odd-antihole inequalities.}
+If $\mathrm{STAB}(\Gamma)$ is defined by nonnegativity, cliques, odd holes, and odd-antihole inequalities $\langle \frac{1}{2}\one_A, x \rangle \le 1$ ($A \cong \overline{C_{2r+1}}$, $r \ge 2$), then every odd antihole $A$ contains an $r$-clique (so $\omega(\Gamma) \ge r$), and Lemma~\ref{lem:Mr-lower} below proves $M(\frac{1}{2}\one_A) = \frac{1}{2}M_{2r+1} < M_r \le M_{\omega(\Gamma)}$. Applying~\eqref{eq:antiblocking-exact} again gives $\cM(\Gamma) = M_{\omega(\Gamma)}$.
+\end{proof}
+
+\begin{corollary}[Closure Under Clique-Cutset Gluing]\label{cor:clique-cutset}
+Let $\Gamma = \Gamma_1 \cup_K \Gamma_2$ be obtained by gluing two induced subgraphs $\Gamma_1, \Gamma_2$ along a common clique $K = V(\Gamma_1) \cap V(\Gamma_2)$ with no edges between $V(\Gamma_1) \setminus K$ and $V(\Gamma_2) \setminus K$. Then
+\begin{equation}\label{eq:clique-cutset}
+\cM(\Gamma) \;=\; \max\bigl\{\cM(\Gamma_1),\ \cM(\Gamma_2)\bigr\}.
+\end{equation}
+In particular, since $\omega(\Gamma) = \max\{\omega(\Gamma_1), \omega(\Gamma_2)\}$, if $\cM(\Gamma_i) = M_{\omega(\Gamma_i)}$ for $i = 1, 2$, then $\cM(\Gamma) = M_{\omega(\Gamma)}$. Consequently, any vertex-minimal counterexample to Conjecture~\ref{conj:clique-collapse} has no clique cutset.
+\end{corollary}
+
+\begin{proof}
+Write $V_i := V(\Gamma_i)$ ($i = 1, 2$). We first give the self-contained coupling proof of Chv\'atal's clique-cutset decomposition~\cite{Chvatal1975},
+\[
+\mathrm{STAB}(\Gamma) \;=\; \bigl\{x \in \RR_{\ge 0}^{V(\Gamma)} : x|_{V_1} \in \mathrm{STAB}(\Gamma_1),\ x|_{V_2} \in \mathrm{STAB}(\Gamma_2)\bigr\}.
+\]
+The inclusion $\subseteq$ is immediate since every $I \in \mathcal{I}(\Gamma)$ restricts to $I \cap V_i \in \mathcal{I}(\Gamma_i)$. Conversely, suppose $x|_{V_1} = \sum_{I_1 \in \mathcal{I}(\Gamma_1)} p_{I_1} \one_{I_1}$ and $x|_{V_2} = \sum_{I_2 \in \mathcal{I}(\Gamma_2)} q_{I_2} \one_{I_2}$ with $p_{I_1}, q_{I_2} \ge 0$ and $\sum p_{I_1} = \sum q_{I_2} = 1$. Because $K$ is a clique, every $I_i \in \mathcal{I}(\Gamma_i)$ intersects $K$ in at most one vertex, so the events $\{I_i \cap K = \{v\}\}$ ($v \in K$) and $\{I_i \cap K = \emptyset\}$ partition $\mathcal{I}(\Gamma_i)$ with matching probabilities $\sum_{I_i \cap K = \{v\}} p_{I_i} = x_v$ and $\sum_{I_i \cap K = \emptyset} p_{I_i} = 1 - \sum_{v \in K} x_v =: x_\emptyset \ge 0$ for both $i = 1, 2$. Whenever $I_1 \in \mathcal{I}(\Gamma_1)$ and $I_2 \in \mathcal{I}(\Gamma_2)$ satisfy $I_1 \cap K = I_2 \cap K$, the absence of edges between $V_1 \setminus K$ and $V_2 \setminus K$ ensures that $I_1 \cup I_2 \in \mathcal{I}(\Gamma)$ with $(I_1 \cup I_2) \cap V_i = I_i$ (\nolinkurl{clique_cutset_independent_union}). Assigning the conditional-independence coupling weight $r(I_1, I_2) := p_{I_1} q_{I_2}/x_v$ when $I_1 \cap K = I_2 \cap K = \{v\}$ ($x_v > 0$), $p_{I_1} q_{I_2}/x_\emptyset$ when $I_1 \cap K = I_2 \cap K = \emptyset$ ($x_\emptyset > 0$), and $0$ otherwise gives $\sum_{I_1, I_2} r(I_1, I_2) = 1$ and $\sum_{I_1, I_2} r(I_1, I_2)\one_{I_1 \cup I_2} = x \in \mathrm{STAB}(\Gamma)$ (constructively mechanized over cleared denominators in \nolinkurl{clique_cutset_stab_coupling}).
+
+Now write $\mathrm{STAB}(\Gamma_1) = \{y \ge 0 : \langle a^{(j)}, y \rangle \le 1,\ 1 \le j \le N_1\}$ and $\mathrm{STAB}(\Gamma_2) = \{z \ge 0 : \langle b^{(\ell)}, z \rangle \le 1,\ 1 \le \ell \le N_2\}$ with $a^{(j)} \in \RR_{\ge 0}^{V_1}$, $b^{(\ell)} \in \RR_{\ge 0}^{V_2}$. Zero-padding each $a^{(j)}$ and $b^{(\ell)}$ to $\tilde{a}^{(j)}, \tilde{b}^{(\ell)} \in \RR_{\ge 0}^{V(\Gamma)}$ describes $\mathrm{STAB}(\Gamma)$ completely. Applying the antiblocking identity~\eqref{eq:antiblocking-exact} together with support invariance $M(\tilde{a}^{(j)}) = M(a^{(j)})$ and $M(\tilde{b}^{(\ell)}) = M(b^{(\ell)})$ (Theorem~\ref{thm:polytope}(a); discrete domination step in \nolinkurl{clique_cutset_variational_closure}) yields
+\[
+\cM(\Gamma)
+\;=\; \max\Bigl\{\max_{1 \le j \le N_1} M(a^{(j)}),\ \max_{1 \le \ell \le N_2} M(b^{(\ell)})\Bigr\}
+\;=\; \max\bigl\{\cM(\Gamma_1),\ \cM(\Gamma_2)\bigr\}.
+\]
+Finally, every clique of $\Gamma$ lies wholly inside $V_1$ or $V_2$ (\nolinkurl{clique_cutset_clique_in_side}), so $\omega(\Gamma) = \max\{\omega(\Gamma_1), \omega(\Gamma_2)\}$, and monotonicity of $m \mapsto M_m$ yields $\cM(\Gamma) = \max\{M_{\omega(\Gamma_1)}, M_{\omega(\Gamma_2)}\} = M_{\omega(\Gamma)}$ whenever both factors satisfy clique collapse.
+\end{proof}
+
+Combining Theorem~\ref{thm:companion-spectral}(b)~\cite{Ju2026I} ($\Delta := M_{r+1} - M_r > 0$ and $M_r < M(1,\dots,1,\eta)$ for all $r \ge 1$, $\eta \in (0, 1)$) with an explicit coordinate-slicing deficit establishes full strict four-level separation unconditionally across all dimensions.
+
+\begin{proposition}[Quantitative Strict Four-Level Separation]\label{prop:weighted-strict}
+For every integer $r \ge 1$ and every $\eta \in (0, 1)$, setting $\Delta := M_{r+1} - M_r > 0$ (Theorem~\ref{thm:companion-spectral}(b)~\cite{Ju2026I}), we have
+\begin{equation}\label{eq:weighted-strict}
+\begin{aligned}
+M_r
+\;<\; M\bigl(\underbrace{1, \dots, 1}_{r},\, \eta\bigr)
+&\;\le\; (1 - \eta) M_r + \eta M_{r+1}
+  - \min\!\left(\frac{\eta \Delta}{2},\ \frac{(1 - \eta) M_r \Delta^2}{64}\right) \\
+&\;<\; (1 - \eta) M_r + \eta M_{r+1}
+\;<\; M_{r+1}.
+\end{aligned}
+\end{equation}
+In particular, for $C_5$ we have the fully strict four-level chain
+\[
+M_2 \;=\; \cM(C_5) \;<\; M\bigl(1, 1, \tfrac{1}{2}\bigr) \;<\; \frac{M_2 + M_3}{2} \;<\; M_3,
+\]
+and analogously for every odd cycle $C_{2r+1}$, every odd anticycle $\overline{C_{2r+1}}$ ($r \ge 2$), and the $5$-wheel $W_5$.
+\end{proposition}
+
+\begin{proof}
+Fix any $F \in L^2(\Delta_{r+1})$ normalized to $I_{r+1}(F) = 1$, and set $A(F) := \sum_{i=1}^r J_i^{(r+1)}(F)$, $B(F) := A(F) + J_{r+1}^{(r+1)}(F)$, and $\mu := \int_{\Delta_{r+1}} t_{r+1} F(t)^2\, dt \in (0, 1)$ (strictly inside $(0, 1)$ since $0 < t_{r+1} < 1$ a.e.\ on $\Delta_{r+1}$). The weighted objective equals $(1 - \eta) A(F) + \eta B(F)$. By coordinate slicing (Lemma~\ref{lem:slicing}(b) with $w = t_{r+1}$) and Lemma~\ref{lem:slicing}(c),
+\[
+A(F) \;\le\; M_r \int_{\Delta_{r+1}} (1 - t_{r+1}) F(t)^2\, dt \;=\; M_r(1 - \mu),
+\qquad
+B(F) \;\le\; M_{r+1}.
+\]
+Set $\delta := \sqrt{\mu} \in (0, 1)$ and decompose $F = F^{(1)} + F^{(2)}$, where $F^{(1)} := \one_{t_{r+1} \le \delta} F$ and $F^{(2)} := \one_{t_{r+1} > \delta} F$. On each fiber $t' \in \Delta_r$, the support of $t_{r+1} \mapsto F^{(1)}(t', t_{r+1})$ has length at most $\delta$, so Cauchy--Schwarz gives $\|T_{r+1} F^{(1)}\|_{L^2(\Delta_r)}^2 \le \delta\, I_{r+1}(F^{(1)}) \le \delta = \sqrt{\mu}$. Meanwhile Lemma~\ref{lem:slicing}(a) and Markov's inequality give $\|T_{r+1} F^{(2)}\|_{L^2(\Delta_r)}^2 \le I_{r+1}(F^{(2)}) \le \mu/\delta = \sqrt{\mu}$. By the triangle inequality in $L^2(\Delta_r)$,
+\[
+\sqrt{J_{r+1}^{(r+1)}(F)}
+\;=\; \|T_{r+1} F\|_2
+\;\le\; \|T_{r+1} F^{(1)}\|_2 + \|T_{r+1} F^{(2)}\|_2
+\;\le\; 2\mu^{1/4},
+\]
+whence $J_{r+1}^{(r+1)}(F) \le 4\sqrt{\mu}$. We split into two cases (discrete quantitative core mechanized in \nolinkurl{weighted_fractional_strict_separation_core}):
+\begin{itemize}[leftmargin=1.6em]
+\item If $4\sqrt{\mu} \le \Delta/2$, then $B(F) = A(F) + J_{r+1}^{(r+1)}(F) \le M_r + \Delta/2 = M_{r+1} - \Delta/2$ and $A(F) \le M_r$, so $(1-\eta) A(F) + \eta B(F) \le (1-\eta) M_r + \eta M_{r+1} - \eta\Delta/2$.
+\item If $4\sqrt{\mu} > \Delta/2$, then $\mu > \Delta^2/64$, so $A(F) \le M_r(1 - \mu) < M_r - M_r \Delta^2/64$ and $B(F) \le M_{r+1}$, giving $(1-\eta) A(F) + \eta B(F) < (1-\eta) M_r + \eta M_{r+1} - (1-\eta) M_r \Delta^2/64$.
+\end{itemize}
+Taking the supremum over all normalized $F \in L^2(\Delta_{r+1})$ yields~\eqref{eq:weighted-strict}.
+\end{proof}
+
+Combining the strict coordinate monotonicity and strict subadditivity equality of~\cite{Ju2026I} (Theorem~\ref{thm:companion-spectral}(b)--(c)) with the capacity box $Q := \{u \in [0, 1]^k : \sum_{i=1}^k u_i \le \chi_f(\Gamma)\}$ immediately sharpens the middle inequality in~\eqref{eq:universal-sandwich} across \emph{all} finite simple graphs.
+
+\begin{proposition}[Strict Fractional-Chromatic Inequality and Integer Equality Criterion]\label{prop:strict-frac-chromatic}
+Let $\Gamma = (V, E)$ be a finite simple graph on $k \ge 1$ vertices with fractional chromatic number $\chi_f(\Gamma) = r + \eta$ ($r := \lfloor\chi_f(\Gamma)\rfloor \ge 1$, $\eta \in [0, 1)$).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item Whenever $\chi_f(\Gamma)$ is non-integer ($\eta \in (0, 1)$), the fractional-chromatic bound in~\eqref{eq:universal-sandwich} is \textbf{strict}:
+\begin{equation}\label{eq:strict-frac-chromatic}
+\cM(\Gamma) \;<\; M\bigl(\underbrace{1, \dots, 1}_{r},\, \eta\bigr).
+\end{equation}
+\item Whenever $\chi_f(\Gamma) = r$ is an integer ($\eta = 0$),
+\begin{equation}\label{eq:int-frac-chromatic-iff}
+\cM(\Gamma) \;=\; M_r \iff \omega(\Gamma) \;=\; r.
+\end{equation}
+\end{enumerate}
+Equivalently, for every finite simple graph $\Gamma$, $\cM(\Gamma) = M(1, \dots, 1, \eta)$ if and only if $\omega(\Gamma) = \chi_f(\Gamma)$, and $\cM(\Gamma) < M(1, \dots, 1, \eta)$ strictly whenever $\omega(\Gamma) < \chi_f(\Gamma)$.
+\end{proposition}
+
+\begin{proof}
+Set $Q := \{u \in [0, 1]^k : \sum_{i=1}^k u_i \le r + \eta\}$. By Theorem~\ref{thm:chromatic}(a), $P_\Gamma \subseteq Q$, and both $P_\Gamma$ and $Q$ are nonempty compact sets in $\RR^k$. Since $|M(u) - M(v)| = |\|A_u\| - \|A_v\|| \le \|A_u - A_v\| \le \sum_{i=1}^k |u_i - v_i|$, the functional $M$ is continuous on $\RR_{\ge 0}^k$ and attains its maxima on $P_\Gamma$ and $Q$.
+
+We claim that every maximizer $v \in Q$ of $M$ on $Q$ is a coordinate permutation of $w_* := (1,\dots,1,\eta,0,\dots,0) \in Q$ (with $r$ entries equal to $1$, one entry equal to $\eta$ when $\eta > 0$, and the remaining entries $0$). First, $v$ has \emph{at most one} coordinate in $(0, 1)$: if two distinct coordinates $i \ne j$ obeyed $0 < v_i, v_j < 1$, then choosing $\varepsilon := \frac{1}{2}\min\{v_i, 1 - v_i, v_j, 1 - v_j\} > 0$ yields $v^\pm := v \pm \varepsilon(e_i - e_j) \in Q$ with $v = \frac{1}{2}(v^+ + v^-)$; because $v^+_i > v^-_i > 0$ while $v^+_j < v^-_j$, the nonzero vectors $\frac{1}{2}v^+$ and $\frac{1}{2}v^-$ are not positive scalar multiples of each other, so strict subadditivity (Theorem~\ref{thm:companion-spectral}(c)~\cite{Ju2026I}) gives $M(v) < \frac{1}{2} M(v^+) + \frac{1}{2} M(v^-) \le \max\{M(v^+), M(v^-)\}$, contradicting maximality of $v$. Second, $\sum_{i=1}^k v_i = r + \eta$: if $\sum_{i=1}^k v_i < r + \eta \le k$, some coordinate satisfies $v_{i_0} < 1$, and increasing $v_{i_0}$ by $\min(1 - v_{i_0},\ r + \eta - \sum_i v_i) > 0$ stays in $Q$ while strictly increasing $M(v)$ by strict coordinate monotonicity (Theorem~\ref{thm:companion-spectral}(b)~\cite{Ju2026I}). Together, these two properties force $v$ to have exactly $r$ coordinates equal to $1$, one coordinate equal to $\eta$ (if $\eta > 0$), and all other coordinates $0$. By coordinate-permutation invariance and support invariance of $M$, every point $u \in Q$ satisfies $M(u) \le M(w_*) = M(1, \dots, 1, \eta)$, with equality if and only if $u$ is a coordinate permutation of $w_*$.
+
+Now let $u^* \in P_\Gamma \subseteq Q$ attain $\cM(\Gamma) = M(u^*)$. Suppose $\cM(\Gamma) = M(1, \dots, 1, \eta)$, so $u^*$ is a permutation of $w_*$, and set $K := \supp(u^*) = \{i \in V : u^*_i > 0\}$. For any two distinct vertices $a, b \in K$, at least one of $u^*_a, u^*_b$ equals $1$ and the other is at least $\eta > 0$ (when $\eta > 0$) or equals $1$ (when $\eta = 0$), so $u^*_a + u^*_b > 1$. Because $u^* \in P_\Gamma$, $\{a, b\}$ cannot be an independent set of $\Gamma$, hence $\{a, b\} \in E(\Gamma)$ and $K$ is a clique of $\Gamma$.
+\begin{itemize}[leftmargin=1.6em]
+\item If $\eta \in (0, 1)$, then $|K| = r + 1$, giving $r + 1 \le \omega(\Gamma) \le \chi_f(\Gamma) = r + \eta < r + 1$, a contradiction; therefore $\cM(\Gamma) < M(1, \dots, 1, \eta)$ strictly (\nolinkurl{strict_fractional_chromatic_bound}).
+\item If $\eta = 0$, then $|K| = r$, so $\omega(\Gamma) \ge r = \chi_f(\Gamma) \ge \omega(\Gamma)$, giving $\omega(\Gamma) = r$. Conversely, if $\omega(\Gamma) = r$, any $r$-clique $K$ gives $\one_K \in P_\Gamma$ and $M_r = M(\one_K) \le \cM(\Gamma) \le M_r$ (\nolinkurl{integer_fractional_chromatic_eq_iff_clique}).
+\end{itemize}
+Since $\omega(\Gamma)$ is an integer, $\omega(\Gamma) = \chi_f(\Gamma)$ holds if and only if $\eta = 0$ and $\omega(\Gamma) = r$, yielding the unified equivalence.
+\end{proof}
+
+Beyond clique-cutset gluing, the graph invariant $\cM(\Gamma)$ is functorial with respect to arbitrary graph homomorphisms, and every finite simple graph arises as an admissible $S$-smooth difference graph.
+
+\begin{theorem}[Graph Homomorphism Monotonicity and Graph-Core Invariance]\label{thm:hom-mono}
+Let $\Gamma = (V_\Gamma, E_\Gamma)$ and $\Lambda = (V_\Lambda, E_\Lambda)$ be finite simple graphs on $k, m \ge 1$ vertices.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item If $\phi : V_\Gamma \to V_\Lambda$ is a graph homomorphism ($\{i, i'\} \in E_\Gamma \implies \{\phi(i), \phi(i')\} \in E_\Lambda$), then
+\begin{equation}\label{eq:hom-mono}
+\cM(\Gamma) \;\le\; \cM(\Lambda).
+\end{equation}
+\item If $\Gamma$ and $\Lambda$ are homomorphically equivalent ($\Gamma \to \Lambda$ and $\Lambda \to \Gamma$), then $\cM(\Gamma) = \cM(\Lambda)$. In particular, denoting by $\mathrm{core}(\Gamma)$ the unique (up to isomorphism) graph core of $\Gamma$,
+\[
+\cM(\Gamma) \;=\; \cM\bigl(\mathrm{core}(\Gamma)\bigr)
+\qquad \text{and} \qquad
+\omega(\Gamma) \;=\; \omega\bigl(\mathrm{core}(\Gamma)\bigr).
+\]
+Moreover, the canonical homomorphisms $K_{\omega(\Gamma)} \hookrightarrow \Gamma \to K_{\chi(\Gamma)}$ recover $M_{\omega(\Gamma)} \le \cM(\Gamma) \le M_{\chi(\Gamma)}$ functorially.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} Fix any $u \in P_\Gamma$ and any nonzero $F \in L^2(\Delta_k)$. Define the pushforward weight vector $v \in \RR_{\ge 0}^m$ by $v_j := \sum_{i \in \phi^{-1}(j)} u_i$ for each $j \in V_\Lambda$ (empty sums equal $0$). For any independent set $J \in \mathcal{I}(\Lambda)$, its preimage $\phi^{-1}(J) \subseteq V_\Gamma$ is independent in $\Gamma$ (any edge $\{i, i'\} \in E_\Gamma$ with $i, i' \in \phi^{-1}(J)$ would map to an edge $\{\phi(i), \phi(i')\} \in E_\Lambda$ inside $J$), so
+\[
+\sum_{j \in J} v_j \;=\; \sum_{i \in \phi^{-1}(J)} u_i \;\le\; 1,
+\]
+proving $v \in P_\Lambda$. Let $S_\Lambda := \{j \in V_\Lambda : v_j > 0\}$. If $S_\Lambda = \emptyset$, then $u = 0$ and $\sum_{i \in V_\Gamma} u_i J_i^{(k)}(F) = 0 \le \cM(\Lambda) I_k(F)$. Otherwise, each fiber $\phi^{-1}(j)$ ($j \in S_\Lambda$) is nonempty; pick $i_j \in \arg\max_{i \in \phi^{-1}(j)} J_i^{(k)}(F)$. Since distinct fibers are disjoint, $R := \{i_j : j \in S_\Lambda\} \subseteq V_\Gamma$ has cardinality $|R| = |S_\Lambda| \le k$. Setting $\tilde{u}_{i_j} := v_j$ for $j \in S_\Lambda$ and $\tilde{u}_i := 0$ for $i \notin R$, the discrete pushforward bound (\nolinkurl{graph_homomorphism_pushforward_bound}), weighted coordinate slicing (Lemma~\ref{lem:slicing}(b)), coordinate-permutation invariance, and support invariance (Lemma~\ref{lem:slicing}(d)) yield
+\begin{align*}
+\sum_{i \in V_\Gamma} u_i J_i^{(k)}(F)
+&\;\le\; \sum_{j \in S_\Lambda} v_j J_{i_j}^{(k)}(F)
+\;=\; \sum_{i \in R} \tilde{u}_i J_i^{(k)}(F) \\
+&\;\le\; M(\tilde{u}|_R)\, I_k(F)
+\;=\; M(v|_{S_\Lambda})\, I_k(F)
+\;=\; M(v)\, I_k(F)
+\;\le\; \cM(\Lambda)\, I_k(F).
+\end{align*}
+Dividing by $I_k(F) > 0$ and taking the supremum over $F \in L^2(\Delta_k) \setminus \{0\}$ and $u \in P_\Gamma$ establishes~\eqref{eq:hom-mono}.
+
+\emph{(b)} Homomorphic equivalence gives $\cM(\Gamma) \le \cM(\Lambda) \le \cM(\Gamma)$. Because $\mathrm{core}(\Gamma)$ is an induced subgraph of $\Gamma$ admitting a retraction $\Gamma \to \mathrm{core}(\Gamma)$, the two graphs are homomorphically equivalent, so $\cM(\Gamma) = \cM(\mathrm{core}(\Gamma))$. Since every homomorphism between simple (loopless) graphs maps cliques injectively to cliques, $\omega(\Gamma) \le \omega(\mathrm{core}(\Gamma)) \le \omega(\Gamma)$. Finally, applying~\eqref{eq:hom-mono} to any clique inclusion $K_{\omega(\Gamma)} \hookrightarrow \Gamma$ and any proper coloring $\Gamma \to K_{\chi(\Gamma)}$ yields $M_{\omega(\Gamma)} = \cM(K_{\omega(\Gamma)}) \le \cM(\Gamma) \le \cM(K_{\chi(\Gamma)}) = M_{\chi(\Gamma)}$.
+\end{proof}
+
+\begin{proposition}[Admissible $S$-Smooth Realizability of Arbitrary Finite Graphs]\label{prop:admissible-realize}
+As a direct admissible-tuple adaptation of the $S$-unit difference-graph representation theorem of Gy\H{o}ry--Hajdu--Tijdeman~\cite[Theorem~2.1]{GHT2014} (see also Ruzsa~\cite{Ruzsa2011}), for every finite simple graph $\Gamma = (\{1, \dots, k\}, E)$ ($k \ge 1$) and every preassigned finite set of primes $S_0 \subset \PP$, there exist a finite prime set $S \subset \PP$ satisfying $S_0 \subseteq S$ and a strictly increasing admissible $k$-tuple $\cH = \{h_1 < \dots < h_k\} \subset \ZZ_{\ge 0}$ whose $S$-smooth difference graph satisfies $G_S[\cH] = \Gamma$.
+\end{proposition}
+
+\begin{proof}
+Let $\overline{E} := \{\{i, j\} : 1 \le i < j \le k,\ \{i, j\} \notin E\}$ denote the set of non-edges of $\Gamma$, and choose pairwise distinct primes $\{p_e : e \in \overline{E}\}$ all satisfying $p_e > k$ and $p_e \notin S_0$. For each non-edge $e = \{i_e, j_e\} \in \overline{E}$, assign residues $r_1^{(e)}, \dots, r_k^{(e)} \in \{0, 1, \dots, p_e - 1\}$ by setting $r_{i_e}^{(e)} = r_{j_e}^{(e)} := 0$ and assigning the remaining $k - 2$ vertices pairwise distinct nonzero residues in $\{1, \dots, k - 2\} \subset \{1, \dots, p_e - 1\}$. Then for every $1 \le a < b \le k$, $r_a^{(e)} \equiv r_b^{(e)} \pmod{p_e}$ holds if and only if $\{a, b\} = \{i_e, j_e\}$.
+
+Set $M_{\mathrm{crt}} := \prod_{e \in \overline{E}} p_e$ (with $M_{\mathrm{crt}} := 1$ if $\overline{E} = \emptyset$). By the Chinese Remainder Theorem, for each $1 \le \ell \le k$ choose the unique $x_\ell \in \{0, 1, \dots, M_{\mathrm{crt}} - 1\}$ obeying $x_\ell \equiv r_\ell^{(e)} \pmod{p_e}$ for all $e \in \overline{E}$, and define
+\[
+a_\ell := x_\ell + \ell M_{\mathrm{crt}}, \qquad
+h_\ell := k\# \cdot a_\ell \qquad (1 \le \ell \le k),
+\]
+where $k\# := \prod_{p \le k} p$ (with $1\# := 1$). Since $0 \le x_\ell < M_{\mathrm{crt}}$, the tuple $\cH := \{h_1 < \dots < h_k\} \subset \ZZ_{\ge 0}$ is strictly increasing. Every prime $p \le k$ divides $k\#$ (so $\cH \equiv 0 \pmod p$, omitting $1 \pmod p$), while every prime $p > k$ satisfies $|\cH| = k < p$ (admissible by pigeonhole); thus $\cH$ is all-prime admissible.
+
+Define the finite prime set
+\[
+S \;:=\; S_0 \;\cup\; \{p \in \PP : p \le k\} \;\cup\; \bigcup_{\{a, b\} \in E} \{p \in \PP : p \mid (h_b - h_a)\}.
+\]
+Clearly $S_0 \subseteq S$, and every edge $\{a, b\} \in E$ automatically satisfies $|h_b - h_a| \in I_S$. Conversely, for any non-edge $e = \{i_e, j_e\} \in \overline{E}$, we have $p_e > k$ and $p_e \notin S_0$ (so $p_e \nmid k\#$ and $p_e \notin S_0 \cup \{p \le k\}$), while every edge $\{a, b\} \in E$ satisfies $\{a, b\} \ne \{i_e, j_e\}$ and hence $p_e \nmid (a_b - a_a)$, giving $p_e \nmid (h_b - h_a)$. Thus $p_e \notin S$. Yet $a_{j_e} \equiv 0 \equiv a_{i_e} \pmod{p_e}$ implies $p_e \mid (h_{j_e} - h_{i_e})$, so $|h_{j_e} - h_{i_e}| \notin I_S$. Hence $G_S[\cH] = \Gamma$ (admissibility and edge/non-edge separation mechanized in \nolinkurl{admissible_graph_realization_core}).
+\end{proof}
+
+\subsection{Half-Integrality, All Odd Anticycles, and the Non-\texorpdfstring{$h$}{h}-Perfect 5-Wheel}
+
+We now prove Lemma~\ref{lem:Mr-lower} (which completes both Theorem~\ref{thm:polytope}(b)(ii) and~(c)(i) with zero external lower-bound black boxes) and Theorem~\ref{thm:polytope}(c).
+
+\begin{lemma}[Self-Contained Lower Bounds on $M_r$]\label{lem:Mr-lower}
+Let $U(r) := \frac{2r + 1}{4r} \log(2r + 1)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{Closed-form two-term polynomial bound (all $r \ge 2$):} Evaluating $F_r(t) := r(1 - S_1)^2 + S_2$ on $\Delta_r$ (where $S_1 = \sum_{i=1}^r t_i$, $S_2 = \sum_{i=1}^r t_i^2$) yields
+\begin{equation}\label{eq:two-term-bound}
+M_r \;\ge\; L(r) \;:=\; \frac{2(15 r^2 + 23 r + 2)}{(r + 5)(9 r + 5)} \qquad \text{for every } r \ge 2.
+\end{equation}
+Both $L(r)$ and $U(r)$ are strictly increasing for $r \ge 2$, and $L(r) > U(r)$ for all $2 \le r \le 300$.
+\item \emph{Elementary Cantelli product-function bound ($r \ge 300$):} For every integer $r \ge 300$, $M_r > U(r)$.
+\end{enumerate}
+Consequently, $M_r > U(r) \ge \frac{1}{2} M_{2r+1}$ for \textbf{every} integer $r \ge 2$.
+\end{lemma}
+
+\begin{proof}
+\emph{(a)} Write $t_0 := 1 - S_1 \ge 0$ on $\Delta_r$ and recall the standard Dirichlet simplex formula $\int_{\Delta_r} t_0^{e_0} t_1^{e_1} \cdots t_r^{e_r}\, dt = \frac{\prod_{j=0}^r e_j!}{(r + \sum_{j=0}^r e_j)!}$. For $F(t) = a t_0^2 + \sum_{i=1}^r t_i^2$ ($a \in \RR$), expanding $F(t)^2$ gives
+\[
+I_r(F) = \frac{a^2 \cdot 4! + 2ar \cdot 2!\,2! + r \cdot 4! + r(r-1)\cdot 2!\,2!}{(r + 4)!}
+= \frac{4\bigl(6a^2 + 2ar + r^2 + 5r\bigr)}{(r + 4)!}.
+\]
+Setting $v := 1 - \sum_{j=2}^r t_j = t_0 + t_1$ and $S_2' := \sum_{j=2}^r t_j^2$, integrating $F(t) = a(v - t_1)^2 + t_1^2 + S_2'$ over $t_1 \in [0, v]$ yields $\int_0^v F(t)\, dt_1 = \frac{a+1}{3} v^3 + v S_2'$. Squaring and integrating over $\Delta_{r-1}$ (where $v$ is the slack variable) gives
+\begin{align*}
+J_1^{(r)}(F)
+&= \frac{\bigl(\frac{a+1}{3}\bigr)^2 6! + 2\frac{a+1}{3}(r-1)\cdot 4!\,2! + (r-1)\cdot 2!\,4! + (r-1)(r-2)\cdot (2!)^3}{(r + 5)!} \\
+&= \frac{8\bigl(10(a+1)^2 + (r-1)(4a + r + 8)\bigr)}{(r + 5)!}.
+\end{align*}
+Dividing $r J_1^{(r)}(F)$ by $I_r(F)$ cancels $(r+4)!$ and leaves
+\[
+M_r \;\ge\; \frac{2r\bigl(10(a+1)^2 + (r-1)(4a + r + 8)\bigr)}{(r + 5)(6a^2 + 2ar + r^2 + 5r)}.
+\]
+Setting $a = r$ simplifies the numerator to $2r(15r^2 + 23r + 2)$ and the denominator to $r(r+5)(9r+5)$; canceling $r$ proves~\eqref{eq:two-term-bound}.
+
+Direct differentiation gives $L'(r) = \frac{2(543 r^2 + 714 r + 475)}{(r+5)^2(9r+5)^2} > 0$ (discrete increment mechanized in \nolinkurl{two_term_lower_bound_strict_mono}) and $U'(r) = \frac{2r - \log(2r+1)}{4r^2} > 0$ for all $r \ge 1$ (since $e^{2r} > 1 + 2r$). Partitioning $[2, 300]$ into five intervals and comparing endpoints by monotonicity yields:
+\begin{align*}
+[2, 4]:\quad & L(2) = \tfrac{216}{161} \approx 1.34161 > 1.23594 \approx U(4), \\
+[5, 19]:\quad & L(5) = \tfrac{246}{125} = 1.96800 > 1.87999 \approx U(19), \\
+[20, 74]:\quad & L(20) = \tfrac{12{,}924}{4{,}625} \approx 2.79438 > 2.51888 \approx U(74), \\
+[75, 220]:\quad & L(75) = \tfrac{43{,}051}{13{,}600} \approx 3.16551 > 3.05144 \approx U(220), \\
+[221, 300]:\quad & L(221) = \tfrac{368{,}850}{112{,}661} \approx 3.27398 > 3.20463 \approx U(300),
+\end{align*}
+proving $L(r) > U(r)$ for all $2 \le r \le 300$.
+
+\emph{(b)} Fix any integer $r \ge 300$, set $u := r/2 \ge 150$, and let $\Lambda := \log(1 + u) \ge \log 151 > 5.017$. For $T \in (0, 1)$ and $A := u/T$, define $g(x) := (1 + Ax)^{-1}$ on $[0, T]$ and the truncated symmetric product test function $F(t) := \one_{\Delta_r \cap [0, T]^r}(t) \prod_{j=1}^r g(t_j)$. Set
+\[
+\gamma := \int_0^T g(x)^2\, dx = \frac{T}{1 + u}, \qquad
+\alpha := \int_0^T g(x)\, dx = \frac{T \Lambda}{u}.
+\]
+Let $X_2, \dots, X_r$ be i.i.d.\ random variables on $[0, T]$ with density $g(x)^2/\gamma$, mean $\mu = \mathbb{E}[X_j] = T c_r$ where $c_r := \frac{1+u}{u^2}\bigl(\Lambda - \frac{u}{1+u}\bigr)$, and variance
+\[
+\sigma^2 \;\le\; \mathbb{E}[X_j^2] = \frac{1}{\gamma} \int_0^T \frac{x^2\, dx}{(1 + Ax)^2}
+\;\le\; \frac{1}{\gamma} \int_0^T \frac{dx}{A^2} = \frac{T^2(1 + u)}{u^2}.
+\]
+Now $I_r(F) \le \int_{[0,T]^r} \prod_{j=1}^r g(t_j)^2\, dt = \gamma^r$, while restricting the outer integral of $J_1^{(r)}(F)$ to $E := [0, T]^{r-1} \cap \{\sum_{j=2}^r t_j \le 1 - T\}$ (on which $1 - \sum_{j=2}^r t_j \ge T$, so the full interval $[0, T]$ integrates to $\alpha$) yields
+\[
+J_1^{(r)}(F) \;\ge\; \alpha^2 \gamma^{r-1}\, \Pr\!\left(\sum_{j=2}^r X_j \le 1 - T\right).
+\]
+Choose $T := \frac{3/4}{(r-1)c_r + 3/4} \in (0, 1)$ so that $(r - 1)\mu = \frac{3}{4}(1 - T)$, leaving margin $m := (1 - T) - (r - 1)\mu = \frac{1}{4}(1 - T) > 0$. Recall Cantelli's one-sided inequality: for $Z := \sum_{j=2}^r (X_j - \mu)$ with variance $V := (r - 1)\sigma^2$ and $a := V/m > 0$,
+\[
+\Pr(Z \ge m) = \Pr(Z + a \ge m + a) \;\le\; \frac{\mathbb{E}[(Z + a)^2]}{(m + a)^2} = \frac{V}{V + m^2},
+\]
+so $\Pr(\sum_{j=2}^r X_j \le 1 - T) \ge \frac{1}{1 + V/m^2}$. Since $u = r/2$ gives $(r - 1)\frac{1 + u}{u^2} = \frac{2r^2 + 2r - 4}{r^2} \in (2,\ 2 + \frac{2}{300}]$ for all $r \ge 300$, we have $(r - 1)c_r > 2(\Lambda - 1) > 8.034$, hence
+\[
+T \;<\; \frac{0.75}{8.034 + 0.75} \;<\; 0.0854, \qquad
+\frac{V}{m^2} \;\le\; \Bigl(2 + \frac{2}{300}\Bigr)\left(\frac{0.0854}{0.25 \cdot 0.9146}\right)^2 \;<\; 0.28,
+\]
+giving $\Pr(\sum_{j=2}^r X_j \le 1 - T) > \frac{1}{1.28} = 0.78125$. Moreover, writing $\beta := \frac{u}{1+u} = \frac{r}{r+2} > 0.993$ and using $\frac{\Lambda^2}{\Lambda - \beta} > \Lambda + \beta$, we obtain
+\[
+\frac{r \alpha^2}{\gamma}
+= \frac{r}{r - 1}\cdot (r - 1)\mu \cdot \frac{\Lambda^2}{\Lambda - \beta}
+\;>\; \frac{3}{4}(1 - T)(\Lambda + 0.993)
+\;>\; 0.68595\,(\Lambda + 0.993).
+\]
+Multiplying by $0.78125$ gives $M_r > 0.5358\,(\Lambda + 0.993)$. On the other hand, since $2r + 1 < 4(1 + r/2)$,
+\[
+U(r) \;=\; \frac{2r + 1}{4r}\log(2r + 1) \;<\; \frac{601}{1200}(\Lambda + \log 4) \;<\; 0.5009\,(\Lambda + 1.3863).
+\]
+Since $\Lambda > 5.017$, we have $0.5358(\Lambda + 0.993) - 0.5009(\Lambda + 1.3863) = 0.0349\,\Lambda - 0.16235 > 0.0127 > 0$, proving $M_r > U(r)$ for all $r \ge 300$. Finally, Polymath 8b~\cite[Corollary~37]{Polymath8b} gives $\frac{1}{2}M_{2r+1} \le U(r)$ for every $r \ge 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polytope}(c)]
+\emph{Nemhauser--Trotter half-integrality ($\alpha(\Gamma) \le 2$).}
+Suppose $\alpha(\Gamma) \le 2$ (equivalently, $\overline{\Gamma}$ is triangle-free). Then the defining constraints~\eqref{eq:detector-polytope} reduce to $0 \le u_i \le 1$ ($i \in V$) and $u_i + u_j \le 1$ for every non-edge $\{i, j\} \notin E(\Gamma)$. Suppose for contradiction that $u \in \ext(P_\Gamma)$ has some coordinate $u_{i_0} \notin \{0, \frac{1}{2}, 1\}$. Define the disjoint sets $S_- := \{i : 0 < u_i < \frac{1}{2}\}$ and $S_+ := \{i : \frac{1}{2} < u_i < 1\}$, whose union $S_- \cup S_+$ is nonempty since $i_0 \in S_- \cup S_+$, and set $d_i := +1$ for $i \in S_-$, $d_i := -1$ for $i \in S_+$, and $d_i := 0$ otherwise. Choose
+\begin{align*}
+0 \;<\; \varepsilon \;<\; \min\Bigl\{
+&\min_{i \in S_- \cup S_+} \min\!\bigl(u_i,\ 1 - u_i,\ |u_i - \tfrac{1}{2}|\bigr), \\
+&\tfrac{1}{2}\min\bigl\{1 - u_i - u_j : \{i,j\} \notin E(\Gamma),\ u_i + u_j < 1\bigr\}\Bigr\}
+\end{align*}
+(with the second minimum omitted if empty). Then $u^\pm := u \pm \varepsilon d$ are distinct, $u = \frac{1}{2}(u^+ + u^-)$, and $0 \le u_i^\pm \le 1$ for every $i$. For any non-edge $\{i, j\} \notin E(\Gamma)$: if $u_i + u_j < 1$, then $u_i^\pm + u_j^\pm \le u_i + u_j + 2\varepsilon < 1$; if $u_i + u_j = 1$, then either $\{u_i, u_j\} \subseteq \{0, \frac{1}{2}, 1\}$ (so $d_i = d_j = 0$) or one lies in $(0, \frac{1}{2})$ and the other equals $1 - u_i \in (\frac{1}{2}, 1)$ (so $d_i + d_j = (+1) + (-1) = 0$), preserving $u_i^\pm + u_j^\pm = 1$. Thus $u^+, u^- \in P_\Gamma$, contradicting $u \in \ext(P_\Gamma)$ (\nolinkurl{nemhauser_trotter_half_integrality}). Hence every $u \in \ext(P_\Gamma)$ has $u = \one_A + \frac{1}{2}\one_B$, where $A = \{i : u_i = 1\}$ is a clique completely joined to $B = \{j : u_j = \frac{1}{2}\}$, and the Abel bound~\eqref{eq:polytope-abel} yields~\eqref{eq:half-integral-bound}.
+
+\emph{(i) All odd anticycles $\overline{C_{2r+1}}$ ($r \ge 2$).}
+Here $\overline{\Gamma} = C_{2r+1}$ is triangle-free, so $\alpha(\overline{C_{2r+1}}) = 2$ and $\omega(\overline{C_{2r+1}}) = r$. Let $u \in \ext(P_{\overline{C_{2r+1}}})$, so $u_i \in \{0, \frac{1}{2}, 1\}$ for all $i \in V$, and set $B := \{i : u_i = \frac{1}{2}\}$.
+\begin{itemize}[leftmargin=1.6em]
+\item If $B = \emptyset$, then $u = \one_K$ for a clique $K$ ($|K| \le r$), giving $M(u) = M_{|K|} \le M_r$.
+\item If $B = V$, then $u = (\frac{1}{2}, \dots, \frac{1}{2})$, giving $M(u) = \frac{1}{2} M_{2r+1}$ by Lemma~\ref{lem:slicing}(c).
+\item Suppose $\emptyset \subsetneq B \subsetneq V$. Pick $j_0 \notin B$; deleting $j_0$ leaves the path $C_{2r+1} - j_0 \cong P_{2r}$, which is bipartite. Label the vertices of $C_{2r+1} - j_0$ sequentially as $\mathrm{pos}(i) \in \{1, \dots, 2r\}$ along this path from one neighbor of $j_0$ to the other, set $d_i := (-1)^{\mathrm{pos}(i)}$ for $i \in B$ and $d_i := 0$ for $i \notin B$, and put $u^\pm := u \pm \frac{1}{4} d$. For any edge $\{i, j\}$ of $C_{2r+1}$: if $i, j \in B$, then $\mathrm{pos}(i)$ and $\mathrm{pos}(j)$ differ by $1$, so $d_i + d_j = 0$ and $u_i^\pm + u_j^\pm = 1$; if $i \in B$ and $j \notin B$, then $u_j$ cannot equal $1$ ($\frac{1}{2} + 1 > 1$), so $u_j = 0$ and $u_i^\pm + u_j^\pm \le \frac{3}{4} \le 1$; if $i, j \notin B$, $d_i = d_j = 0$. Thus $u^+, u^- \in P_{\overline{C_{2r+1}}}$ are distinct with $u = \frac{1}{2}(u^+ + u^-)$, contradicting extremality (\nolinkurl{odd_anticycle_extreme_point_classification}).
+\end{itemize}
+Therefore $\cM(\overline{C_{2r+1}}) = \max\{M_r, \frac{1}{2} M_{2r+1}\} = M_r$ for every $r \ge 2$ by Lemma~\ref{lem:Mr-lower}, and Theorem~\ref{thm:companion-spectral}(b)~\cite{Ju2026I} together with Proposition~\ref{prop:weighted-strict} yields the full strict four-level separation
+\[
+M_r \;=\; \cM(\overline{C_{2r+1}}) \;<\; M\bigl(1, \dots, 1, \tfrac{1}{2}\bigr) \;<\; \frac{M_r + M_{r+1}}{2} \;<\; M_{r+1}
+\qquad (\forall r \ge 2).
+\]
+
+\emph{(ii) The non-$h$-perfect $5$-wheel $W_5 = K_1 \vee C_5$.}
+Label the hub vertex $0$ (adjacent to all of $C_5 = \{1,\dots,5\}$). Every independent set of $W_5$ is either $\{0\}$ or an independent set of $C_5$, so $\alpha(W_5) = 2$ and $\omega(W_5) = 3$. By half-integrality, every $u \in \ext(P_{W_5})$ lies in $\{0, \frac{1}{2}, 1\}^6$. Because $0$ has no non-edges in $W_5$, extremality forces $u_0 \in \{0, 1\}$, while $(u_1,\dots,u_5) \in \ext(P_{C_5})$. Thus every extreme point of $P_{W_5}$ is a clique indicator of size $\le 3$ (giving $\le M_3$), $(0, \frac{1}{2}, \dots, \frac{1}{2})$ (giving $\frac{1}{2}M_5 < M_2 < M_3$), or the non-rank wheel facet vector $u^* = (1, \frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2})$. By~\eqref{eq:half-integral-bound}, Polymath 8b~\cite[Corollary~37]{Polymath8b}, and~\eqref{eq:M3-cert},
+\[
+M(u^*) \;\le\; \frac{1}{2} M_1 + \frac{1}{2} M_6
+\;\le\; \frac{1}{2} + \frac{3}{5}\log 6 \;<\; 1.57506 \;<\; \frac{51}{32} \;=\; 1.59375 \;\le\; M_3.
+\]
+Hence $\cM(W_5) = M_3 < \frac{1}{2}(M_3 + M_4)$ (using $M_3 < 1.6480 < L(4) \approx 1.8103 \le M_4$).
+\end{proof}
+
+\begin{remark}[Direct Geometric Verification for Paths $P_n$ and $C_7$]\label{rem:path-c7}
+Although $P_n$ and $C_7$ are already covered by Theorem~\ref{thm:polytope}(b)(i), their detector polytopes also admit a direct elementary proof bypassing LP duality. For any $u \in P_{P_n}$ on $1 - 2 - \dots - n$, setting $f_{-1} = f_0 := 0$ and $f_k := \max(f_{k-1}, f_{k-2} + u_k)$ gives $0 \le f_k \le 1$, and assigning vertex $k$ the interval $J_k := [f_{k-2}, f_{k-2} + u_k) \subseteq [0, 1)$ makes non-adjacent intervals disjoint ($j + 2 \le k \Rightarrow f_j \le f_{k-2}$, \nolinkurl{path_dp_interval_disjointness}), so $u = \int_0^1 \one_{K(t)}\, dt$ is a convex combination of cliques. On $C_7$, any extreme point with $u_j = 0$ reduces to $P_{P_6}$, while any strictly positive extreme point must satisfy all seven maximal-independent-set equations $u_a + u_{a+2} + u_{a+4} = 1 \pmod 7$, forcing $u = (\frac{1}{3}, \dots, \frac{1}{3})$ directly (\nolinkurl{C7_positive_extreme_point_unique}).
+\end{remark}
+
+Table~\ref{tab:polytope-hierarchy} contrasts the three successive levels of graph-theoretic upper bounds established by Theorems~\ref{thm:chromatic} and~\ref{thm:polytope}.
+
+\begin{table}[htbp]
+\centering
+\caption{Three-level hierarchy of Maynard--Tao variational bounds on imperfect graphs (all numerical ceilings strictly rounded upward via Polymath 8b~\cite[Corollary~37]{Polymath8b}; strict four-level collapse verified on all $C_{2r+1}$, all $\overline{C_{2r+1}}$ ($r \ge 2$), and $W_5$ via Theorem~\ref{thm:companion-spectral}(b)~\cite{Ju2026I} and Proposition~\ref{prop:weighted-strict}; $^*$assuming $\cM(\Gamma_i) = M_{\omega(\Gamma_i)}$ for $i = 1, 2$).}
+\label{tab:polytope-hierarchy}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lcccrrr@{}}
+\toprule
+Graph $\Gamma$ & $(\omega, \chi_f, \chi)$ & Integer $\chi$ & Fractional $\chi_f$ & Exact $\cM(\Gamma)$ & $\chi_f$ ceiling & Polytope ceiling \\
+\midrule
+$C_5 = \overline{C_5}$ & $(2, \frac{5}{2}, 3)$ & $M_3$ ($\le 1.6480$) & $\frac{1}{2}M_2 + \frac{1}{2}M_3$ & $M_2$ & $\le 1.5172$ & $\le 1.3863$ \\
+$C_7$ & $(2, \frac{7}{3}, 3)$ & $M_3$ ($\le 1.6480$) & $\frac{2}{3}M_2 + \frac{1}{3}M_3$ & $M_2$ & $\le 1.4736$ & $\le 1.3863$ \\
+$C_{2r+1}$ ($r \ge 2$) & $(2, 2 + \frac{1}{r}, 3)$ & $M_3$ ($\le 1.6480$) & $(1-\frac{1}{r})M_2 + \frac{1}{r}M_3$ & $M_2$ & $< 1.6480$ & $\le 1.3863$ \\
+$\overline{C_7}$ & $(3, \frac{7}{2}, 4)$ & $M_4$ ($\le 1.8484$) & $\frac{1}{2}M_3 + \frac{1}{2}M_4$ & $M_3$ & $\le 1.7482$ & $\le 1.6480$ \\
+$W_5 = K_1 \vee C_5$ & $(3, \frac{7}{2}, 4)$ & $M_4$ ($\le 1.8484$) & $\frac{1}{2}M_3 + \frac{1}{2}M_4$ & $M_3$ & $\le 1.7482$ & $\le 1.6480$ \\
+$\overline{C_{2r+1}}$ ($r \ge 2$) & $(r, r + \frac{1}{2}, r + 1)$ & $M_{r+1}$ & $\frac{1}{2}M_r + \frac{1}{2}M_{r+1}$ & $M_r$ & --- & $= M_r$ \\
+Any $h$-perfect $\Gamma$ & $(\omega, \chi_f, \chi)$ & $M_\chi$ & $(1-\eta)M_r + \eta M_{r+1}$ & $M_\omega$ & --- & $= M_\omega$ \\
+$\Gamma_1 \cup_K \Gamma_2$ (glued) & $(\omega, \chi_f, \chi)$ & $M_\chi$ & $(1-\eta)M_r + \eta M_{r+1}$ & $\max(\cM_1,\cM_2)$ & --- & $= M_\omega^*$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Minimal-Counterexample Reduction and Dual \texorpdfstring{$\mathrm{STAB}(\Gamma)$}{STAB(Gamma)} Formulation of Conjecture~\ref{conj:clique-collapse}}
+
+By Theorem~\ref{thm:polytope}, Corollary~\ref{cor:clique-cutset}, and Theorem~\ref{thm:hom-mono}, Conjecture~\ref{conj:clique-collapse} ($\cM(\Gamma) = M_{\omega(\Gamma)}$) holds for every $h$-perfect graph (including every odd cycle $C_{2r+1}$), every odd anticycle $\overline{C_{2r+1}}$ ($r \ge 2$), every graph whose stable-set polytope is defined by cliques, odd holes, and odd antiholes, the non-$h$-perfect $5$-wheel $W_5$, and every graph formed from these by clique-cutset gluing or homomorphic equivalence. Combining Corollary~\ref{cor:clique-cutset}, Theorem~\ref{thm:hom-mono}, support invariance, and Theorem~\ref{thm:companion-spectral}~\cite{Ju2026I} pins down simultaneous structural, geometric, and spectral constraints on any \emph{vertex-minimal} counterexample $\Gamma = (V, E)$ on $k$ vertices:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item $\Gamma$ is non-perfect, has no clique cutset, and is a graph core ($\Gamma \cong \mathrm{core}(\Gamma)$);
+\item every optimal detector $u^* \in P_\Gamma$ attaining $\cM(\Gamma) = M(u^*)$ has \emph{full positive support} $u^* \in (0, 1]^k$ (for if $S := \{i : u_i^* > 0\} \subsetneq V$, then $u^*|_S \in P_{\Gamma[S]}$ and $\omega(\Gamma[S]) \le \omega(\Gamma)$ by \nolinkurl{induced_subgraph_detector_restriction}, yielding $\cM(\Gamma[S]) \ge M(u^*|_S) = M(u^*) = \cM(\Gamma) > M_{\omega(\Gamma)} \ge M_{\omega(\Gamma[S])}$, contradicting vertex-minimality);
+\item $u^*$ is a \textbf{strictly exposed extreme point} of $P_\Gamma$ uniquely maximizing the gradient functional $\nabla M(u^*)$:
+\[
+\langle \nabla M(u^*), v \rangle \;<\; \langle \nabla M(u^*), u^* \rangle \;=\; \cM(\Gamma)
+\qquad \text{for every } v \in P_\Gamma \setminus \{u^*\}
+\]
+(indeed, $\langle \nabla M(u^*), u^* \rangle = M(u^*)$ and $\langle \nabla M(u^*), v \rangle = \langle \hat{F}_{u^*}, A_v \hat{F}_{u^*} \rangle \le M(v) \le M(u^*)$; equality for $v \in P_\Gamma \setminus \{0\}$ forces $\hat{F}_{u^*}$ to attain $M(v) = M(u^*)$, whence $v \in (0,\infty)^k$ and $A_v \hat{F}_{u^*} = M(u^*)\hat{F}_{u^*}$ force $v = u^*$ by Theorem~\ref{thm:companion-spectral}(b)--(c)). In particular, every vertex $i \in V$ belongs to a tight independent set $I$ with $\sum_{j \in I} u_j^* = 1$; and
+\item $\cM(\Gamma) = M(u^*)$ is attained by a \emph{unique} (up to scalar) real-analytic eigenfunction $F^* \in C^\omega(\Delta_k)$ strictly positive everywhere on closed $\Delta_k$, uniformly strictly decreasing in every coordinate ($k \ge 2$), and solving $(A_{u^*} F^*)(x) = \cM(\Gamma) F^*(x)$ pointwise (Theorem~\ref{thm:companion-spectral}(a)), with gradient $\nabla M(u^*)/M_{\omega(\Gamma)} \notin \mathrm{STAB}(\Gamma)$ (Theorem~\ref{thm:companion-spectral}(c) and Proposition~\ref{prop:stab-dual}).
+\end{enumerate}
+
+Moreover, coupling the full-support reduction~(ii) with the universal spectral-gap upper bound of our companion paper~\cite[Corollary~5.1]{Ju2026I} imposes an explicit quantitative ceiling on how far any minimal counterexample can exceed $M_{\omega(\Gamma)}$.
+
+\begin{proposition}[Quantitative Excess Bound on Minimal Counterexamples]\label{prop:minimal-excess}
+Let $\Gamma = (V, E)$ be a vertex-minimal counterexample to Conjecture~\ref{conj:clique-collapse} with $k := |V|$ vertices and clique number $w := \omega(\Gamma)$, and let $u^* \in \ext(P_\Gamma) \cap (0, 1]^k$ attain $\cM(\Gamma) = M(u^*)$. Then $k \ge 5$, $w \ge 2$, and writing $\Gamma - j := \Gamma[V \setminus \{j\}]$,
+\begin{equation}\label{eq:minimal-excess}
+M_w \;<\; \cM(\Gamma)
+\;<\; \frac{1}{k - 1}\sum_{j=1}^k M_{\omega(\Gamma - j)}
+\;\le\; \frac{k}{k - 1} M_w.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:minimal-excess-cor}
+0 \;<\; \cM(\Gamma) - M_w \;<\; \frac{M_w}{k - 1},
+\qquad
+u^*_j \frac{\partial M}{\partial u_j}(u^*) \;>\; \cM(\Gamma) - M_{\omega(\Gamma - j)} \;\ge\; \cM(\Gamma) - M_w \quad (\forall j \in V).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Every graph on at most $4$ vertices (and every edgeless graph $w = 1$) satisfies $\omega = \chi$ and hence $\cM(\Gamma) = M_{\omega(\Gamma)}$ by Theorem~\ref{thm:polytope}(a), so $k \ge 5$ and $w \ge 2$. By item~(ii) above, $u^* \in (0, 1]^k \subset (0, \infty)^k$. For every $j \in V$, the restricted detector $u^*_{\setminus j}$ belongs to $P_{\Gamma - j}$ (\nolinkurl{induced_subgraph_detector_restriction}); since $|V(\Gamma - j)| = k - 1 < k$, vertex-minimality of $\Gamma$ implies that $\Gamma - j$ obeys Conjecture~\ref{conj:clique-collapse}, giving
+\[
+M\bigl(u^*_{\setminus j}\bigr) \;\le\; \cM(\Gamma - j) \;=\; M_{\omega(\Gamma - j)} \;\le\; M_w
+\qquad (\forall j \in V).
+\]
+Let $g := \hat{F}_{u^*} \in C^\omega(\Delta_k)$ ($\|g\|_2 = 1$) be the unique normalized positive eigenfunction of $A_{u^*}$ (Theorem~\ref{thm:companion-spectral}(a)~\cite{Ju2026I}). By the Hellmann--Feynman formula (Theorem~\ref{thm:companion-spectral}(c)~\cite{Ju2026I}) and strict weighted coordinate slicing (Lemma~\ref{lem:slicing}(b) applied to the $(k - 1)$-element support $V \setminus \{j\}$), every $j \in V$ obeys
+\[
+\cM(\Gamma) - u^*_j \frac{\partial M}{\partial u_j}(u^*)
+\;=\; \sum_{i \ne j} u^*_i J_i^{(k)}(g)
+\;<\; M\bigl(u^*_{\setminus j}\bigr) I_k(g)
+\;=\; M\bigl(u^*_{\setminus j}\bigr)
+\;\le\; M_{\omega(\Gamma - j)}
+\;\le\; M_w,
+\]
+proving the second inequality in~\eqref{eq:minimal-excess-cor}. Summing over $j = 1, \dots, k$ and using $\sum_{j=1}^k u^*_j \partial_{u_j} M(u^*) = \sum_{j=1}^k u^*_j J_j^{(k)}(g) = M(u^*) = \cM(\Gamma)$ yields
+\[
+(k - 1)\,\cM(\Gamma)
+\;<\; \sum_{j=1}^k M\bigl(u^*_{\setminus j}\bigr)
+\;\le\; \sum_{j=1}^k M_{\omega(\Gamma - j)}
+\;\le\; k M_w.
+\]
+Dividing by $k - 1 > 0$ proves~\eqref{eq:minimal-excess} and the first inequality in~\eqref{eq:minimal-excess-cor} (equivalently, since $B(u^*) := \max_{1 \le j \le k} M(u^*_{\setminus j}) \le M_w$, the bound $\cM(\Gamma) < \frac{k}{k - 1} M_w$ follows directly from $M(u^*)/k < B(u^*)/(k - 1)$ in~\cite[Corollary~5.1]{Ju2026I}).
+\end{proof}
+
+Antiblocking duality reformulates Conjecture~\ref{conj:clique-collapse} directly as a geometric membership question for the Maynard--Tao marginal-integral vector inside the stable-set polytope $\mathrm{STAB}(\Gamma)$.
+
+\begin{proposition}[Dual $\mathrm{STAB}(\Gamma)$ Characterization of Clique Collapse]\label{prop:stab-dual}
+For every finite graph $\Gamma = (V, E)$ on $k \ge 1$ vertices, we have $\cM(\Gamma) = M_{\omega(\Gamma)}$ if and only if for every nonzero $F \in L^2(\Delta_k)$,
+\begin{equation}\label{eq:stab-dual}
+\frac{1}{M_{\omega(\Gamma)} I_k(F)}\bigl(J_1^{(k)}(F), \dots, J_k^{(k)}(F)\bigr) \;\in\; \mathrm{STAB}(\Gamma).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Because $\mathrm{STAB}(\Gamma) \subset \RR_{\ge 0}^k$ is compact, convex, and downward-closed ($0 \le y \le x \in \mathrm{STAB}(\Gamma)$ implies $y \in \mathrm{STAB}(\Gamma)$), Fulkerson's antiblocking bipolar theorem~\cite{Fulkerson1972} states that a vector $y \in \RR_{\ge 0}^k$ belongs to $\mathrm{STAB}(\Gamma)$ if and only if $\langle u, y \rangle \le 1$ for all $u \in P_\Gamma$. Indeed, the forward direction is immediate from $P_\Gamma = \mathrm{abl}(\mathrm{STAB}(\Gamma))$ (discrete core in \nolinkurl{stab_bipolar_variational_bound}). Conversely, if $y \in \RR_{\ge 0}^k \setminus \mathrm{STAB}(\Gamma)$, the separating hyperplane theorem gives $w \in \RR^k$ and $\alpha \in \RR$ with $\langle w, x \rangle \le \alpha$ for all $x \in \mathrm{STAB}(\Gamma)$ and $\langle w, y \rangle > \alpha$. Setting $w_i^+ := \max(w_i, 0)$, downward closure of $\mathrm{STAB}(\Gamma)$ implies $\langle w^+, x \rangle \le \alpha$ for all $x \in \mathrm{STAB}(\Gamma)$ (projecting each $x$ onto $\{i : w_i > 0\}$), while $\langle w^+, y \rangle \ge \langle w, y \rangle > \alpha \ge 0$; since $\one_{\{i\}} \in \mathrm{STAB}(\Gamma)$ and $w^+ \ne 0$, we have $\alpha > 0$, so $u := w^+/\alpha \in P_\Gamma$ violates $\langle u, y \rangle \le 1$. Taking $y = \frac{1}{M_{\omega(\Gamma)} I_k(F)}(J_1^{(k)}(F), \dots, J_k^{(k)}(F)) \in \RR_{\ge 0}^k$ over all nonzero $F \in L^2(\Delta_k)$ shows that~\eqref{eq:stab-dual} holds universally if and only if $\cM(\Gamma) = \sup_{u \in P_\Gamma} M(u) \le M_{\omega(\Gamma)}$, which is equivalent to $\cM(\Gamma) = M_{\omega(\Gamma)}$ by~\eqref{eq:universal-sandwich}.
+\end{proof}
+
+Even for large non-$h$-perfect graphs, uniform fractional weights remain asymptotically dominated by cliques: for example, if $\alpha(\Gamma) = 2$ and $\omega(\Gamma) = w$, then Ramsey theory forces $k < R(w + 1, 3) \ll w^2 / \log w$, so Polymath 8b~\cite[Corollary~37]{Polymath8b} yields
+\[
+\frac{1}{2} M_k \;\le\; \frac{k}{2(k - 1)} \log k \;\le\; \log w - \frac{1}{2}\log\log w + O(1),
+\]
+whereas Polymath 8b~\cite[Theorem~23(xi) and Corollary~37]{Polymath8b} give $M_w = \log w + O(1)$, whence $M_w - \frac{1}{2} M_k \ge \frac{1}{2}\log\log w - O(1) > 0$ for all sufficiently large $w$. (Likewise, on $C_9$ the feasible point $(\frac{1}{3}, \frac{1}{6}, \frac{1}{6}, \frac{1}{3}, \frac{1}{6}, \frac{1}{6}, \frac{1}{3}, \frac{1}{6}, \frac{1}{6})$ is simply the equal-weight convex combination of six edges and is already governed by Theorem~\ref{thm:polytope}(b).) Guided by Theorem~\ref{thm:companion-spectral}, Theorem~\ref{thm:polytope}, Corollary~\ref{cor:clique-cutset}, Theorem~\ref{thm:hom-mono}, and Proposition~\ref{prop:stab-dual}, natural priority testbeds for Conjecture~\ref{conj:clique-collapse} are: (i) general graphs with $\alpha(\Gamma) \le 2$ (where half-integrality~\eqref{eq:half-integral-bound} applies), (ii) triangle-free imperfect graphs such as the Gr\"otzsch graph ($\omega = 2, \chi = 4$) and the Mycielski family (fixed $\omega = 2$, unbounded $\chi$), (iii) graphs possessing complex non-rank facets of $\mathrm{STAB}(\Gamma)$ with full-support optimal extreme points, and (iv) spectral analysis of the eigenfunction equation $A_{u^*} F^* = \cM(\Gamma) F^*$ on clique-cutset-free non-perfect graph cores. Both possible resolutions of Conjecture~\ref{conj:clique-collapse} would be significant: an affirmative proof would establish a universal clique-number dimension collapse for linear Maynard--Tao sieves, while a counterexample would uncover a fractional detector strictly surpassing every single clique.
+
+\section{Applications to Smooth Prime Differences: Explicit Admissible Tuples}\label{sec:tuples}
+
+We now apply Lemma~\ref{lem:smooth-tuple-char} and Theorem~\ref{thm:sharpness} to Problem WCNT 96:12, constructing compact, ambient-optimal explicit smooth admissible tuples for both the unconditional regime $k = 50$ ($S = \{p \le 47\}$) and the conditional regimes $k \in \{49, 40, 39, 38, 36\}$. Throughout, every bound concerns differences $q - p$ between \emph{arbitrary} (not necessarily consecutive) primes $p < q$.
+
+\subsection{Signed Smooth Ambient Sets}
+
+While Lemma~\ref{lem:smooth-tuple-char} shows that primorial arithmetic progressions $\{0, q\#, \dots, (k_0-1)q\#\}$ already achieve the minimal prime set $S_{\min}(k_0) = \{p \le k_0\}$, they provide a very loose diameter baseline ($\approx 3.01 \times 10^{19}$ for $k_0 = 50$ and $\approx 2.89 \times 10^{14}$ for $k_0 = 40$). To achieve small absolute smooth gap bounds while guaranteeing admissibility automatically across all intermediate primes, consider the \emph{signed $B_0$-smooth ambient set} (for any integer $B_0 \ge 2$):
+\[
+\cS_{B_0}[-R, R] := \bigl\{\pm m : 1 \le m \le R,\ P^+(m) \le B_0\bigr\}.
+\]
+Every $y \in \cS_{B_0}[-R, R]$ is nonzero and $B_0$-smooth, so $p \nmid y$ for every prime $p > B_0$. Hence for any subset $\mathcal{A} \subset \cS_{B_0}[-R, R]$, any shift $R_0$, and any multiplier $M$ coprime to all $p > B_0$, the affine image $\cH = M(\mathcal{A} + R_0)$ automatically omits the residue class $M R_0 \pmod p$ for \emph{every} prime $p > B_0$, while large $B_0$-smooth pairwise greatest common divisors create dense $B$-smooth difference cliques.
+
+\subsection{Explicit Construction of \texorpdfstring{$\cH_{50}, \cH_{49}, \cH_{40}, \cH_{39}, \cH_{38}, \cH_{36}$}{H50, H49, H40, H39, H38, H36}}
+
+\subsubsection*{1. Unconditional $47$-smooth $50$-tuple in $\cS_7[-84, 84]$}
+Inside this $84$-element ambient set, define the $50$-element base set
+\begin{align*}
+A_{50} := \{&-84,-72,-60,-54,-48,-42,-36,-30,-28,-24,-20,-18,-16, \\
+&-15,-14,-12,-10,-9,-8,-6,-4,-3,-2,2,3,4, \\
+&6,8,9,10,12,14,15,16,18,20,21,24, \\
+&27,28,30,32,36,40,42,48,54,60,72,84\},
+\end{align*}
+and scale by $7\# = 210$ to handle $p \in \{2,3,5,7\}$ simultaneously:
+\[
+\cH_{50} := 210 \cdot (A_{50} + 84) \subset [0,\ 35{,}280], \qquad
+\cH_{49} := \cH_{50} \setminus \{35{,}280\} \subset [0,\ 32{,}760].
+\]
+Explicitly,
+\begin{align*}
+\cH_{50} = \{&0, 2520, 5040, 6300, 7560, 8820, 10080, 11340, 11760, 12600, \\
+&13440, 13860, 14280, 14490, 14700, 15120, 15540, 15750, 15960, 16380, \\
+&16800, 17010, 17220, 18060, 18270, 18480, 18900, 19320, 19530, 19740, \\
+&20160, 20580, 20790, 21000, 21420, 21840, 22050, 22680, 23310, 23520, \\
+&23940, 24360, 25200, 26040, 26460, 27720, 28980, 30240, 32760, 35280\}.
+\end{align*}
+Note carefully that this improves the \emph{numerical smooth-gap upper bound} to $q - p \le 35{,}280$ while keeping the unconditional prime set $S = \{p \le 47\}$ ($|S| = 15$), which is exact for $k_0 = 50$ by Lemma~\ref{lem:smooth-tuple-char}. Here we distinguish two baselines: (i) the published literature baseline \texttt{AP\_50} of Wu~\cite[Proposition~1]{Wu2025}, of diameter $49 \times 47\# = 30{,}129{,}599{,}346{,}836{,}079{,}090 \approx 3.01 \times 10^{19}$ (compressed by $\approx 8.54 \times 10^{14}\times$); and (ii) our internal intermediate $17\#$-scaled baseline $510{,}510 \cdot (\mathcal{A}_{50} + 30)$ of diameter $30{,}630{,}600$ (compressed by $868\times$), obtained from the explicit $50$-element $47$-smooth base $\mathcal{A}_{50} := \cS_{17}[-30,30] \setminus \{-28,-27,-26,-25\}$ (base span $[-30,30]$, verified in \nolinkurl{wcnt_96_12_37smooth.py}).
+
+\subsubsection*{2. Palindromic and affinely nested $37$-smooth family in $\cS_5[-360, 360]$}
+Define the $20$-element set of positive $5$-smooth generators (each divisible by $10$, $12$, or $15$):
+\begin{equation}\label{eq:G20}
+G_{20} := \{10, 12, 15, 20, 24, 30, 36, 40, 45, 60, 75, 80, 90, 100, 120, 150, 180, 240, 300, 360\},
+\end{equation}
+and form the palindromic set $\cP_{40} := (-G_{20}) \cup G_{20} \subset [-360, 360]$ ($|\cP_{40}| = 40$, base diameter $720$). Modulo $5$, the $40$ elements of $\cP_{40}$ partition as
+\begin{gather*}
+0 \pmod 5:\ 34\text{ elements},\qquad
+1 \pmod 5:\ \{-24, 36\},\qquad
+4 \pmod 5:\ \{24, -36\},\\
+2 \pmod 5:\ \{+12\},\qquad
+3 \pmod 5:\ \{-12\}.
+\end{gather*}
+Because $+12$ is the \emph{unique} element in $2 \pmod 5$, deleting $+12$ frees $2 \pmod 5$ and drops the multiplier by a factor of $5$ from $M = 5\# = 30$ to $M = 3\# = 6$ (an $80\%$ diameter reduction from $21{,}600$ to $4{,}320$); deleting $+360$ further shrinks the base span to $[-360, 300]$ (width $660$):
+\begin{align*}
+\cH_{40} &:= 30 \cdot (\cP_{40} + 360) \subset [0,\ 21{,}600], \\
+\cH_{39} &:= 6 \cdot \bigl((\cP_{40} \setminus \{+12\}) + 360\bigr) \subset [0,\ 4{,}320], \\
+\cH_{38} &:= 6 \cdot \bigl((\cP_{40} \setminus \{+12, +360\}) + 360\bigr) = \cH_{39} \setminus \{4320\} \subset [0,\ 3{,}960].
+\end{align*}
+Explicitly:
+\begin{itemize}[leftmargin=1.5em]
+\item $\cH_{40}$ ($k = 40$, $37$-smooth, palindromic, $\diam = 21{,}600$, $\gcd = 30$):
+\begin{align*}
+\cH_{40} = \{&0, 1800, 3600, 5400, 6300, 7200, 7800, 8100, 8400, 8550, \\
+&9000, 9450, 9600, 9720, 9900, 10080, 10200, 10350, 10440, 10500, \\
+&11100, 11160, 11250, 11400, 11520, 11700, 11880, 12000, 12150, 12600, \\
+&13050, 13200, 13500, 13800, 14400, 15300, 16200, 18000, 19800, 21600\}.
+\end{align*}
+\item $\cH_{39}$ ($k = 39$, $37$-smooth, $\diam = 4{,}320$, $\gcd = 6$):
+\begin{align*}
+\cH_{39} = \{&0, 360, 720, 1080, 1260, 1440, 1560, 1620, 1680, 1710, \\
+&1800, 1890, 1920, 1944, 1980, 2016, 2040, 2070, 2088, 2100, \\
+&2220, 2250, 2280, 2304, 2340, 2376, 2400, 2430, 2520, 2610, \\
+&2640, 2700, 2760, 2880, 3060, 3240, 3600, 3960, 4320\}.
+\end{align*}
+\item $\cH_{38} := \cH_{39} \setminus \{4320\}$ ($k = 38$, $37$-smooth, $\diam = 3{,}960$, $\gcd = 6$).
+\item $\cH_{36}$ ($k = 36$, $31$-smooth, $\diam = 18{,}000$, $\gcd = 30$, next prime-elimination threshold):
+\begin{align*}
+\cH_{36} = \{&0, 1800, 3600, 4500, 5400, 6000, 6300, 6600, 6750, 7200, 7500, 7560, \\
+&7650, 7800, 7920, 8100, 8280, 8400, 8550, 8640, 8700, 9300, 9360, 9450, \\
+&9600, 9900, 10200, 10350, 10800, 11400, 11700, 12600, 13500, 14400, 16200, 18000\}.
+\end{align*}
+\end{itemize}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tuples}]
+Strict monotonicity, diameter, palindromicity of $\cH_{40}$, literal prefix relations $\cH_{49} = \cH_{50} \setminus \{35280\}$ and $\cH_{38} = \cH_{39} \setminus \{4320\}$, pairwise smoothness of all $1{,}225 + 1{,}176 + 780 + 741 + 703 + 630 = 5{,}255$ differences, and admissibility modulo all primes $p \le k$ are verified inside the Lean~4 kernel (\texttt{ChampionTuples.lean}; see Table~\ref{tab:admissibility} for $\cH_{40}, \cH_{39}, \cH_{38}$). Every prime $p > k$ is admissible unconditionally by finite pigeonhole (\nolinkurl{admissibleAt_of_length_lt}). Applying \nolinkurl{dhl_implies_infinite_smooth_prime_gaps} to Polymath 8b's unconditional $\DHL[50,2]$~\cite[Theorem~16(i)]{Polymath8b} proves infinitely many prime pairs $p < q$ from translates of $\cH_{50}$ with $P^+(q - p) \le 47$ and $q - p \le 35{,}280$; since $\{h_j - h_i : h_i < h_j \in \cH_{50}\}$ is a finite set of positive even multiples of $210$, the pigeonhole principle forces at least one fixed $47$-smooth positive even integer $d \le 35{,}280$ to occur as $q - p$ for infinitely many prime pairs $(p, p+d)$, proving~(a). Applying the identical argument to $\DHL[k_0,2]$ ($k_0 \in \{49,40,39,38,36\}$) establishes~(b)--(c).
+\end{proof}
+
+\subsection{Ambient-Space Optimality and Diameter Comparison}
+
+An exhaustive Tomita clique search via \nolinkurl{wcnt_96_12_37smooth.py} certifies optimality \emph{strictly within the specified finite signed-smooth ambient sets} (not claimed as global optimality over all admissible smooth tuples in $\ZZ_{\ge 0}$):
+\begin{itemize}[leftmargin=1.8em]
+\item Inside $\cS_7[-84, 84]$ ($84$ vertices), the exact minimum base diameter of a $47$-smooth $50$-clique is $168$ ($210 \times 168 = 35{,}280$).
+\item Inside $\cS_5[-360, 360]$ ($116$ vertices), the exact maximum $37$-smooth clique size is $40$.
+\item Inside $\cS_5[-300, 300]$ ($110$ vertices), omitting any nonzero residue class mod~$5$ yields exact maximum $37$-smooth clique size $37 < 38$.
+\item Inside $\cS_5[-360, 360]$, omitting $r_5 \equiv 1$ (or $4$) mod~$5$ yields exact maximum $37$-smooth clique size $38$, while omitting $r_5 \equiv 2$ (or $3$) mod~$5$ yields exact maximum clique size $39$ (maximum $39$ over all omitted nonzero classes mod~$5$). Over all omitted nonzero classes mod~$5$ in $\cS_5[-360, 360]$, the exact minimum base diameter is $720$ for $k = 39$ ($6 \times 720 = 4{,}320$) and $660$ for $k = 38$ ($6 \times 660 = 3{,}960$).
+\end{itemize}
+
+Table~\ref{tab:compression} compares absolute diameters across published, intermediate, and ambient-optimal construction strategies (explicitly separating published primorial AP baselines from our internal $17\#$-, $13\#$-, $7\#$-, $5\#$-, and $3\#$-scaled tuples).
+
+\begin{table}[htbp]
+\centering
+\caption{Absolute diameters of explicit $47$-smooth ($k \in \{50,49\}$), $37$-smooth ($k \in \{40,39,38\}$), and $31$-smooth ($k = 36$) admissible tuples across published, intermediate, and ambient-optimal constructions. Every prime-difference consequence ($q - p \le \diam(\cH)$ for arbitrary primes $p < q$) depends strictly on the stated universal $\DHL[k,2]$ hypothesis.}
+\label{tab:compression}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcrrl@{}}
+\toprule
+Construction & $k$ & Multiplier $M$ & $\diam(\cH)$ & Hypothesis, scope, and remarks \\
+\midrule
+Primorial AP \texttt{AP\_50} (Wu~\cite{Wu2025}) & $50$ & $47\# \approx 6.15\times 10^{17}$ & $3.01 \times 10^{19}$ & Uncond.\ ($\DHL[50,2]$~\cite{Polymath8b}); published baseline \\
+$17\#$-scaled $510{,}510(\mathcal{A}_{50}+30)$ & $50$ & $17\# = 510{,}510$ & $30{,}630{,}600$ & Uncond.\ ($\DHL[50,2]$); internal intermediate baseline \\
+\textbf{Ambient-opt.\ $\cH_{50}$} ($\cS_7[-84,84]$) & \textbf{50} & \textbf{$7\# = 210$} & \textbf{35,280} & Uncond.\ ($\DHL[50,2]$; $47$-sm.; $8.54\times 10^{14}\times$ vs.\ Wu) \\
+Prefix $\cH_{49} \subset \cH_{50}$ ($47$-sm.) & $49$ & $7\# = 210$ & $32{,}760$ & Cond.\ on $\DHL[49,2]$~\cite{Stadlmann2026}; literal prefix \\
+\midrule
+Primorial AP \texttt{AP\_40} ($37$-sm.) & $40$ & $37\# \approx 7.42\times 10^{12}$ & $2.89 \times 10^{14}$ & Cond.\ on $\DHL[40,2]$; ref.\ baseline (Lem.~\ref{lem:smooth-tuple-char}) \\
+Shifted-$41$ pal.\ \texttt{M\_13\#} ($37$-sm.) & $40$ & $13\# = 30{,}030$ & $1{,}441{,}440$ & Cond.\ on $\DHL[40,2]$; internal $13\#$-tuple \\
+Step-$6/2/3$ \texttt{M\_7\#} ($37$-sm.) & $40$ & $7\# = 210$ & $25{,}200$ & Cond.\ on $\DHL[40,2]$; internal $7\#$-tuple \\
+\textbf{Ambient-opt.\ $\cH_{40}$} (palindromic) & \textbf{40} & \textbf{$5\# = 30$} & \textbf{21,600} & Cond.\ on $\DHL[40,2]$~\cite{OpenAI2026}; $37$-sm.\ in $\cS_5[-360,360]$ \\
+\textbf{Ambient-opt.\ $\cH_{39}$} (delete $+12$) & \textbf{39} & \textbf{$3\# = 6$} & \textbf{4,320} & Cond.\ on $\DHL[39,2]$~\cite{Sharifi2026}; $37$-sm., $-80\%$ vs.\ $\cH_{40}$ \\
+\textbf{Ambient-opt.\ $\cH_{38}$} ($\subset \cH_{39}$) & \textbf{38} & \textbf{$3\# = 6$} & \textbf{3,960} & Cond.\ on $\DHL[38,2]$~\cite{SongYue2026}; $37$-sm., $\subset \cH_{39}$ \\
+\midrule
+\textbf{Explicit $\cH_{36}$} ($31$-smooth) & \textbf{36} & \textbf{$5\# = 30$} & \textbf{18,000} & Cond.\ on $\DHL[36,2]$ (open); next prime-set threshold \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Prime-by-prime admissibility audit for $\cH_{40}$, $\cH_{39}$, and $\cH_{38}$ ($p \le 43$; all $p \ge 41$ also hold automatically since $k \le 40 < p$). For all $p \ge 7$, the omitted residue matches $360M \bmod p$.}
+\label{tab:admissibility}
+\footnotesize
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Prime $p$ & $\cH_{40}$ occ./$p$ & $\cH_{40}$ omitted & $\cH_{39}$ occ./$p$ & $\cH_{39}$ omitted & $\cH_{38}$ occ./$p$ & $\cH_{38}$ omitted \\
+\midrule
+$2$ & $1/2$ & $\{1\}$ & $1/2$ & $\{1\}$ & $1/2$ & $\{1\}$ \\
+$3$ & $1/3$ & $\{1,2\}$ & $1/3$ & $\{1,2\}$ & $1/3$ & $\{1,2\}$ \\
+$5$ & $1/5$ & $\{1,2,3,4\}$ & $4/5$ & $\{2\}$ & $4/5$ & $\{2\}$ \\
+$7$ & $6/7$ & $\{6\}$ & $6/7$ & $\{4\}$ & $6/7$ & $\{4\}$ \\
+$11$ & $10/11$ & $\{9\}$ & $10/11$ & $\{4\}$ & $10/11$ & $\{4\}$ \\
+$13$ & $12/13$ & $\{10\}$ & $12/13$ & $\{2\}$ & $12/13$ & $\{2\}$ \\
+$17$ & $16/17$ & $\{5\}$ & $16/17$ & $\{1\}$ & $16/17$ & $\{1\}$ \\
+$19$ & $18/19$ & $\{8\}$ & $18/19$ & $\{13\}$ & $18/19$ & $\{13\}$ \\
+$23$ & $22/23$ & $\{13\}$ & $22/23$ & $\{21\}$ & $22/23$ & $\{21\}$ \\
+$29$ & $28/29$ & $\{12\}$ & $28/29$ & $\{14\}$ & $28/29$ & $\{14\}$ \\
+$31$ & $30/31$ & $\{12\}$ & $30/31$ & $\{21\}$ & $30/31$ & $\{21\}$ \\
+$37$ & $36/37$ & $\{33\}$ & $35/37$ & $\{12,14\}$ & $35/37$ & $\{12,14\}$ \\
+$41$ & $40/41$ & $\{17\}$ & $39/41$ & $\{18,28\}$ & $38/41$ & $\{15,18,28\}$ \\
+$43$ & $40/43$ & $\{7,28,29\}$ & $39/43$ & $\{10,23,39,40\}$ & $38/43$ & $\{10,20,23,39,40\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Bipartite Fractional-Chromatic Parity Weights}\label{sec:parity}
+
+The equivalence between bipartiteness, $\chi_f(\Gamma) \le 2$, and balanced independent-set distributions is classical in fractional graph theory, while Liouville parity-barrier weights for $k$-tuples were investigated in Polymath 8b~\cite[Section~8]{Polymath8b}. Theorem~\ref{thm:wbip} links these structures directly to the chromatic sieve framework of Theorems~\ref{thm:chromatic}--\ref{thm:polytope} at the bipartite threshold $\chi_f(\Gamma) \le 2$---which encompasses dyadic difference graphs $G_{\{2\}}[\cH]$ because $3 \nmid 2^k$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:wbip}]
+\emph{(a)} (i) $\Rightarrow$ (ii) holds since $\chi_f(\Gamma) \le \chi(\Gamma) \le 2$. For (ii) $\Rightarrow$ (i), if $\Gamma$ contains an odd cycle $C_{2r+1}$ ($r \ge 1$), every independent set intersects $C_{2r+1}$ in at most $r$ vertices, forcing $2r + 1 \le \sum_{v \in C_{2r+1}}\sum_{I \ni v} x_I \le r \sum_I x_I$, so $\chi_f(\Gamma) \ge 2 + \frac{1}{r} > 2$. For (iii) $\Rightarrow$ (ii), $x_I := 2 p_I$ gives a fractional coloring of weight $2$. Conversely, for (ii) $\Rightarrow$ (iii), scaling a fractional coloring $(x_I)$ of weight $\le 2$ by $\frac{1}{2}$ and assigning residual mass $1 - \frac{1}{2}\sum_I x_I$ to $\emptyset$ yields a distribution on $\mathcal{I}(\Gamma)$ with all marginals $\ge \frac{1}{2}$. Iterating over $v \in V$, whenever $E := \sum_{I \ni v} p_I - \frac{1}{2} > 0$, thinning mass from sets $I \ni v$ to $I \setminus \{v\}$ (splitting the last touched set if needed) preserves total mass and all other marginals by downward closure of $\mathcal{I}(\Gamma)$ while setting the marginal of $v$ to $\frac{1}{2}$ (\nolinkurl{fractional_chromatic_le_two_iff_balanced_dist}).
+
+\emph{(b)} Since $\lambda(n+h_r) \in \{-1, +1\}$, every factor $(1 \pm \lambda(n+h_r))/2$ lies in $\{0, 1\}$, so $W_{\mathrm{bip}}(n) \ge 0$ (\nolinkurl{twoWbip_nonneg}). For any edge $(i,j) \in E$, bipartiteness places one endpoint in $A$ (say $i \in A$) and the other in $B$ ($j \in B$); whenever $\lambda(n+h_i) = \lambda(n+h_j) = -1$, $(1 + \lambda(n+h_j))/2 = 0$ annihilates the first product and $(1 + \lambda(n+h_i))/2 = 0$ annihilates the second, giving $W_{\mathrm{bip}}(n) = 0$ (\nolinkurl{twoWbip_zero_on_prime_edge}). With $s_r = +1$ ($r \in A$) and $s_r = -1$ ($r \in B$), expanding $\prod_{r \in V}(1 - s_r x_r) + \prod_{r \in V}(1 + s_r x_r)$ cancels all odd-cardinality terms identically and doubles all even-cardinality terms, yielding~\eqref{eq:wbip-expansion} for arbitrary $k$ (\nolinkurl{twoWbip_multilinear_expansion}).
+\end{proof}
+
+\begin{remark}[Scope of the Algebraic Parity Model]\label{rem:geh-heuristic}
+Theorem~\ref{thm:wbip}(b) provides an exact \emph{combinatorial and algebraic parity-barrier model} paralleling Polymath 8b~\cite[Section~8]{Polymath8b}. Under the M\"obius randomness heuristic that shifted correlations $\sum_n f(n+h_m) \prod_{r \in S} \lambda(n+h_r)$ ($|S| \ge 2$ even) are $o(\sum_n f(n+h_m))$, the vanishing of all singletons $|S| = 1$ in~\eqref{eq:wbip-expansion} models a nonnegative weight banning prime edges while reproducing single-coordinate convolutions. Upgrading this model to an unconditional analytic impossibility theorem under $\GEH[1]$ remains open (controlling $\sum_n \Lambda(n+h_1)\lambda(n+h_2)$ already lies beyond $\GEH[1]$). By contrast, on Polymath 8b's $\GEH$ triple $\cH_3 = \{0, 2, 6\}$ ($\Gamma = K_3$, $\chi_f(K_3) = 3 > 2$), any distribution banning adjacent negative Liouville signs obeys $\mathbb{E}[\#\{i : \lambda_i = -1\}] \le \alpha(K_3) = 1 < \frac{3}{2}$, contradicting $\mathbb{E}[\lambda_i] = 0$. Two exploratory dyadic arithmetic constructions motivated by overcoming this fixed-tuple bipartite barrier (non-CM Kummer fields and a quadratic nonresidue $W$-trick) are recorded separately in Appendix~\ref{app:dyadic}.
+\end{remark}
+
+\section{Two-Tier Lean~4 Formalization and Concluding Remarks}\label{sec:lean}
+
+Formal verification accompanying this paper and~\cite{Ju2026I} is split cleanly into two Lean~4 (\texttt{v4.36.0}) libraries totaling $160$ kernel-audited headline declarations (zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, zero compiler warnings, all audited strictly within \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}):
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Zero-dependency discrete, polyhedral, and algebraic library} (\texttt{lean/}, core standard library only---zero Mathlib dependency): $236$ theorems and lemmas across $5$ modules ($5{,}072$ lines), with all $69$ headline declarations audited in \nolinkurl{AuditAxioms.lean} (mapped one-to-one in Table~\ref{tab:lean-audit}). From a clean checkout, \texttt{lake build} completes in $\sim 35$ seconds with zero warnings.
+\item \emph{Mathlib4 continuous-analysis library} (\texttt{lean\_analytic/}, package \texttt{MaynardTaoAnalytic}, Mathlib4 \texttt{v4.36.0}): $491$ theorems and lemmas across $12$ proof modules ($21{,}813$ module lines, $91$ audited headline declarations in \nolinkurl{AuditAnalyticAxioms.lean}). It mechanizes both all continuous analytic ingredients used directly in this paper---continuous $L^2(\Delta_k)$ coordinate slicing, $L^2$-symmetrization, Minkowski inequality, and enlarged-simplex rescaling (Lemma~\ref{lem:slicing}, Theorem~\ref{thm:chromatic}(c)), Hahn--Banach antiblocking and bipolar duality for $\mathrm{STAB}(\Gamma)$ (Theorem~\ref{thm:polytope}(b), Proposition~\ref{prop:stab-dual}), the continuous Cantelli inequality (Lemma~\ref{lem:Mr-lower}(b)), full continuous quantitative strict four-level separation (Proposition~\ref{prop:weighted-strict}), and the strict fractional-chromatic inequality and integer-$\chi_f$ clique characterization (Proposition~\ref{prop:strict-frac-chromatic}: \nolinkurl{strict_fractional_chromatic_bound} and \nolinkurl{integer_fractional_chromatic_eq_iff_clique})---and the complete analytic, regularity, spectral, perturbation, and convex-geometric foundation of Theorem~\ref{thm:companion-spectral} in~\cite{Ju2026I}: all-dimension maximizer existence, uniqueness, permutation invariance, strict monotonicity, attainability dichotomy, Arzel\`a--Ascoli compactness of $C_N$, closed-simplex strict positivity, global $\ell^1$-Lipschitz regularity, $C^1 \to C^\infty(\Delta_k)$ smoothness and uniform strict coordinatewise decrease, uniform factorial Cauchy bounds, closed-simplex real analyticity $C^\omega(\Delta_k)$ and global holomorphic extension on $\Omega_u \subset \CC^k$, exact real and complexified Weyl essential spectrum $\sigma_{\mathrm{ess}}(A_u) = [0, B(u)]$, positive spectral gap, worst-case optimal exponential power iteration, universal spectral-gap upper bound and strict decay of $M_k/k$ (which feeds Proposition~\ref{prop:minimal-excess}), real-analytic perturbation of $u \mapsto (M(u), \hat{F}_u)$ and exact Hellmann--Feynman gradient $\partial_{u_i} M(u) = J_i^{(k)}(\hat{F}_u) > 0$, exact second-order reduced-resolvent Hessian with kernel $\RR u$ and rank $k - 1$, strict convexity on $\Sigma_k$, strict subadditivity and Abel layer-cake equality classifications, and the complete top-level 2D operator spectrum.
+\end{itemize}
+To enable independent engineering audit, the release archive \nolinkurl{release_maynard_tao_split_2026.zip} distributes both companion papers, both Lean~4 libraries (\texttt{lean/} and \texttt{lean\_analytic/}, each with its verbatim clean build and \texttt{\#print axioms} log \nolinkurl{BUILD_AND_AXIOM_AUDIT.log}), the pure-standard-library Python verifier \nolinkurl{wcnt_96_12_37smooth.py} (providing independent verification of finite instances and exact rational/interval certificates: all tuples, intermediate baselines, constructive admissible realizations of $C_5$ and $W_5$ with preassigned $S_0 \subseteq S$, provably exact sliding-window minimum-diameter ambient clique bounds, logarithmic dilation gain, finite direction-set closure $\mathscr{D}_k$ for $2 \le k \le 5$, exact rational polytope extreme points of $P_{C_5}$, $P_{C_7}$, $P_{\overline{C_7}}$, $P_{W_5}$, $P_{C_5 \cup_{K_2} K_3}$, $P_{W_5 \cup_{K_3} K_4}$, exact rational $56$-monomial $M_5 > 2$ alongside $M_2, M_3$ certificates, pure-rational interval bounds for all logarithms and the 2D transcendental constants $M_2$ and $M(1,\frac{1}{2})$, and a \texttt{\_\_debug\_\_} guard preventing \texttt{-O} assertion bypass), and the unified automated verification entrypoint \nolinkurl{verify_all.ps1} (integrating the Python checks, a checked \texttt{lake clean} rebuild and exact $69$-declaration strict-whitelist audit of \texttt{lean/}, an exact $91$-declaration strict-whitelist audit of \texttt{lean\_analytic/} with optional \texttt{-BuildAnalytic} live Mathlib4 rebuild, and spotless 3-pass PDF compilation of both companion papers).
+
+\subsection*{Verification Principles and Explicit Formalization Boundary}
+\begin{enumerate}[leftmargin=1.8em]
+\item \emph{Pure kernel checking (zero \texttt{native\_decide}):} All finite certificates---all $5{,}255$ smooth pairwise differences across the six main tuples $\cH_{50}, \cH_{49}, \cH_{40}, \cH_{39}, \cH_{38}, \cH_{36}$ (together with the $13$ pairs of the benchmarks $\cH_5, \cH_3$, totaling $5{,}268$ pairs), their admissibility checks, and the rational simplex integrals for $M_5 > 2$, $M_3 \ge 51/32$, and $M_2 \ge 4/3$---run inside the Lean~4 kernel via \texttt{decide}/\texttt{rfl}, never invoking \texttt{Lean.ofReduceBool}.
+\item \emph{All-prime soundness via finite pigeonhole:} \texttt{isAdmissible\_of\_bool} certifies \texttt{IsAdmissible H} for \emph{all infinitely many primes} $p \in \NN$ by pairing finite checks for $p \le |\cH|$ with constructive finite pigeonhole (\nolinkurl{admissibleAt_of_length_lt}) for $p > |\cH|$.
+\item \emph{Polyhedral, spectral, and chromatic core:} The modules \nolinkurl{FractionalChromaticAndL2.lean} and \nolinkurl{SharpnessAndChromatic.lean} mechanize the fractional capacity bound, greedy fractional optimization, the four discrete operator-word and analytic-direction cores shared with~\cite{Ju2026I} (Theorem~\ref{thm:companion-spectral}), intermediate weighted-fractional sandwich bound, quantitative strict-separation core (Proposition~\ref{prop:weighted-strict}), duplicate-free (\texttt{Nodup}) graph homomorphism pushforward bound (Theorem~\ref{thm:hom-mono}), primorial-scaling and edge/non-edge separation core for admissible graph realization (Proposition~\ref{prop:admissible-realize}), duplicate-free induced-subgraph full-support restriction (Conjecture~\ref{conj:clique-collapse}), Abel layer-cake bound, antiblocking convex-domination bound, $\mathrm{STAB}(\Gamma)$ bipolar variational bound (Proposition~\ref{prop:stab-dual}), constructive clique-cutset coupling and variational closure (Corollary~\ref{cor:clique-cutset}), Nemhauser--Trotter half-integrality over all rational points, odd-anticycle extreme-point classification, $C_7$ positive extreme-point uniqueness, path-polytope interval disjointness, discrete Cauchy--Schwarz and Minkowski bounds, and Theorem~\ref{thm:wbip}(a) via constructive weight thinning.
+\item \emph{Explicit hypothesis discipline and honest scope boundary:} $\DHL[k,2]$ is defined as \texttt{def DHL (k : Nat) : Prop} and passed strictly as a theorem argument---never asserted as an axiom. Table~\ref{tab:lean-audit} maps all $69$ audited zero-dependency declarations one-to-one against \texttt{AuditAxioms.lean}, summarizes the $91$ Mathlib4 continuous-analysis declarations in \texttt{AuditAnalyticAxioms.lean}, and delineates the remaining conventionally proved steps in this paper: CRT prime-lifting in Proposition~\ref{prop:admissible-realize} and the Eisenstein/Galois and GRH sieve asymptotics in Appendix~\ref{app:dyadic}.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Paper-to-Lean~4 audit (Lean~4 \texttt{v4.36.0}: $69$ zero-dependency + $91$ Mathlib4 declarations; zero \texttt{sorry}, custom axioms, \texttt{native\_decide}, or warnings; $\mathsf{P}=\texttt{propext}$, $\mathsf{C}=\texttt{Classical.choice}$, $\mathsf{Q}=\texttt{Quot.sound}$).}
+\label{tab:lean-audit}
+\scriptsize
+\renewcommand{\arraystretch}{0.50}
+\setlength{\aboverulesep}{0.9pt}
+\setlength{\belowrulesep}{0.9pt}
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{7.95cm}l@{}}
+\toprule
+Paper Result & Module / Status & Declaration Name & Axioms \\
+\midrule
+Thm.~\ref{thm:chromatic} (mod-$p$/mod-$3$) & \texttt{Sharp} & \nolinkurl{mod_p_proper_coloring}, \nolinkurl{mod_3_dyadic_strictly_bipartite} & $\{\mathsf{P}, \mathsf{Q}\}$ \\
+Thm.~\ref{thm:chromatic}(a) (int./frac.) & \texttt{Sharp}/\texttt{FracL2} & \nolinkurl{linear_detector_capacity_bound}, \nolinkurl{fractional_chromatic_capacity_bound} & $\{\mathsf{P}, \mathsf{C}, \mathsf{Q}\}$ \\
+Thm.~\ref{thm:chromatic}(b) (greedy/Mink.) & \texttt{FracL2} & \nolinkurl{greedy_fractional_linear_bound}, \nolinkurl{signed_chromatic_selection_bound}, \nolinkurl{discrete_minkowski_l2_bound} & $\{\mathsf{P}, \mathsf{C}, \mathsf{Q}\}$ \\
+Thm.~\ref{thm:chromatic}(c) (CS/$M_5 > 2$) & \texttt{FracL2}/\texttt{Parity} & \nolinkurl{cauchy_schwarz_int}, \nolinkurl{discrete_fiber_cauchy_schwarz}, \nolinkurl{maynard_tao_M5_exact_values}, \nolinkurl{maynard_tao_M5_gt_two_certificate} & $\{\mathsf{P}, \mathsf{C}, \mathsf{Q}\}$ \\
+Thm.~\ref{thm:companion-spectral}/Conj.~\ref{conj:clique-collapse} & \texttt{FracL2} & \nolinkurl{incomplete_words_union_bound}, \nolinkurl{simplex_kernel_origin_bridge}, \nolinkurl{analytic_direction_set_closure}, \nolinkurl{complete_word_projection_annihilates}, \nolinkurl{induced_subgraph_detector_restriction} ($\emptyset$) & $\emptyset$/$\{\mathsf{P}, \mathsf{C}, \mathsf{Q}\}$ \\
+\midrule
+Thm.~\ref{thm:polytope}/Prop.~\ref{prop:weighted-strict} & \texttt{FracL2} & \nolinkurl{abel_layer_cake_variational_bound}, \nolinkurl{intermediate_fractional_sandwich_bound}, \nolinkurl{antiblocking_convex_domination_bound}, \nolinkurl{weighted_fractional_strict_separation_core} ($\mathsf{P},\mathsf{Q}$) & $\{\mathsf{P},\mathsf{Q}\}$/$\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+Cor.~\ref{cor:clique-cutset}/Prop.~\ref{prop:stab-dual} & \texttt{FracL2} & \nolinkurl{clique_cutset_independent_union}, \nolinkurl{clique_cutset_clique_in_side}, \nolinkurl{clique_cutset_stab_coupling}, \nolinkurl{clique_cutset_variational_closure}, \nolinkurl{stab_bipolar_variational_bound} & $\{\mathsf{P}, \mathsf{C}, \mathsf{Q}\}$ \\
+Thm.~\ref{thm:hom-mono}/Prop.~\ref{prop:admissible-realize} & \texttt{FracL2}/\texttt{Sharp} & \nolinkurl{graph_homomorphism_pushforward_bound} (\texttt{Nodup}), \nolinkurl{admissible_graph_realization_core} (primorial/sep.) & $\{\mathsf{P}, \mathsf{C}, \mathsf{Q}\}$ \\
+Thm.~\ref{thm:polytope}(c) (half-int./$\overline{C_{2r+1}}$) & \texttt{FracL2} & \nolinkurl{nemhauser_trotter_half_integrality}, \nolinkurl{odd_anticycle_extreme_point_classification} & $\{\mathsf{P}, \mathsf{C}, \mathsf{Q}\}$ \\
+Rem.~\ref{rem:path-c7} ($C_7$/path) & \texttt{FracL2} & \nolinkurl{C7_positive_extreme_point_unique} ($\mathsf{P},\mathsf{Q}$), \nolinkurl{path_dp_interval_disjointness} & $\{\mathsf{P},\mathsf{Q}\}$/$\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+Thm.~\ref{thm:polytope}/Lem.~\ref{lem:Mr-lower} & \texttt{Parity} & \nolinkurl{maynard_tao_M2_ge_4_3_certificate}, \nolinkurl{maynard_tao_M3_ge_51_32_certificate}, \nolinkurl{two_term_lower_bound_strict_mono} & $\{\mathsf{P}, \mathsf{Q}\}$ \\
+\midrule
+Lem.~\ref{lem:smooth-tuple-char} (both dirs.) & \texttt{Sharp} & \nolinkurl{smooth_admissible_tuple_requires_all_primes_le_len}, \nolinkurl{primorialAP_admissible_and_smooth} & $\{\mathsf{P}, \mathsf{C}, \mathsf{Q}\}$ \\
+Thm.~\ref{thm:sharpness} (sieve red.) & \texttt{Sharp} & \nolinkurl{method_independent_linear_sieve_sharpness}, \nolinkurl{isAdmissible_of_subset} ($\emptyset$) & $\emptyset$/$\{\mathsf{P}, \mathsf{C}, \mathsf{Q}\}$ \\
+Bridge $\DHL \Rightarrow |D_S| = \infty$ & \texttt{Basic} & \nolinkurl{dhl_implies_infinite_smooth_prime_gaps} & $\{\mathsf{P}, \mathsf{Q}\}$ \\
+Thm.~\ref{thm:tuples}(a) ($\cH_{50},\cH_{49}$) & \texttt{Tuples} & \nolinkurl{H49_prefix_of_H50} ($\emptyset$); \nolinkurl{H50_admissible}, \nolinkurl{H50_smooth47}, \nolinkurl{wcnt_96_12_unconditional_from_DHL50}, \nolinkurl{H49_admissible}, \nolinkurl{H49_smooth47}, \nolinkurl{wcnt_96_12_from_DHL49} & $\emptyset$/$\{\mathsf{P}, \mathsf{C}, \mathsf{Q}\}$ \\
+Thm.~\ref{thm:tuples}(b) ($\cH_{40},\cH_{39},\cH_{38}$) & \texttt{Tuples} & \nolinkurl{H40_palindromic}, \nolinkurl{H38_prefix_of_H39} ($\emptyset$); \nolinkurl{H40_admissible}, \nolinkurl{H40_smooth37}, \nolinkurl{wcnt_96_12_from_DHL40}, \nolinkurl{H39_admissible}, \nolinkurl{H39_smooth37}, \nolinkurl{wcnt_96_12_from_DHL39}, \nolinkurl{H38_admissible}, \nolinkurl{H38_smooth37}, \nolinkurl{wcnt_96_12_from_DHL38} & $\emptyset$/$\{\mathsf{P}, \mathsf{C}, \mathsf{Q}\}$ \\
+Thm.~\ref{thm:tuples}(c) ($\cH_{36}$/$\EH$/$\GEH$) & \texttt{Tuples} & \nolinkurl{H36_admissible}, \nolinkurl{H36_smooth31}, \nolinkurl{wcnt_96_12_next_from_DHL36}, \nolinkurl{wcnt_96_12_EH_from_DHL5}, \nolinkurl{wcnt_96_12_GEH_from_DHL3} & $\{\mathsf{P}, \mathsf{C}, \mathsf{Q}\}$ \\
+\midrule
+Thm.~\ref{thm:wbip}(a) ($\chi_f \le 2$ iff) & \texttt{FracL2} & \nolinkurl{fractional_chromatic_le_two_iff_balanced_dist} & $\{\mathsf{P}, \mathsf{C}, \mathsf{Q}\}$ \\
+Thm.~\ref{thm:wbip}(b) ($W_{\mathrm{bip}}$) & \texttt{Parity} & \nolinkurl{twoWbip_nonneg}, \nolinkurl{twoWbip_zero_on_prime_edge} ($\mathsf{P}$), \nolinkurl{twoWbip_multilinear_expansion} & $\{\mathsf{P}\}$/$\{\mathsf{P}, \mathsf{C}, \mathsf{Q}\}$ \\
+Prop.~\ref{prop:non-cm} ($\Aff_1$ core) & \texttt{Parity} & \nolinkurl{kummer_galois_complex_conj_noncentral} & $\{\mathsf{P}, \mathsf{Q}\}$ \\
+Prop.~\ref{prop:qnr}(b),(d) (QNR) & \texttt{Parity} & \nolinkurl{qnr_w_trick_coprimality}, \nolinkurl{qnr_even_power_coprimality} & $\{\mathsf{P}\}$ \\
+\midrule
+Continuous \& Paper~I~\cite{Ju2026I} & \texttt{Analytic} (12) & $91$ Mathlib4 theorems: $L^2(\Delta_k)$ slicing/symm./rescaling, Hahn--Banach bipolar, Cantelli, strict sep., Prop.~\ref{prop:strict-frac-chromatic} (strict $\chi_f$ \& integer $\chi_f$ clique iff), maximizers/$C^\infty$/$C^\omega$/holomorphic ext., real/complex $\sigma_{\mathrm{ess}}$, gap, optimal power iter., $M_k/k$, analytic perturbation/HF, Hessian rank $k-1$, top-level 2D op.\ spec. & $\{\mathsf{P}, \mathsf{C}, \mathsf{Q}\}$ \\
+\midrule
+Prop.~\ref{prop:admissible-realize} (CRT/$S_0$) & Sec.~\ref{sec:polytope} & Primes $p_e > k$ ($p_e \notin S_0$), CRT lift \& $S_0 \subseteq S$ (Python-checked on $C_5, W_5$) & --- \\
+Prop.~\ref{prop:non-cm} (Eisenstein) & App.~\ref{app:dyadic} & Irreducibility of $x^q - 2$ and $\Gal(K_q/\QQ) \cong \Aff_1(\FF_q)$ & --- \\
+Prop.~\ref{prop:qnr}(a),(c),(d) (GRH) & App.~\ref{app:dyadic} & PNT/Mertens mod~$8$, GRH rough count \& two-sided sieve & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Concluding Outlook}
+The progression from $\chi(\Gamma)$ to $\chi_f(\Gamma)$, $M(1,\dots,1,\eta)$, and the detector polytope $P_\Gamma$ establishes a systematic graph-theoretic obstruction framework for multidimensional Maynard--Tao sieves and focuses attention on our central \textbf{Clique-Collapse Conjecture} (Conjecture~\ref{conj:clique-collapse}): whether $\cM(\Gamma) = M_{\omega(\Gamma)}$ holds universally---equivalently (Proposition~\ref{prop:stab-dual}), whether $\bigl(J_1^{(k)}(F),\dots,J_k^{(k)}(F)\bigr) \in M_{\omega(\Gamma)} I_k(F)\,\mathrm{STAB}(\Gamma)$ for all nonzero $F \in L^2(\Delta_k)$. By Proposition~\ref{prop:admissible-realize}, every finite simple graph arises arithmetically as an admissible $S$-smooth difference graph $G_S[\cH]$. Combining Theorem~\ref{thm:polytope}, Corollary~\ref{cor:clique-cutset}, Theorem~\ref{thm:hom-mono}, and the analytic-spectral theory of the companion paper~\cite{Ju2026I} (Theorem~\ref{thm:companion-spectral}) settles clique collapse affirmatively across all $h$-perfect graphs, odd cycles, odd anticycles, odd-hole/odd-antihole polytopes, $W_5$, and their clique-sums and homomorphic equivalents, while narrowing any vertex-minimal counterexample to a non-perfect, clique-cutset-free graph core whose full-support optimal detector $u^*$ is a strictly exposed extreme point of $P_\Gamma$ obeying $\nabla M(u^*)/M_{\omega(\Gamma)} \notin \mathrm{STAB}(\Gamma)$, admitting a unique real-analytic, uniformly strictly decreasing, everywhere positive eigenfunction solving $(A_{u^*} F^*)(x) = \cM(\Gamma) F^*(x)$, and satisfying the quantitative excess bound $0 < \cM(\Gamma) - M_{\omega(\Gamma)} < M_{\omega(\Gamma)}/(k - 1)$ (Proposition~\ref{prop:minimal-excess}). Resolving Conjecture~\ref{conj:clique-collapse}---alongside breaking past fixed-tuple linear-detector barriers toward $S = \{2\}$ and lowering the unconditional smooth prime-difference threshold below $k = 50$---stands as a compelling meeting point between polyhedral combinatorics, spectral analysis, and analytic sieve theory.
+
+\subsection*{AI Disclosure and Attribution}
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Contributor:} Quanxi Ju (problem formulation, research direction, multi-round cross-model independent review coordination, and repository submission responsibility).
+\item \emph{Declared AI tools:} Gemini~4~Neon and GPT-6.2~Sol (primary mathematical derivations, LaTeX drafting, zero-dependency and Mathlib4 Lean~4 formalizations, and independent Python verification of finite instances and exact rational/interval certificates).
+\item \emph{Text origin and verification scope:} Primarily AI-generated text and proofs developed under human guidance and iterative multi-model independent review. All $69$ headline discrete, finite, rational, polyhedral, and algebraic declarations (zero-dependency Lean~4, supplemented by independent Python verification of finite instances and exact rational/interval certificates) and all $91$ continuous-analysis declarations (Mathlib4 Lean~4, totaling $160$ audited declarations across this work and~\cite{Ju2026I}, covering all continuous foundations of this paper and every main theorem of~\cite{Ju2026I}) are kernel-verified in Lean~4; the remaining conventionally proved arguments (CRT prime-lifting in Proposition~\ref{prop:admissible-realize} and the Eisenstein/Galois and GRH sieve-asymptotic proofs in Appendix~\ref{app:dyadic}), together with statement-to-prose correspondence and AI-generated text, have not yet been line-by-line verified by a human mathematician.
+\end{itemize}
+
+\appendix
+
+\section{Exploratory Dyadic Arithmetic: Non-CM Kummer Fields and a Quadratic Nonresidue \texorpdfstring{$W$}{W}-Trick}\label{app:dyadic}
+
+Because every dyadic difference $2^k$ is coprime to $3$, the difference graph $G_{\{2\}}[\cH]$ of any admissible $k$-tuple is bipartite ($\chi \le 2$), so Theorems~\ref{thm:chromatic}--\ref{thm:polytope} obstruct fixed-tuple standard-simplex Maynard--Tao sieves with linear prime-edge detectors for WCNT 019:06 ($q - p = 2^k$) across all dimensions $k \ge 2$ even under full $\EH$. Any sieve approach to dyadic prime differences must therefore move beyond fixed-tuple linear detectors, for instance via growing-shift Romanoff / rough-target constructions. This appendix records two self-contained exploratory arithmetic propositions in that direction (naturally decoupled from the main chromatic-polyhedral theory and poised for independent development).
+
+Recall that Romanoff~\cite{Romanoff1934} proved that integers of the form $p + 2^k$ have positive lower density and Erd\H{o}s~\cite{Erdos1950} showed via prime counting in arithmetic progressions and an averaging argument that $r(n) \ge c \log\log n$ holds for infinitely many integers $n$ (while introducing covering systems in the same paper to construct an infinite arithmetic progression of odd integers with $r(n) = 0$). Here we seek a growing modulus $W$ and residue class $a \pmod W$ avoiding $2^k \pmod \ell$ for all $\ell \mid W$ and all $k \ge 1$ so as to obtain a diverging \emph{mean} representation order over rough integers in a progression (where primes retain positive density). Classical Artin-primitive-root selection invokes Hooley's density~\cite{Hooley1967}, which depends on GRH for Kummer fields $K_q = \QQ(\zeta_q, 2^{1/q})$. Proposition~\ref{prop:non-cm} observes via classical Galois theory that these fields lie outside CM-field GRH frameworks (such as~\cite{LiuCM2026}), motivating the quadratic nonresidue $W$-trick of Proposition~\ref{prop:qnr}, where we strictly separate unconditional parameter and modular-avoidance properties from conditional density and mean-degree bounds under Dirichlet GRH.
+
+\begin{proposition}[Non-CM Status of Kummer Fields $\QQ(\zeta_q, 2^{1/q})$]\label{prop:non-cm}
+For every odd prime $q \ge 3$, let $K_q := \QQ(\zeta_q, 2^{1/q})$. Then $\Gal(K_q/\QQ) \cong \Aff_1(\FF_q) = \FF_q \rtimes \FF_q^\times$, under which complex conjugation $c = (0, -1)$ is non-central ($t c t^{-1} = (2, -1) \ne c$ for $t = (1, 1)$). Consequently, $K_q$ is not a CM-field.
+\end{proposition}
+
+\begin{proof}
+Since $q$ is an odd prime, $\gcd(2, q) = 1$, so $2$ is unramified in $L_q := \QQ(\zeta_q)$. For any prime ideal $\mathfrak{p}$ of $\cO_{L_q}$ above $(2)$, $v_{\mathfrak{p}}(2) = 1$, so $x^q - 2 \in \cO_{L_q}[x]$ is Eisenstein at $\mathfrak{p}$ and irreducible over $L_q$. Thus $[K_q : L_q] = q$ and $[K_q : \QQ] = q(q - 1)$. Setting $\alpha := \sqrt[q]{2} \in \RR$, every $\sigma \in \Gal(K_q/\QQ)$ satisfies $\sigma(\zeta_q) = \zeta_q^{a(\sigma)}$ ($a(\sigma) \in \FF_q^\times$) and $\sigma(\alpha) = \zeta_q^{b(\sigma)}\alpha$ ($b(\sigma) \in \FF_q$), yielding an isomorphism $\Gal(K_q/\QQ) \xrightarrow{\sim} \Aff_1(\FF_q)$ by comparing orders. Since $\alpha \in \RR$ and $\overline{\zeta_q} = \zeta_q^{-1}$, complex conjugation is $c = (0, -1)$ and $\alpha \mapsto \zeta_q \alpha$ is $t = (1, 1)$ ($t^{-1} = (-1, 1)$), giving $t c t^{-1} = (2, -1) \ne (0, -1) = c$ for odd $q \ge 3$ (\nolinkurl{kummer_galois_complex_conj_noncentral}). Because complex conjugation is central in the Galois closure of every CM-field, $K_q$ is never CM.
+\end{proof}
+
+\begin{proposition}[Quadratic Nonresidue $W$-Trick: Unconditional Modular Avoidance and Dirichlet-GRH Rough-Target Mean Degree]\label{prop:qnr}
+Fix $\kappa \in (0, 1/4)$, choose $0 < \varepsilon_0 < \min\bigl(\frac{\kappa}{2},\ \frac{1}{2} - 2\kappa\bigr)$ and $0 < \delta < \frac{1}{2} - 2\kappa - \varepsilon_0$, and set $\theta := \frac{1}{2} - \varepsilon_0 - \delta > 2\kappa$ and $w := 2\varepsilon_0 \log X$. Define
+\[
+W := \prod_{\substack{\ell \le w \\ \ell \equiv \pm 1 \pmod 8}} \ell, \qquad
+L_W := \prod_{\ell \mid W} \frac{\ell - 1}{\ell - 2},
+\]
+and choose $a \pmod W$ with $\left(\frac{a}{\ell}\right) = -1$ for every $\ell \mid W$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{Unconditional parameter asymptotics:} Unconditionally (by PNT and Mertens' theorem in progressions mod~$8$), $W = X^{\varepsilon_0 + o(1)}$ and $L_W \asymp (\log\log X)^{1/2} \to \infty$.
+\item \emph{Unconditional modular avoidance:} Unconditionally, for every $n \equiv a \pmod W$ and \emph{every} $k \ge 1$, $\gcd(n - 2^k, W) = 1$.
+\item \emph{Conditional rough-integer density and mean degree under Dirichlet GRH:} Assume Dirichlet GRH. On $\cR_\kappa(a; W) := \{n \in (X, 2X] : n \equiv a \pmod W,\ P^-(n) > X^\kappa\}$, we have $|\cR_\kappa(a; W)| = \bigl(1 + o(1)\bigr)\frac{\omega(1/\kappa)}{\kappa}\frac{X}{\varphi(W)\log X}$ (preserving prime fraction $\kappa/\omega(1/\kappa)$), while the mean dyadic prime-predecessor degree $r(n) := \#\{1 \le k \le \lfloor \log_2(X/2) \rfloor : n - 2^k \in \PP\}$ satisfies the two-sided bounds
+\[
+\left(\frac{e^{-\gamma} f(\theta/\kappa)}{\omega(1/\kappa)} - o(1)\right)\frac{2C_2}{\log 2}\, L_W
+\;\le\; \mathbb{E}_{n \in \cR_\kappa(a; W)}[r(n)]
+\;\le\; \left(\frac{e^{-\gamma} F(\theta/\kappa)}{\omega(1/\kappa)} + o(1)\right)\frac{2C_2}{\log 2}\, L_W,
+\]
+whence $\mathbb{E}_{n \in \cR_\kappa(a; W)}[r(n)] \asymp (\log\log X)^{1/2} \to \infty$ (where $2C_2 = 1.3203236\dots$, $\omega$ is Buchstab's function, and $f, F$ are the Jurkat--Richert linear-sieve functions).
+\item \emph{Even-power variant:} Restricting shifts to even powers $4^j = (2^j)^2$ allows \emph{every} odd prime $3 \le \ell \le \varepsilon_0 \log X$ in $W^{(4)}$ with $\left(\frac{a}{\ell}\right) = -1$ (giving $\gcd(n - 4^j, W^{(4)}) = 1$ unconditionally for all $j \ge 1$), and under Dirichlet GRH boosts the mean degree to exact order $\mathbb{E}_{n \in \cR_\kappa(a; W^{(4)})}[r^{(4)}(n)] \asymp \log\log X \to \infty$ with zero Kummer/Artin GRH assumptions.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(a)--(b)} Part~(a) follows from PNT and Mertens' theorem in progressions mod~$8$ (Dirichlet density $2/\varphi(8) = 1/2$). For~(b), every prime $\ell \equiv \pm 1 \pmod 8$ has $\left(\frac{2}{\ell}\right) = +1$, so $u^2 \equiv 2 \pmod \ell$ for some $u$, whence $(u^k)^2 \equiv 2^k \pmod \ell$ for all $k \ge 1$. Since $a$ is a quadratic nonresidue mod~$\ell$, $n \equiv a \not\equiv 2^k \pmod \ell$ (\nolinkurl{qnr_w_trick_coprimality}; and for $4^j = (2^j)^2$ at arbitrary odd $\ell$ in \nolinkurl{qnr_even_power_coprimality}).
+
+\emph{(c)--(d)} \emph{Step 1: Uniform rough-integer asymptotic for $|\cR_\kappa(a; W)|$.}
+Integers in $(X, 2X]$ divisible by $q^2$ for some prime $q > X^\kappa$ number at most $\sum_{q > X^\kappa} 2X/q^2 \ll X^{1-\kappa} = o\bigl(X/(\varphi(W)\log X)\bigr)$ since $\varepsilon_0 < \kappa/2 < \kappa$. Up to $O(X^{1-\kappa})$, every $n \in \cR_\kappa(a; W)$ is squarefree and factors uniquely as $n = p_1 \cdots p_r$ with $X^\kappa < p_1 < \dots < p_r$ and $1 \le r \le R_\kappa := \lfloor 1/\kappa \rfloor$; since $p_1 > X^\kappa > w$, every $p_i$ is coprime to $W$.
+
+For $r = 1$, Dirichlet GRH gives $\#(\PP \cap \cR_\kappa(a; W)) = \frac{1}{\varphi(W)} \int_X^{2X} \frac{dt}{\log t} + O\bigl(X^{1/2}(\log X)^2\bigr)$. For each $2 \le r \le R_\kappa$, restrict the outer sum over $(p_1,\dots,p_{r-1})$ ($X^\kappa < p_1 < \dots < p_{r-1}$, $P := p_1\cdots p_{r-1}$) to tuples for which $\bigl(M(p_{r-1}, P),\ 2X/P\bigr]$ is nonempty, where $M(p_{r-1}, P) := \max(p_{r-1}, X/P)$ (since $p_r > X^\kappa$ and $P p_r \le 2X$, this forces $P < 2X^{1-\kappa}$). For each such tuple, Dirichlet GRH counts primes $p_r \in (M(p_{r-1}, P), 2X/P]$ with $p_r \equiv a P^{-1} \pmod W$ as
+\[
+\frac{1}{\varphi(W)} \int_{M(p_{r-1}, P)}^{2X/P} \frac{dt}{\log t} \;+\; O\!\left(\left(\frac{2X}{P}\right)^{1/2} (\log X)^2\right).
+\]
+Summing the main terms over all nonempty intervals and $1 \le r \le R_\kappa$ gives $\frac{1}{\varphi(W)} I_\kappa(X)$, where $I_\kappa(X)$ is the identical sum of logarithmic-integral main terms for modulus $W = 1$. Since each $P < 2X^{1-\kappa}$ has $O_\kappa(1)$ factorizations into $r - 1$ primes $> X^\kappa$, the summed GRH error for any $W$ (including $W = 1$, via RH for $\zeta(s)$) is
+\[
+\ll_\kappa \sqrt{X}\,(\log X)^2 \sum_{P < 2X^{1-\kappa}} P^{-1/2}
+\;\ll_\kappa\; X^{1 - \kappa/2} (\log X)^2.
+\]
+At $W = 1$, this shows that $I_\kappa(X)$ equals the unconditioned squarefree rough-integer count in $(X, 2X]$ up to $O_\kappa\bigl(X^{1-\kappa/2}(\log X)^2\bigr)$, whence Buchstab's rough-integer asymptotic yields $I_\kappa(X) = \bigl(1+o(1)\bigr)\frac{\omega(1/\kappa)}{\kappa}\frac{X}{\log X}$. Dividing by $\varphi(W)$, noting that $X^{1-\kappa/2}(\log X)^2 = o\bigl(X/(\varphi(W)\log X)\bigr)$ since $\varepsilon_0 < \kappa/2$, and adding back the $O(X^{1-\kappa})$ squarefull rough integers gives $|\cR_\kappa(a; W)| = \bigl(1+o(1)\bigr)\frac{\omega(1/\kappa)}{\kappa}\frac{X}{\varphi(W)\log X}$.
+
+\emph{Step 2: Uniform two-sided linear sieve on $\mathcal{B}_k$.}
+Assume $X > 4$, set $J := \lfloor\log_2(X/2)\rfloor$ and $z := \lfloor X^\kappa \rfloor + 1$ (so $\ell < z \iff \ell \le X^\kappa$ identically and $\log z = \kappa\log X + O(X^{-\kappa})$), and let $P_W(z) := \prod_{3 \le \ell < z,\, \ell \nmid W} \ell$. For each $1 \le k \le J$, define $\mathcal{B}_k := \{p + 2^k \in (X, 2X] : p \in \PP,\ p + 2^k \equiv a \pmod W\}$. Every $n = p + 2^k \in \mathcal{B}_k$ satisfies $p > X - 2^k \ge X/2 > 2$ (hence $2 \nmid n$) and $n \equiv a \pmod W$ with $\gcd(a, W) = 1$ (hence $\gcd(n, W) = 1$); therefore $P^-(n) > X^\kappa \iff \gcd(n, P_W(z)) = 1$, giving the exact identity $\sum_{n \in \cR_\kappa(a; W)} r(n) = \sum_{k=1}^J S(\mathcal{B}_k, z)$, where $S(\mathcal{B}_k, z) := \#\{n \in \mathcal{B}_k : \gcd(n, P_W(z)) = 1\}$.
+
+Set the sieve main-term parameter $X_k := \frac{1}{\varphi(W)} \int_{X - 2^k}^{2X - 2^k} \frac{dt}{\log t} = \bigl(1 + o(1)\bigr)\frac{X}{\varphi(W)\log X}$ (uniformly in $1 \le k \le J$ and $W$, as $2^k \le X/2$). By~(b), $\gcd(a - 2^k, W) = 1$; for every odd squarefree $d < D := X^\theta$ coprime to $W$, the congruences $p \equiv -2^k \pmod d$ and $p \equiv a - 2^k \pmod W$ combine by CRT into a single coprime residue class modulo $dW \le X^{\theta + \varepsilon_0 + o(1)} < X$. Under Dirichlet GRH, uniformly in $1 \le k \le J$, $d < D$, and the growing modulus $W = X^{\varepsilon_0 + o(1)}$,
+\[
+|\mathcal{B}_{k,d}| \;=\; \frac{X_k}{\varphi(d)} + r_{k,d}, \qquad |r_{k,d}| \;\ll\; X^{1/2}\log X.
+\]
+Since every $\ell \mid W$ obeys $\ell \le w < z$, the sifting product for $g(2) = 0$, $g(\ell) = \frac{1}{\ell - 1}$ ($\ell \ge 3$, $\ell \nmid W$) is
+\[
+V_W(z) := \prod_{\substack{3 \le \ell < z \\ \ell \nmid W}} \left(1 - \frac{1}{\ell - 1}\right)
+= \left(\prod_{3 \le \ell < z}\left(1 - \frac{1}{\ell - 1}\right)\right)\!\prod_{\ell \mid W}\left(1 - \frac{1}{\ell - 1}\right)^{-1}
+= \bigl(1 + o(1)\bigr)\frac{2C_2 e^{-\gamma}}{\kappa \log X}\, L_W.
+\]
+Halberstam--Richert's linear-sieve upper regularity condition $\prod_{z_1 \le \ell < z_2,\, \ell \nmid W} (1 - g(\ell))^{-1} \le \frac{\log z_2}{\log z_1}\bigl(1 + O(1/\log z_1)\bigr)$ holds \emph{uniformly in $W$} with the exact same absolute constant as for $W = 1$, because omitting $\ell \mid W$ only decreases each product. Moreover, the Jurkat--Richert upper and lower linear-sieve weights $\lambda_d^\pm$ supported on $d \mid P_W(z)$, $d < D$ obey $|\lambda_d^\pm| \le 1$, so the weighted remainder sum satisfies uniformly in $k$ and $W$:
+\[
+\left|\sum_{\substack{d < D \\ d \mid P_W(z)}} \lambda_d^\pm r_{k,d}\right|
+\;\le\; \sum_{\substack{d < D \\ (d, W) = 1}} |r_{k,d}|
+\;\ll\; D X^{1/2}\log X
+\;=\; X^{1 - \varepsilon_0 - \delta}\log X
+\;=\; o\bigl(X_k V_W(z)\bigr),
+\]
+because $X_k V_W(z) \asymp \frac{X L_W}{\varphi(W)(\log X)^2} \gg X^{1 - \varepsilon_0 - o(1)}$ and $\delta > 0$. Applying both the Jurkat--Richert lower and upper linear-sieve bounds~\cite{HalberstamRichert1974} at $s = \frac{\log D}{\log z} = \frac{\theta}{\kappa} + o(1) > 2$ ($0 < f(\theta/\kappa) \le F(\theta/\kappa) < \infty$) yields uniformly in $1 \le k \le J$
+\[
+\bigl(f(\theta/\kappa) - o(1)\bigr) X_k V_W(z)
+\;\le\; S(\mathcal{B}_k, z)
+\;\le\; \bigl(F(\theta/\kappa) + o(1)\bigr) X_k V_W(z).
+\]
+Summing over $1 \le k \le J = \frac{\log X}{\log 2} + O(1)$ and dividing by $|\cR_\kappa(a; W)|$ cancels $\kappa$ and $X/(\varphi(W)\log X)$ identically, establishing~(c). Replacing $2^k$ by $4^j$ and $W$ by $W^{(4)} = \prod_{3 \le \ell \le \varepsilon_0\log X} \ell$ ($L_{W^{(4)}} \asymp \log\log X$) gives~(d).
+\end{proof}
+
+\begin{remark}[Intermediate Nature and Independent Future Direction]\label{rem:open-directions}
+Proposition~\ref{prop:qnr} establishes that under Dirichlet GRH alone, the mean dyadic prime-predecessor degree diverges on rough targets $\cR_\kappa(a; W)$ while primes retain positive density $\kappa/\omega(1/\kappa)$. However, diverging mean degree does not prevent predecessors from concentrating on composite targets in $\cR_\kappa(a; W)$; establishing cross-distribution between dyadic prime predecessors and the prime subset of $\cR_\kappa(a; W)$ remains the core open parity barrier for WCNT 019:06, and this QNR $W$-trick construction merits independent further development.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{BFM2016}
+W.~D.~Banks, T.~Freiberg, and J.~Maynard,
+\emph{On limit points of the sequence of normalized prime gaps},
+Proc.\ London Math.\ Soc.\ (3) \textbf{113} (2016), no.~4, 515--539.
+
+\bibitem{Chvatal1975}
+V.~Chv\'atal,
+\emph{On certain polytopes associated with graphs},
+J.\ Combin.\ Theory Ser.\ B \textbf{18} (1975), 138--154.
+
+\bibitem{Erdos1950}
+P.~Erd\H{o}s,
+\emph{On integers of the form $2^k + p$ and some related problems},
+Summa Brasil.\ Math.\ \textbf{2} (1950), 113--123.
+
+\bibitem{Fulkerson1972}
+D.~R.~Fulkerson,
+\emph{Anti-blocking polyhedra},
+J.\ Combin.\ Theory Ser.\ B \textbf{12} (1972), 50--71.
+
+\bibitem{GLS1988}
+M.~Gr\"otschel, L.~Lov\'asz, and A.~Schrijver,
+\emph{Geometric Algorithms and Combinatorial Optimization},
+Algorithms and Combinatorics, Vol.~2, Springer-Verlag, Berlin, 1988.
+
+\bibitem{GHT2014}
+K.~Gy\H{o}ry, L.~Hajdu, and R.~Tijdeman,
+\emph{Representation of finite graphs as difference graphs of $S$-units, I},
+J.\ Combin.\ Theory Ser.\ A \textbf{127} (2014), 314--335.
+
+\bibitem{HalberstamRichert1974}
+H.~Halberstam and H.-E.~Richert,
+\emph{Sieve Methods},
+London Mathematical Society Monographs, No.~4, Academic Press, London--New York, 1974.
+
+\bibitem{Hooley1967}
+C.~Hooley,
+\emph{On Artin's conjecture},
+J.\ Reine Angew.\ Math.\ \textbf{225} (1967), 209--220.
+
+\bibitem{Ju2026I}
+Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.2~Sol),
+\emph{Real-analytic maximizers, exact essential spectrum, and convex geometry of the Maynard--Tao sieve operator},
+companion preprint (2026).
+
+\bibitem{LiuCM2026}
+B.~Liu (building on L.~Alp\"oge and Claude),
+\emph{Generalized Riemann Hypothesis for Dirichlet and CM-field $L$-functions},
+preprints (Nov.--Dec.~2026), \texttt{arXiv:2611.38136v2} and \texttt{arXiv:2612.00545v1}.
+
+\bibitem{Lovasz1972}
+L.~Lov\'asz,
+\emph{Normal hypergraphs and the perfect graph conjecture},
+Discrete Math.\ \textbf{2} (1972), 253--267.
+
+\bibitem{Maynard2015}
+J.~Maynard,
+\emph{Small gaps between primes},
+Ann.\ of Math.\ (2) \textbf{181} (2015), no.~1, 383--413.
+
+\bibitem{NemhauserTrotter1974}
+G.~L.~Nemhauser and L.~E.~Trotter, Jr.,
+\emph{Properties of vertex packing and independence system polyhedra},
+Math.\ Programming \textbf{6} (1974), 48--61.
+
+\bibitem{OpenAI2026}
+OpenAI,
+\emph{PrimeGaps186: Bounded gaps between primes via $\DHL[40,2]$},
+provisional preprint and Lean~4 artifact (Aug.~30, 2026), \texttt{github.com/openai/PrimeGaps186}.
+
+\bibitem{Polymath8b}
+D.~H.~J.~Polymath,
+\emph{Variants of the Selberg sieve, and bounded intervals containing many primes},
+Res.\ Math.\ Sci.\ \textbf{1} (2014), Paper No.~12, 83~pp., \texttt{arXiv:1407.4897}.
+
+\bibitem{Romanoff1934}
+N.~P.~Romanoff,
+\emph{\"Uber einige S\"atze der additiven Zahlentheorie},
+Math.\ Ann.\ \textbf{109} (1934), 668--678.
+
+\bibitem{Ruzsa2011}
+I.~Z.~Ruzsa,
+\emph{The difference graph of $S$-units},
+Publ.\ Math.\ Debrecen \textbf{79} (2011), no.~3--4, 675--685.
+
+\bibitem{Sharifi2026}
+GPT-6 Astra (prompted and guided by R.~T.~Sharifi),
+\emph{A fixed-profile proof for prime gaps of at most $182$},
+provisional preprint, UCLA (Sep.~4, 2026).
+
+\bibitem{SongYue2026}
+Z.~Song and S.~Yue,
+\emph{Bounded gaps between primes: An upper bound of $176$},
+provisional preprint (Dec.~2, 2026), \texttt{arXiv:2612.03693}.
+
+\bibitem{Stadlmann2026}
+J.~Stadlmann,
+\emph{Bounded gaps between primes},
+preprint (Aug.~31, 2026), \texttt{arXiv:2608.31126v1}.
+
+\bibitem{Walsh1996}
+P.~G.~Walsh,
+\emph{Problem 96:12 (Smooth gaps between primes)},
+West Coast Number Theory Problem List (1996).
+
+\bibitem{Wu2025}
+C.~Wu,
+\emph{On smooth gaps between primes using the Maynard--Tao sieve},
+INTEGERS \textbf{25} (2025), \#A44, 6~pp., \texttt{arXiv:2403.19696}.
+
+\end{thebibliography}
+
+\end{document}

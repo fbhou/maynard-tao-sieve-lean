@@ -1,0 +1,811 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,
+  pdftitle={Real-Analytic Maximizers, Exact Essential Spectrum, and Convex Geometry of the Maynard-Tao Sieve Operator},
+  pdfauthor={Quanxi Ju}]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_\do\-}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\one}{\mathbf{1}}
+
+\title[Analytic Maximizers and Spectrum of the Maynard--Tao Operator]{%
+Real-Analytic Maximizers, Exact Essential Spectrum,\\
+and Convex Geometry of the Maynard--Tao Sieve Operator}
+
+\author{Quanxi Ju}
+\thanks{Primarily AI-generated research work produced under the author's direction using Gemini~4~Neon and GPT-6.2~Sol; see the AI Disclosure and Attribution statement in Section~\ref{sec:open}.}
+\date{December 9, 2026}
+
+\subjclass[2020]{Primary 47B38, 11N36; Secondary 47A10, 47A55, 35B65, 26E05, 68V20.}
+\keywords{Maynard--Tao sieve, integral operators on the simplex, real-analytic maximizers, essential spectrum, spectral gap, analytic perturbation, Hessian nullspace, strict convexity, Lean 4.}
+
+\begin{document}
+
+\begin{abstract}
+We develop a complete analytic, spectral, and convex-geometric theory for the weighted multidimensional Maynard--Tao sieve operator $A_u = \sum_{i=1}^k u_i A_i$ on $L^2(\Delta_k)$ ($\Delta_k = \{t \in \RR_{\ge 0}^k : \sum_{i=1}^k t_i \le 1\}$) and its variational norm $M(u) = \|A_u\| = \sup_{F \ne 0} \sum_{i=1}^k u_i J_i^{(k)}(F)/I_k(F)$, resolving in particular the positive-eigenfunction existence conjecture posed after Polymath~8b~\cite[Corollary~36]{Polymath8b} across all dimensions $k \ge 1$ and arbitrary positive weights $u \in (0, \infty)^k$.
+
+First, by coupled induction across dimensions---combining logarithmic dilation, complete and incomplete operator-word decompositions, weak compactness, a strictly positive iterated kernel, Neumann series, iterated weak Leibniz differentiation, and directional derivatives on a boundary-closed finite direction set $\mathscr{D}$---we prove that every $u \in (0, \infty)^k$ admits a \emph{unique} (up to scalar) \emph{real-analytic} eigenfunction $F_u \in C^\omega(\Delta_k)$ obeying $F_u(x) > 0$ and $(A_u F_u)(x) = M(u) F_u(x)$ pointwise on closed $\Delta_k$. Quantitatively, every multi-index $\alpha$ obeys $\|D^\alpha F_u\|_\infty \le \|F_u\|_\infty L^{|\alpha|} |\alpha|!$, extending $F_u$ holomorphically to a uniform complex $\ell^1$-neighborhood $\Omega_u \subset \CC^k$ of $\Delta_k$, while for $k \ge 2$, $\partial_j F_u(x) \le -\frac{m_u}{M(u)} \sum_{i \ne j} u_i < 0$ everywhere on $\Delta_k$. This establishes $C^\omega$ existence and uniqueness for all classical constants $M_k$ ($k \ge 1$) alongside strict dimension monotonicity ($M(u, b) > M(u)$ for $b > 0$, hence $1 = M_1 < M_2 < \cdots$) and a complete attainability dichotomy: for nonzero $u \in \RR_{\ge 0}^k$, $M(u)$ is attained in $L^2(\Delta_k) \setminus \{0\}$ iff $u \in (0, \infty)^k$.
+
+Second, for every $k \ge 2$ and $u \in (0, \infty)^k$, we establish the \emph{exact essential spectrum} $\sigma_{\mathrm{ess}}(A_u) = [0, B(u)]$ where $B(u) := \max_{1 \le i \le k} M(u_{\setminus i}) < M(u)$ (in particular $\sigma_{\mathrm{ess}}(A_k) = [0, M_{k-1}]$) via Hilbert--Schmidt compactness of complete words and singular Weyl sequences on shrinking coordinate slices. Consequently, $M(u)$ is an isolated simple top eigenvalue with spectral gap $\gamma(u) > 0$, normalized power iteration converges exponentially with worst-case optimal uniform contraction factor $\lambda_2(u)/M(u) < 1$ over all $f$ with $\langle f, F_u \rangle > 0$, and $u \mapsto (M(u), \hat{F}_u)$ is real-analytic on $(0, \infty)^k$ with Hellmann--Feynman gradient $\partial_{u_i} M(u) = J_i^{(k)}(F_u)/I_k(F_u) > 0$. Combining slicing with this gradient yields $0 < \gamma(u) \le M(u) - B(u) < \min_j u_j \partial_{u_j} M(u) \le M(u)/k$, so $M_k/k$ is strictly decreasing and $0 < \gamma_k \le M_k - M_{k-1} < M_k/k \le (\log k)/(k - 1)$ for all $k \ge 2$.
+
+Third, second-order perturbation and vertex evaluation prove $\nabla^2 M(u) \succeq 0$ with exact nullspace $\ker \nabla^2 M(u) = \RR u$, giving strict convexity on the normalized weight simplex and exact equality classifications for subadditivity ($M(u+v) = M(u) + M(v) \iff u = cv$) and the Abel layer-cake bound. Finally, in dimension two we determine the \emph{complete spectrum} $\sigma(A_{(a,b)}) = [0, \max(a,b)] \cup \{M(a,b)\}$ via ODE reduction of order and a unique scalar transcendental equation, recovering $\sigma(A_2) = [0, 1] \cup \{1/(1 - W(1/e))\}$ with $\gamma(1,1) = 0.38593327\dots$. Companion work~\cite{Ju2026II} applies this theory to chromatic sieve obstructions, detector polytopes, clique collapse, and smooth prime differences. Across both papers, $160$ headline theorems are kernel-verified in Lean~4 ($69$ discrete/combinatorial declarations with zero dependencies and $91$ continuous-analysis declarations in Mathlib4 covering every main analytical, regularity, spectral, complexified essential-spectrum, power-iteration optimality, perturbation, Hessian-rank, and top-level two-dimensional operator-spectrum theorem of this paper together with the continuous slicing, Hahn--Banach bipolar, strict-separation, and strict fractional-chromatic theorems of~\cite{Ju2026II}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+In the multidimensional Selberg sieve developed by Maynard~\cite{Maynard2015} and Tao (further optimized by Polymath 8b~\cite{Polymath8b}), bounded gaps between primes are controlled by a fundamental variational problem on the standard $k$-simplex
+\[
+\Delta_k \;:=\; \Bigl\{t = (t_1, \dots, t_k) \in \RR_{\ge 0}^k : \sum_{j=1}^k t_j \le 1\Bigr\}.
+\]
+For any $F \in L^2(\Delta_k)$, define the $L^2$-norm and coordinate marginal-integral functionals
+\[
+I_k(F) := \int_{\Delta_k} F(t)^2\, dt, \qquad
+J_i^{(k)}(F) := \int_{\Delta_{k-1}} \!\left(\int_0^{1 - \sum_{j \ne i} t_j} F(t)\, dt_i\right)^2 \prod_{j \ne i} dt_j
+\qquad (1 \le i \le k),
+\]
+with the convention for $k = 1$ that $I_1(g) = \int_0^1 g(t)^2\, dt$ and $J_1^{(1)}(g) = \bigl(\int_0^1 g(t)\, dt\bigr)^2$. The classical $k$-dimensional Maynard--Tao variational constant is
+\[
+M_k \;:=\; \sup_{F \in L^2_{\mathrm{sym}}(\Delta_k) \setminus \{0\}} \frac{\sum_{i=1}^k J_i^{(k)}(F)}{I_k(F)}
+\qquad (k \ge 1,\quad M_0 := 0).
+\]
+More generally, when a multidimensional sieve is equipped with heterogeneous coordinate weights $u = (u_1, \dots, u_k) \in \RR_{\ge 0}^k$---as arises naturally for linear prime-edge detectors on non-complete target difference graphs in the companion paper~\cite{Ju2026II}---the governing variational quantity is the weighted constant
+\begin{equation}\label{eq:Mu-def}
+M(u) \;:=\; \sup_{F \in L^2(\Delta_k) \setminus \{0\}} \frac{\sum_{i=1}^k u_i J_i^{(k)}(F)}{I_k(F)}.
+\end{equation}
+
+Extending any $F \in L^2(\Delta_k)$ by $0$ to the unit cube $Q := [0, 1]^k$, let $(Pf)(x) := \one_{\Delta_k}(x) f(x)$ be orthogonal projection onto $L^2(\Delta_k) \subseteq L^2(Q)$, let $(E_i f)(x) := \int_0^1 f(x_1,\dots,x_{i-1},t,x_{i+1},\dots,x_k)\, dt$ denote coordinate integration on $L^2(Q)$, and define the bounded self-adjoint operators
+\begin{equation}\label{eq:Au-def}
+A_i \;:=\; P E_i P, \qquad
+A_u \;:=\; \sum_{i=1}^k u_i A_i \qquad \text{on } L^2(\Delta_k)\ \text{(and } L^2(\Delta_k; \CC)\text{)}.
+\end{equation}
+Explicitly, for $f \in L^2(\Delta_k)$ and $x \in \Delta_k$,
+\[
+(A_i f)(x) \;=\; \int_0^{1 - \sum_{\ell \ne i} x_\ell} f\bigl(x_1, \dots, x_{i-1}, t, x_{i+1}, \dots, x_k\bigr)\, dt,
+\]
+so each $A_i$ is positive semidefinite with $\langle f, A_i f \rangle = J_i^{(k)}(f)$, and $A_u \ge 0$ satisfies $\langle f, A_u f \rangle = \sum_{i=1}^k u_i J_i^{(k)}(f)$ and operator norm $\|A_u\| = M(u)$.
+
+\subsection*{Relation to Prior Work on the Maynard--Tao Variational Problem}
+Maynard~\cite{Maynard2015} introduced the multidimensional Selberg sieve variational problem $M_k$ and proved $M_k > \log k - 2\log\log k - 2$ for large $k$ via explicit symmetric trial functions. Polymath 8b~\cite{Polymath8b} sharpened both asymptotic and numerical bounds---proving $M_k = \log k + O(1)$, the explicit upper bound $M_k \le \frac{k}{k-1}\log k$ for all $k \ge 2$ (\cite[Corollary~37]{Polymath8b}), Krylov and finite-basis approximations for small and moderate $k$, and an explicit scalar integral-equation solution for $k = 2$ yielding $M_2 = 1/(1 - W(1/e))$ (\cite[Corollary~36]{Polymath8b})---while posing after Corollary~36 the conjecture that a positive eigenfunction attaining $M_k$ exists for every $k \ge 2$. During the November 2013 Polymath 8b discussions~\cite{Tao2013}, Tao also observed heuristically that strict dimension monotonicity $M_k > M_{k-1}$ should be intimately connected to the existence of a top eigenfunction (because functions concentrating near a coordinate face $x_i = 0$ reproduce the $(k-1)$-dimensional problem), while noting that a general proof of $M_k > M_{k-1}$ was lacking. Subsequent prime-gap and prime-cluster studies (e.g.\ Maynard~\cite{Maynard2016} on dense clusters in subsets and Banks--Freiberg--Maynard~\cite{BFM2016} on limit points of normalized prime gaps) relied on explicit lower-bound trial functions for $M_k$ rather than on an operator-theoretic analysis of $A_u$.
+
+The purpose of this paper is to establish a complete analytic, spectral, and convex-geometric theory of the operator family $\{A_u\}$ and the functional $u \mapsto M(u)$ across all dimensions $k \ge 1$ and all weight vectors $u \in (0, \infty)^k$. To delineate clearly between prior baselines and new results: whereas $M_1 = 1$, the classical unweighted two-dimensional evaluation $M_2 = 1/(1 - W(1/e))$, and the asymptotic/upper bounds $M_k = \log k + O(1)$ and $M_k \le \frac{k}{k-1}\log k$ are due to Maynard~\cite{Maynard2015} and Polymath~8b~\cite{Polymath8b}, the new contributions of this paper are (i) all-dimension existence, uniqueness, closed-simplex strict positivity, strict coordinate decrease, $C^\omega(\Delta_k)$ real analyticity, and uniform complex holomorphic extension for arbitrary positive weights $u \in (0, \infty)^k$, together with strict dimension monotonicity $M(u,b) > M(u)$ ($1 = M_1 < M_2 < \cdots$) and the attainability dichotomy (Theorem~\ref{thm:maximizers}); (ii) the exact essential spectrum $\sigma_{\mathrm{ess}}(A_u) = [0, B(u)]$, positive spectral gap, worst-case optimal power-iteration convergence, analytic perturbation with Hellmann--Feynman gradient, and universal gap upper bound / strict decay of $M_k/k$ (Theorem~\ref{thm:ess-spec} and Corollary~\ref{cor:gap-upper}); (iii) exact Hessian rank $k - 1$ with $\ker \nabla^2 M(u) = \RR u$, strict convexity on $\Sigma_k^\circ$, and exact subadditivity and Abel layer-cake equality classifications (Theorem~\ref{thm:hessian}); and (iv) the complete spectrum $\sigma(A_{(a,b)}) = [0, \max(a,b)] \cup \{M(a,b)\}$ and scalar transcendental equation for arbitrary positive two-dimensional weights $(a, b) \in (0, \infty)^2$, recovering the classical $k = 2$ value as a specialization (Theorem~\ref{thm:2d-spec}).
+
+\subsection*{Structural Architecture}
+A single algebraic mechanism---the decomposition $A_u^N = C_N + R_N$ into complete words (containing all $k$ coordinate operators $A_1, \dots, A_k$) and incomplete words (missing at least one coordinate)---unifies the entire paper: in Section~\ref{sec:existence} it extracts non-vanishing weak limits and continuous/Lipschitz representatives; in Section~\ref{sec:analyticity} complete words annihilate directional derivatives on $\mathscr{D}$, yielding $m$-uniform resolvent bounds and $C^\omega$ Cauchy estimates; and in Section~\ref{sec:ess-spec} Hilbert--Schmidt compactness of $C_N$ together with $\|R_N\| \le k B(u)^N$ yields $\sigma_{\mathrm{ess}}(A_u) = [0, B(u)]$ directly. (Note that an alternative exposition could place the essential-spectrum upper bound $\sigma_{\mathrm{ess}}(A_u) \subseteq [0, B(u)]$ directly alongside Step~2 of Section~\ref{sec:existence}; we keep existence/regularity in Sections~\ref{sec:existence}--\ref{sec:analyticity} and the full two-sided spectral theorem in Section~\ref{sec:ess-spec} so that the lower Weyl-sequence inclusion uses the already-established $(k-1)$-dimensional positive eigenfunction directly.)
+
+\subsection{Main Results}
+
+We write $C^\infty(\Delta_k)$ for the space of functions whose partial derivatives of every order exist classically on the open simplex $\Delta_k^\circ$ and extend continuously to the closed simplex $\Delta_k$, and $C^\omega(\Delta_k)$ for functions admitting a real-analytic extension to an open neighborhood of the closed simplex $\Delta_k$. For $x \in \CC^k$ and $r > 0$, write $B_{\ell^1}^{\CC}(x, r) := \{z \in \CC^k : \sum_{j=1}^k |z_j - x_j| < r\}$.
+
+\begin{theorem}[Existence, Uniqueness, Real Analyticity, and Strict Monotonicity]\label{thm:maximizers}
+Let $k \ge 1$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{Existence, uniqueness, real analyticity $C^\omega(\Delta_k)$, pointwise positivity, and strict coordinate decrease:} For every strictly positive weight vector $u \in (0, \infty)^k$, there exists a maximizer $F_u \in L^2(\Delta_k) \setminus \{0\}$ attaining $M(u)$, \textbf{unique up to nonzero scalar multiple} and invariant under every coordinate permutation $\sigma \in S_k$ fixing $u$. Furthermore, the positive maximizer admits a unique continuous representative $F_u \in C^\omega(\Delta_k)$ (in particular, globally Lipschitz on $\Delta_k$) that is \textbf{strictly positive at every point $x \in \Delta_k$} (including the entire boundary $\partial\Delta_k$) and solves the integral eigenvalue equation
+\begin{equation}\label{eq:maximizer-eigen}
+(A_u F_u)(x) \;=\; M(u)\, F_u(x) \qquad \text{pointwise for every } x \in \Delta_k.
+\end{equation}
+Quantitatively, there exists a constant $L = L(u, k) > 0$ such that every multi-index $\alpha \in \ZZ_{\ge 0}^k$ obeys the Cauchy estimate
+\begin{equation}\label{eq:analytic-cauchy}
+\|D^\alpha F_u\|_\infty \;\le\; \|F_u\|_\infty\, L^{|\alpha|} |\alpha|!,
+\end{equation}
+so $F_u$ extends to a single holomorphic function on the open complex neighborhood $\Omega_u := \bigcup_{x \in \Delta_k} B_{\ell^1}^{\CC}(x, 1/L) \subset \CC^k$ of the closed simplex $\Delta_k$. Moreover, whenever $k \ge 2$, setting $m_u := \min_{x \in \Delta_k} F_u(x) > 0$, $F_u$ is \textbf{uniformly strictly decreasing in every coordinate}:
+\begin{equation}\label{eq:strict-decrease}
+\frac{\partial F_u}{\partial x_j}(x) \;\le\; -\frac{m_u}{M(u)} \sum_{i \ne j} u_i \;<\; 0 \qquad (\forall x \in \Delta_k,\ 1 \le j \le k),
+\end{equation}
+attaining its unique global maximum at the origin $0 \in \Delta_k$ and its minimum on the outer face $\sum_{i=1}^k x_i = 1$. In particular, for every $k \ge 1$, the classical Maynard--Tao constant $M_k = M(1, \dots, 1)$ is uniquely attained (up to scalar) by a symmetric, strictly positive \emph{real-analytic} eigenfunction $F_{\one_k} \in C^\omega(\Delta_k)$, resolving the conjecture after Polymath 8b~\cite[Corollary~36]{Polymath8b}.
+\item \emph{Strict dimension and coordinatewise monotonicity:} For every $u \in \RR_{\ge 0}^k$ and every $b > 0$,
+\begin{equation}\label{eq:strict-dim-mono}
+M(u, b) \;>\; M(u).
+\end{equation}
+More generally, whenever $u, v \in \RR_{\ge 0}^k$ satisfy $u \le v$ coordinatewise with $u \ne v$, we have $M(u) < M(v)$. In particular, the classical Maynard--Tao constants are strictly increasing:
+\begin{equation}\label{eq:Mk-strict-mono}
+1 \;=\; M_1 \;<\; M_2 \;<\; M_3 \;<\; \cdots.
+\end{equation}
+\item \emph{Complete attainability dichotomy:} For any nonzero $u \in \RR_{\ge 0}^k$, the supremum $M(u)$ is attained in $L^2(\Delta_k) \setminus \{0\}$ if and only if $u \in (0, \infty)^k$ (strictly positive on every coordinate).
+\end{enumerate}
+\end{theorem}
+
+For any $u \in (0, \infty)^k$ ($k \ge 2$), let $u_{\setminus i} \in (0, \infty)^{k-1}$ denote $u$ with coordinate $i$ deleted, and set $B(u) := \max_{1 \le i \le k} M(u_{\setminus i})$. By Theorem~\ref{thm:maximizers}(b), $0 < B(u) < M(u)$. Our second main theorem shows that the interval $[0, B(u)]$ is precisely the essential spectrum of $A_u$.
+
+\begin{theorem}[Exact Essential Spectrum, Spectral Gap, and Analytic Perturbation]\label{thm:ess-spec}
+Let $k \ge 2$ and $u \in (0, \infty)^k$, view $A_u = \sum_{i=1}^k u_i A_i$ as a bounded positive semidefinite self-adjoint operator on $L^2(\Delta_k; \CC)$, and set $B(u) := \max_{1 \le i \le k} M(u_{\setminus i}) \in (0, M(u))$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{Exact essential spectrum:}
+\begin{equation}\label{eq:ess-spec-weighted}
+\sigma_{\mathrm{ess}}(A_u) \;=\; \bigl[0,\, B(u)\bigr].
+\end{equation}
+In particular, for the classical unweighted Maynard--Tao operator $A_k := \sum_{i=1}^k A_i$,
+\begin{equation}\label{eq:ess-spec-classic}
+\sigma_{\mathrm{ess}}(A_k) \;=\; [0,\, M_{k-1}].
+\end{equation}
+\textup{(}For $k = 1$, $A_u = u_1 E_1$ has rank~$1$ on $L^2([0,1];\CC)$, so $\sigma_{\mathrm{ess}}(A_u) = \{0\} = [0, M_0]$.\textup{)}
+\item \emph{Discrete spectrum, spectral gap, and exponential power iteration:} Every spectral point in $\sigma(A_u) \cap (B(u), M(u)]$ is an isolated eigenvalue of finite multiplicity. In particular, $M(u)$ is an isolated simple top eigenvalue with strictly positive spectral gap
+\[
+\gamma(u) \;:=\; M(u) - \lambda_2(u) \;>\; 0,
+\qquad
+\lambda_2(u) \;:=\; \sup\bigl(\sigma(A_u) \setminus \{M(u)\}\bigr) \in \bigl[B(u), M(u)\bigr).
+\]
+Consequently, for every $f \in L^2(\Delta_k)$ with positive projection $c := \langle f, \hat{F}_u \rangle > 0$ onto the normalized positive eigenfunction $\hat{F}_u := F_u / \|F_u\|_2$ (in particular, every nonzero $f \ge 0$ a.e.), normalized power iteration converges exponentially:
+\begin{equation}\label{eq:power-iter}
+\left\|\frac{A_u^n f}{\|A_u^n f\|_2} - \hat{F}_u\right\|_2
+\;\le\; \frac{\|f_\perp\|_2}{c}\left(\frac{\lambda_2(u)}{M(u)}\right)^n
+\qquad (\forall n \ge 1,\quad f_\perp := f - c \hat{F}_u),
+\end{equation}
+where $\lambda_2(u)/M(u) < 1$ is the worst-case optimal uniform exponential contraction factor over all initial data with $\langle f, \hat{F}_u \rangle > 0$ (specific initial functions whose spectral measure vanishes near $\lambda_2(u)$ may converge faster).
+\item \emph{Real analyticity of $u \mapsto M(u)$ and Hellmann--Feynman gradient:} For every $k \ge 1$, the maps $u \mapsto M(u)$ and $u \mapsto \hat{F}_u \in L^2(\Delta_k)$ are \textbf{real-analytic} on $(0, \infty)^k$, with strictly positive gradient
+\begin{equation}\label{eq:hellmann-feynman}
+\frac{\partial M}{\partial u_i}(u) \;=\; \frac{J_i^{(k)}(F_u)}{I_k(F_u)} \;>\; 0
+\qquad (1 \le i \le k).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+As an immediate consequence of coordinate slicing and~\eqref{eq:hellmann-feynman}, Corollary~\ref{cor:gap-upper} in Section~\ref{sec:ess-spec} establishes the universal spectral-gap upper bound $0 < \gamma(u) \le M(u) - B(u) < \min_{1 \le j \le k} u_j \partial_{u_j} M(u) \le M(u)/k < B(u)/(k - 1)$ for every $k \ge 2$ and $u \in (0, \infty)^k$, proving in particular that $M_k/k$ is strictly decreasing and $0 < \gamma_k \le M_k - M_{k-1} < M_k/k \le (\log k)/(k - 1)$ for every $k \ge 2$.
+
+The spectral gap $\gamma(u) > 0$ and the pointwise positivity of $F_u$ at the simplex vertices $e_1, \dots, e_k$ completely determine the second-order convex geometry of $u \mapsto M(u)$ and classify equality in both subadditivity and the Abel layer-cake bound.
+
+\begin{theorem}[Hessian Nondegeneracy, Strict Convexity, and Equality Classifications]\label{thm:hessian}
+Let $k \ge 1$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{Exact Hessian nullspace and strict convexity:} For every $u \in (0, \infty)^k$, the Hessian matrix $\nabla^2 M(u)$ is positive semidefinite of exact rank $k - 1$ with nullspace
+\begin{equation}\label{eq:hessian-kernel}
+\nabla^2 M(u) \;\succeq\; 0, \qquad
+\ker \nabla^2 M(u) \;=\; \RR u.
+\end{equation}
+In particular, $u \mapsto M(u)$ is \textbf{strictly convex} on the normalized weight simplex $\Sigma_k^\circ := \{u \in (0, \infty)^k : \sum_{i=1}^k u_i = 1\}$.
+\item \emph{Strict subadditivity equality classification:} For any two nonzero vectors $u, v \in \RR_{\ge 0}^k$,
+\begin{equation}\label{eq:strict-subadd}
+M(u + v) \;=\; M(u) + M(v) \iff u = c v \text{ for some } c > 0.
+\end{equation}
+\item \emph{Strict Abel layer-cake equality classification:} For any nonzero $u \in \RR_{\ge 0}^k$ with decreasing rearrangement $u_{(1)} \ge \dots \ge u_{(k)} \ge u_{(k+1)} := 0$, we have the Abel layer-cake bound $M(u) \le \sum_{m=1}^k (u_{(m)} - u_{(m+1)}) M_m$, with \textbf{strict inequality} whenever $u$ takes at least two distinct positive values; equality holds if and only if $u = c \one_S$ for some $c > 0$ and nonempty $S \subseteq \{1, \dots, k\}$.
+\end{enumerate}
+\end{theorem}
+
+Finally, in dimension $k = 2$, we resolve the discrete spectrum above $\sigma_{\mathrm{ess}}(A_{(a,b)}) = [0, \max(a,b)]$ completely for arbitrary positive weights $(a, b) \in (0, \infty)^2$.
+
+\begin{theorem}[Complete Spectrum and Transcendental Equation in Dimension Two]\label{thm:2d-spec}
+For all $a, b > 0$, the weighted two-dimensional Maynard--Tao operator $A_{(a,b)} = a A_1 + b A_2$ has no eigenvalues in $(\max(a,b), M(a,b))$, and its full spectrum and spectral gap are given by
+\begin{equation}\label{eq:2d-complete-spec}
+\sigma\bigl(A_{(a,b)}\bigr) \;=\; \bigl[0,\, \max(a,b)\bigr] \cup \bigl\{M(a,b)\bigr\},
+\qquad
+\gamma(a, b) \;=\; M(a, b) - \max(a, b),
+\end{equation}
+where $\lambda = M(a, b)$ is the unique solution in $(\max(a,b), \infty)$ of the scalar transcendental equation
+\begin{equation}\label{eq:2d-transcendental}
+\log\frac{\lambda^2}{(\lambda - a)(\lambda - b)}
+\;=\; \frac{(a + b)^2}{ab} - \frac{a + b}{\lambda}.
+\end{equation}
+In particular, for the classical operator $A_2 = A_{(1,1)}$, writing $W$ for the principal Lambert $W$ function,
+\begin{equation}\label{eq:A2-complete-spec}
+\sigma(A_2) \;=\; [0, 1] \cup \left\{\frac{1}{1 - W(1/e)}\right\},
+\end{equation}
+with $M_2 = 1.3859332759\dots$, exact spectral gap $\gamma(1,1) = M_2 - 1 = 0.3859332759\dots$, and worst-case optimal uniform power-iteration contraction factor $1/M_2 = 1 - W(1/e) = 0.7215354572\dots$.
+\end{theorem}
+
+\subsection*{Organization of the Paper}
+Section~\ref{sec:prelim} establishes the coordinate-slicing, $L^2$-symmetrization, and support-invariance preliminaries. Section~\ref{sec:existence} proves Steps~1--4 of Theorem~\ref{thm:maximizers} (logarithmic dilation, operator-word bounds, weak compactness, strict positivity on closed $\Delta_k$, uniqueness, monotonicity, dichotomy, and global Lipschitz regularity). Section~\ref{sec:analyticity} proves Steps~5--6 of Theorem~\ref{thm:maximizers} (weak Leibniz bootstrap to $C^\infty(\Delta_k)$, uniform strict coordinate decrease, closed direction set $\mathscr{D}$, factorial Cauchy derivative estimates, and global holomorphic gluing on $\Omega_u$). Section~\ref{sec:ess-spec} proves Theorem~\ref{thm:ess-spec} and the universal spectral-gap upper bound (Corollary~\ref{cor:gap-upper}). Section~\ref{sec:hessian} proves Theorem~\ref{thm:hessian}. Section~\ref{sec:2d-spec} proves Theorem~\ref{thm:2d-spec}. Section~\ref{sec:open} records open spectral questions and summarizes the companion applications~\cite{Ju2026II} and the two-tier Lean~4 formalization (zero-dependency discrete cores and Mathlib4 continuous-analysis library).
+
+\section{Preliminaries: Slicing, Symmetrization, and Operator Framework}\label{sec:prelim}
+
+We collect the basic $L^2$ properties of the functionals $I_k, J_i^{(k)}$ and $M(u)$ used throughout.
+
+\begin{lemma}[$L^2$-Continuity, Coordinate Slicing, $L^2$-Symmetrization, and Support Invariance]\label{lem:slicing}
+Let $k \ge 1$ and $u = (u_1, \dots, u_k) \in \RR_{\ge 0}^k$ with nonempty positive support $S := \{i : u_i > 0\}$ of size $s := |S|$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{$L^2$-continuity and smooth density:} For every $1 \le i \le k$ and $F \in L^2(\Delta_k)$, the marginal-integral operator $(T_i F)(t_{\setminus i}) := \int_0^{1-\sum_{j\ne i} t_j} F(t)\, dt_i$ satisfies $J_i^{(k)}(F) = \|T_i F\|_{L^2(\Delta_{k-1})}^2 \le I_k(F)$. Hence $\|A_i\| \le 1$, $I_k$ and $J_i^{(k)}$ are continuous on $L^2(\Delta_k)$, and the supremum~\eqref{eq:Mu-def} over $L^2(\Delta_k) \setminus \{0\}$ coincides with that over $C_c^\infty(\Delta_k^\circ) \setminus \{0\}$.
+\item \emph{Weighted coordinate slicing:} For every nonzero $F \in L^2(\Delta_k)$,
+\begin{equation}\label{eq:weighted-slice}
+\sum_{i \in S} u_i J_i^{(k)}(F) \;\le\; M(u|_S)\, I_k(F),
+\end{equation}
+with \textbf{strict inequality} whenever $s < k$.
+\item \emph{Asymmetric-to-symmetric equality:} For every $m \ge 1$ and every nonzero $g \in L^2(\Delta_m)$,
+\begin{equation}\label{eq:sym-equality}
+\sum_{j=1}^m J_j^{(m)}(g) \;\le\; M_m\, I_m(g);
+\end{equation}
+in particular, $M(\one_m) = M_m$, and for every $1 \le m \le k$, every $m$-element subset $T \subseteq \{1,\dots,k\}$, and every nonzero $F \in L^2(\Delta_k)$, $\sum_{j \in T} J_j^{(k)}(F) \le M_m I_k(F)$ (strict whenever $k > m$).
+\item \emph{Thin-collar support invariance:} We have $M(u) = M(u|_S)$, asymptotically attained as $\delta \to 0^+$ by thin-collar functions $F_\delta \in L^2(\Delta_k)$. In particular, $M_m \le M_{m+1}$ for all $m \ge 1$, and $M(c \cdot \one_S) = c M_{|S|}$ for all $c > 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(a)} By Cauchy--Schwarz on each fiber $[0, L_i]$ of length $L_i := 1 - \sum_{j \ne i} t_j \le 1$,
+\[
+J_i^{(k)}(F)
+= \int_{\Delta_{k-1}} \!\left(\int_0^{L_i} F(t)\, dt_i\right)^2 \prod_{j \ne i} dt_j
+\;\le\; \int_{\Delta_{k-1}} L_i \left(\int_0^{L_i} F(t)^2\, dt_i\right) \prod_{j \ne i} dt_j
+\;\le\; I_k(F).
+\]
+Thus $\|T_i\|_{L^2(\Delta_k) \to L^2(\Delta_{k-1})} \le 1$, $\|A_i\| = \sup_{\|F\|_2 = 1} J_i^{(k)}(F) \le 1$, $I_k$ and $J_i^{(k)}$ are continuous on $L^2(\Delta_k)$, and density of $C_c^\infty(\Delta_k^\circ)$ in $L^2(\Delta_k)$ gives equality of suprema.
+
+\emph{(b)} If $s = k$,~\eqref{eq:weighted-slice} is the definition of $M(u)$. Suppose $s < k$ and relabel so $S = \{1,\dots,s\}$. Write $t = (t_{\mathrm{kept}}, t_{\mathrm{rest}})$ with $t_{\mathrm{rest}} = (t_{s+1},\dots,t_k) \in \Delta_{k-s}$ and $w := \sum_{j=s+1}^k t_j \in [0, 1)$, and set $g_{t_{\mathrm{rest}}}(v) := F((1 - w)v, t_{\mathrm{rest}}) \in L^2(\Delta_s)$. Substituting $t_{\mathrm{kept}} = (1 - w)v$ yields
+\begin{equation}\label{eq:slicing-identities}
+I_k(F) = \int_{\Delta_{k-s}} (1 - w)^s I_s(g_{t_{\mathrm{rest}}})\, dt_{\mathrm{rest}}, \qquad
+J_i^{(k)}(F) = \int_{\Delta_{k-s}} (1 - w)^{s+1} J_i^{(s)}(g_{t_{\mathrm{rest}}})\, dt_{\mathrm{rest}}
+\end{equation}
+for every $i \in S$. Multiplying by $u_i$, summing over $i \in S$, and noting $1 - w < 1$ a.e.\ on $\Delta_k$ (since $k > s$) while $M(u|_S) > 0$ (since $S \ne \emptyset$) gives
+\begin{align*}
+\sum_{i \in S} u_i J_i^{(k)}(F)
+&\;\le\; M(u|_S) \int_{\Delta_{k-s}} (1 - w)^{s+1} I_s(g_{t_{\mathrm{rest}}})\, dt_{\mathrm{rest}} \\
+&\;=\; M(u|_S) \int_{\Delta_k} (1 - w) F(t)^2\, dt
+\;<\; M(u|_S)\, I_k(F).
+\end{align*}
+
+\emph{(c)} For any nonzero $g \in L^2(\Delta_m)$ and $\sigma \in S_m$, define $(P_\sigma g)(v_1,\dots,v_m) := g(v_{\sigma(1)},\dots,v_{\sigma(m)})$ and the symmetric nonnegative $L^2$-symmetrization
+\[
+\tilde{g}(v) \;:=\; \left(\frac{1}{m!}\sum_{\sigma \in S_m} |(P_\sigma g)(v)|^2\right)^{1/2} \in L^2_{\mathrm{sym}}(\Delta_m).
+\]
+Then $I_m(\tilde{g}) = I_m(g) > 0$. For each $1 \le j \le m$ and $v' = (v_\ell)_{\ell \ne j} \in \Delta_{m-1}$ with fiber $L_j(v') := [0, 1 - \sum_{\ell \ne j} v_\ell]$, Minkowski's integral inequality for the Euclidean norm on $\RR^{m!}$ over $v_j \in L_j(v')$ (discrete core in \nolinkurl{discrete_minkowski_l2_bound}) gives
+\[
+\left(\frac{1}{m!}\sum_{\sigma \in S_m} \left(\int_{L_j(v')} |(P_\sigma g)(v)|\, dv_j\right)^2\right)^{1/2}
+\;\le\; \int_{L_j(v')} \tilde{g}(v)\, dv_j.
+\]
+Squaring, integrating over $v' \in \Delta_{m-1}$, using $J_j^{(m)}(|P_\sigma g|) = J_{\sigma^{-1}(j)}^{(m)}(|g|) \ge J_{\sigma^{-1}(j)}^{(m)}(g)$, and summing over $j = 1, \dots, m$ yields
+\[
+\sum_{q=1}^m J_q^{(m)}(g)
+\;\le\; \frac{1}{m!}\sum_{\sigma \in S_m}\sum_{j=1}^m J_j^{(m)}(|P_\sigma g|)
+\;\le\; \sum_{j=1}^m J_j^{(m)}(\tilde{g})
+\;\le\; M_m\, I_m(\tilde{g}) = M_m\, I_m(g),
+\]
+proving~\eqref{eq:sym-equality}; combining with~(b) gives the subset bound.
+
+\emph{(d)} Part~(b) gives $M(u) \le M(u|_S)$. If $s < k$ (relabeling $S = \{1,\dots,s\}$), given $\varepsilon > 0$ pick $g \in L^2(\Delta_s) \setminus \{0\}$ with $\sum_{i=1}^s u_i J_i^{(s)}(g)/I_s(g) > M(u|_S) - \varepsilon$. For $\delta \in (0, 1)$ and $w := \sum_{j=s+1}^k t_j$, define $F_\delta(t_{\mathrm{kept}}, t_{\mathrm{rest}}) := \one_{w \le \delta}\, g(t_{\mathrm{kept}}/(1 - w)) \in L^2(\Delta_k)$. By~\eqref{eq:slicing-identities},
+\[
+\frac{\sum_{i=1}^k u_i J_i^{(k)}(F_\delta)}{I_k(F_\delta)}
+\;=\; \frac{\sum_{i=1}^s u_i J_i^{(s)}(g)}{I_s(g)} \cdot \frac{\int_{\Delta_{k-s} \cap \{w \le \delta\}} (1 - w)^{s+1}\, dt_{\mathrm{rest}}}{\int_{\Delta_{k-s} \cap \{w \le \delta\}} (1 - w)^s\, dt_{\mathrm{rest}}}
+\;\ge\; (1 - \delta)\bigl(M(u|_S) - \varepsilon\bigr).
+\]
+Letting $\delta, \varepsilon \to 0^+$ gives $M(u) = M(u|_S)$.
+\end{proof}
+
+From~\eqref{eq:Mu-def} and $J_i^{(k)}(F) \ge 0$, the functional $u \mapsto M(u)$ on $\RR_{\ge 0}^k$ is immediately monotone ($u \le v \Rightarrow M(u) \le M(v)$), positively homogeneous ($M(c u) = c M(u)$ for $c \ge 0$), and subadditive ($M(u + v) \le M(u) + M(v)$). Moreover, for any $u \in \RR_{\ge 0}^k$ relabeled so $u_1 \ge \dots \ge u_k \ge u_{k+1} := 0$, summation by parts and Lemma~\ref{lem:slicing}(c) yield the \emph{Abel layer-cake bound}
+\begin{equation}\label{eq:abel-bound}
+M(u) \;\le\; \sum_{m=1}^k (u_m - u_{m+1})\, M_m.
+\end{equation}
+
+\section{Existence, Uniqueness, Positivity, and Lipschitz Regularity}\label{sec:existence}
+
+We now prove Steps~1--4 of Theorem~\ref{thm:maximizers}, establishing $L^2$ existence, uniqueness, strict dimension and weight monotonicity, the attainability dichotomy, continuity, pointwise strict positivity on closed $\Delta_k$, and global Lipschitz regularity.
+
+\begin{proof}[Proof of Theorem~\ref{thm:maximizers}, Steps~1--4]
+\emph{Step 1: Maximizer existence at dimension $r$ implies $M(u, b) > M(u)$.}
+Suppose $r \ge 1$, $u \in (0, \infty)^r$, $b > 0$, and $g \in L^2(\Delta_r)$ satisfies $I_r(g) = \|g\|_2^2 = 1$ and $\sum_{i=1}^r u_i J_i^{(r)}(g) = M(u)$. Extend $g$ by $0$ to $\RR^r$, and for $z \in [0, 1)$ define the $L^2$-isometric dilation
+\[
+(D_z g)(x) \;:=\; (1 - z)^{-r/2}\, g\!\left(\frac{x}{1 - z}\right),
+\]
+supported on $(1 - z)\Delta_r \subseteq \Delta_r$ with $\|D_z g\|_{L^2(\Delta_r)} = 1$. Since each $D_z$ is a linear isometry on $L^2(\RR^r)$ and $\|D_z \phi - \phi\|_{L^2(\RR^r)} \to 0$ as $z \to 0^+$ for every $\phi \in C_c(\RR^r)$, density of $C_c(\RR^r)$ in $L^2(\RR^r)$ yields strong continuity $\|D_z g - g\|_2 \to 0$ as $z \to 0^+$. Hence $\langle D_z g, g \rangle_{L^2(\Delta_r)} \to \|g\|_2^2 = 1$, so there exists $\delta \in (0, 1)$ such that $\langle D_z g, g \rangle \ge \frac{1}{2}$ for all $z \in (0, \delta]$.
+
+For any $\varepsilon \in (0, \delta)$, set $h(z) := z^{-1}\one_{[\varepsilon, \delta]}(z)$ and define $F \in L^2(\Delta_{r+1})$ by $F(x, z) := h(z)(D_z g)(x)$ (noting $(x, z) \in \Delta_{r+1} \iff z \in [0, 1]$ and $x \in (1 - z)\Delta_r$). Applying~\eqref{eq:slicing-identities} with $s = r$, $k = r + 1$, and $g_z(v) = h(z)(1-z)^{-r/2} g(v)$ gives
+\[
+I_{r+1}(F) = \int_\varepsilon^\delta h(z)^2\, dz = \frac{1}{\varepsilon} - \frac{1}{\delta} \in (0, \infty),
+\qquad
+\sum_{i=1}^r u_i J_i^{(r+1)}(F) = M(u) \int_\varepsilon^\delta (1 - z) h(z)^2\, dz.
+\]
+For coordinate $r + 1$, because $(D_z g)(x) = 0$ whenever $z > 1 - \sum_{i=1}^r x_i$, every $x \in \Delta_r$ satisfies $\int_0^{1 - \sum_{i=1}^r x_i} F(x, z)\, dz = \int_\varepsilon^\delta h(z)(D_z g)(x)\, dz$. Since $\int_\varepsilon^\delta h(z)\int_{\Delta_r} |(D_z g)(x) g(x)|\, dx\, dz \le \int_\varepsilon^\delta h(z)\, dz = \log(\delta/\varepsilon) < \infty$, Cauchy--Schwarz in $L^2(\Delta_r)$ (with $\|g\|_2 = 1$) and Fubini's theorem yield
+\[
+\sqrt{J_{r+1}^{(r+1)}(F)}
+\;\ge\; \int_{\Delta_r} \!\left(\int_\varepsilon^\delta h(z)(D_z g)(x)\, dz\right)\! g(x)\, dx
+\;=\; \int_\varepsilon^\delta h(z) \langle D_z g, g \rangle\, dz
+\;\ge\; \frac{1}{2} \int_\varepsilon^\delta \frac{dz}{z}
+\;=\; \frac{L}{2},
+\]
+where $L := \log(\delta/\varepsilon) > 0$, whence $J_{r+1}^{(r+1)}(F) \ge \frac{1}{4} L^2$. Meanwhile $\int_\varepsilon^\delta z h(z)^2\, dz = \int_\varepsilon^\delta \frac{dz}{z} = L$, so the $\frac{1}{\varepsilon}$ terms cancel identically:
+\[
+\sum_{i=1}^r u_i J_i^{(r+1)}(F) + b J_{r+1}^{(r+1)}(F) - M(u) I_{r+1}(F)
+\;=\; b J_{r+1}^{(r+1)}(F) - M(u)\int_\varepsilon^\delta z h(z)^2\, dz
+\;\ge\; \frac{b}{4} L^2 - M(u) L.
+\]
+Choosing $\varepsilon \in (0, \delta)$ small enough that $L > 4 M(u)/b$ makes the right-hand side strictly positive; dividing by $I_{r+1}(F) > 0$ gives $M(u, b) > M(u)$.
+
+\emph{Step 2: Strict dimension gap implies existence of a nonnegative eigenfunction.}
+Fix $k \ge 2$ and $u \in (0, \infty)^k$. In the operator representation~\eqref{eq:Au-def} on $L^2(\Delta_k) = \operatorname{ran}(P) \subseteq L^2(Q)$, each $E_i$ is self-adjoint, idempotent, positivity-preserving, and commutes with $E_j$ by Fubini's theorem. Thus $A_i = P E_i P \ge 0$ and $A_u = \sum_{i=1}^k u_i A_i \ge 0$ are bounded, self-adjoint, and positivity-preserving on $L^2(\Delta_k)$ with $\|A_u\| = \lambda := M(u) > 0$.
+
+Set $B := \max_{1 \le m \le k} M(u_{\setminus m})$ and assume $\lambda > B$. For any $N \ge 1$, expand
+\[
+A_u^N \;=\; \sum_{w \in \{1,\dots,k\}^N} \!\left(\prod_{t=1}^N u_{w_t}\right)\! A_{w_1} \cdots A_{w_N},
+\]
+and partition $\{1, \dots, k\}^N = \mathcal{C}_N \sqcup \mathcal{I}_N$ into \emph{complete} words ($\{w_1,\dots,w_N\} = \{1,\dots,k\}$) and \emph{incomplete} words (omitting at least one coordinate $m$). Take any $f \in L^2(\Delta_k)$ with $f \ge 0$ a.e.\ and $\|f\|_2 = 1$:
+\begin{itemize}[leftmargin=1.6em]
+\item For every complete word $w \in \mathcal{C}_N$, pointwise monotonicity $0 \le P \le \mathrm{Id}$ and positivity preservation of $E_i$ yield by induction $0 \le A_{w_1}\cdots A_{w_N} f \le E_{w_1}\cdots E_{w_N} f = E_1\cdots E_k f = \bigl(\int_{\Delta_k} f\bigr)\one_Q$ a.e., whence $\langle f, A_{w_1}\cdots A_{w_N} f \rangle \le \bigl(\int_{\Delta_k} f\bigr)^2$. Summing over $w \in \mathcal{C}_N$ gives at most $\bigl(\sum_{i=1}^k u_i\bigr)^N \bigl(\int_{\Delta_k} f\bigr)^2$.
+\item For incomplete words $w \in \mathcal{I}_N$, nonnegativity of every term gives the union bound (\nolinkurl{incomplete_words_union_bound})
+\[
+\sum_{w \in \mathcal{I}_N} \!\left(\prod_{t=1}^N u_{w_t}\right)\! \langle f, A_{w_1}\cdots A_{w_N} f \rangle
+\;\le\; \sum_{m=1}^k \langle f, (A_u - u_m A_m)^N f \rangle.
+\]
+Each $T_m := A_u - u_m A_m = \sum_{j \ne m} u_j A_j \ge 0$ is self-adjoint on $L^2(\Delta_k)$ with $\|T_m\| \le M(u_{\setminus m}) \le B$ by weighted coordinate slicing (Lemma~\ref{lem:slicing}(b)), so $\|T_m^N\| \le B^N$ and the incomplete-word contribution is at most $k B^N$.
+\end{itemize}
+Combining both parts gives, for every nonnegative unit vector $f \in L^2(\Delta_k)$ and every $N \ge 1$,
+\begin{equation}\label{eq:op-power-bound}
+\langle f, A_u^N f \rangle \;\le\; \left(\sum_{i=1}^k u_i\right)^N \left(\int_{\Delta_k} f\right)^2 + k B^N.
+\end{equation}
+
+Choose a maximizing sequence $(f_n)_{n=1}^\infty \subset L^2(\Delta_k)$ with $f_n \ge 0$ a.e.\ (valid since $J_i^{(k)}(|f|) \ge J_i^{(k)}(f)$), $\|f_n\|_2 = 1$, and $\langle f_n, A_u f_n \rangle \to \lambda$. Since $\|A_u\| = \lambda$,
+\[
+\|(A_u - \lambda) f_n\|_2^2
+\;=\; \|A_u f_n\|_2^2 - 2\lambda \langle f_n, A_u f_n \rangle + \lambda^2
+\;\le\; 2\lambda\bigl(\lambda - \langle f_n, A_u f_n \rangle\bigr) \;\longrightarrow\; 0.
+\]
+Telescoping $A_u^N f_n - \lambda^N f_n = \sum_{j=0}^{N-1} \lambda^{N-1-j} A_u^j (A_u - \lambda) f_n$ gives $\|A_u^N f_n - \lambda^N f_n\|_2 \to 0$, hence $\langle f_n, A_u^N f_n \rangle \to \lambda^N$ for every fixed $N \ge 1$. Since $\lambda > B \ge 0$, fix $N \ge 1$ with $\lambda^N > k B^N$; applying~\eqref{eq:op-power-bound} to $f_n$ and taking $\liminf_{n\to\infty}$ yields
+\[
+\left(\sum_{i=1}^k u_i\right)^N \liminf_{n\to\infty} \left(\int_{\Delta_k} f_n\right)^2
+\;\ge\; \lambda^N - k B^N \;>\; 0,
+\]
+so $\liminf_{n\to\infty} \int_{\Delta_k} f_n > 0$. By weak sequential compactness of the closed unit ball in $L^2(\Delta_k)$, pass to a weakly convergent subsequence $f_{n_m} \rightharpoonup g \in L^2(\Delta_k)$. Then $\int_{\Delta_k} g = \lim_m \langle f_{n_m}, \one_{\Delta_k} \rangle > 0$ (so $g \ne 0$) and $\langle g, \one_E \rangle = \lim_m \langle f_{n_m}, \one_E \rangle \ge 0$ for every measurable $E \subseteq \Delta_k$ (so $g \ge 0$ a.e.). For every $\psi \in L^2(\Delta_k)$, self-adjointness gives $\langle (A_u - \lambda) g, \psi \rangle = \langle g, (A_u - \lambda)\psi \rangle = \lim_m \langle (A_u - \lambda) f_{n_m}, \psi \rangle = 0$, proving $A_u g = \lambda g$.
+
+\emph{Step 3: Induction, strict a.e.\ positivity, uniqueness, strict monotonicity, and dichotomy.}
+We prove existence of a maximizer for all $u \in (0, \infty)^k$ by induction on $k \ge 1$. For $k = 1$, $M(u_1) = u_1$ is attained by $g \equiv 1$ on $\Delta_1 = [0, 1]$ (uniquely up to scalar by Cauchy--Schwarz equality). If $k \ge 2$ and existence holds in dimension $k - 1$, then every $u_{\setminus m} \in (0, \infty)^{k-1}$ admits a maximizer, so Step~1 (after permuting coordinate $m$ to the last slot) gives $M(u) > M(u_{\setminus m})$. Thus $\lambda = M(u) > B$, and Step~2 produces a nonzero nonnegative eigenfunction $A_u g = \lambda g$.
+
+For a.e.\ strict positivity, set $T := A_1 A_2 \cdots A_k$. By backward induction on $j = k, k-1, \dots, 1$, for every measurable $f \ge 0$ on $\Delta_k$ and every $x \in \Delta_k$,
+\[
+(Tf)(x) \;=\; \int_{\Delta_k} K(x, y)\, f(y)\, dy,
+\qquad
+K(x, y) := \prod_{m=1}^k \one_{\left\{\sum_{a=1}^m y_a + \sum_{b=m+1}^k x_b \le 1\right\}}.
+\]
+For any $x, y \in \Delta_k^\circ$ (where $S(x) := \sum_{i=1}^k x_i < 1$ and $S(y) := \sum_{i=1}^k y_i < 1$), set $r(x, y) := \min(1 - S(x), 1 - S(y)) > 0$. Every $z \in r(x, y)\Delta_k$ satisfies $\sum_{a=1}^m z_a + \sum_{b=m+1}^k x_b \le S(z) + S(x) \le 1$ and $\sum_{a=1}^m y_a + \sum_{b=m+1}^k z_b \le S(y) + S(z) \le 1$ for all $1 \le m \le k$ (\nolinkurl{simplex_kernel_origin_bridge}), so $K(x, z) = K(z, y) = 1$. Hence the kernel $K^{(2)}(x, y) := \int_{\Delta_k} K(x, z) K(z, y)\, dz$ of $T^2$ satisfies
+\[
+K^{(2)}(x, y) \;\ge\; \operatorname{vol}\bigl(r(x, y)\Delta_k\bigr) \;=\; \frac{r(x, y)^k}{k!} \;>\; 0
+\qquad (\forall x, y \in \Delta_k^\circ).
+\]
+If $f \in L^2(\Delta_k) \setminus \{0\}$ obeys $f \ge 0$ a.e.\ and $A_u f = \lambda f$, then $\lambda^{2k} f = A_u^{2k} f \ge (u_1 \cdots u_k)^2 T^2 f$ a.e., and Tonelli's theorem gives $(T^2 f)(x) = \int_{\Delta_k^\circ} K^{(2)}(x, y) f(y)\, dy > 0$ for every $x \in \Delta_k^\circ$, forcing $f > 0$ a.e.
+
+For uniqueness, let $h \in L^2(\Delta_k) \setminus \{0\}$ be any real-valued maximizer of $M(u) = \lambda$. Then $\|(A_u - \lambda) h\|_2^2 \le 2\lambda(\lambda\|h\|_2^2 - \langle h, A_u h \rangle) = 0$ gives $A_u h = \lambda h$, and $\lambda\|h\|_2^2 = \langle h, A_u h \rangle \le \langle |h|, A_u |h| \rangle \le \lambda\|h\|_2^2$ gives $A_u |h| = \lambda |h|$. Hence $h^\pm := \frac{1}{2}(|h| \pm h) \ge 0$ both solve $A_u h^\pm = \lambda h^\pm$. If both were nonzero, positivity above would force $h^+ > 0$ and $h^- > 0$ a.e., contradicting $h^+ h^- \equiv 0$. Thus every nonzero maximizer has strict constant sign a.e. If $g_1, g_2$ are two maximizers, then $h := g_1 - \bigl(\int_{\Delta_k} g_1 / \int_{\Delta_k} g_2\bigr) g_2$ solves $A_u h = \lambda h$ and $\int_{\Delta_k} h = 0$, forcing $h = 0$ a.e. Permutation invariance for $\sigma \in S_k$ fixing $u$ follows immediately.
+
+For Theorem~\ref{thm:maximizers}(b), take $u, v \in \RR_{\ge 0}^k$ with $u \le v$ and $u_{i_0} < v_{i_0}$. If $u = 0$, $M(0) = 0 < v_{i_0} M_1 \le M(v)$. Otherwise let $S := \{i : u_i > 0\} \subseteq T := \{i : v_i > 0\}$. If $T \supsetneq S$, pick $j_0 \in T \setminus S$; support invariance (Lemma~\ref{lem:slicing}(d)), existence on $\Delta_{|S|}$, and Step~1 give $M(v) \ge M(v|_{S \cup \{j_0\}}) \ge M(u|_S, v_{j_0}) > M(u|_S) = M(u)$. If $T = S$, then $i_0 \in S$ and the a.e.\ positive normalized maximizer $F_{u|_S}$ satisfies $J_{i_0}^{(|S|)}(F_{u|_S}) > 0$, whence $M(v) = M(v|_S) \ge M(u|_S) + (v_{i_0} - u_{i_0}) J_{i_0}^{(|S|)}(F_{u|_S}) > M(u)$. In particular, $M(u, b) > M(u)$ and $1 = M_1 < M_2 < \cdots$.
+
+For Theorem~\ref{thm:maximizers}(c), if $u \in (0, \infty)^k$, $M(u)$ is attained by Step~3; if nonzero $u \in \RR_{\ge 0}^k$ has positive support $S$ of size $s < k$, then weighted coordinate slicing (Lemma~\ref{lem:slicing}(b)) gives $\sum_{i \in S} u_i J_i^{(k)}(F) < M(u|_S) I_k(F) = M(u) I_k(F)$ strictly for every nonzero $F \in L^2(\Delta_k)$.
+
+\emph{Step 4: Continuous representative, pointwise strict positivity on closed $\Delta_k$, and global Lipschitz regularity.}
+We prove by induction on $k \ge 1$ that for every $u \in (0, \infty)^k$, the unique positive maximizer $g \in L^2(\Delta_k)$ admits a continuous representative $\tilde{g} \in \operatorname{Lip}(\Delta_k)$ with $\tilde{g}(x) > 0$ and $(A_u \tilde{g})(x) = \lambda \tilde{g}(x)$ for every $x \in \Delta_k$. For $k = 1$, $\tilde{g} \equiv 1$ on $[0, 1]$ holds trivially.
+
+Fix $k \ge 2$ and $u \in (0, \infty)^k$, assuming the claim in dimension $k - 1$. Setting $W_w := A_{w_1} \cdots A_{w_N}$, split $A_u^N = C_N + R_N$ into the complete- and incomplete-word sums
+\[
+C_N \;:=\; \sum_{w \in \mathcal{C}_N} \!\left(\prod_{t=1}^N u_{w_t}\right)\! W_w,
+\qquad
+R_N \;:=\; \sum_{w \in \mathcal{I}_N} \!\left(\prod_{t=1}^N u_{w_t}\right)\! W_w.
+\]
+Iterating $(A_i h)(x) = \one_{\Delta_k}(x) \int_0^1 \one_{\Delta_k}(x^{(i \mapsto s)}) h(x^{(i \mapsto s)})\, ds$ shows that for every word $w = (i_1, \dots, i_N)$ and $f \in L^2(\Delta_k)$,
+\begin{equation}\label{eq:word-integral}
+(W_w f)(x) \;=\; \int_{[0, 1]^N} f\bigl(x^{(N)}(x, s)\bigr)\, \Phi_w(x, s)\, ds,
+\qquad
+\Phi_w(x, s) := \prod_{t=1}^N \one_{\Delta_k}\bigl(x^{(t)}(x, s)\bigr),
+\end{equation}
+holds for a.e.\ $x \in \Delta_k$ (and pointwise for every $x \in \Delta_k$ whenever $f \in C(\Delta_k)$ or $w \in \mathcal{C}_N$), where $x^{(0)}(x, s) := x$ and $x^{(t)}(x, s)$ replaces coordinate $i_t$ of $x^{(t-1)}(x, s)$ with $s_t$.
+
+\emph{(i) Continuity of $C_N : L^2(\Delta_k) \to C(\Delta_k)$.}
+For every complete word $w \in \mathcal{C}_N$, each coordinate $j$ appears at a last index $\ell_j := \max\{t : i_t = j\}$, so $y(s) := x^{(N)}(x, s) = (s_{\ell_1}, \dots, s_{\ell_k})$ is independent of $x$ and obeys $\int_{[0, 1]^N} |f(y(s))|\, ds = \int_{\Delta_k} |f| \le \|f\|_2 < \infty$. At each step $t$, $s_t$ appears uniquely at coordinate $i_t$ with coefficient~$1$, so $\{s \in [0, 1]^N : \sum_{j=1}^k (x^{(t)}(x, s))_j = 1\}$ has measure~$0$. Hence $\Phi_w(x', s) \to \Phi_w(x, s)$ for a.e.\ $s$ as $x' \to x$ in $\Delta_k$; dominated convergence gives $W_w f \in C(\Delta_k)$, so $C_N : L^2(\Delta_k) \to C(\Delta_k)$.
+
+\emph{(ii) Contractive bounds on $R_N$ in $C(\Delta_k)$ and $L^2(\Delta_k)$.}
+Each $A_j$ preserves $C(\Delta_k)$, so $T_m := A_u - u_m A_m$, $C_N$, and $R_N$ preserve $C(\Delta_k)$. For each $1 \le m \le k$, let $g_m \in C(\Delta_{k-1})$ be the continuous everywhere positive eigenfunction solving $A_{u_{\setminus m}}^{(k-1)} g_m = \lambda_m g_m$ ($\lambda_m := M(u_{\setminus m})$), set $0 < \alpha_m := \min_{\Delta_{k-1}} g_m \le \beta_m := \max_{\Delta_{k-1}} g_m < \infty$, $c_m := \beta_m / \alpha_m$, and define $\tilde{g}_m(x) := g_m(x_{\setminus m}/(1 - x_m))$ for $x_m < 1$. Direct substitution yields $(T_m \tilde{g}_m)(x) = (1 - x_m)\lambda_m \tilde{g}_m(x)$, so order preservation on the frozen slice $x_m = z < 1$ gives
+\[
+|(T_m^N h)(x)|
+\;\le\; \frac{\|h\|_\infty}{\alpha_m}\, (T_m^N \tilde{g}_m)(x)
+\;=\; \frac{\|h\|_\infty}{\alpha_m}\, (1 - z)^N \lambda_m^N \tilde{g}_m(x)
+\;\le\; c_m \lambda_m^N \|h\|_\infty
+\]
+for every $h \in C(\Delta_k)$, while $(T_m^N h)(e_m) = 0$ at $x = e_m$ ($x_m = 1$). Since $|R_N h| \le R_N |h| \le \sum_{m=1}^k T_m^N |h|$ pointwise (\nolinkurl{incomplete_words_union_bound}), we obtain $\|R_N\|_{C \to C} \le \bigl(\sum_{m=1}^k c_m\bigr) B^N$ and $\|R_N\|_{L^2 \to L^2} \le k B^N$.
+
+\emph{(iii) Neumann series and pointwise strict positivity on closed $\Delta_k$.}
+Since $B < \lambda$, pick $N \ge 1$ with $\|R_N\|_{C \to C} < \lambda^N$ and $\|R_N\|_{L^2 \to L^2} < \lambda^N$. From $(\lambda^N I - R_N) g = C_N g \in C(\Delta_k)$, the Neumann series
+\[
+\tilde{g} \;:=\; \frac{1}{\lambda^N} \sum_{j=0}^\infty \left(\frac{R_N}{\lambda^N}\right)^j (C_N g)
+\]
+converges both uniformly in $C(\Delta_k)$ and in $L^2(\Delta_k)$ to $g$, giving $(A_u \tilde{g})(x) = \lambda \tilde{g}(x)$ pointwise for all $x \in \Delta_k$ with $\tilde{g} \ge 0$. For every $x \in \Delta_k$ with $\sum_{i=1}^k x_i < 1$, the $T^2$ kernel bound $K^{(2)}(x, y) \ge r(x, y)^k / k! > 0$ from Step~3 yields $\lambda^{2k} \tilde{g}(x) \ge (u_1 \cdots u_k)^2 \int_{\Delta_k^\circ} K^{(2)}(x, y)\tilde{g}(y)\, dy > 0$. For any outer-face point $x \in \Delta_k$ with $\sum_{i=1}^k x_i = 1$, choose $i$ with $x_i > 0$; then $\lambda \tilde{g}(x) \ge u_i \int_0^{x_i} \tilde{g}(x^{(i \mapsto t)})\, dt > 0$ because $\sum_{j \ne i} x_j + t = 1 - x_i + t < 1$ on $[0, x_i)$. Thus $\tilde{g}(x) > 0$ everywhere on $\Delta_k$.
+
+\emph{(iv) Global Lipschitz regularity.}
+Set $\omega_{\tilde{g}}(d) := \sup\{|\tilde{g}(x) - \tilde{g}(x')| : x, x' \in \Delta_k,\ \|x - x'\|_1 \le d\}$. For any $x, x' \in \Delta_k$ with $\|x - x'\|_1 \le d$ and any word $w = (i_1,\dots,i_N)$, checking all four values of $(\Phi_w(x, s), \Phi_w(x', s)) \in \{0, 1\}^2$ in~\eqref{eq:word-integral} yields
+\begin{align*}
+&\bigl|\tilde{g}(x^{(N)}(x, s))\Phi_w(x, s) - \tilde{g}(x^{(N)}(x', s))\Phi_w(x', s)\bigr| \\
+&\qquad\le\; \|\tilde{g}\|_\infty\, |\Phi_w(x, s) - \Phi_w(x', s)|
+  + \bigl|\tilde{g}(x^{(N)}(x, s)) - \tilde{g}(x^{(N)}(x', s))\bigr|\, \Phi_w(x, s)\Phi_w(x', s).
+\end{align*}
+At each step $t \in \{1,\dots,N\}$, holding $s_{\setminus t}$ fixed, the two indicators $\one_{\Delta_k}(x^{(t)}(x, s))$ and $\one_{\Delta_k}(x^{(t)}(x', s))$ differ only on an $s_t$-interval of length at most $\|x - x'\|_1 \le d$, so $\int_{[0,1]^N} |\Phi_w(x, s) - \Phi_w(x', s)|\, ds \le N d$. The second term vanishes for $w \in \mathcal{C}_N$ (since $x^{(N)}(x, s) = x^{(N)}(x', s)$) and integrates to at most $\omega_{\tilde{g}}(d)(W_w \one_{\Delta_k})(x)$ for $w \in \mathcal{I}_N$. Summing weighted by $\prod_{t=1}^N u_{w_t}$ on $\lambda^N(\tilde{g}(x) - \tilde{g}(x')) = (A_u^N \tilde{g})(x) - (A_u^N \tilde{g})(x')$ gives
+\[
+\lambda^N |\tilde{g}(x) - \tilde{g}(x')|
+\;\le\; \|R_N\|_{C \to C}\,\omega_{\tilde{g}}(d) + N\Bigl(\sum_{i=1}^k u_i\Bigr)^N \|\tilde{g}\|_\infty\, d.
+\]
+Taking the supremum over $\|x - x'\|_1 \le d$ and dividing by $\lambda^N - \|R_N\|_{C \to C} > 0$ proves $\tilde{g} \in \operatorname{Lip}(\Delta_k)$.
+\end{proof}
+
+\section{Arbitrary-Order Smoothness and Real Analyticity}\label{sec:analyticity}
+
+We now complete the proof of Theorem~\ref{thm:maximizers} by bootstrapping $\operatorname{Lip}(\Delta_k)$ first to $C^\infty(\Delta_k)$ with uniform strict coordinate decrease (Step~5) and then to $C^\omega(\Delta_k)$ with factorial Cauchy estimates and global holomorphic extension (Step~6).
+
+\begin{proof}[Proof of Theorem~\ref{thm:maximizers}, Steps~5--6]
+For $k = 1$, $\tilde{g} \equiv 1$ on $[0, 1]$ is constant (entire, satisfying~\eqref{eq:analytic-cauchy} with any $L > 0$). Assume henceforth $k \ge 2$, write $g := \tilde{g} \in \operatorname{Lip}(\Delta_k)$, $\lambda := M(u)$, and $U := \sum_{i=1}^k u_i > 0$, and define the affine boundary maps $b_i : \Delta_k \to \Delta_k$ ($1 \le i \le k$) by
+\[
+b_i(x) \;:=\; \left(x_1, \dots, x_{i-1},\ 1 - \sum_{\ell \ne i} x_\ell,\ x_{i+1}, \dots, x_k\right),
+\]
+which satisfy $\|b_i(x) - b_i(x')\|_1 \le 2 \|x - x'\|_1$ and preserve $\operatorname{Lip}(\Delta_k)$.
+
+\emph{Step 5: Arbitrary-order smoothness $F_u \in C^\infty(\Delta_k)$ and uniform strict coordinate decrease.}
+
+\emph{(i) Weak Leibniz formula on $\operatorname{Lip}(\Delta_k)$.}
+Let $h \in \operatorname{Lip}(\Delta_k)$ with $\ell^1$-Lipschitz constant $L_h$, so $\partial_j h \in L^\infty(\Delta_k^\circ)$ exists a.e.\ and equals its weak derivative. Clearly $\partial_i(A_i h) = 0$. For $j \ne i$, holding $x_{\setminus j}$ fixed and setting $c := 1 - \sum_{\ell \notin \{i, j\}} x_\ell$ and $\Psi(x_j) := (A_i h)(x) = \int_0^{c - x_j} h(x^{(i \mapsto t)})\, dt$, for small $\varepsilon > 0$ with $c - x_j - \varepsilon > 0$,
+\[
+\frac{\Psi(x_j + \varepsilon) - \Psi(x_j)}{\varepsilon}
+\;=\; \int_0^{c - x_j - \varepsilon} \frac{h(x^{(i \mapsto t)} + \varepsilon e_j) - h(x^{(i \mapsto t)})}{\varepsilon}\, dt
+  - \frac{1}{\varepsilon} \int_{c - x_j - \varepsilon}^{c - x_j} h(x^{(i \mapsto t)})\, dt.
+\]
+Dominated convergence and continuity of $h$ give $\Psi'(x_j) = (A_i(\partial_j h))(x) - (h \circ b_i)(x)$ a.e.\ with $|\Psi(x_j+\varepsilon) - \Psi(x_j)|/\varepsilon \le L_h + \|h\|_\infty$, yielding the weak derivative identities
+\begin{equation}\label{eq:weak-leibniz}
+\partial_i(A_i h) \;=\; 0, \qquad
+\partial_j(A_i h) \;=\; A_i(\partial_j h) - h \circ b_i \quad (j \ne i)
+\qquad \text{in } L^2(\Delta_k).
+\end{equation}
+
+\emph{(ii) $C^1(\Delta_k)$ regularity and uniform strict coordinate decrease.}
+For nonempty $S \subseteq \{1,\dots,k\}$, define $T_S := \sum_{i \notin S} u_i A_i$ ($T_{\{1,\dots,k\}} := 0$). Applying~\eqref{eq:weak-leibniz} to $\lambda g = \sum_{i=1}^k u_i A_i g$ yields $(\lambda I - T_{\{j\}})\,\partial_j g = Q_{e_j} := -\sum_{i \ne j} u_i(g \circ b_i) \in \operatorname{Lip}(\Delta_k)$ in $L^2(\Delta_k)$. By Step~4(ii), $\|T_{\{j\}}^n\|_{C \to C} \le c_j \lambda_j^n$ and $\|T_{\{j\}}^n\|_{L^2 \to L^2} \le \lambda_j^n$ with $\lambda_j := M(u_{\setminus j}) < \lambda$, so the Neumann series
+\begin{equation}\label{eq:c1-neumann}
+w_j \;:=\; -\sum_{n=0}^\infty \frac{T_{\{j\}}^n}{\lambda^{n+1}} \!\left(\sum_{i \ne j} u_i\,(g \circ b_i)\right)
+\end{equation}
+converges both uniformly in $C(\Delta_k)$ and in $L^2(\Delta_k)$ to $\partial_j g$. Standard mollification on open balls $B \Subset \Delta_k^\circ$ shows $g \in C^1(\Delta_k)$ with $(\lambda I - T_{\{j\}})\partial_j g = Q_{e_j}$ pointwise on $\Delta_k$. Since $m_u := \min_{x \in \Delta_k} g(x) > 0$, each $T_{\{j\}}^n$ preserves nonnegativity, and $k \ge 2$, retaining the $n = 0$ term in~\eqref{eq:c1-neumann} gives
+\[
+\partial_j g(x) \;\le\; -\frac{1}{\lambda} \sum_{i \ne j} u_i\, g\bigl(b_i(x)\bigr)
+\;\le\; -\frac{m_u}{\lambda} \sum_{i \ne j} u_i \;<\; 0
+\qquad (\forall x \in \Delta_k,\ 1 \le j \le k),
+\]
+proving~\eqref{eq:strict-decrease}.
+
+\emph{(iii) Auxiliary Lipschitz lemma and boundary chain rule.}
+Suppose $\emptyset \ne S \subseteq \{1,\dots,k\}$ and $h \in C(\Delta_k)$ solves $(\lambda I - T_S) h = q$ with $q \in \operatorname{Lip}(\Delta_k)$. If $S = \{1,\dots,k\}$, $h = \lambda^{-1} q \in \operatorname{Lip}(\Delta_k)$. Otherwise pick $j \in S$; positivity gives $0 \le T_S^n f \le T_{\{j\}}^n f$ ($f \ge 0$), so $\|T_S^n\|_{C \to C} \le c_j \lambda_j^n$. Choose $N \ge 1$ with $\|T_S^N\|_{C \to C} < \lambda^N$ and write $\lambda^N h = T_S^N h + Q_N$, where $Q_N := \sum_{n=0}^{N-1} \lambda^{N-1-n} T_S^n q \in \operatorname{Lip}(\Delta_k)$ (as the length-$1$ case of Step~4(iv) gives $|(A_i f)(x) - (A_i f)(x')| \le (\|f\|_\infty + L_f)\|x - x'\|_1$). Applying Step~4(iv)'s word modulus estimate to $T_S^N$ yields
+\[
+\lambda^N \omega_h(d) \;\le\; \|T_S^N\|_{C \to C}\,\omega_h(d) + \bigl(N U^N \|h\|_\infty + L_{Q_N}\bigr)\, d,
+\]
+so $h \in \operatorname{Lip}(\Delta_k)$. Moreover, for any $f \in C^1(\Delta_k)$ and any affine map $\Psi : \Delta_k \to \Delta_k$, contracting toward $p_0 := (\frac{1}{2k}, \dots, \frac{1}{2k}) \in \Delta_k^\circ$ via $\Psi_\varepsilon(x) := (1 - \varepsilon)\Psi(x) + \varepsilon p_0 \in \Delta_k^\circ$ ($\varepsilon \in (0, 1)$) gives classical derivatives $\partial_j(f \circ \Psi_\varepsilon)(x) = (1 - \varepsilon)\sum_{r=1}^k (\partial_r f)(\Psi_\varepsilon(x))\,\partial_j \Psi_r(x)$ converging uniformly on $\Delta_k$ as $\varepsilon \to 0^+$, whence $f \circ \Psi \in C^1(\Delta_k)$ with $\partial_j(f \circ \Psi) = \sum_{r=1}^k ((\partial_r f) \circ \Psi)\,\partial_j \Psi_r$.
+
+\emph{(iv) Inductive bootstrap to $C^\infty(\Delta_k)$.}
+For $\alpha \in \ZZ_{\ge 0}^k \setminus \{0\}$, set $S_\alpha := \{r : \alpha_r > 0\} \ne \emptyset$. By induction on $m \ge 1$, we prove $g \in C^m(\Delta_k)$ and $(\lambda I - T_{S_\alpha}) D^\alpha g = Q_\alpha$ pointwise on $\Delta_k$ for all $1 \le |\alpha| \le m$, where $Q_\alpha$ is a finite linear combination of $(D^\beta g) \circ \Psi$ ($|\beta| \le |\alpha| - 1$, $\Psi : \Delta_k \to \Delta_k$ affine). Part~(ii) is $m = 1$. Given $m \ge 1$ and $|\alpha| = m$, each $D^\beta g$ ($|\beta| \le m - 1$) belongs to $C^1(\Delta_k) \subset \operatorname{Lip}(\Delta_k)$ (by convexity of $\Delta_k$), so $Q_\alpha \in \operatorname{Lip}(\Delta_k)$ and~(iii) yields $D^\alpha g \in \operatorname{Lip}(\Delta_k)$. Applying~\eqref{eq:weak-leibniz} and the affine chain rule gives in $L^2(\Delta_k)$
+\[
+\bigl(\lambda I - T_{S_{\alpha + e_j}}\bigr)\,\partial_j(D^\alpha g)
+\;=\; Q_{\alpha + e_j}
+\;:=\; \partial_j Q_\alpha - \sum_{i \notin S_\alpha \cup \{j\}} u_i\,(D^\alpha g) \circ b_i \;\in\; C(\Delta_k).
+\]
+Neumann inversion of $\lambda I - T_{S_{\alpha + e_j}}$ in both $C(\Delta_k)$ and $L^2(\Delta_k)$, followed by mollification on $\Delta_k^\circ$, places every $D^\alpha g$ ($|\alpha| = m$) in $C^1(\Delta_k)$, advancing $m \to m + 1$. Thus $g \in C^\infty(\Delta_k)$.
+
+\emph{Step 6: Real analyticity $F_u \in C^\omega(\Delta_k)$ and global holomorphic extension.}
+
+\emph{(i) Boundary-closed finite direction set $\mathscr{D}$.}
+Set $e_0 := 0 \in \RR^k$, let $e_1, \dots, e_k$ be the standard basis of $\RR^k$, and define
+\[
+\mathscr{D} \;:=\; \bigl\{e_a - e_b : 0 \le a, b \le k,\ a \ne b\bigr\} \subset \RR^k
+\qquad (|\mathscr{D}| = k(k+1)).
+\]
+For each $1 \le i \le k$, define the coordinate-deletion map $P_i$, complementary coordinate sum $s_i$, and boundary-map linear part $B_i := Db_i$ ($b_i(x) = e_i + B_i x$) by
+\[
+P_i v \;:=\; v - v_i e_i, \qquad
+s_i(v) \;:=\; \sum_{\ell \ne i} v_\ell, \qquad
+B_i v \;:=\; P_i v - s_i(v) e_i.
+\]
+Define index contractions $\pi_i, \beta_i : \{0, 1, \dots, k\} \to \{0, 1, \dots, k\}$ by $\pi_i(i) := 0$, $\pi_i(r) := r$ ($r \ne i$), and $\beta_i(r) := i$ ($r \in \{0, i\}$), $\beta_i(r) := r$ ($r \notin \{0, i\}$). Checking on $e_r$ ($0 \le r \le k$) gives $P_i e_r = e_{\pi_i(r)}$, $s_i(e_r) = \one_{r \notin \{0, i\}}$, and $B_i e_r = e_{\beta_i(r)} - e_i$, whence by linearity for all $0 \le a, b \le k$:
+\begin{equation}\label{eq:dir-closure}
+P_i(e_a - e_b) = e_{\pi_i(a)} - e_{\pi_i(b)}, \qquad
+B_i(e_a - e_b) = e_{\beta_i(a)} - e_{\beta_i(b)}, \qquad
+|s_i(e_a - e_b)| = |\one_{a \notin \{0, i\}} - \one_{b \notin \{0, i\}}| \le 1
+\end{equation}
+(\nolinkurl{analytic_direction_set_closure}). In particular, $P_i \mathscr{D} \subseteq \mathscr{D} \cup \{0\}$, $B_i \mathscr{D} \subseteq \mathscr{D} \cup \{0\}$, and $|s_i(v)| \le 1$ for all $v \in \mathscr{D}$.
+
+\emph{(ii) Iterated directional Leibniz formula.}
+By induction on $m \ge 1$,~\eqref{eq:weak-leibniz}, Step~5(ii) mollification, and the affine chain rule of Step~5(iii) show that every $A_i$ maps $C^\infty(\Delta_k) \to C^\infty(\Delta_k)$ with~\eqref{eq:weak-leibniz} holding pointwise on $\Delta_k$. Writing $D_v h := \sum_{j=1}^k v_j \partial_j h$ ($D_0 h := 0$), summing over $j$ gives pointwise on $\Delta_k$, for all $h \in C^\infty(\Delta_k)$ and $v \in \RR^k$,
+\[
+D_v(A_i h) \;=\; A_i(D_{P_i v} h) - s_i(v)\,(h \circ b_i), \qquad
+D_v(h \circ b_i) \;=\; (D_{B_i v} h) \circ b_i.
+\]
+For $m \ge 1$ and $V = (v_1, \dots, v_m) \in (\RR^k)^m$, set $D_V h := D_{v_m} \cdots D_{v_1} h$ and $P_i V := (P_i v_1, \dots, P_i v_m)$. Induction on $m \ge 1$ yields pointwise on $\Delta_k$:
+\begin{equation}\label{eq:iter-dir-leibniz}
+D_V(A_i h) \;=\; A_i(D_{P_i V} h)
+  - \sum_{q=1}^{m} s_i(v_q)\,\Bigl(D_{B_i v_m} \cdots D_{B_i v_{q+1}} D_{P_i v_{q-1}} \cdots D_{P_i v_1} h\Bigr) \circ b_i.
+\end{equation}
+Define $H_0 := \|g\|_\infty$ and $H_m := \max_{V \in \mathscr{D}^m} \|D_V g\|_\infty$ ($m \ge 1$). For every $V \in \mathscr{D}^m$,~\eqref{eq:dir-closure} places every transformed direction in $\mathscr{D} \cup \{0\}$ and ensures $|s_i(v_q)| \le 1$, so every summand in~\eqref{eq:iter-dir-leibniz} has supremum norm at most $H_{m-1}$ (vanishing if any transformed direction is $0$), whence
+\begin{equation}\label{eq:commutator-bound}
+\bigl\|D_V(A_i g) - A_i(D_{P_i V} g)\bigr\|_\infty \;\le\; m H_{m-1}
+\qquad (\forall m \ge 1,\ \forall V \in \mathscr{D}^m,\ 1 \le i \le k).
+\end{equation}
+
+\emph{(iii) Joint derivative operator $\mathscr{T}_m$ and $m$-uniform resolvent bound.}
+For fixed $m \ge 1$, form the Banach space $X_m := \prod_{V \in \mathscr{D}^m} C(\Delta_k)$ with norm $\|h\|_{X_m} := \max_{V \in \mathscr{D}^m} \|h_V\|_\infty$. For $h \in X_m$ and $W \in (\mathscr{D} \cup \{0\})^m$, set $\tilde{h}_W := h_W$ if $W \in \mathscr{D}^m$ and $\tilde{h}_W := 0$ if $W$ contains a $0$ entry, and define $\mathscr{T}_m : X_m \to X_m$ by $(\mathscr{T}_m h)_V := \sum_{i=1}^k u_i A_i \tilde{h}_{P_i V}$. Setting $h^{(m)} := (D_V g)_{V \in \mathscr{D}^m} \in X_m$ (so $\|h^{(m)}\|_{X_m} = H_m$), applying $D_V$ to $\lambda g = A_u g$ and using~\eqref{eq:commutator-bound} gives
+\[
+(\lambda I - \mathscr{T}_m) h^{(m)} \;=\; q^{(m)},
+\qquad
+\|q^{(m)}\|_{X_m} \;\le\; m U H_{m-1}.
+\]
+Since $(A_i \one_{\Delta_k})(x) \le 1$, $\|\mathscr{T}_m\|_{X_m \to X_m} \le U$. Iterating $\mathscr{T}_m$ gives, for every $N \ge 1$,
+\[
+(\mathscr{T}_m^N h)_V
+\;=\; \sum_{w = (i_1, \dots, i_N) \in \{1,\dots,k\}^N} \!\left(\prod_{t=1}^N u_{i_t}\right)\! W_w\bigl(\tilde{h}_{P_{i_N} \cdots P_{i_1} V}\bigr).
+\]
+For every complete word $w \in \mathcal{C}_N$, $P_{i_N} \cdots P_{i_1} v = 0$ for all $v \in \RR^k$ (\nolinkurl{complete_word_projection_annihilates}); since $m \ge 1$, $\tilde{h}_{P_{i_N} \cdots P_{i_1} V} = 0$ identically! Only incomplete words $w \in \mathcal{I}_N$ remain, yielding $|(\mathscr{T}_m^N h)_V(x)| \le \|h\|_{X_m} (R_N \one_{\Delta_k})(x) \le \|R_N\|_{C \to C} \|h\|_{X_m}$, i.e.\ $\|\mathscr{T}_m^N\|_{X_m \to X_m} \le \|R_N\|_{C \to C}$ uniformly for all $m \ge 1$. Fixing the $m$-independent integer $N \ge 1$ from Step~4(iii) with $\|R_N\|_{C \to C} < \lambda^N$, the factorization $(\lambda I - \mathscr{T}_m)\bigl(\sum_{j=0}^{N-1} \lambda^{N-1-j} \mathscr{T}_m^j\bigr) = \lambda^N I - \mathscr{T}_m^N$ yields the $m$-independent bound
+\[
+\bigl\|(\lambda I - \mathscr{T}_m)^{-1}\bigr\|_{X_m \to X_m}
+\;\le\; \frac{\sum_{j=0}^{N-1} \lambda^{N-1-j} U^j}{\lambda^N - \|R_N\|_{C \to C}} \;=:\; K.
+\]
+
+\emph{(iv) Factorial Cauchy bounds and global holomorphic extension.}
+For every $m \ge 1$, $H_m = \|(\lambda I - \mathscr{T}_m)^{-1} q^{(m)}\|_{X_m} \le K U m H_{m-1}$. Setting $L := K U > 0$, induction gives $H_m \le H_0 L^m m!$. Since $e_1, \dots, e_k \in \mathscr{D}$, every multi-index $\alpha \in \ZZ_{\ge 0}^k$ satisfies $\|D^\alpha g\|_\infty \le H_{|\alpha|} \le \|g\|_\infty L^{|\alpha|} |\alpha|!$, proving~\eqref{eq:analytic-cauchy}.
+
+For each $x \in \Delta_k$, the Taylor series $G_x(z) := \sum_{\alpha \in \ZZ_{\ge 0}^k} \frac{D^\alpha g(x)}{\alpha!}(z - x)^\alpha$ satisfies
+\[
+\sum_{|\alpha| = m} \left|\frac{D^\alpha g(x)}{\alpha!}(z - x)^\alpha\right|
+\;\le\; \|g\|_\infty L^m \sum_{|\alpha| = m} \frac{m!}{\alpha!} |z - x|^\alpha
+\;=\; \|g\|_\infty \bigl(L\|z - x\|_1\bigr)^m,
+\]
+defining a holomorphic function on $B_{\ell^1}^{\CC}(x, 1/L)$. For any $z \in \Delta_k \cap B_{\ell^1}^{\CC}(x, 1/L)$, let $\gamma(t) := x + t(z - x) \in \Delta_k$ and $\gamma_\varepsilon(t) := (1 - \varepsilon)\gamma(t) + \varepsilon p_0 \in \Delta_k^\circ$ ($\varepsilon \in (0, 1)$). Passing $\varepsilon \to 0^+$ in Taylor's integral-remainder identity for $\phi_\varepsilon(t) := g(\gamma_\varepsilon(t))$ on $[0, 1]$ gives, for every $M \ge 1$,
+\[
+g(z) - \sum_{|\alpha| < M} \frac{D^\alpha g(x)}{\alpha!}(z - x)^\alpha
+\;=\; \frac{1}{(M - 1)!} \int_0^1 (1 - t)^{M - 1} \!\left(\sum_{|\alpha| = M} \frac{M!}{\alpha!}\, D^\alpha g(\gamma(t))(z - x)^\alpha\right) dt,
+\]
+whose modulus is at most $\|g\|_\infty (L\|z - x\|_1)^M \to 0$, proving $G_x(z) = g(z)$ on $\Delta_k \cap B_{\ell^1}^{\CC}(x, 1/L)$. Finally, whenever $B_{\ell^1}^{\CC}(x, 1/L) \cap B_{\ell^1}^{\CC}(x', 1/L) \ne \emptyset$ ($x, x' \in \Delta_k$), the triangle inequality gives $\|x' - x\|_1 < 2/L$, so the midpoint $m := \frac{1}{2}(x + x') \in \Delta_k$ lies in this convex (hence connected) open intersection; hence the intersection contains a nonempty real open ball $W \subset \Delta_k^\circ$ on which $G_x \equiv g \equiv G_{x'}$, forcing $G_x \equiv G_{x'}$ throughout the intersection by the identity theorem. Thus $\{G_x\}_{x \in \Delta_k}$ glues to a single holomorphic extension of $g$ on $\Omega_u := \bigcup_{x \in \Delta_k} B_{\ell^1}^{\CC}(x, 1/L)$.
+\end{proof}
+
+\section{Exact Essential Spectrum, Spectral Gap, and Analytic Perturbation}\label{sec:ess-spec}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ess-spec}]
+Work in the complex Hilbert space $\mathcal{H} := L^2(\Delta_k; \CC)$ equipped with the inner product $\langle f, g \rangle := \int_{\Delta_k} f(x)\,\overline{g(x)}\, dx$, linear in its first argument and conjugate-linear in the second. Since $A_u = \sum_{i=1}^k u_i A_i$ is bounded, self-adjoint, and positive semidefinite ($\langle f, A_u f \rangle = \sum_{i=1}^k u_i \|T_i f\|_2^2 \ge 0$), its essential spectrum $\sigma_{\mathrm{ess}}(A_u)$ coincides with: (i) the Calkin-algebra spectrum $\sigma(\pi(A_u))$ in $\mathcal{B}(\mathcal{H})/\mathcal{K}(\mathcal{H})$ ($\pi$ being the canonical quotient modulo compact operators); (ii) the set of $t \in \RR$ admitting a singular Weyl sequence ($f_n \in \mathcal{H}$, $\|f_n\|_2 = 1$, $f_n \rightharpoonup 0$, $\|(A_u - tI) f_n\|_2 \to 0$); and (iii) the complement in $\sigma(A_u)$ of the set of isolated eigenvalues of finite multiplicity.
+
+\emph{(a) Exact essential spectrum $\sigma_{\mathrm{ess}}(A_u) = [0, B(u)]$ ($k \ge 2$).}
+Fix $k \ge 2$ and $u \in (0, \infty)^k$.
+
+\emph{Upper inclusion $\sigma_{\mathrm{ess}}(A_u) \subseteq [0, B(u)]$.}
+For any $N \ge 1$, recall $A_u^N = C_N + R_N$ from Step~4 of Theorem~\ref{thm:maximizers}. For every complete word $w = (i_1,\dots,i_N) \in \mathcal{C}_N$ (empty when $N < k$), let $\ell_j := \max\{t : i_t = j\}$ ($1 \le j \le k$) and $S_{\mathrm{free}} := \{1,\dots,N\} \setminus \{\ell_1,\dots,\ell_k\}$. Writing $y := (s_{\ell_1},\dots,s_{\ell_k})$ in~\eqref{eq:word-integral} and integrating out $s_{\mathrm{free}} \in [0, 1]^{N-k}$ by Fubini's theorem represents $W_w$ as
+\[
+(W_w f)(x) \;=\; \int_{\Delta_k} K_w(x, y)\, f(y)\, dy,
+\qquad
+K_w(x, y) \;:=\; \int_{[0, 1]^{N-k}} \Phi_w(x, y, s_{\mathrm{free}})\, ds_{\mathrm{free}}
+\]
+(with $K_w = \Phi_w$ if $N = k$). Since $0 \le K_w(x, y) \le 1$, $\iint_{\Delta_k \times \Delta_k} |K_w(x, y)|^2\, dx\, dy \le (k!)^{-2} < \infty$, so each $W_w$ ($w \in \mathcal{C}_N$) is Hilbert--Schmidt and hence compact on $\mathcal{H}$. Thus $C_N \in \mathcal{K}(\mathcal{H})$ and $\pi(A_u)^N = \pi(R_N)$. Since $|(R_N f)(x)| \le (R_N |f|)(x)$ a.e., Step~4(ii) gives $\|R_N\|_{\mathcal{H} \to \mathcal{H}} \le k B(u)^N$. By Gelfand's spectral radius formula,
+\[
+r\bigl(\pi(A_u)\bigr)
+\;=\; \lim_{N \to \infty} \bigl\|\pi(A_u)^N\bigr\|^{1/N}
+\;\le\; \lim_{N \to \infty} \bigl(k B(u)^N\bigr)^{1/N}
+\;=\; B(u).
+\]
+Since $A_u \ge 0$ is self-adjoint, $\sigma_{\mathrm{ess}}(A_u) \subseteq [0, B(u)]$.
+
+\emph{Lower inclusion $[0, B(u)] \subseteq \sigma_{\mathrm{ess}}(A_u)$.}
+Choose $j \in \{1,\dots,k\}$ with $M(u_{\setminus j}) = B(u) > 0$, and let $g_j \in C(\Delta_{k-1})$ be the normalized ($\|g_j\|_{L^2(\Delta_{k-1})} = 1$) positive eigenfunction of $A_{u_{\setminus j}}^{(k-1)}$ with eigenvalue $B(u)$ (Theorem~\ref{thm:maximizers}(a) in dimension $k - 1$). Fix any $t \in (0, B(u))$ and set $z_0 := 1 - t/B(u) \in (0, 1)$. For $n > \max(1/z_0, 1/(1 - z_0))$, set $I_n := [z_0 - \frac{1}{n}, z_0 + \frac{1}{n}] \Subset (0, 1)$ ($|I_n| = 2/n \to 0$) and $h_n(z) := |I_n|^{-1/2}\one_{I_n}(z)$. Writing $x = (x_{\setminus j}, z)$ with $z = x_j$, define
+\[
+f_n(x_{\setminus j}, z) \;:=\; h_n(z)\, (1 - z)^{-(k - 1)/2}\, g_j\!\left(\frac{x_{\setminus j}}{1 - z}\right)
+\qquad (z \in I_n),
+\]
+and $0$ for $z \notin I_n$. Substituting $y = x_{\setminus j}/(1 - z)$ with Jacobian $dx_{\setminus j} = (1 - z)^{k-1} dy$ gives $\|f_n\|_2 = 1$, and $|\langle f_n, \psi \rangle| \le \|\one_{\{x_j \in I_n\}} \psi\|_2 \to 0$ by dominated convergence for all $\psi \in \mathcal{H}$, so $f_n \rightharpoonup 0$.
+
+For $T_j := A_u - u_j A_j$, substituting $s = (1 - z) r$ inside each $A_i$ ($i \ne j$) yields the exact slice identity $(T_j f_n)(x_{\setminus j}, z) = (1 - z) B(u) f_n(x_{\setminus j}, z)$, whence
+\[
+\|(T_j - tI) f_n\|_2
+\;=\; \bigl\|B(u)(z_0 - x_j) f_n\bigr\|_2
+\;\le\; \frac{B(u)}{n} \;\longrightarrow\; 0.
+\]
+Meanwhile, since $f_n$ vanishes outside $\{x_j \in I_n\}$, Cauchy--Schwarz on each $x_j$-fiber of measure $\le |I_n|$ gives $J_j^{(k)}(f_n) \le |I_n| = 2/n$, and direct $z$-integration using $1 - \sum_{\ell \ne j} x_\ell \le 1$ yields
+\[
+\|A_j f_n\|_2^2
+\;=\; \int_{\Delta_{k-1}} \!\left(1 - \sum_{\ell \ne j} x_\ell\right)\!\left(\int_0^{1 - \sum_{\ell \ne j} x_\ell} f_n(x_{\setminus j}, z)\, dz\right)^2 dx_{\setminus j}
+\;\le\; J_j^{(k)}(f_n) \;\le\; \frac{2}{n} \;\longrightarrow\; 0.
+\]
+Hence $\|(A_u - tI) f_n\|_2 \le \|(T_j - tI) f_n\|_2 + u_j \|A_j f_n\|_2 \to 0$, so $(0, B(u)) \subseteq \sigma_{\mathrm{ess}}(A_u)$; closedness of $\sigma_{\mathrm{ess}}(A_u)$ yields $[0, B(u)] \subseteq \sigma_{\mathrm{ess}}(A_u)$, establishing~\eqref{eq:ess-spec-weighted} and~\eqref{eq:ess-spec-classic}.
+
+\emph{(b) Discrete spectrum, spectral gap, and exponential power iteration.}
+By~(a) and Weyl's theorem, every point of $\sigma(A_u) \cap (B(u), M(u)]$ is an isolated finite-multiplicity eigenvalue. Since $M(u) > B(u)$ is simple (Theorem~\ref{thm:maximizers}(a)--(b)), $\lambda_2(u) := \sup(\sigma(A_u) \setminus \{M(u)\}) \in [B(u), M(u))$ and $\gamma(u) := M(u) - \lambda_2(u) > 0$. The orthogonal complement $\mathcal{H}_\perp := (\CC \hat{F}_u)^\perp$ is $A_u$-invariant with $\|A_u|_{\mathcal{H}_\perp}\| = \lambda_2(u)$. Writing $f = c\hat{F}_u + f_\perp$ ($c > 0$, $f_\perp \in \mathcal{H}_\perp$), set $v_n := A_u^n f / (c M(u)^n) = \hat{F}_u + w_n$ where $w_n \in \mathcal{H}_\perp$ obeys $\|w_n\|_2 \le (\|f_\perp\|_2/c)(\lambda_2(u)/M(u))^n$. Because $\hat{F}_u \perp w_n$, Pythagoras yields
+\[
+\left\|\frac{A_u^n f}{\|A_u^n f\|_2} - \hat{F}_u\right\|_2^2
+\;=\; \left(1 - \frac{1}{\sqrt{1 + \|w_n\|_2^2}}\right)^2 + \frac{\|w_n\|_2^2}{1 + \|w_n\|_2^2}
+\;=\; 2\!\left(1 - \frac{1}{\sqrt{1 + \|w_n\|_2^2}}\right)
+\;\le\; \|w_n\|_2^2,
+\]
+since $2(\sqrt{1 + s^2} - 1) = \frac{2s^2}{\sqrt{1 + s^2} + 1} \le s^2 \sqrt{1 + s^2}$ for all $s \ge 0$; taking square roots proves~\eqref{eq:power-iter}. Moreover, $\lambda_2(u)/M(u)$ is the worst-case optimal uniform contraction factor over all $f$ with $c > 0$: for any $\varepsilon > 0$, since $\lambda_2(u) \in \sigma(A_u|_{\mathcal{H}_\perp})$, picking a nonzero $f_\perp$ in the spectral subspace of $A_u|_{\mathcal{H}_\perp}$ for $[\lambda_2(u) - \varepsilon, \lambda_2(u)]$ yields $\|w_n\|_2 \ge (\|f_\perp\|_2/c)((\lambda_2(u) - \varepsilon)/M(u))^n$ and hence $\liminf_{n \to \infty} \|A_u^n f/\|A_u^n f\|_2 - \hat{F}_u\|_2^{1/n} \ge (\lambda_2(u) - \varepsilon)/M(u)$, whereas specific initial functions whose spectral measure vanishes near $\lambda_2(u)$ may converge faster.
+
+\emph{(c) Real analyticity of $u \mapsto M(u)$ and Hellmann--Feynman gradient.}
+Following Kato's analytic perturbation framework~\cite[Chapter~VII]{Kato1995}, we give a self-contained argument valid uniformly for all $k \ge 1$ (with $\gamma(u_1) = u_1 > 0$ for $k = 1$). Fix $u^{(0)} \in (0, \infty)^k$, set $\lambda_0 := M(u^{(0)})$ and $r_0 := \frac{1}{2}\gamma(u^{(0)}) > 0$, and extend $A_u := \sum_{i=1}^k u_i A_i$ linearly to $u \in \CC^k$ ($\|A_u - A_{u^{(0)}}\| \le \|u - u^{(0)}\|_1$). On $\Gamma := \{\zeta \in \CC : |\zeta - \lambda_0| = r_0\}$, self-adjointness gives $\|(\zeta I - A_{u^{(0)}})^{-1}\| = 1/r_0$. For $u \in B_{\ell^1}^{\CC}(u^{(0)}, r_0)$, the Neumann series
+\[
+(\zeta I - A_u)^{-1} \;=\; (\zeta I - A_{u^{(0)}})^{-1} \sum_{m=0}^\infty \Bigl((A_u - A_{u^{(0)}})(\zeta I - A_{u^{(0)}})^{-1}\Bigr)^m
+\]
+converges uniformly over $\zeta \in \Gamma$, so the Riesz projection $P(u) := \frac{1}{2\pi i}\oint_\Gamma (\zeta I - A_u)^{-1}\, d\zeta$ is holomorphic on $B_{\ell^1}^{\CC}(u^{(0)}, r_0)$, equals the rank-$1$ orthogonal projection $Q := P(u^{(0)})$ onto $\CC \hat{F}_{u^{(0)}}$ at $u^{(0)}$, and satisfies $\|P(u) - Q\| \le \frac{\|u - u^{(0)}\|_1}{r_0 - \|u - u^{(0)}\|_1} < 1$ on $B_{\ell^1}^{\CC}(u^{(0)}, r_0/2)$. Setting $S := P(u)Q + (I - P(u))(I - Q)$ gives $S - I = (P(u) - Q)(2Q - I)$ with unitary $2Q - I$, so $\|S - I\| < 1$, $S$ is invertible, and $P(u) = S Q S^{-1}$, proving $\operatorname{rank} P(u) = 1$. Moreover, $|\langle P(u)\hat{F}_{u^{(0)}}, \hat{F}_{u^{(0)}} \rangle - 1| \le \|P(u) - Q\| < 1$, so $v(u) := P(u)\hat{F}_{u^{(0)}} \ne 0$ spans $\operatorname{Ran} P(u)$ and solves $A_u v(u) = \Lambda(u) v(u)$, where
+\[
+\Lambda(u) \;:=\; \frac{\langle A_u v(u), \hat{F}_{u^{(0)}} \rangle}{\langle v(u), \hat{F}_{u^{(0)}} \rangle}
+\]
+is holomorphic on $B_{\ell^1}^{\CC}(u^{(0)}, r_0/2)$ (as $\langle \cdot, \cdot \rangle$ is linear in the first argument and $\hat{F}_{u^{(0)}}$ is fixed). For real $u \in (0, \infty)^k$ with $\|u - u^{(0)}\|_1 < r_0/2$, $|M(u) - \lambda_0| \le \|u - u^{(0)}\|_1 < r_0$, so $M(u)$ is the unique eigenvalue of $A_u$ inside $\Gamma$, forcing $M(u) = \Lambda(u)$ and $\hat{F}_u = v(u)/\|v(u)\|_2$. Differentiating $M(u) = \langle A_u \hat{F}_u, \hat{F}_u \rangle$ with $\langle \partial_{u_i} \hat{F}_u, \hat{F}_u \rangle = \frac{1}{2}\partial_{u_i}\|\hat{F}_u\|_2^2 = 0$ yields~\eqref{eq:hellmann-feynman}.
+\end{proof}
+
+\begin{corollary}[Universal Spectral-Gap Upper Bound and Strict Decay of $M_k/k$]\label{cor:gap-upper}
+Let $k \ge 2$ and $u \in (0, \infty)^k$. Then
+\begin{equation}\label{eq:weighted-gap-upper}
+0 \;<\; \gamma(u) \;\le\; M(u) - B(u)
+\;<\; \min_{1 \le j \le k} u_j \frac{\partial M}{\partial u_j}(u)
+\;\le\; \frac{M(u)}{k}
+\;<\; \frac{B(u)}{k - 1}.
+\end{equation}
+In particular, for the classical unweighted constants $M_k = M(\one_k)$ and spectral gaps $\gamma_k := M_k - \lambda_2(\one_k)$,
+\begin{equation}\label{eq:Mk-ratio-decay}
+(k - 1) M_k \;<\; k M_{k-1}, \qquad
+\frac{M_k}{k} \;<\; \frac{M_{k-1}}{k - 1}, \qquad
+0 \;<\; \gamma_k \;\le\; M_k - M_{k-1} \;<\; \frac{M_k}{k} \;\le\; \frac{\log k}{k - 1}
+\end{equation}
+for every integer $k \ge 2$.
+\end{corollary}
+
+\begin{proof}
+Let $g := \hat{F}_u \in C^\omega(\Delta_k)$ ($\|g\|_2 = 1$). Fix any $j \in \{1, \dots, k\}$. By~\eqref{eq:hellmann-feynman} and weighted coordinate slicing (Lemma~\ref{lem:slicing}(b) applied to the $(k - 1)$-coordinate support $S = \{1, \dots, k\} \setminus \{j\}$ of size $k - 1 < k$),
+\[
+M(u) - u_j \frac{\partial M}{\partial u_j}(u)
+\;=\; \sum_{i \ne j} u_i J_i^{(k)}(g)
+\;<\; M(u_{\setminus j})\, I_k(g)
+\;=\; M(u_{\setminus j})
+\;\le\; B(u).
+\]
+Rearranging gives $M(u) - B(u) < u_j \partial_{u_j} M(u)$ for every $1 \le j \le k$. Taking the minimum over $j$ and using $\sum_{j=1}^k u_j \partial_{u_j} M(u) = \sum_{j=1}^k u_j J_j^{(k)}(g) = M(u)$ gives
+\[
+0 \;<\; \gamma(u) \;\le\; M(u) - B(u)
+\;<\; \min_{1 \le j \le k} u_j \frac{\partial M}{\partial u_j}(u)
+\;\le\; \frac{M(u)}{k}.
+\]
+Multiplying $M(u) - B(u) < M(u)/k$ by $k$ yields $(k - 1) M(u) < k B(u)$, i.e.\ $M(u)/k < B(u)/(k - 1)$, proving~\eqref{eq:weighted-gap-upper}. Specializing to $u = \one_k$ ($B(\one_k) = M_{k-1}$) gives $(k - 1) M_k < k M_{k-1}$ and $0 < \gamma_k \le M_k - M_{k-1} < M_k/k$; combining with Polymath 8b's bound $M_k \le \frac{k}{k - 1}\log k$~\cite[Corollary~37]{Polymath8b} yields $M_k/k \le (\log k)/(k - 1)$, proving~\eqref{eq:Mk-ratio-decay}.
+\end{proof}
+
+\section{Hessian Nondegeneracy, Strict Convexity, and Equality Classifications}\label{sec:hessian}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hessian}]
+\emph{(a) Exact Hessian nullspace and strict convexity.}
+Fix $u \in (0, \infty)^k$, set $\lambda := M(u) > 0$ and $g := \hat{F}_u \in C^\omega(\Delta_k)$ ($\|g\|_2 = 1$, $g(x) > 0$ everywhere on $\Delta_k$), and let $Q_\perp : L^2(\Delta_k) \to g^\perp$ denote orthogonal projection onto $g^\perp$. Since $(\lambda I - A_u)|_{g^\perp}$ is self-adjoint with spectrum in $[\gamma(u), \lambda]$ ($\gamma(u) > 0$ by Theorem~\ref{thm:ess-spec}(b), and $\gamma(u_1) = u_1$ for $k = 1$), the reduced resolvent $R_u := \bigl((\lambda I - A_u)|_{g^\perp}\bigr)^{-1}$ is bounded, self-adjoint, and strictly positive on $g^\perp$, obeying $\lambda^{-1} I_{g^\perp} \preceq R_u \preceq \gamma(u)^{-1} I_{g^\perp}$.
+
+For any $v \in \RR^k$, set $A_v := \sum_{i=1}^k v_i A_i$ and differentiate $A_{u+tv}\hat{F}_{u+tv} = M(u+tv)\hat{F}_{u+tv}$ and $\|\hat{F}_{u+tv}\|_2^2 \equiv 1$ at $t = 0$ via Theorem~\ref{thm:ess-spec}(c). Writing $D_v g := \frac{d}{dt}\big|_{t=0}\hat{F}_{u+tv} \in g^\perp$ and using $D_v M(u) = \langle A_v g, g \rangle$, we obtain $(\lambda I - A_u) D_v g = A_v g - \langle A_v g, g \rangle g = Q_\perp A_v g$, hence $D_v g = R_u Q_\perp A_v g$. Differentiating $D_v M(u + tv) = \langle A_v \hat{F}_{u+tv}, \hat{F}_{u+tv} \rangle$ at $t = 0$ yields
+\[
+D_v^2 M(u) \;=\; 2 \langle A_v g, D_v g \rangle
+\;=\; 2 \langle Q_\perp A_v g, R_u Q_\perp A_v g \rangle
+\;\ge\; \frac{2}{\lambda} \|Q_\perp A_v g\|_2^2 \;\ge\; 0.
+\]
+Hence $\nabla^2 M(u) \succeq 0$, and $D_v^2 M(u) = 0 \iff Q_\perp A_v g = 0 \iff A_v g = c g$ for some $c \in \RR$. Because $g$ and every $A_i g$ belong to $C(\Delta_k)$, any identity $A_v g = c g$ holds pointwise everywhere on $\Delta_k$. At each simplex vertex $e_j \in \Delta_k$ ($1 \le j \le k$), every $i \ne j$ has integration interval $[0, 1 - \sum_{\ell \ne i} (e_j)_\ell] = [0, 0]$, so $(A_i g)(e_j) = 0$, giving
+\[
+u_j (A_j g)(e_j) \;=\; (A_u g)(e_j) \;=\; \lambda g(e_j) \;>\; 0,
+\qquad
+v_j (A_j g)(e_j) \;=\; (A_v g)(e_j) \;=\; c g(e_j).
+\]
+Canceling $g(e_j) > 0$ and $(A_j g)(e_j) > 0$ forces $v_j = (c/\lambda) u_j$ for all $1 \le j \le k$, i.e.\ $v \in \RR u$. Conversely, $v = t u$ gives $Q_\perp A_v g = 0$, proving~\eqref{eq:hessian-kernel} ($\operatorname{rank}\nabla^2 M(u) = k - 1$). For any distinct $u, w \in \Sigma_k^\circ$, the direction $v := w - u$ satisfies $\sum_{i=1}^k v_i = 0 \ne 1 = \sum_{i=1}^k u_i$, so $v \notin \RR u$ and $\frac{d^2}{dt^2} M((1-t)u + tw) > 0$ on $[0, 1]$, proving strict convexity on $\Sigma_k^\circ$.
+
+\emph{(b) Strict subadditivity equality classification.}
+Positive homogeneity gives $(\Leftarrow)$ in~\eqref{eq:strict-subadd}. Conversely, suppose nonzero $u, v \in \RR_{\ge 0}^k$ satisfy $M(u + v) = M(u) + M(v)$, and set $S := \{i : u_i + v_i > 0\}$ ($s := |S| \ge 1$). By support invariance (Lemma~\ref{lem:slicing}(d)), $M((u+v)|_S) = M(u|_S) + M(v|_S)$. Let $g := \hat{F}_{(u+v)|_S} \in C^\omega(\Delta_s)$ attain $M((u+v)|_S)$ (Theorem~\ref{thm:maximizers}(a)); then
+\[
+M(u|_S) + M(v|_S) \;=\; \langle g, A_{u|_S} g \rangle + \langle g, A_{v|_S} g \rangle \;\le\; M(u|_S) + M(v|_S),
+\]
+so $g$ simultaneously attains $M(u|_S)$ and $M(v|_S)$. Since $u|_S, v|_S \ne 0$, the attainability dichotomy (Theorem~\ref{thm:maximizers}(c)) forces both $u|_S, v|_S \in (0, \infty)^s$, and both pointwise eigen-equations $A_{u|_S} g = M(u|_S) g$ and $A_{v|_S} g = M(v|_S) g$ hold on $\Delta_s$. Evaluating at every simplex vertex $e_j$ ($j \in S$) gives $u_j / M(u|_S) = g(e_j)/(A_j g)(e_j) = v_j / M(v|_S)$, hence $u = c v$ with $c := M(u)/M(v) > 0$.
+
+\emph{(c) Strict Abel layer-cake equality classification.}
+Relabel nonzero $u \in \RR_{\ge 0}^k$ as $u_1 \ge \dots \ge u_k \ge u_{k+1} := 0$. If $u = c \one_S$ ($c > 0$, $S \ne \emptyset$), then~\eqref{eq:abel-bound} is trivially an equality. If $u$ takes at least two distinct positive values, pick $1 \le m_1 < m_2 \le k$ with $u_{m_1} > u_{m_1+1}$ and $u_{m_2} > u_{m_2+1}$, and split $u = w^{(1)} + w^{(2)}$ with $w^{(1)} := (u_{m_1} - u_{m_1+1})\one_{\{1,\dots,m_1\}}$ and $w^{(2)} := u - w^{(1)} \in \RR_{\ge 0}^k \setminus \{0\}$. Since $\operatorname{supp}(w^{(1)}) = \{1,\dots,m_1\} \subsetneq \{1,\dots,m_2\} \subseteq \operatorname{supp}(w^{(2)})$, $w^{(1)}$ and $w^{(2)}$ are not proportional, so~(b) and~\eqref{eq:abel-bound} on $w^{(2)}$ give $M(u) < M(w^{(1)}) + M(w^{(2)}) \le \sum_{m=1}^k (u_m - u_{m+1}) M_m$.
+\end{proof}
+
+\section{Complete Spectrum in Dimension Two}\label{sec:2d-spec}
+
+\begin{proof}[Proof of Theorem~\ref{thm:2d-spec}]
+Fix $a, b > 0$. By Theorem~\ref{thm:ess-spec}(a), $\sigma_{\mathrm{ess}}(A_{(a,b)}) = [0, \max(a,b)]$. Suppose $\lambda \in \sigma(A_{(a,b)})$ obeys $\lambda > \max(a, b)$; by Theorem~\ref{thm:ess-spec}(b), $\lambda$ is an eigenvalue, and since $A_{(a,b)}$ preserves real-valued functions, it admits a real-valued eigenfunction $F \in L^2(\Delta_2) \setminus \{0\}$ solving
+\[
+\lambda F(x, y) \;=\; a \int_0^{1 - y} F(t, y)\, dt + b \int_0^{1 - x} F(x, t)\, dt
+\qquad \text{for a.e.\ } (x, y) \in \Delta_2.
+\]
+Define $f(x) := \frac{b}{\lambda}\int_0^{1 - x} F(x, t)\, dt$ and $g(y) := \frac{a}{\lambda}\int_0^{1 - y} F(t, y)\, dt$; by Lemma~\ref{lem:slicing}(a), $f, g \in L^2([0, 1]) \subset L^1([0, 1])$ and $F(x, y) = f(x) + g(y)$ a.e.\ on $\Delta_2$. Substituting $F(x, y) = f(x) + g(y)$ back into the definitions of $f$ and $g$ yields, with $\alpha := \frac{\lambda}{b} - 1 > 0$ and $\beta := \frac{\lambda}{a} > 1$,
+\[
+(\alpha + x) f(x) \;=\; \int_0^{1 - x} g(t)\, dt,
+\qquad
+(\beta - 1 + y) g(y) \;=\; \int_0^{1 - y} f(t)\, dt
+\]
+for a.e.\ $x, y \in [0, 1]$. Since $\alpha + x \ge \alpha > 0$ and $\beta - 1 + y \ge \beta - 1 > 0$ on $[0, 1]$ while the right-hand sides are continuous, $f$ and $g$ admit continuous representatives on $[0, 1]$. Setting $p(x) := \int_0^x f(t)\, dt$ and $q(x) := \int_0^{1 - x} g(t)\, dt$ places $p, q \in C^2([0, 1])$ solving
+\[
+p'(x) \;=\; \frac{q(x)}{\alpha + x}, \qquad
+q'(x) \;=\; -g(1 - x) \;=\; -\frac{p(x)}{\beta - x}, \qquad
+p(0) \;=\; 0, \qquad q(1) \;=\; 0,
+\]
+with $p \not\equiv 0$ (otherwise $f = p' \equiv 0$, $q = (\alpha + x)p' \equiv 0$, $g \equiv 0$, contradicting $F \ne 0$). Eliminating $q$ gives the second-order ODE $(\alpha + x)p'' + p' + p/(\beta - x) = 0$, which admits the elementary solution $p_0(x) = \beta - x > 0$. Setting $p(x) = (\beta - x) u(x)$ ($u \in C^2([0, 1])$, $u(0) = 0$) reduces the ODE to $(\alpha + x)(\beta - x) u'' + ((\beta - x) - 2(\alpha + x)) u' = 0$; multiplying by $\beta - x > 0$ produces the exact derivative
+\[
+\frac{d}{dx}\!\Bigl[(\alpha + x)(\beta - x)^2 u'(x)\Bigr] \;=\; 0 \qquad (\forall x \in [0, 1]).
+\]
+Hence $(\alpha + x)(\beta - x)^2 u'(x) \equiv C$ for a nonzero constant $C$. Replacing $F$ by $-F$ if needed, take $C > 0$, yielding
+\[
+p(x) \;=\; C(\beta - x) \int_0^x \frac{dt}{(\alpha + t)(\beta - t)^2} \;>\; 0
+\qquad (\forall x \in (0, 1]).
+\]
+Then $q'(x) = -p(x)/(\beta - x) < 0$ on $(0, 1]$ and $q(1) = 0$ force $q(x) > 0$ on $[0, 1)$, so $f(x) = q(x)/(\alpha + x) > 0$ on $[0, 1)$ and $g(y) = p(1 - y)/(\beta - 1 + y) > 0$ on $[0, 1)$. Thus $F(x, y) = f(x) + g(y) > 0$ everywhere on $\Delta_2$, so $\langle F, F_{(a,b)} \rangle > 0$ by Theorem~\ref{thm:maximizers}(a); orthogonality of distinct eigenspaces of self-adjoint $A_{(a,b)}$ forces $\lambda = M(a, b)$, proving~\eqref{eq:2d-complete-spec}.
+
+Finally, $q(1) = (\alpha + 1) p'(1) = 0$ forces $p'(1) = 0$, equivalently
+\[
+\int_0^1 \frac{dt}{(\alpha + t)(\beta - t)^2} \;=\; \frac{1}{(\alpha + 1)(\beta - 1)}.
+\]
+Setting $S := \alpha + \beta = \frac{\lambda(a + b)}{ab} - 1 > 1$ and integrating the partial-fraction decomposition $\frac{1}{(\alpha + t)(\beta - t)^2} = \frac{1}{S^2}\bigl(\frac{1}{\alpha + t} + \frac{1}{\beta - t}\bigr) + \frac{1}{S(\beta - t)^2}$ over $[0, 1]$ yields
+\[
+\log\frac{(\alpha + 1)\beta}{\alpha(\beta - 1)}
+\;=\; \frac{S}{\beta - 1}\!\left(\frac{S}{\alpha + 1} - \frac{1}{\beta}\right)
+\;=\; S\!\left(\frac{1}{\alpha + 1} + \frac{1}{\beta}\right),
+\]
+where the second equality uses $S = (\alpha + 1) + (\beta - 1)$ to cancel $\beta - 1$. Substituting $\alpha = \frac{\lambda}{b} - 1$ and $\beta = \frac{\lambda}{a}$ gives~\eqref{eq:2d-transcendental}. On $(\max(a,b), \infty)$, the left-hand side of~\eqref{eq:2d-transcendental} decreases strictly from $+\infty$ to $0$ while the right-hand side increases strictly from $1 + \frac{\max(a,b)}{\min(a,b)}$ to $\frac{(a+b)^2}{ab}$, ensuring a unique solution $\lambda = M(a, b)$. Specializing to $a = b = 1$ gives $\log\frac{\lambda}{\lambda - 1} = 2 - \frac{1}{\lambda}$ (recovering Polymath 8b~\cite[Corollary~36]{Polymath8b}); substituting $w := 1 - \frac{1}{\lambda} \in (0, 1)$ yields $w e^w = e^{-1}$, so $w = W(1/e) = 0.2784645427\dots$ and $M_2 = \frac{1}{1 - W(1/e)} = 1.3859332759\dots$, establishing~\eqref{eq:A2-complete-spec}.
+\end{proof}
+
+\begin{remark}[Explicit Weighted Two-Dimensional Benchmark]
+Evaluating~\eqref{eq:2d-transcendental} at $(a, b) = (1, \frac{1}{2})$ gives $\log\frac{\lambda^2}{(\lambda - 1)(\lambda - 1/2)} = \frac{9}{2} - \frac{3}{2\lambda}$, whose unique root is $M(1, \frac{1}{2}) = 1.0887074694\dots$ (pure-rationally bracketed in $(1.088707, 1.088708)$ in the companion verifier), exhibiting the strict separation $M_1 = 1 < M(1, \frac{1}{2}) < \frac{1}{2}(M_1 + M_2) = 1.1929666379\dots < M_2$ quantified across all dimensions in~\cite{Ju2026II}.
+\end{remark}
+
+\section{Open Spectral Problems and Companion Formalization}\label{sec:open}
+
+Theorems~\ref{thm:maximizers}--\ref{thm:2d-spec} resolve the existence, uniqueness, real analyticity, essential spectrum, Hessian geometry, and two-dimensional complete spectrum of $A_u$. Two concrete spectral problems naturally remain open in higher dimensions:
+
+\begin{problem}[Subleading Discrete Spectrum in Dimensions $k \ge 3$]\label{prob:discrete-spec}
+For $k \ge 3$ and $u \in (0, \infty)^k$ (in particular, the symmetric operator $A_k$), does $\sigma(A_u) \cap (B(u), M(u))$ remain empty as in dimension $k = 2$ (Theorem~\ref{thm:2d-spec}), or do subleading isolated eigenvalues appear above $M_{k-1}$ for sufficiently large $k$? If so, what are their multiplicities and $S_k$-representation symmetries?
+\end{problem}
+
+\begin{problem}[Quantitative Spectral Gap and Analyticity Radius as $k \to \infty$]\label{prob:asymp-gap}
+By Corollary~\ref{cor:gap-upper}, every integer $k \ge 2$ obeys the strict bound $0 < \gamma_k \le M_k - M_{k-1} < M_k/k \le (\log k)/(k - 1)$. Determine the exact asymptotic order of both the adjacent increment $M_k - M_{k-1}$ (in particular, whether $M_k - M_{k-1} \asymp 1/k$, as heuristically suggested by $M_k = \log k + O(1)$~\cite{Polymath8b}) and the classical spectral gap $\gamma_k := M_k - \lambda_2(\one_k)$, as well as the uniform holomorphic-extension radius $1/L(\one_k, k)$ in~\eqref{eq:analytic-cauchy}, as $k \to \infty$.
+\end{problem}
+
+\subsection*{Companion Applications and Two-Tier Lean~4 Formalization}
+In the companion paper~\cite{Ju2026II}, Theorems~\ref{thm:maximizers}--\ref{thm:hessian} power a fractional-chromatic and polyhedral obstruction theory for multidimensional Maynard--Tao sieves on target difference graphs $\Gamma$ (including universal clique collapse $\mathcal{M}(\Gamma) = M_{\omega(\Gamma)}$ for all $h$-perfect graphs, odd anticycles, and $W_5$, strict exposedness of optimal full-support detectors on minimal counterexamples, and explicit unconditional $47$-smooth prime-difference bounds). Formal verification accompanying this work and~\cite{Ju2026II} is organized in two complementary Lean~4 (\texttt{v4.36.0}) libraries, both audited via \texttt{\#print axioms} strictly within \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, and zero compiler warnings:
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Zero-dependency discrete and combinatorial library} (\texttt{lean/}, core standard library only; $5$ proof modules, $236$ theorems/lemmas, $5{,}072$ lines, $69$ audited declarations across both papers): mechanizes the discrete combinatorial cores underlying Theorems~\ref{thm:maximizers}--\ref{thm:2d-spec}, including {\small\nolinkurl{incomplete_words_union_bound}} (Step~2/Step~4 union bound), {\small\nolinkurl{simplex_kernel_origin_bridge}} (Step~3 iterated kernel), {\small\nolinkurl{analytic_direction_set_closure}} and {\small\nolinkurl{complete_word_projection_annihilates}} (Step~6 closed direction set $\mathscr{D}$ and complete-word annihilation), {\small\nolinkurl{cauchy_schwarz_int}}, {\small\nolinkurl{discrete_fiber_cauchy_schwarz}}, {\small\nolinkurl{discrete_minkowski_l2_bound}}, and {\small\nolinkurl{abel_layer_cake_variational_bound}}, alongside pure-rational certificates for $M_2 \ge 4/3$, $M_3 \ge 51/32$, $M_5 > 2$, and pure-rational interval brackets for $M_2$ and $M(1, \frac{1}{2})$ in~\eqref{eq:2d-transcendental}.
+\item {\sloppy\emph{Mathlib4 continuous-analysis library} (\texttt{lean\_analytic/}, package {\small\texttt{MaynardTaoAnalytic}}, Mathlib4 \texttt{v4.36.0}; $12$ proof modules, $491$ theorems/lemmas, $21{,}813$ module lines, $91$ audited headline declarations in {\small\nolinkurl{AuditAnalyticAxioms.lean}}): mechanizes the entire continuous analytic, spectral, regularity, perturbation, and convex-geometric theory of this paper (Theorems~\ref{thm:maximizers}--\ref{thm:2d-spec}, Lemma~\ref{lem:slicing}, and Corollary~\ref{cor:gap-upper}) together with the continuous foundations of~\cite{Ju2026II}. Specifically:
+  {\small\texttt{SimplexSlicing}}, {\small\texttt{AntiblockingBipolar}}, {\small\texttt{ContinuousMainTheorems}}, and {\small\texttt{TwoDimCompleteSpectrum}} mechanize continuous $L^2(\Delta_k)$ coordinate slicing, $L^2$-symmetrization, enlarged-simplex rescaling, the continuous Cantelli inequality, Hahn--Banach antiblocking and bipolar duality for $\mathrm{STAB}(\Gamma)$, quantitative strict four-level separation, logarithmic-dilation strict monotonicity, and the 2D ODE reduction, partial-fraction transcendental equation, IVT root uniqueness, Lambert-$W$ equivalence, absence of subleading coupled-system solutions, and explicit constructive positive 2D eigenfunction;
+  {\small\texttt{OperatorFramework}}, {\small\texttt{MaximizerExistence}}, {\small\texttt{PositivityLipschitz}}, and {\small\texttt{EssentialSpectrum}} mechanize the separable Hilbert space $L^2(\Delta_k)$ and weak sequential compactness, the symmetric nonnegative operator $A_u$ and variational norm $M(u)$, complete/incomplete word decomposition $A_u^N = C_N + R_N$, all-dimension maximizer existence, a.e.\ positivity, uniqueness, permutation invariance, strict dimension/coordinate monotonicity, and complete attainability dichotomy (Theorem~\ref{thm:maximizers}(a)--(c), Steps~1--3), Arzel\`a--Ascoli compactness of complete words and $C_N$, closed-simplex pointwise strict positivity, global $\ell^1$-Lipschitz regularity (Step~4), exact Weyl essential spectrum $\sigma_{\mathrm{ess}}(A_u) = [0, B(u)]$ and $\sigma_{\mathrm{ess}}(A_k) = [0, M_{k-1}]$, finite-multiplicity discrete spectrum above $B(u)$, positive spectral gap $\gamma(u) > 0$, optimal exponential power-iteration convergence (Theorem~\ref{thm:ess-spec}(a)--(b)), the universal spectral-gap upper bound and strict decay of $M_k/k$ (Corollary~\ref{cor:gap-upper}), strict convexity on $\Sigma_k$, and exact subadditivity and Abel layer-cake equality classifications (Theorem~\ref{thm:hessian}(b)--(c));
+  {\small\texttt{SmoothnessDecrease}}, {\small\texttt{RealAnalyticity}}, and {\small\texttt{AnalyticPerturbationHessian}} mechanize the $C^1 \to C^\infty(\Delta_k)$ smoothness bootstrap, uniform strict coordinatewise decrease $\partial_j F_u(x) \le -\frac{m_u}{M(u)}\sum_{i\ne j} u_i < 0$ (\eqref{eq:strict-decrease}, Step~5), uniform factorial Cauchy derivative bounds~\eqref{eq:analytic-cauchy}, closed-simplex real analyticity $C^\omega(\Delta_k)$, and global holomorphic extension to $\Omega_u = \bigcup_{x \in \Delta_k} B_{\ell^1}^{\CC}(x, 1/L) \subset \CC^k$ (Step~6), as well as real analyticity of $u \mapsto (M(u), \hat{F}_u)$ on $(0, \infty)^k$, exact Hellmann--Feynman Fr\'echet and coordinate partial derivatives $\partial_{u_i} M(u) = J_i^{(k)}(\hat{F}_u) > 0$ (Theorem~\ref{thm:ess-spec}(c) and the derivative form of Corollary~\ref{cor:gap-upper}), the exact second-order reduced-resolvent Hessian formula, coercive bound, exact kernel $\ker \nabla^2 M(u) = \RR u$, and exact rank $k - 1$ (Theorem~\ref{thm:hessian}(a));
+  and {\small\texttt{TopLevelBridges}} supplies top-level operator-to-theorem bridges directly matching the main theorem statements of both papers: real-to-complex Weyl essential spectrum equivalence ({\footnotesize\nolinkurl{weylEssSpectrum_complexification_iff}} and {\footnotesize\nolinkurl{weylEssSpectrum_complex_A_u}}, bridging the real Hilbert space $L^2(\Delta_k)$ to its complexification), worst-case optimality of the uniform exponential power-iteration contraction factor $\lambda_2(u)/M(u)$ ({\footnotesize\nolinkurl{power_iteration_rate_optimal}}, via $\|T^m\| = \|T\|^m$ for symmetric $T$), the complete two-dimensional operator-spectrum theorem directly on $A_{(a,b)}$ on $L^2(\Delta_2)$ ({\footnotesize\nolinkurl{two_dim_complete_operator_spectrum}} and {\footnotesize\nolinkurl{classical_A2_complete_spectrum}}, Theorem~\ref{thm:2d-spec}), and Paper~II's strict fractional-chromatic inequality and integer-$\chi_f$ clique characterization ({\footnotesize\nolinkurl{strict_fractional_chromatic_bound}} and {\footnotesize\nolinkurl{integer_fractional_chromatic_eq_iff_clique}}). (In {\small\texttt{AnalyticPerturbationHessian}}, real analyticity of $(M(u), \hat{F}_u)$, the Hellmann--Feynman gradient, and the second-order reduced-resolvent Hessian formula are proved directly via a self-contained real Lyapunov--Schmidt/Catalan power-series expansion using the real reduced resolvent $S_u = (M(u)I - A_u|_{H_\perp})^{-1}$, avoiding operator-valued contour integration while establishing the identical statements.)\par}
+\end{itemize}
+
+\subsection*{AI Disclosure and Attribution}
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Contributor:} Quanxi Ju (problem formulation, research direction, multi-round cross-model independent review coordination, and repository submission responsibility).
+\item \emph{Declared AI tools:} Gemini~4~Neon and GPT-6.2~Sol (primary mathematical derivations, LaTeX drafting, zero-dependency and Mathlib4 Lean~4 formalizations, and independent Python verification of finite instances and exact rational/interval certificates).
+\item \emph{Text origin and verification scope:} Primarily AI-generated text and proofs developed under human guidance and iterative multi-model independent review. All $69$ discrete/combinatorial declarations (zero-dependency Lean~4, supplemented by independent Python verification of finite instances and exact rational/interval certificates) and all $91$ continuous-analysis declarations (Mathlib4 Lean~4, totaling $160$ audited declarations across this work and~\cite{Ju2026II}) are kernel-verified in Lean~4, covering every main theorem of this paper (Theorems~\ref{thm:maximizers}--\ref{thm:2d-spec}, Lemma~\ref{lem:slicing}, and Corollary~\ref{cor:gap-upper}); as with all formalizations, correspondence between the formal Lean statements and the LaTeX prose---as well as the AI-generated expository text---has not yet been line-by-line verified by a human mathematician.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{BFM2016}
+W.~D.~Banks, T.~Freiberg, and J.~Maynard,
+\emph{On limit points of the sequence of normalized prime gaps},
+Proc.\ London Math.\ Soc.\ (3) \textbf{113} (2016), no.~4, 515--539.
+
+\bibitem{Ju2026II}
+Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.2~Sol),
+\emph{Chromatic obstructions, detector polytopes, and clique collapse in the Maynard--Tao sieve, with applications to smooth prime differences},
+companion preprint (2026).
+
+\bibitem{Kato1995}
+T.~Kato,
+\emph{Perturbation Theory for Linear Operators},
+reprint of the 2nd ed.\ (1980), Classics in Mathematics, Springer-Verlag, Berlin, 1995.
+
+\bibitem{Maynard2015}
+J.~Maynard,
+\emph{Small gaps between primes},
+Ann.\ of Math.\ (2) \textbf{181} (2015), no.~1, 383--413.
+
+\bibitem{Maynard2016}
+J.~Maynard,
+\emph{Dense clusters of primes in subsets},
+Compositio Math.\ \textbf{152} (2016), no.~7, 1517--1554.
+
+\bibitem{Polymath8b}
+D.~H.~J.~Polymath,
+\emph{Variants of the Selberg sieve, and bounded intervals containing many primes},
+Res.\ Math.\ Sci.\ \textbf{1} (2014), Paper No.~12, 83~pp., \texttt{arXiv:1407.4897}.
+
+\bibitem{Tao2013}
+T.~Tao,
+\emph{Polymath8b: Bounded intervals with many primes, after Maynard},
+blog post and comment discussion, \emph{What's new} (Nov.~19, 2013),
+\url{https://terrytao.wordpress.com/2013/11/19/polymath8b-bounded-intervals-with-many-primes-after-maynard/}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,81 @@
+✔ [2/17] Built WcntSmoothGaps.Basic (939ms)
+✔ [4/17] Built WcntSmoothGaps.SharpnessAndChromatic (27s)
+✔ [6/17] Built WcntSmoothGaps.ParityBarrierAndAlgebra (27s)
+✔ [8/17] Built WcntSmoothGaps.ChampionTuples (27s)
+✔ [10/17] Built WcntSmoothGaps.FractionalChromaticAndL2 (5.9s)
+✔ [12/17] Built WcntSmoothGaps (832ms)
+ℹ [15/17] Built AuditAxioms (810ms)
+info: AuditAxioms.lean:13:0: 'WcntSmoothGaps.dhl_implies_infinite_smooth_prime_gaps' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:14:0: 'WcntSmoothGaps.H50_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:15:0: 'WcntSmoothGaps.H50_smooth47' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:16:0: 'WcntSmoothGaps.wcnt_96_12_unconditional_from_DHL50' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:17:0: 'WcntSmoothGaps.H49_prefix_of_H50' does not depend on any axioms
+info: AuditAxioms.lean:18:0: 'WcntSmoothGaps.H49_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:19:0: 'WcntSmoothGaps.H49_smooth47' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:20:0: 'WcntSmoothGaps.wcnt_96_12_from_DHL49' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:21:0: 'WcntSmoothGaps.H40_palindromic' does not depend on any axioms
+info: AuditAxioms.lean:22:0: 'WcntSmoothGaps.H40_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:23:0: 'WcntSmoothGaps.H40_smooth37' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:24:0: 'WcntSmoothGaps.wcnt_96_12_from_DHL40' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:25:0: 'WcntSmoothGaps.H39_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:26:0: 'WcntSmoothGaps.H39_smooth37' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:27:0: 'WcntSmoothGaps.wcnt_96_12_from_DHL39' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:28:0: 'WcntSmoothGaps.H38_prefix_of_H39' does not depend on any axioms
+info: AuditAxioms.lean:29:0: 'WcntSmoothGaps.H38_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:30:0: 'WcntSmoothGaps.H38_smooth37' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:31:0: 'WcntSmoothGaps.wcnt_96_12_from_DHL38' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:32:0: 'WcntSmoothGaps.H36_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:33:0: 'WcntSmoothGaps.H36_smooth31' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:34:0: 'WcntSmoothGaps.wcnt_96_12_next_from_DHL36' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:35:0: 'WcntSmoothGaps.wcnt_96_12_EH_from_DHL5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:36:0: 'WcntSmoothGaps.wcnt_96_12_GEH_from_DHL3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:37:0: 'WcntSmoothGaps.method_independent_linear_sieve_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:38:0: 'WcntSmoothGaps.isAdmissible_of_subset' does not depend on any axioms
+info: AuditAxioms.lean:39:0: 'WcntSmoothGaps.primorialAP_admissible_and_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:40:0: 'WcntSmoothGaps.smooth_admissible_tuple_requires_all_primes_le_len' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AuditAxioms.lean:41:0: 'WcntSmoothGaps.mod_p_proper_coloring' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:42:0: 'WcntSmoothGaps.mod_3_dyadic_strictly_bipartite' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:43:0: 'WcntSmoothGaps.linear_detector_capacity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:44:0: 'WcntSmoothGaps.twoWbip_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:45:0: 'WcntSmoothGaps.twoWbip_zero_on_prime_edge' depends on axioms: [propext]
+info: AuditAxioms.lean:46:0: 'WcntSmoothGaps.twoWbip_multilinear_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:47:0: 'WcntSmoothGaps.maynard_tao_M5_exact_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:48:0: 'WcntSmoothGaps.maynard_tao_M5_gt_two_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:49:0: 'WcntSmoothGaps.qnr_w_trick_coprimality' depends on axioms: [propext]
+info: AuditAxioms.lean:50:0: 'WcntSmoothGaps.qnr_even_power_coprimality' depends on axioms: [propext]
+info: AuditAxioms.lean:51:0: 'WcntSmoothGaps.kummer_galois_complex_conj_noncentral' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:52:0: 'WcntSmoothGaps.fractional_chromatic_le_two_iff_balanced_dist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AuditAxioms.lean:53:0: 'WcntSmoothGaps.signed_chromatic_selection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:54:0: 'WcntSmoothGaps.cauchy_schwarz_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:55:0: 'WcntSmoothGaps.discrete_fiber_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:56:0: 'WcntSmoothGaps.discrete_minkowski_l2_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:57:0: 'WcntSmoothGaps.fractional_chromatic_capacity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:58:0: 'WcntSmoothGaps.greedy_fractional_linear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:59:0: 'WcntSmoothGaps.abel_layer_cake_variational_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:60:0: 'WcntSmoothGaps.nemhauser_trotter_half_integrality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:61:0: 'WcntSmoothGaps.odd_anticycle_extreme_point_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:62:0: 'WcntSmoothGaps.C7_positive_extreme_point_unique' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:63:0: 'WcntSmoothGaps.path_dp_interval_disjointness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:64:0: 'WcntSmoothGaps.maynard_tao_M3_ge_51_32_certificate' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:65:0: 'WcntSmoothGaps.two_term_lower_bound_strict_mono' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:66:0: 'WcntSmoothGaps.antiblocking_convex_domination_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:67:0: 'WcntSmoothGaps.maynard_tao_M2_ge_4_3_certificate' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:68:0: 'WcntSmoothGaps.clique_cutset_independent_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:69:0: 'WcntSmoothGaps.clique_cutset_clique_in_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:70:0: 'WcntSmoothGaps.clique_cutset_stab_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:71:0: 'WcntSmoothGaps.clique_cutset_variational_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:72:0: 'WcntSmoothGaps.intermediate_fractional_sandwich_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:73:0: 'WcntSmoothGaps.stab_bipolar_variational_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:74:0: 'WcntSmoothGaps.weighted_fractional_strict_separation_core' depends on axioms: [propext, Quot.sound]
+info: AuditAxioms.lean:75:0: 'WcntSmoothGaps.graph_homomorphism_pushforward_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:76:0: 'WcntSmoothGaps.admissible_graph_realization_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:77:0: 'WcntSmoothGaps.incomplete_words_union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:78:0: 'WcntSmoothGaps.simplex_kernel_origin_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:79:0: 'WcntSmoothGaps.induced_subgraph_detector_restriction' does not depend on any axioms
+info: AuditAxioms.lean:80:0: 'WcntSmoothGaps.analytic_direction_set_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:81:0: 'WcntSmoothGaps.complete_word_projection_annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (17 jobs).

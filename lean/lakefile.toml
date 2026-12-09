@@ -1,0 +1,9 @@
+name = "wcnt_smooth_gaps"
+version = "1.0.0"
+defaultTargets = ["WcntSmoothGaps", "AuditAxioms"]
+
+[[lean_lib]]
+name = "WcntSmoothGaps"
+
+[[lean_lib]]
+name = "AuditAxioms"
