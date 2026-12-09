@@ -10,7 +10,7 @@ This release packages the two standalone companion papers split cleanly by resea
 
 ## Companion Papers
 
-1. **Paper I (Operator & Spectral Theory — 21 pages):**  
+1. **Paper I (Operator & Spectral Theory — 21 pages, `hexagon:2612.00877v1`):**  
    *Real-Analytic Maximizers, Exact Essential Spectrum, and Convex Geometry of the Maynard–Tao Sieve Operator*  
    `paper1/paper1_maynard_tao_spectral_theory_2026.tex` & `.pdf` (0 errors, 0 warnings, 0 overfull/underfull boxes).
    - **Theorem 1.1:** Existence, uniqueness, real analyticity $F_u \in C^\omega(\Delta_k)$ ($\|D^\alpha F_u\|_\infty \le \|F_u\|_\infty L^{|\alpha|} |\alpha|!$ with global holomorphic extension on $\Omega_u = \bigcup_{x \in \Delta_k} B_{\ell^1}^{\mathbb{C}}(x, 1/L)$), closed-simplex strict positivity, uniform strict coordinatewise decrease $\partial_j F_u(x) \le -\frac{m_u}{M(u)}\sum_{i\ne j} u_i < 0$ ($k \ge 2$), strict dimension & coordinatewise monotonicity ($M(u,b) > M(u)$, $1 = M_1 < M_2 < \cdots$), and complete attainability dichotomy for nonzero $u \in \mathbb{R}_{\ge 0}^k$ (resolving Polymath 8b's positive-eigenfunction conjecture in $C^\omega(\Delta_k)$).

@@ -2,7 +2,7 @@
 
 Kernel-verified zero-dependency Lean 4 (`v4.36.0`) formalization (Contributor: **Quanxi Ju**; primarily AI-generated under human direction using **Gemini 4 Neon** and **GPT-6.2 Sol**) accompanying the two companion papers:
 
-1. **Paper I**: *Real-Analytic Maximizers, Exact Essential Spectrum, and Convex Geometry of the Maynard–Tao Sieve Operator* (`../paper1/paper1_maynard_tao_spectral_theory_2026.tex`)
+1. **Paper I** (`hexagon:2612.00877v1`): *Real-Analytic Maximizers, Exact Essential Spectrum, and Convex Geometry of the Maynard–Tao Sieve Operator* (`../paper1/paper1_maynard_tao_spectral_theory_2026.tex`)
 2. **Paper II**: *Chromatic Obstructions, Detector Polytopes, and Clique Collapse in the Maynard–Tao Sieve, with Applications to Smooth Prime Differences* (`../paper2/paper2_chromatic_polytopes_smooth_prime_gaps_2026.tex`)
 
 All continuous-analysis, Hilbert-space operator, spectral-theory, real-analyticity, analytic-perturbation, Hessian-rank, and 2D operator-spectrum theorems are mechanized separately in the companion Mathlib4 library `../lean_analytic/` (`MaynardTaoAnalytic`, 12 proof modules, 491 theorems/lemmas, 21,813 module lines, **91** audited headline declarations). Together, the two libraries provide **160** kernel-audited headline declarations strictly within `{propext, Classical.choice, Quot.sound}`.
