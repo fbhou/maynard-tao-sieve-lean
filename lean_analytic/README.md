@@ -3,7 +3,7 @@
 Complete real-analysis, complex-analysis, measure-theory, Hilbert-space operator, spectral-theory, analytic-perturbation, convex-analysis, and ODE formalization in **Lean 4 (`v4.36.0`) + Mathlib4 (`v4.36.0`)** accompanying:
 
 1. **Paper I** (`hexagon:2612.00877v1`): *Real-Analytic Maximizers, Exact Essential Spectrum, and Convex Geometry of the Maynard–Tao Sieve Operator* (`paper1_maynard_tao_spectral_theory_2026.tex`)
-2. **Paper II**: *Chromatic Obstructions, Detector Polytopes, and Clique Collapse in the Maynard–Tao Sieve, with Applications to Smooth Prime Differences* (`paper2_chromatic_polytopes_smooth_prime_gaps_2026.tex`)
+2. **Paper II** (`hexagon:2612.00999`): *Chromatic Obstructions, Detector Polytopes, and Clique Collapse in the Maynard–Tao Sieve, with Applications to Smooth Prime Differences* (`paper2_chromatic_polytopes_smooth_prime_gaps_2026.tex`)
 
 This library complements the zero-dependency discrete/rational/combinatorial Lean 4 library (`../lean_wcnt_96_12/`, 5 proof modules, 236 theorems/lemmas, 5,072 lines, 69 audited declarations) by mechanizing the full **continuous** `ℝ^k`, `ℂ^k`, `L²(Δ_k)`, `C(Δ_k)`, Bochner/Lebesgue-integral, Hahn–Banach, Arzelà–Ascoli, Weyl essential-spectrum, $C^\infty$/$C^\omega$ regularity, global holomorphic extension, real-analytic eigenvalue/eigenvector perturbation, Hellmann–Feynman gradient, reduced-resolvent Hessian rank, and 2D ODE spectrum proofs directly in Mathlib4.
 
