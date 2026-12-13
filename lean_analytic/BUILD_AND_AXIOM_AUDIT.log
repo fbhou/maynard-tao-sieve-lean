@@ -1,17 +1,6 @@
-✔ [6296/6325] Built MaynardTaoAnalytic.AntiblockingBipolar (19s)
-✔ [6298/6325] Built MaynardTaoAnalytic.SimplexSlicing (28s)
-✔ [6300/6325] Built MaynardTaoAnalytic.TwoDimCompleteSpectrum (34s)
-✔ [6302/6325] Built MaynardTaoAnalytic.ContinuousMainTheorems (30s)
-✔ [6304/6325] Built MaynardTaoAnalytic.OperatorFramework (46s)
-✔ [6306/6325] Built MaynardTaoAnalytic.MaximizerExistence (44s)
-✔ [6308/6325] Built MaynardTaoAnalytic.PositivityLipschitz (77s)
-✔ [6310/6325] Built MaynardTaoAnalytic.EssentialSpectrum (52s)
-✔ [6312/6325] Built MaynardTaoAnalytic.SmoothnessDecrease (57s)
-✔ [6314/6325] Built MaynardTaoAnalytic.RealAnalyticity (23s)
-✔ [6316/6325] Built MaynardTaoAnalytic.AnalyticPerturbationHessian (73s)
-✔ [6318/6325] Built MaynardTaoAnalytic.TopLevelBridges (40s)
-✔ [6320/6325] Built MaynardTaoAnalytic (16s)
-ℹ [6323/6325] Built AuditAnalyticAxioms (15s)
+✔ [6374/6381] Built MaynardTaoAnalytic.LargeResidualCliqueBounds (143s)
+✔ [6376/6381] Built MaynardTaoAnalytic (12s)
+ℹ [6379/6381] Built AuditAnalyticAxioms (12s)
 info: AuditAnalyticAxioms.lean:15:0: 'MaynardTaoAnalytic.STAB_downward_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: AuditAnalyticAxioms.lean:16:0: 'MaynardTaoAnalytic.bipolar_stab_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: AuditAnalyticAxioms.lean:17:0: 'MaynardTaoAnalytic.fulkerson_antiblocking_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -111,5 +100,62 @@ info: AuditAnalyticAxioms.lean:124:0: 'MaynardTaoAnalytic.weylEssSpectrum_comple
 info: AuditAnalyticAxioms.lean:125:0: 'MaynardTaoAnalytic.power_iteration_rate_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: AuditAnalyticAxioms.lean:126:0: 'MaynardTaoAnalytic.two_dim_complete_operator_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: AuditAnalyticAxioms.lean:127:0: 'MaynardTaoAnalytic.classical_A2_complete_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (6325 jobs).
-
+info: AuditAnalyticAxioms.lean:134:0: 'MaynardTaoAnalytic.fiber_weighted_cs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:135:0: 'MaynardTaoAnalytic.fiber_block_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:136:0: 'MaynardTaoAnalytic.Mk_le_k_log_k_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:137:0: 'MaynardTaoAnalytic.Mk_ge_two_k_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:138:0: 'MaynardTaoAnalytic.M4_ge_384_div_217' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:139:0: 'MaynardTaoAnalytic.M4_gt_seven_fourths' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:142:0: 'MaynardTaoAnalytic.Mk_ge_double_integral_div_radiusE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:143:0: 'MaynardTaoAnalytic.Mk_ge_radius_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:144:0: 'MaynardTaoAnalytic.Mk_ge_log_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:147:0: 'MaynardTaoAnalytic.weighted_deletion_ineq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:148:0: 'MaynardTaoAnalytic.weighted_interpolation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:149:0: 'MaynardTaoAnalytic.threshold_interpolation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:150:0: 'MaynardTaoAnalytic.weighted_unit_addition_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:151:0: 'MaynardTaoAnalytic.Mk_increment_le_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:152:0: 'MaynardTaoAnalytic.spectralGap_Mk_le_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:155:0: 'MaynardTaoAnalytic.ramsey_binomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:156:0: 'MaynardTaoAnalytic.ramsey_R34_le_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:157:0: 'MaynardTaoAnalytic.ramsey_R3_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:158:0: 'MaynardTaoAnalytic.ramsey_omega3_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:159:0: 'MaynardTaoAnalytic.shearer_triangle_free_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:160:0: 'MaynardTaoAnalytic.ramsey_indep_two_shearer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:161:0: 'MaynardTaoAnalytic.linear_ramsey_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:164:0: 'MaynardTaoAnalytic.exists_symm_sqrt_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:165:0: 'MaynardTaoAnalytic.exists_grid_compression_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:168:0: 'MaynardTaoAnalytic.M1_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:169:0: 'MaynardTaoAnalytic.summable_inv_sub_Mk_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:170:0: 'MaynardTaoAnalytic.exists_Mk_sub_log_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:171:0: 'MaynardTaoAnalytic.Mk_increment_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:172:0: 'MaynardTaoAnalytic.Mk_ge_log_sub_seven_tenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:173:0: 'MaynardTaoAnalytic.g_w_ge_one_div_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:176:0: 'MaynardTaoAnalytic.block_compression_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:177:0: 'MaynardTaoAnalytic.block_compression_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:178:0: 'MaynardTaoAnalytic.transposition_antisymmetric_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:179:0: 'MaynardTaoAnalytic.eigenspace_above_Mk_prev_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:182:0: 'MaynardTaoAnalytic.block_compression_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:183:0: 'MaynardTaoAnalytic.five_halves_join_strict_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:184:0: 'MaynardTaoAnalytic.bernoulli_expectation_threshold_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:185:0: 'MaynardTaoAnalytic.threshold_rounding_bernoulli_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:186:0: 'MaynardTaoAnalytic.bernoulli_chernoff_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:187:0: 'MaynardTaoAnalytic.unit_norm_partition_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:188:0: 'MaynardTaoAnalytic.uniform_comparison_clique_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:189:0: 'MaynardTaoAnalytic.clique_collapse_omega_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:190:0: 'MaynardTaoAnalytic.uniform_comparison_of_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:191:0: 'MaynardTaoAnalytic.universal_clique_collapse_of_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:192:0: 'MaynardTaoAnalytic.universal_stab_membership_of_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:195:0: 'MaynardTaoAnalytic.mixed_weight_mean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:196:0: 'MaynardTaoAnalytic.residual_cap_ge_10000' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:197:0: 'MaynardTaoAnalytic.uniform_comparison_of_finite_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:198:0: 'MaynardTaoAnalytic.universal_clique_collapse_of_finite_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AuditAnalyticAxioms.lean:199:0: 'MaynardTaoAnalytic.universal_stab_membership_of_finite_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AuditAnalyticAxioms.lean:200:0: 'MaynardTaoAnalytic.residual_stability_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:201:0: 'MaynardTaoAnalytic.uniform_stability_of_certs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:202:0: 'MaynardTaoAnalytic.maximizer_distance_to_max_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAnalyticAxioms.lean:203:0: 'MaynardTaoAnalytic.all_maximizing_detectors_eq_max_cliques' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6381 jobs).

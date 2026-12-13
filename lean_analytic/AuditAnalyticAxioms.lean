@@ -5,13 +5,13 @@ public import MaynardTaoAnalytic
 /-!
 # Axiom Audit for Continuous-Analysis Formalization (`MaynardTaoAnalytic`)
 
-Verifies that all 91 headline continuous-analysis theorems across the 12 Mathlib4 modules
+Verifies that all 145 headline continuous-analysis theorems across the 21 Mathlib4 modules
 depend exclusively on the standard Lean 4 / Mathlib4 kernel axioms
 `{propext, Classical.choice, Quot.sound}` — with zero `sorryAx`, zero `Lean.ofReduceBool`,
 and zero custom axioms.
 -/
 
--- Module 1: AntiblockingBipolar (Paper II Thm. 1.3(b) & Prop. 4.8)
+-- Module 1: AntiblockingBipolar (Paper II Thm. 1.3(b) & Prop. 4.9)
 #print axioms MaynardTaoAnalytic.STAB_downward_closed
 #print axioms MaynardTaoAnalytic.bipolar_stab_characterization
 #print axioms MaynardTaoAnalytic.fulkerson_antiblocking_domination
@@ -27,7 +27,7 @@ and zero custom axioms.
 #print axioms MaynardTaoAnalytic.two_dim_eigenvalue_must_solve_transcendental
 #print axioms MaynardTaoAnalytic.two_dim_eigenfunction_constructive
 
--- Module 3: SimplexSlicing (Paper I Lem. 2.1(a) & Paper II Thm. 1.1(c), Lem. 3.1(a), Lem. 4.5(b))
+-- Module 3: SimplexSlicing (Paper I Lem. 2.1(a) & Paper II Thm. 1.1(c), Lem. 3.1(a), Lem. 4.6(b))
 #print axioms MaynardTaoAnalytic.bochner_cauchy_schwarz_Icc
 #print axioms MaynardTaoAnalytic.continuous_fiber_cauchy_schwarz
 #print axioms MaynardTaoAnalytic.continuous_minkowski_euclidean
@@ -125,3 +125,79 @@ and zero custom axioms.
 #print axioms MaynardTaoAnalytic.power_iteration_rate_optimal
 #print axioms MaynardTaoAnalytic.two_dim_complete_operator_spectrum
 #print axioms MaynardTaoAnalytic.classical_A2_complete_spectrum
+
+-- ============================================================================
+-- Paper III: Clique Collapse, Weighted Deletion, Block Compression & Spectrum
+-- ============================================================================
+
+-- Module 13: FiberAndRadiusBounds (Paper III Fiber Block Norm, M_k Bounds, M_4 > 7/4)
+#print axioms MaynardTaoAnalytic.fiber_weighted_cs_bound
+#print axioms MaynardTaoAnalytic.fiber_block_norm_le
+#print axioms MaynardTaoAnalytic.Mk_le_k_log_k_div
+#print axioms MaynardTaoAnalytic.Mk_ge_two_k_div
+#print axioms MaynardTaoAnalytic.M4_ge_384_div_217
+#print axioms MaynardTaoAnalytic.M4_gt_seven_fourths
+
+-- Module 14: RadiusAndIncrementLower (Paper III Radius Integration Lower Bound E(1/n))
+#print axioms MaynardTaoAnalytic.Mk_ge_double_integral_div_radiusE
+#print axioms MaynardTaoAnalytic.Mk_ge_radius_E
+#print axioms MaynardTaoAnalytic.Mk_ge_log_sub_one
+
+-- Module 15: WeightedDeletion (Paper III Weighted Deletion, Interpolation, M_n - M_{n-1} ≤ 1/n, γ_n ≤ 1/n)
+#print axioms MaynardTaoAnalytic.weighted_deletion_ineq_pos
+#print axioms MaynardTaoAnalytic.weighted_interpolation_le
+#print axioms MaynardTaoAnalytic.threshold_interpolation_le
+#print axioms MaynardTaoAnalytic.weighted_unit_addition_le
+#print axioms MaynardTaoAnalytic.Mk_increment_le_inv
+#print axioms MaynardTaoAnalytic.spectralGap_Mk_le_inv
+
+-- Module 16: RamseyAndThresholdRounding (Paper III Binomial Ramsey, R(3,4) ≤ 9, Shearer & Linear Ramsey)
+#print axioms MaynardTaoAnalytic.ramsey_binomial_bound
+#print axioms MaynardTaoAnalytic.ramsey_R34_le_8
+#print axioms MaynardTaoAnalytic.ramsey_R3_sharp
+#print axioms MaynardTaoAnalytic.ramsey_omega3_bound
+#print axioms MaynardTaoAnalytic.shearer_triangle_free_indep
+#print axioms MaynardTaoAnalytic.ramsey_indep_two_shearer
+#print axioms MaynardTaoAnalytic.linear_ramsey_bound
+
+-- Module 17: BlockCompressionAndSymmetry (Paper III Operator Square Root & Grid Compression Isometry)
+#print axioms MaynardTaoAnalytic.exists_symm_sqrt_one_sub
+#print axioms MaynardTaoAnalytic.exists_grid_compression_isometry
+
+-- Module 18: AsymptoticsAndIncrementLower (Paper III Convergent Limit c = lim (M_n - log n), Unconditional Increment Lower Bound)
+#print axioms MaynardTaoAnalytic.M1_eq_one
+#print axioms MaynardTaoAnalytic.summable_inv_sub_Mk_increment
+#print axioms MaynardTaoAnalytic.exists_Mk_sub_log_limit
+#print axioms MaynardTaoAnalytic.Mk_increment_lower_bound
+#print axioms MaynardTaoAnalytic.Mk_ge_log_sub_seven_tenths
+#print axioms MaynardTaoAnalytic.g_w_ge_one_div_w
+
+-- Module 19: BlockCompressionMain (Paper III Block Compression Lemma, Transposition-Antisymmetric Sector Norm M_{k-1}, Symmetry Above M_{k-1})
+#print axioms MaynardTaoAnalytic.block_compression_step_le
+#print axioms MaynardTaoAnalytic.block_compression_le
+#print axioms MaynardTaoAnalytic.transposition_antisymmetric_norm_le
+#print axioms MaynardTaoAnalytic.eigenspace_above_Mk_prev_symmetric
+
+-- Module 20: ThresholdRoundingAndCliqueCollapse (Paper III 5-Half Join, Threshold Rounding, Chernoff, ω ≤ 3 & ω ≤ 4 Collapse, Universal Reduction)
+#print axioms MaynardTaoAnalytic.block_compression_any
+#print axioms MaynardTaoAnalytic.five_halves_join_strict_collapse
+#print axioms MaynardTaoAnalytic.bernoulli_expectation_threshold_bound
+#print axioms MaynardTaoAnalytic.threshold_rounding_bernoulli_bound
+#print axioms MaynardTaoAnalytic.bernoulli_chernoff_tail_bound
+#print axioms MaynardTaoAnalytic.unit_norm_partition_le_three
+#print axioms MaynardTaoAnalytic.uniform_comparison_clique_le_three
+#print axioms MaynardTaoAnalytic.clique_collapse_omega_le_four
+#print axioms MaynardTaoAnalytic.uniform_comparison_of_caps
+#print axioms MaynardTaoAnalytic.universal_clique_collapse_of_caps
+#print axioms MaynardTaoAnalytic.universal_stab_membership_of_caps
+
+-- Module 21: LargeResidualCliqueBounds (Paper III Mixed-Weight Bound, Unconditional s ≥ 10000 Cap, Finite-Range Reduction, Uniform Stability & Maximizer Classification)
+#print axioms MaynardTaoAnalytic.mixed_weight_mean_bound
+#print axioms MaynardTaoAnalytic.residual_cap_ge_10000
+#print axioms MaynardTaoAnalytic.uniform_comparison_of_finite_range
+#print axioms MaynardTaoAnalytic.universal_clique_collapse_of_finite_range
+#print axioms MaynardTaoAnalytic.universal_stab_membership_of_finite_range
+#print axioms MaynardTaoAnalytic.residual_stability_one
+#print axioms MaynardTaoAnalytic.uniform_stability_of_certs
+#print axioms MaynardTaoAnalytic.maximizer_distance_to_max_clique
+#print axioms MaynardTaoAnalytic.all_maximizing_detectors_eq_max_cliques

@@ -9,7 +9,7 @@
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,
   pdftitle={Real-Analytic Maximizers, Exact Essential Spectrum, and Convex Geometry of the Maynard-Tao Sieve Operator},
   pdfauthor={Quanxi Ju}]{hyperref}
-\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_\do\-}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_\do\-\do\.}
 \raggedbottom
 
 \newtheorem{theorem}{Theorem}[section]
@@ -27,6 +27,7 @@
 \newcommand{\RR}{\mathbb{R}}
 \newcommand{\CC}{\mathbb{C}}
 \newcommand{\one}{\mathbf{1}}
+\newcommand{\leanref}[1]{{\par\vspace{-3pt}\noindent\raggedright\footnotesize\emph{Lean~4:} #1\par}\medskip}
 
 \title[Analytic Maximizers and Spectrum of the Maynard--Tao Operator]{%
 Real-Analytic Maximizers, Exact Essential Spectrum,\\
@@ -34,7 +35,7 @@ and Convex Geometry of the Maynard--Tao Sieve Operator}
 
 \author{Quanxi Ju}
 \thanks{Primarily AI-generated research work produced under the author's direction using Gemini~4~Neon and GPT-6.2~Sol; see the AI Disclosure and Attribution statement in Section~\ref{sec:open}.}
-\date{December 9, 2026}
+\date{December 13, 2026}
 
 \subjclass[2020]{Primary 47B38, 11N36; Secondary 47A10, 47A55, 35B65, 26E05, 68V20.}
 \keywords{Maynard--Tao sieve, integral operators on the simplex, real-analytic maximizers, essential spectrum, spectral gap, analytic perturbation, Hessian nullspace, strict convexity, Lean 4.}
@@ -125,6 +126,7 @@ More generally, whenever $u, v \in \RR_{\ge 0}^k$ satisfy $u \le v$ coordinatewi
 \item \emph{Complete attainability dichotomy:} For any nonzero $u \in \RR_{\ge 0}^k$, the supremum $M(u)$ is attained in $L^2(\Delta_k) \setminus \{0\}$ if and only if $u \in (0, \infty)^k$ (strictly positive on every coordinate).
 \end{enumerate}
 \end{theorem}
+\leanref{\nolinkurl{MaynardTaoAnalytic.maximizer_exists_all_dim}, \nolinkurl{maximizer_unique}, \nolinkurl{maximizer_perm_invariant}, \nolinkurl{maximizer_continuous_pos_lipschitz}, \nolinkurl{maximizer_C1_and_strict_decrease}, \nolinkurl{maximizer_contDiffOn_interior}, \nolinkurl{maximizer_cauchy_factorial_bound}, \nolinkurl{maximizer_real_analytic_and_holomorphic_extension} \textup{(part~(a))}; \nolinkurl{strict_dim_mono_all}, \nolinkurl{strict_coord_mono_all}, \nolinkurl{Mk_strict_mono} \textup{(part~(b))}; \nolinkurl{attainability_dichotomy} \textup{(part~(c))}; full step-by-step map in Table~\ref{tab:lean-audit}.}
 
 For any $u \in (0, \infty)^k$ ($k \ge 2$), let $u_{\setminus i} \in (0, \infty)^{k-1}$ denote $u$ with coordinate $i$ deleted, and set $B(u) := \max_{1 \le i \le k} M(u_{\setminus i})$. By Theorem~\ref{thm:maximizers}(b), $0 < B(u) < M(u)$. Our second main theorem shows that the interval $[0, B(u)]$ is precisely the essential spectrum of $A_u$.
 
@@ -160,6 +162,7 @@ where $\lambda_2(u)/M(u) < 1$ is the worst-case optimal uniform exponential cont
 \end{equation}
 \end{enumerate}
 \end{theorem}
+\leanref{\nolinkurl{MaynardTaoAnalytic.weylEssSpectrum_A_u}, \nolinkurl{weylEssSpectrum_Ak}, \nolinkurl{weylEssSpectrum_complex_A_u} \textup{(part~(a))}; \nolinkurl{approx_eigen_is_eigen_above_B}, \nolinkurl{eigenspace_finiteDim_above_B}, \nolinkurl{spectralGap_pos}, \nolinkurl{power_iteration_exp_convergence}, \nolinkurl{power_iteration_rate_optimal} \textup{(part~(b))}; \nolinkurl{M_var_real_analytic}, \nolinkurl{Fhat_real_analytic}, \nolinkurl{hellmann_feynman_fderiv}, \nolinkurl{hellmann_feynman_partial} \textup{(part~(c))}; see Table~\ref{tab:lean-audit}.}
 
 As an immediate consequence of coordinate slicing and~\eqref{eq:hellmann-feynman}, Corollary~\ref{cor:gap-upper} in Section~\ref{sec:ess-spec} establishes the universal spectral-gap upper bound $0 < \gamma(u) \le M(u) - B(u) < \min_{1 \le j \le k} u_j \partial_{u_j} M(u) \le M(u)/k < B(u)/(k - 1)$ for every $k \ge 2$ and $u \in (0, \infty)^k$, proving in particular that $M_k/k$ is strictly decreasing and $0 < \gamma_k \le M_k - M_{k-1} < M_k/k \le (\log k)/(k - 1)$ for every $k \ge 2$.
 
@@ -181,6 +184,7 @@ M(u + v) \;=\; M(u) + M(v) \iff u = c v \text{ for some } c > 0.
 \item \emph{Strict Abel layer-cake equality classification:} For any nonzero $u \in \RR_{\ge 0}^k$ with decreasing rearrangement $u_{(1)} \ge \dots \ge u_{(k)} \ge u_{(k+1)} := 0$, we have the Abel layer-cake bound $M(u) \le \sum_{m=1}^k (u_{(m)} - u_{(m+1)}) M_m$, with \textbf{strict inequality} whenever $u$ takes at least two distinct positive values; equality holds if and only if $u = c \one_S$ for some $c > 0$ and nonempty $S \subseteq \{1, \dots, k\}$.
 \end{enumerate}
 \end{theorem}
+\leanref{\nolinkurl{MaynardTaoAnalytic.M_var_second_fderiv_formula}, \nolinkurl{M_var_hessian_psd_ker_rank}, \nolinkurl{strict_convexity_on_weight_simplex} \textup{(part~(a))}; \nolinkurl{strict_subadditivity_iff_proportional} \textup{(part~(b))}; \nolinkurl{abel_layer_cake_le}, \nolinkurl{strict_abel_layer_cake_iff} \textup{(part~(c))}; see Table~\ref{tab:lean-audit}.}
 
 Finally, in dimension $k = 2$, we resolve the discrete spectrum above $\sigma_{\mathrm{ess}}(A_{(a,b)}) = [0, \max(a,b)]$ completely for arbitrary positive weights $(a, b) \in (0, \infty)^2$.
 
@@ -202,6 +206,7 @@ In particular, for the classical operator $A_2 = A_{(1,1)}$, writing $W$ for the
 \end{equation}
 with $M_2 = 1.3859332759\dots$, exact spectral gap $\gamma(1,1) = M_2 - 1 = 0.3859332759\dots$, and worst-case optimal uniform power-iteration contraction factor $1/M_2 = 1 - W(1/e) = 0.7215354572\dots$.
 \end{theorem}
+\leanref{\nolinkurl{MaynardTaoAnalytic.two_dim_complete_operator_spectrum}, \nolinkurl{classical_A2_complete_spectrum}, \nolinkurl{transcendental_exists_unique_root}, \nolinkurl{classical_A2_lambert_W_iff}, \nolinkurl{two_dim_eigenvalue_must_solve_transcendental}, \nolinkurl{two_dim_eigenfunction_constructive}; see Table~\ref{tab:lean-audit}.}
 
 \subsection*{Organization of the Paper}
 Section~\ref{sec:prelim} establishes the coordinate-slicing, $L^2$-symmetrization, and support-invariance preliminaries. Section~\ref{sec:existence} proves Steps~1--4 of Theorem~\ref{thm:maximizers} (logarithmic dilation, operator-word bounds, weak compactness, strict positivity on closed $\Delta_k$, uniqueness, monotonicity, dichotomy, and global Lipschitz regularity). Section~\ref{sec:analyticity} proves Steps~5--6 of Theorem~\ref{thm:maximizers} (weak Leibniz bootstrap to $C^\infty(\Delta_k)$, uniform strict coordinate decrease, closed direction set $\mathscr{D}$, factorial Cauchy derivative estimates, and global holomorphic gluing on $\Omega_u$). Section~\ref{sec:ess-spec} proves Theorem~\ref{thm:ess-spec} and the universal spectral-gap upper bound (Corollary~\ref{cor:gap-upper}). Section~\ref{sec:hessian} proves Theorem~\ref{thm:hessian}. Section~\ref{sec:2d-spec} proves Theorem~\ref{thm:2d-spec}. Section~\ref{sec:open} records open spectral questions and summarizes the companion applications~\cite{Ju2026II} and the two-tier Lean~4 formalization (zero-dependency discrete cores and Mathlib4 continuous-analysis library).
@@ -227,6 +232,7 @@ in particular, $M(\one_m) = M_m$, and for every $1 \le m \le k$, every $m$-eleme
 \item \emph{Thin-collar support invariance:} We have $M(u) = M(u|_S)$, asymptotically attained as $\delta \to 0^+$ by thin-collar functions $F_\delta \in L^2(\Delta_k)$. In particular, $M_m \le M_{m+1}$ for all $m \ge 1$, and $M(c \cdot \one_S) = c M_{|S|}$ for all $c > 0$.
 \end{enumerate}
 \end{lemma}
+\leanref{\nolinkurl{MaynardTaoAnalytic.continuous_fiber_cauchy_schwarz}, \nolinkurl{single_coord_slicing_I}, \nolinkurl{last_coord_slicing_J}, \nolinkurl{continuous_strict_slice_bound}, \nolinkurl{L2_strict_last_coord_slicing}, \nolinkurl{continuous_L2_symmetrization_I}, \nolinkurl{continuous_L2_symmetrization_J}, \nolinkurl{M_var_perm}, \nolinkurl{M_var_snoc_zero}; see Table~\ref{tab:lean-audit}.}
 
 \begin{proof}
 \emph{(a)} By Cauchy--Schwarz on each fiber $[0, L_i]$ of length $L_i := 1 - \sum_{j \ne i} t_j \le 1$,
@@ -640,6 +646,7 @@ In particular, for the classical unweighted constants $M_k = M(\one_k)$ and spec
 \end{equation}
 for every integer $k \ge 2$.
 \end{corollary}
+\leanref{\nolinkurl{MaynardTaoAnalytic.cor51_weighted_gap_upper}, \nolinkurl{cor51_weighted_gap_upper_deriv}, \nolinkurl{cor51_unweighted_Mk_decay}; see Table~\ref{tab:lean-audit}.}
 
 \begin{proof}
 Let $g := \hat{F}_u \in C^\omega(\Delta_k)$ ($\|g\|_2 = 1$). Fix any $j \in \{1, \dots, k\}$. By~\eqref{eq:hellmann-feynman} and weighted coordinate slicing (Lemma~\ref{lem:slicing}(b) applied to the $(k - 1)$-coordinate support $S = \{1, \dots, k\} \setminus \{j\}$ of size $k - 1 < k$),
@@ -751,15 +758,51 @@ By Corollary~\ref{cor:gap-upper}, every integer $k \ge 2$ obeys the strict bound
 \end{problem}
 
 \subsection*{Companion Applications and Two-Tier Lean~4 Formalization}
-In the companion paper~\cite{Ju2026II}, Theorems~\ref{thm:maximizers}--\ref{thm:hessian} power a fractional-chromatic and polyhedral obstruction theory for multidimensional Maynard--Tao sieves on target difference graphs $\Gamma$ (including universal clique collapse $\mathcal{M}(\Gamma) = M_{\omega(\Gamma)}$ for all $h$-perfect graphs, odd anticycles, and $W_5$, strict exposedness of optimal full-support detectors on minimal counterexamples, and explicit unconditional $47$-smooth prime-difference bounds). Formal verification accompanying this work and~\cite{Ju2026II} is organized in two complementary Lean~4 (\texttt{v4.36.0}) libraries, both audited via \texttt{\#print axioms} strictly within \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, and zero compiler warnings:
+{\sloppy In the companion paper~\cite{Ju2026II}, Theorems~\ref{thm:maximizers}--\ref{thm:hessian} power a fractional-chromatic and polyhedral obstruction theory for multidimensional Maynard--Tao sieves on target difference graphs $\Gamma$ (including universal clique collapse $\mathcal{M}(\Gamma) = M_{\omega(\Gamma)}$ for all $h$-perfect graphs, odd anticycles, and $W_5$, strict exposedness of optimal full-support detectors on minimal counterexamples, and explicit unconditional $47$-smooth prime-difference bounds). Formal verification accompanying this work and~\cite{Ju2026II} is publicly archived at \url{https://github.com/fbhou/maynard-tao-sieve-lean} and organized in two complementary Lean~4 (\texttt{v4.36.0}) libraries, both audited via \texttt{\#print axioms} strictly within \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, and zero compiler warnings:\par}
 \begin{itemize}[leftmargin=1.6em]
-\item \emph{Zero-dependency discrete and combinatorial library} (\texttt{lean/}, core standard library only; $5$ proof modules, $236$ theorems/lemmas, $5{,}072$ lines, $69$ audited declarations across both papers): mechanizes the discrete combinatorial cores underlying Theorems~\ref{thm:maximizers}--\ref{thm:2d-spec}, including {\small\nolinkurl{incomplete_words_union_bound}} (Step~2/Step~4 union bound), {\small\nolinkurl{simplex_kernel_origin_bridge}} (Step~3 iterated kernel), {\small\nolinkurl{analytic_direction_set_closure}} and {\small\nolinkurl{complete_word_projection_annihilates}} (Step~6 closed direction set $\mathscr{D}$ and complete-word annihilation), {\small\nolinkurl{cauchy_schwarz_int}}, {\small\nolinkurl{discrete_fiber_cauchy_schwarz}}, {\small\nolinkurl{discrete_minkowski_l2_bound}}, and {\small\nolinkurl{abel_layer_cake_variational_bound}}, alongside pure-rational certificates for $M_2 \ge 4/3$, $M_3 \ge 51/32$, $M_5 > 2$, and pure-rational interval brackets for $M_2$ and $M(1, \frac{1}{2})$ in~\eqref{eq:2d-transcendental}.
-\item {\sloppy\emph{Mathlib4 continuous-analysis library} (\texttt{lean\_analytic/}, package {\small\texttt{MaynardTaoAnalytic}}, Mathlib4 \texttt{v4.36.0}; $12$ proof modules, $491$ theorems/lemmas, $21{,}813$ module lines, $91$ audited headline declarations in {\small\nolinkurl{AuditAnalyticAxioms.lean}}): mechanizes the entire continuous analytic, spectral, regularity, perturbation, and convex-geometric theory of this paper (Theorems~\ref{thm:maximizers}--\ref{thm:2d-spec}, Lemma~\ref{lem:slicing}, and Corollary~\ref{cor:gap-upper}) together with the continuous foundations of~\cite{Ju2026II}. Specifically:
-  {\small\texttt{SimplexSlicing}}, {\small\texttt{AntiblockingBipolar}}, {\small\texttt{ContinuousMainTheorems}}, and {\small\texttt{TwoDimCompleteSpectrum}} mechanize continuous $L^2(\Delta_k)$ coordinate slicing, $L^2$-symmetrization, enlarged-simplex rescaling, the continuous Cantelli inequality, Hahn--Banach antiblocking and bipolar duality for $\mathrm{STAB}(\Gamma)$, quantitative strict four-level separation, logarithmic-dilation strict monotonicity, and the 2D ODE reduction, partial-fraction transcendental equation, IVT root uniqueness, Lambert-$W$ equivalence, absence of subleading coupled-system solutions, and explicit constructive positive 2D eigenfunction;
-  {\small\texttt{OperatorFramework}}, {\small\texttt{MaximizerExistence}}, {\small\texttt{PositivityLipschitz}}, and {\small\texttt{EssentialSpectrum}} mechanize the separable Hilbert space $L^2(\Delta_k)$ and weak sequential compactness, the symmetric nonnegative operator $A_u$ and variational norm $M(u)$, complete/incomplete word decomposition $A_u^N = C_N + R_N$, all-dimension maximizer existence, a.e.\ positivity, uniqueness, permutation invariance, strict dimension/coordinate monotonicity, and complete attainability dichotomy (Theorem~\ref{thm:maximizers}(a)--(c), Steps~1--3), Arzel\`a--Ascoli compactness of complete words and $C_N$, closed-simplex pointwise strict positivity, global $\ell^1$-Lipschitz regularity (Step~4), exact Weyl essential spectrum $\sigma_{\mathrm{ess}}(A_u) = [0, B(u)]$ and $\sigma_{\mathrm{ess}}(A_k) = [0, M_{k-1}]$, finite-multiplicity discrete spectrum above $B(u)$, positive spectral gap $\gamma(u) > 0$, optimal exponential power-iteration convergence (Theorem~\ref{thm:ess-spec}(a)--(b)), the universal spectral-gap upper bound and strict decay of $M_k/k$ (Corollary~\ref{cor:gap-upper}), strict convexity on $\Sigma_k$, and exact subadditivity and Abel layer-cake equality classifications (Theorem~\ref{thm:hessian}(b)--(c));
-  {\small\texttt{SmoothnessDecrease}}, {\small\texttt{RealAnalyticity}}, and {\small\texttt{AnalyticPerturbationHessian}} mechanize the $C^1 \to C^\infty(\Delta_k)$ smoothness bootstrap, uniform strict coordinatewise decrease $\partial_j F_u(x) \le -\frac{m_u}{M(u)}\sum_{i\ne j} u_i < 0$ (\eqref{eq:strict-decrease}, Step~5), uniform factorial Cauchy derivative bounds~\eqref{eq:analytic-cauchy}, closed-simplex real analyticity $C^\omega(\Delta_k)$, and global holomorphic extension to $\Omega_u = \bigcup_{x \in \Delta_k} B_{\ell^1}^{\CC}(x, 1/L) \subset \CC^k$ (Step~6), as well as real analyticity of $u \mapsto (M(u), \hat{F}_u)$ on $(0, \infty)^k$, exact Hellmann--Feynman Fr\'echet and coordinate partial derivatives $\partial_{u_i} M(u) = J_i^{(k)}(\hat{F}_u) > 0$ (Theorem~\ref{thm:ess-spec}(c) and the derivative form of Corollary~\ref{cor:gap-upper}), the exact second-order reduced-resolvent Hessian formula, coercive bound, exact kernel $\ker \nabla^2 M(u) = \RR u$, and exact rank $k - 1$ (Theorem~\ref{thm:hessian}(a));
-  and {\small\texttt{TopLevelBridges}} supplies top-level operator-to-theorem bridges directly matching the main theorem statements of both papers: real-to-complex Weyl essential spectrum equivalence ({\footnotesize\nolinkurl{weylEssSpectrum_complexification_iff}} and {\footnotesize\nolinkurl{weylEssSpectrum_complex_A_u}}, bridging the real Hilbert space $L^2(\Delta_k)$ to its complexification), worst-case optimality of the uniform exponential power-iteration contraction factor $\lambda_2(u)/M(u)$ ({\footnotesize\nolinkurl{power_iteration_rate_optimal}}, via $\|T^m\| = \|T\|^m$ for symmetric $T$), the complete two-dimensional operator-spectrum theorem directly on $A_{(a,b)}$ on $L^2(\Delta_2)$ ({\footnotesize\nolinkurl{two_dim_complete_operator_spectrum}} and {\footnotesize\nolinkurl{classical_A2_complete_spectrum}}, Theorem~\ref{thm:2d-spec}), and Paper~II's strict fractional-chromatic inequality and integer-$\chi_f$ clique characterization ({\footnotesize\nolinkurl{strict_fractional_chromatic_bound}} and {\footnotesize\nolinkurl{integer_fractional_chromatic_eq_iff_clique}}). (In {\small\texttt{AnalyticPerturbationHessian}}, real analyticity of $(M(u), \hat{F}_u)$, the Hellmann--Feynman gradient, and the second-order reduced-resolvent Hessian formula are proved directly via a self-contained real Lyapunov--Schmidt/Catalan power-series expansion using the real reduced resolvent $S_u = (M(u)I - A_u|_{H_\perp})^{-1}$, avoiding operator-valued contour integration while establishing the identical statements.)\par}
+\item {\sloppy\emph{Zero-dependency discrete and combinatorial library} (\texttt{lean/}, package {\small\texttt{WcntSmoothGaps}}, core standard library only; $5$ proof modules, $236$ theorems/lemmas, $5{,}072$ lines, $69$ audited declarations in {\small\nolinkurl{AuditAxioms.lean}}): mechanizes the $8$ discrete/combinatorial cores directly supporting this paper (mapped in Table~\ref{tab:lean-audit}) together with $61$ polyhedral, chromatic, and smooth-tuple declarations mapped one-to-one in~\cite{Ju2026II}, supplemented by an independent pure-Python verifier for exact rational/interval certificates ($M_2$, $M_3$, $M_5 > 2$, $M(1,\frac{1}{2})$).\par}
+\item {\sloppy\emph{Mathlib4 continuous-analysis library} (\texttt{lean\_analytic/}, package {\small\texttt{MaynardTaoAnalytic}}, Mathlib4 \texttt{v4.36.0}; $12$ proof modules, $491$ theorems/lemmas, $21{,}813$ module lines, $91$ audited headline declarations in {\small\nolinkurl{AuditAnalyticAxioms.lean}}): mechanizes every continuous theorem, lemma, and corollary of this paper ($82$ audited declarations, mapped one-to-one in Table~\ref{tab:lean-audit}) together with $9$ continuous-analysis declarations specific to~\cite{Ju2026II} (Hahn--Banach antiblocking/bipolar duality, enlarged-simplex rescaling, Cantelli bound, strict four-level separation, and strict fractional-chromatic bounds). In {\small\texttt{AnalyticPerturbationHessian}}, real analyticity of $(M(u), \hat{F}_u)$, the Hellmann--Feynman gradient, and the second-order reduced-resolvent Hessian formula are proved directly via a self-contained real Lyapunov--Schmidt/Catalan power-series expansion using the real reduced resolvent $S_u = (M(u)I - A_u|_{H_\perp})^{-1}$, avoiding operator-valued contour integration while establishing the identical statements.\par}
 \end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Paper-to-Lean~4 audit for this paper (Lean~4 \texttt{v4.36.0}: all $82$ Paper~I Mathlib4 declarations in \texttt{MaynardTaoAnalytic} and all $8$ Paper~I zero-dependency discrete cores in \texttt{WcntSmoothGaps}; remaining $9$ Mathlib4 + $61$ discrete declarations belong to~\cite{Ju2026II}, totaling $160$ audited declarations; zero \texttt{sorry}, custom axioms, \texttt{native\_decide}, or warnings; $\mathsf{P}=\texttt{propext}$, $\mathsf{C}=\texttt{Classical.choice}$, $\mathsf{Q}=\texttt{Quot.sound}$).}
+\label{tab:lean-audit}
+\scriptsize
+\renewcommand{\arraystretch}{0.88}
+\setlength{\aboverulesep}{0.8pt}
+\setlength{\belowrulesep}{0.8pt}
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{9.2cm}l@{}}
+\toprule
+Paper Result & Module & Audited Declaration Name(s) & Axioms \\
+\midrule
+Lem.~\ref{lem:slicing}(a)--(d) & \texttt{SimpSlic} & \nolinkurl{bochner_cauchy_schwarz_Icc}, \nolinkurl{continuous_fiber_cauchy_schwarz}, \nolinkurl{continuous_minkowski_euclidean}, \nolinkurl{single_coord_slicing_I} & $\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+Lem.~\ref{lem:slicing}(b)--(c) & \texttt{ContMain} & \nolinkurl{last_coord_slicing_J}, \nolinkurl{continuous_strict_slice_bound}, \nolinkurl{continuous_L2_symmetrization_I}, \nolinkurl{continuous_L2_symmetrization_J} & $\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+Sec.~\ref{sec:prelim} ($L^2$, $A_u$) & \texttt{OpFrame} & \nolinkurl{separableSpace_L2Simplex}, \nolinkurl{hilbert_weak_seq_compact}, \nolinkurl{A_u_isSymmetric}, \nolinkurl{inner_A_u_nonneg}, \nolinkurl{M_var_eq_iSup_rayleigh}, \nolinkurl{M_var_perm}, \nolinkurl{L2_strict_last_coord_slicing}, \nolinkurl{M_var_snoc_zero} & $\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+\midrule
+Thm.~\ref{thm:maximizers} (Step~1) & \texttt{CM}/\texttt{OF} & \nolinkurl{logarithmic_dilation_strict_monotonicity}, \nolinkurl{step1_maximizer_implies_strict_dim_mono} & $\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+Thm.~\ref{thm:maximizers}(a) (2--3) & \texttt{MaxExist} & \nolinkurl{A_u_pow_eq_C_add_R}, \nolinkurl{R_op_norm_le}, \nolinkurl{step2_exists_maximizer_of_strict_gap}, \nolinkurl{maximizer_exists_all_dim}, \nolinkurl{maximizer_ae_pos}, \nolinkurl{maximizer_unique}, \nolinkurl{maximizer_perm_invariant} & $\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+Thm.~\ref{thm:maximizers}(b)--(c) & \texttt{MaxExist} & \nolinkurl{strict_dim_mono_all}, \nolinkurl{strict_coord_mono_all}, \nolinkurl{Mk_strict_mono}, \nolinkurl{attainability_dichotomy} & $\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+Thm.~\ref{thm:maximizers}(a) (4) & \texttt{PosLip} & \nolinkurl{wordMask_l1_diff_le}, \nolinkurl{complete_wordRaw_bounds}, \nolinkurl{isCompactOperator_wordOp_complete}, \nolinkurl{isCompactOperator_C_op}, \nolinkurl{T_del_C_pow_norm_le}, \nolinkurl{maximizer_continuous_pos_lipschitz} & $\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+Thm.~\ref{thm:maximizers}(a) (5) & \texttt{Smooth} & \nolinkurl{maximizer_C1_and_strict_decrease}, \nolinkurl{complete_word_P_word_fold_zero} ($\mathsf{P}$), \nolinkurl{T_dir_pow_opNorm_le_R_C}, \nolinkurl{iterDir_hasSimplexGrad}, \nolinkurl{maximizer_contDiffOn_interior} & $\{\mathsf{P}\}$/$\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+Thm.~\ref{thm:maximizers}(a) (6) & \texttt{RealAna} & \nolinkurl{iterDir_norm_factorial_bound}, \nolinkurl{maximizer_cauchy_factorial_bound}, \nolinkurl{maximizer_real_analytic_and_holomorphic_extension} & $\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+\midrule
+Thm.~\ref{thm:ess-spec}(a) & \texttt{Ess}/\texttt{Br} & \nolinkurl{weylEssSpectrum_isClosed}, \nolinkurl{isCompactOperator_tendsto_zero_of_weak_null}, \nolinkurl{weylEssSpectrum_A_u}, \nolinkurl{weylEssSpectrum_Ak}, \nolinkurl{weylEssSpectrum_complexification_iff}, \nolinkurl{weylEssSpectrum_complex_A_u} & $\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+Thm.~\ref{thm:ess-spec}(b) & \texttt{Ess}/\texttt{Br} & \nolinkurl{approx_eigen_is_eigen_above_B}, \nolinkurl{eigenspace_finiteDim_above_B}, \nolinkurl{B_const_le_lambda2}, \nolinkurl{lambda2_lt_M_var}, \nolinkurl{spectralGap_pos}, \nolinkurl{power_iteration_exp_convergence}, \nolinkurl{power_iteration_rate_optimal} & $\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+Thm.~\ref{thm:ess-spec}(c) & \texttt{PertHess} & \nolinkurl{M_var_hasFPowerSeriesAt}, \nolinkurl{M_var_real_analytic}, \nolinkurl{Fhat_real_analytic}, \nolinkurl{hellmann_feynman_fderiv}, \nolinkurl{hellmann_feynman_partial} & $\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+Cor.~\ref{cor:gap-upper} & \texttt{Ess}/\texttt{PH} & \nolinkurl{cor51_weighted_gap_upper}, \nolinkurl{cor51_unweighted_Mk_decay}, \nolinkurl{cor51_weighted_gap_upper_deriv} & $\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+\midrule
+Thm.~\ref{thm:hessian}(a) & \texttt{PH}/\texttt{Ess} & \nolinkurl{M_var_second_fderiv_formula}, \nolinkurl{M_var_second_fderiv_coercive}, \nolinkurl{M_var_second_deriv_along_ray}, \nolinkurl{M_var_hessian_psd_ker_rank}, \nolinkurl{strict_convexity_on_weight_simplex} & $\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+Thm.~\ref{thm:hessian}(b)--(c) & \texttt{PosLip} & \nolinkurl{strict_subadditivity_iff_proportional}, \nolinkurl{abel_layer_cake_le}, \nolinkurl{strict_abel_layer_cake_iff} & $\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+\midrule
+Thm.~\ref{thm:2d-spec} (ODE) & \texttt{TwoDim} & \nolinkurl{two_dim_ode_first_integral}, \nolinkurl{two_dim_ode_explicit_p}, \nolinkurl{partial_fraction_integral}, \nolinkurl{boundary_cond_iff_transFn_zero}, \nolinkurl{transcendental_exists_unique_root}, \nolinkurl{classical_A2_lambert_W_iff}, \nolinkurl{two_dim_eigenvalue_must_solve_transcendental}, \nolinkurl{two_dim_eigenfunction_constructive} & $\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+Thm.~\ref{thm:2d-spec} (op.) & \texttt{Bridges} & \nolinkurl{two_dim_complete_operator_spectrum}, \nolinkurl{classical_A2_complete_spectrum} & $\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+\midrule
+Discrete cores & \texttt{Wcnt} & \nolinkurl{cauchy_schwarz_int}, \nolinkurl{discrete_fiber_cauchy_schwarz}, \nolinkurl{discrete_minkowski_l2_bound}, \nolinkurl{abel_layer_cake_variational_bound}, \nolinkurl{incomplete_words_union_bound}, \nolinkurl{simplex_kernel_origin_bridge}, \nolinkurl{analytic_direction_set_closure}, \nolinkurl{complete_word_projection_annihilates} & $\{\mathsf{P},\mathsf{C},\mathsf{Q}\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection*{AI Disclosure and Attribution}
 \begin{itemize}[leftmargin=1.8em]
@@ -768,6 +811,7 @@ In the companion paper~\cite{Ju2026II}, Theorems~\ref{thm:maximizers}--\ref{thm:
 \item \emph{Text origin and verification scope:} Primarily AI-generated text and proofs developed under human guidance and iterative multi-model independent review. All $69$ discrete/combinatorial declarations (zero-dependency Lean~4, supplemented by independent Python verification of finite instances and exact rational/interval certificates) and all $91$ continuous-analysis declarations (Mathlib4 Lean~4, totaling $160$ audited declarations across this work and~\cite{Ju2026II}) are kernel-verified in Lean~4, covering every main theorem of this paper (Theorems~\ref{thm:maximizers}--\ref{thm:2d-spec}, Lemma~\ref{lem:slicing}, and Corollary~\ref{cor:gap-upper}); as with all formalizations, correspondence between the formal Lean statements and the LaTeX prose---as well as the AI-generated expository text---has not yet been line-by-line verified by a human mathematician.
 \end{itemize}
 
+\clearpage
 \begin{thebibliography}{99}
 
 \bibitem{BFM2016}
@@ -778,7 +822,7 @@ Proc.\ London Math.\ Soc.\ (3) \textbf{113} (2016), no.~4, 515--539.
 \bibitem{Ju2026II}
 Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.2~Sol),
 \emph{Chromatic obstructions, detector polytopes, and clique collapse in the Maynard--Tao sieve, with applications to smooth prime differences},
-companion preprint (2026).
+companion preprint (2026), \texttt{hexagon:2612.00999}.
 
 \bibitem{Kato1995}
 T.~Kato,

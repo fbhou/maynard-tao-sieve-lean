@@ -2,6 +2,7 @@ param(
     [string]$ElanHome = "E:\Tools\elan",
     [string]$PythonExe = "python",
     [switch]$BuildAnalytic,
+    [switch]$IncludeDim4,
     [switch]$CompilePdf
 )
 
@@ -49,10 +50,21 @@ function Test-AxiomAuditOutput {
     Write-Host ("{0} PASSED ({1}/{2} exact declaration names matched; 0 warnings; ONLY propext/Classical.choice/Quot.sound)." -f $Label, $ObservedUnique.Count, $ExpectedDecls.Count) -ForegroundColor Green
 }
 
-Write-Host "=== [1/4] Independent Python Verification of Finite Instances & Exact Rational/Interval Certificates ===" -ForegroundColor Cyan
+Write-Host "=== [1/4] Independent Python Verification of Finite Instances & Exact Certificates ===" -ForegroundColor Cyan
 Push-Location (Join-Path $Root "scripts")
 & $PythonExe "wcnt_96_12_37smooth.py"
-if ($LASTEXITCODE -ne 0) { throw "Python verification failed." }
+if ($LASTEXITCODE -ne 0) { throw "Python verification failed: wcnt_96_12_37smooth.py." }
+& $PythonExe "verify_paper3_clique_collapse.py"
+if ($LASTEXITCODE -ne 0) { throw "Python verification failed: verify_paper3_clique_collapse.py." }
+& $PythonExe "verify_paper3_3d_poly.py"
+if ($LASTEXITCODE -ne 0) { throw "Python verification failed: verify_paper3_3d_poly.py." }
+if ($IncludeDim4) {
+    Write-Host "--- Running full 1,144-slab outward-rounded interval verification (Paper III Thm. 6.4) ---" -ForegroundColor Yellow
+    & $PythonExe "verify_paper3_dim4_gap.py"
+    if ($LASTEXITCODE -ne 0) { throw "Python verification failed: verify_paper3_dim4_gap.py." }
+} else {
+    Write-Host "Note: pass -IncludeDim4 to also run the ~80-min 1,144-slab 4D interval verifier (verify_paper3_dim4_gap.py)." -ForegroundColor Yellow
+}
 Pop-Location
 
 Write-Host "`n=== [2/4] Clean Zero-Dependency Lean 4 Build & Strict-Whitelist #print axioms Audit (lean/) ===" -ForegroundColor Cyan
@@ -85,11 +97,10 @@ $ExpectedAnalytic = Get-Content "AuditAnalyticAxioms.lean" |
     Where-Object { $_ -match '^#print axioms (\S+)' } |
     ForEach-Object { $Matches[1] } |
     Sort-Object -Unique
-if ($ExpectedAnalytic.Count -ne 91) {
-    throw ("Expected 91 unique #print axioms lines in lean_analytic/AuditAnalyticAxioms.lean, found {0}." -f $ExpectedAnalytic.Count)
+if ($ExpectedAnalytic.Count -ne 145) {
+    throw ("Expected 145 unique #print axioms lines in lean_analytic/AuditAnalyticAxioms.lean, found {0}." -f $ExpectedAnalytic.Count)
 }
 if ($BuildAnalytic) {
-    # Clean ONLY local MaynardTaoAnalytic & AuditAnalyticAxioms build artifacts so Mathlib cache is preserved
     $BuildLib = Join-Path (Get-Location) ".lake\build\lib\lean"
     $BuildIr = Join-Path (Get-Location) ".lake\build\ir"
     Remove-Item -Recurse -Force -ErrorAction SilentlyContinue `
@@ -115,7 +126,7 @@ if ($BuildAnalytic) {
 Pop-Location
 
 if ($CompilePdf) {
-    Write-Host "`n=== [4/4] LaTeX PDF Compilation Check (Paper I & Paper II) ===" -ForegroundColor Cyan
+    Write-Host "`n=== [4/4] LaTeX PDF Compilation Check (Papers I, II & III) ===" -ForegroundColor Cyan
     $PdfLatex = Get-Command pdflatex -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source
     if (-not $PdfLatex -and (Test-Path "C:\texlive\2021\bin\win32\pdflatex.exe")) {
         $PdfLatex = "C:\texlive\2021\bin\win32\pdflatex.exe"
@@ -124,7 +135,8 @@ if ($CompilePdf) {
 
     $Papers = @(
         @{ Dir = "paper1"; Base = "paper1_maynard_tao_spectral_theory_2026" },
-        @{ Dir = "paper2"; Base = "paper2_chromatic_polytopes_smooth_prime_gaps_2026" }
+        @{ Dir = "paper2"; Base = "paper2_chromatic_polytopes_smooth_prime_gaps_2026" },
+        @{ Dir = "paper3"; Base = "paper3_clique_collapse_and_spectrum_2026" }
     )
     foreach ($p in $Papers) {
         Write-Host ("--- Compiling {0}/{1}.tex ---" -f $p.Dir, $p.Base) -ForegroundColor Yellow
@@ -145,7 +157,7 @@ if ($CompilePdf) {
         Write-Host ("{0}.pdf PASSED (0 errors, 0 warnings, 0 overfull/underfull)." -f $p.Base) -ForegroundColor Green
     }
 } else {
-    Write-Host "`n=== [4/4] Skipped pdflatex (pass -CompilePdf to rebuild both PDFs) ===" -ForegroundColor Yellow
+    Write-Host "`n=== [4/4] Skipped pdflatex (pass -CompilePdf to rebuild all three PDFs) ===" -ForegroundColor Yellow
 }
 
-Write-Host "`nALL VERIFICATION CHECKS PASSED (69 discrete + 91 continuous = 160 audited Lean 4 declarations)." -ForegroundColor Green
+Write-Host "`nALL VERIFICATION CHECKS PASSED (69 discrete + 145 continuous = 214 audited Lean 4 declarations)." -ForegroundColor Green

@@ -1,18 +1,19 @@
 # `WcntSmoothGaps` — Zero-Dependency Lean 4 Formalization
 
-Kernel-verified zero-dependency Lean 4 (`v4.36.0`) formalization (Contributor: **Quanxi Ju**; primarily AI-generated under human direction using **Gemini 4 Neon** and **GPT-6.2 Sol**) accompanying the two companion papers:
+Kernel-verified zero-dependency Lean 4 (`v4.36.0`) formalization (Contributor: **Quanxi Ju**; primarily AI-generated under human direction using **Gemini 4 Neon** and **GPT-6.2 Sol**) accompanying the companion trilogy:
 
-1. **Paper I** (`hexagon:2612.00877v1`): *Real-Analytic Maximizers, Exact Essential Spectrum, and Convex Geometry of the Maynard–Tao Sieve Operator* (`../paper1/paper1_maynard_tao_spectral_theory_2026.tex`)
+1. **Paper I** (`hexagon:2612.00877`): *Real-Analytic Maximizers, Exact Essential Spectrum, and Convex Geometry of the Maynard–Tao Sieve Operator* (`../paper1/paper1_maynard_tao_spectral_theory_2026.tex`)
 2. **Paper II** (`hexagon:2612.00999`): *Chromatic Obstructions, Detector Polytopes, and Clique Collapse in the Maynard–Tao Sieve, with Applications to Smooth Prime Differences* (`../paper2/paper2_chromatic_polytopes_smooth_prime_gaps_2026.tex`)
+3. **Paper III**: *Clique Collapse, Weighted Deletion, Asymptotics, and the Upper Spectrum of the Maynard–Tao Sieve Operator* (`../paper3/paper3_clique_collapse_and_spectrum_2026.tex`)
 
-All continuous-analysis, Hilbert-space operator, spectral-theory, real-analyticity, analytic-perturbation, Hessian-rank, and 2D operator-spectrum theorems are mechanized separately in the companion Mathlib4 library `../lean_analytic/` (`MaynardTaoAnalytic`, 12 proof modules, 491 theorems/lemmas, 21,813 module lines, **91** audited headline declarations). Together, the two libraries provide **160** kernel-audited headline declarations strictly within `{propext, Classical.choice, Quot.sound}`.
+All continuous-analysis, Hilbert-space operator, spectral-theory, real-analyticity, analytic-perturbation, Hessian-rank, 2D operator-spectrum, block-compression, weighted-deletion, large-residual clique-collapse, and stability theorems are mechanized separately in the companion Mathlib4 library `../lean_analytic/` (`MaynardTaoAnalytic`, 21 proof modules, 714 theorems/lemmas, 38,692 module lines, **145** audited headline declarations). Together, the two libraries provide **214** kernel-audited headline declarations strictly within `{propext, Classical.choice, Quot.sound}`.
 
 ## Trust Guarantees & Formalization Scope
 
 - **Zero `sorry` / `admit`**, **zero custom `axiom` declarations**, **zero `native_decide`** (all finite verifications run directly inside the Lean 4 kernel via `decide` / `rfl`, never invoking `Lean.ofReduceBool`).
 - **Zero external dependencies**: builds purely against Lean 4 core (`v4.36.0`) in ~35 seconds from a clean checkout with zero compiler warnings.
 - **Explicit preprint discipline**: the Dickson–Hardy–Littlewood statements `DHL k` are defined as ordinary mathematical propositions (`def DHL (k : Nat) : Prop`) and passed as explicit theorem hypotheses — **never** asserted as axioms.
-- **Scope summary**: this library contains **236** total theorems and lemmas across **5** zero-dependency modules (**5,072** lines), of which **69** headline discrete, combinatorial, polyhedral, fractional-chromatic, algebraic, and rational-certificate declarations are audited in `AuditAxioms.lean` (mapped one-to-one in Paper II Table 6). A verbatim clean build and `#print axioms` transcript is recorded in `BUILD_AND_AXIOM_AUDIT.log`.
+- **Scope summary**: this library contains **236** total theorems and lemmas across **5** zero-dependency modules (**5,072** lines), of which **69** headline discrete, combinatorial, polyhedral, fractional-chromatic, algebraic, and rational-certificate declarations are audited in `AuditAxioms.lean` (mapped one-to-one in Paper I Table 1 and Paper II Table 6). A verbatim clean build and `#print axioms` transcript is recorded in `BUILD_AND_AXIOM_AUDIT.log`.
 
 ## Module Structure
 
