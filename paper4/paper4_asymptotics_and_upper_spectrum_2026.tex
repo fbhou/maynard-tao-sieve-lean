@@ -53,7 +53,7 @@ and the Upper Spectrum of the Maynard--Tao Sieve Operator}
 \begin{abstract}
 We resolve the principal high-dimensional asymptotic, weighted-transition, and upper-spectral problems posed in Paper~I~\cite{Ju2026I} for the multidimensional Maynard--Tao sieve operator $A_u = \sum_{i=1}^k u_i T_i^* T_i$ on $L^2(\Delta_k)$ and its norm $M(u) = \|A_u\|$, building on the weighted-deletion and block-compression inequalities of Paper~III~\cite{Ju2026III}.
 
-First, for the unweighted constants $M_n = M(1^n)$, we upgrade the increment upper bound $M_n - M_{n-1} \le 1/n$ and existence of $c := \lim_{n \to \infty}(M_n - \log n)$ from~\cite{Ju2026III} to sharp quantitative asymptotics and strict negativity:
+First, for the unweighted constants $M_n = M(1^n)$, we upgrade the strict increment bound $0 < M_n - M_{n-1} < 1/n$ and existence of $c := \lim_{n \to \infty}(M_n - \log n)$ from~\cite{Ju2026III} to sharp quantitative asymptotics and strict negativity:
 \[
 n(M_n - M_{n-1}) = 1 + O\!\left(\frac{\log\log n}{(\log n)^2}\right), \qquad
 M_n = \log n + c + O\!\left(\frac{\log\log n}{\log n}\right), \qquad
@@ -63,14 +63,14 @@ together with $\limsup_{n \to \infty} n^2((M_n - M_{n-1}) - (M_{n+1} - M_n)) \le
 
 Second, for general positive weight vectors $u$ normalized by $\max_i u_i = 1$, we prove the uniform implicit formula $M(u) = \tau + O(\frac{\log \tau}{\tau})$ (with lower error $-O((\sum_i e^{-2\tau/u_i})^{1/2})$) where $\sum_i e^{-\tau/u_i} = e^{-c}$, establish the relative perturbation asymptotic $M(1^n, b_1, \dots, b_h) - M_n = (1 + o(1)) e^c \sum_i e^{-M_n/b_i}$ for bounded weights on both sides of $1$ (including $M(1^r, (\frac{1}{2})^5) - M_r \sim 5 e^{-c} r^{-2}$), determine the three-regime transition and energy shares for $M(1^n, b^h)$, and prove uniform energy-marginal and mass concentration for bounded weights.
 
-Third, we resolve the upper spectral structure of $A_k$: every transposition-antisymmetric sector has exact norm and essential-spectrum endpoint $M_{k-1}$ (Lean~4 kernel-verified), forcing every spectral subspace in $(M_{k-1}, \infty)$ to be fully symmetric; we prove $\sigma(A_k) \cap (M_{k-1}, \infty) = \{M_k\}$ and $\gamma_k = M_k - M_{k-1}$ for $k = 3$ (purely analytically) and $k = 4$ (combining an analytic Schur-complement reduction with a certified degree-$400$ integer Bernstein polynomial giving $M_3$ to $31$ decimals and an outward-rounded interval verification over $1{,}144$ slabs), certify rational lower bounds for $\gamma_5, \dots, \gamma_{10}$, and prove the high-dimensional lower bound $\gamma_n \ge \exp(-C' n(\log\log n)^2/(\log n)^2)$.
+Third, we resolve the upper spectral structure of $A_k$: every transposition-antisymmetric sector has exact spectrum and essential spectrum $\sigma(A_k|_{\mathrm{odd}(ij)}) = \sigma_{\mathrm{ess}}(A_k|_{\mathrm{odd}(ij)}) = [0, M_{k-1}]$ (with the norm upper bound $\le M_{k-1}$ and symmetry of all spectral subspaces in $(M_{k-1}, \infty)$ kernel-verified in Lean~4); we prove $\sigma(A_k) \cap (M_{k-1}, \infty) = \{M_k\}$ and $\gamma_k = M_k - M_{k-1}$ for $k = 3$ (purely analytically) and $k = 4$ (combining an analytic Schur-complement reduction with a certified degree-$400$ integer Bernstein polynomial giving $M_3$ to $31$ decimals and an outward-rounded interval verification over $1{,}144$ slabs), certify rational lower bounds for $\gamma_5, \dots, \gamma_{10}$, and prove the high-dimensional lower bound $\gamma_n \ge \exp(-C' n(\log\log n)^2/(\log n)^2)$.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction and Main Results}\label{sec:intro}
 
-This paper is the fourth and concluding installment in a series analyzing the multidimensional Maynard--Tao sieve operator~\cite{Maynard2015,Polymath8b}. Paper~I~\cite{Ju2026I} established existence, uniqueness, closed-simplex strict positivity, real analyticity $C^\omega(\Delta_k)$, exact essential spectrum $\sigma_{\mathrm{ess}}(A_u) = [0, \max_j M(u_{\setminus j})]$, exact Hessian nullspace $\ker \nabla^2 M(u) = \RR u$, and the complete two-dimensional spectrum $\sigma(A_{(a,b)}) = [0, \max(a,b)] \cup \{M(a,b)\}$, leaving open in Section~8 the existence of subleading discrete eigenvalues in $(M_{k-1}, M_k)$ for $k \ge 3$ and the high-dimensional asymptotics of $M_k - M_{k-1}$ and the spectral gap $\gamma_k := M_k - \lambda_2(A_k)$. Paper~II~\cite{Ju2026II} introduced the graph variational constant $\cM(\Gamma) := \sup_{u \in P_\Gamma} M(u)$ and posed the Clique-Collapse Conjecture $\cM(\Gamma) = M_{\omega(\Gamma)}$. Paper~III~\cite{Ju2026III} introduced the weighted-deletion and coordinate block-compression inequalities, deduced $0 < M_n - M_{n-1} \le 1/n$ and existence of $c := \lim_{n \to \infty}(M_n - \log n) \in [-\gamma_{\mathrm{EM}}, 0]$, and resolved the Clique-Collapse Conjecture affirmatively together with uniform stability.
+This paper is the fourth and concluding installment in a series analyzing the multidimensional Maynard--Tao sieve operator~\cite{Maynard2015,Polymath8b}. Paper~I~\cite{Ju2026I} established existence, uniqueness, closed-simplex strict positivity, real analyticity $C^\omega(\Delta_k)$, exact essential spectrum $\sigma_{\mathrm{ess}}(A_u) = [0, \max_j M(u_{\setminus j})]$, exact Hessian nullspace $\ker \nabla^2 M(u) = \RR u$, and the complete two-dimensional spectrum $\sigma(A_{(a,b)}) = [0, \max(a,b)] \cup \{M(a,b)\}$, leaving open in Section~8 the existence of subleading discrete eigenvalues in $(M_{k-1}, M_k)$ for $k \ge 3$ and the high-dimensional asymptotics of $M_k - M_{k-1}$ and the spectral gap $\gamma_k := M_k - \lambda_2(A_k)$. Paper~II~\cite{Ju2026II} introduced the graph variational constant $\cM(\Gamma) := \sup_{u \in P_\Gamma} M(u)$ and posed the Clique-Collapse Conjecture $\cM(\Gamma) = M_{\omega(\Gamma)}$. Paper~III~\cite{Ju2026III} introduced the weighted-deletion and coordinate block-compression inequalities, deduced $0 < M_n - M_{n-1} < 1/n$ and existence of $c := \lim_{n \to \infty}(M_n - \log n) \in [-\gamma_{\mathrm{EM}}, 0]$, and resolved the Clique-Collapse Conjecture affirmatively together with uniform stability.
 
 Here we develop the full high-dimensional asymptotic, probabilistic, weighted-perturbation, and upper-spectral theory of $A_u$ and $M(u)$.
 
@@ -79,7 +79,7 @@ We retain the notation of~\cite{Ju2026I,Ju2026III}: $\Delta_k := \{x \in \RR_{\g
 \begin{enumerate}[label=\textup{(T\arabic*)},leftmargin=2.4em]
 \item \emph{Radius lower bound} (\cite[Lemma~2.2]{Ju2026III}): $M_n \ge E(1/n) := \int_0^\infty \frac{e^{-x}}{1/n + x}\,dx = \log n - \gamma_{\mathrm{EM}} + o(1)$.
 \item \emph{Fiber block bound} (\cite[Lemma~2.3]{Ju2026III}): If $s_i \in (0, 1)$ satisfy $\sum_{u_i > 0} s_i \le 1$ and $u_i \frac{\log(1/s_i)}{1 - s_i} \le L$, then $M(u) \le L$; in particular $M_k \le \frac{k}{k-1}\log k$.
-\item \emph{Weighted deletion, interpolation, and limit existence} (\cite[Lemma~2.5]{Ju2026III}): For $m = M(a, b)$ and $m_0 = M(a)$ ($b > 0$), $\int_0^t \langle g, R_s(tm) g \rangle\,ds \le \|g\|^2/b$ ($0 < t \le 1$) and $m(m - m_0) \le b^2 \liminf_\nu J_{\mathrm{last}}(F_\nu)$ along any maximizing sequence $(F_\nu)$. Hence for $0 < b \le 1$ and $T > 0$, $(M(a,b) - T)_+ \le (1 - q_T(b))(M(a) - T)_+ + q_T(b)(M(a,1) - T)_+$ with $q_T(b) = e^{-T(1/b - 1)}$; whenever $a$ has $r \ge 1$ unit entries, $M(a, 1) - M(a) \le 1/(r+1)$; and for $n \ge 2$, $0 < \Delta_n^* \le 1/n$, $\sum_{n \ge 2}(1/n - \Delta_n^*) < \infty$, and $c := \lim_{n \to \infty}(M_n - \log n) \in [-\gamma_{\mathrm{EM}}, 0]$ exists.
+\item \emph{Weighted deletion, interpolation, and limit existence} (\cite[Lemma~2.5]{Ju2026III}): For $m = M(a, b)$ and $m_0 = M(a)$ ($b > 0$), $\int_0^t \langle g, R_s(tm) g \rangle\,ds \le \|g\|^2/b$ ($0 < t \le 1$) and $m(m - m_0) \le b^2 \liminf_\nu J_{\mathrm{last}}(F_\nu)$ along any maximizing sequence $(F_\nu)$. Hence for $0 < b \le 1$ and $T > 0$, $(M(a,b) - T)_+ \le (1 - q_T(b))(M(a) - T)_+ + q_T(b)(M(a,1) - T)_+$ with $q_T(b) = e^{-T(1/b - 1)}$; whenever $a$ has $r \ge 1$ unit entries, $M(a, 1) - M(a) \le 1/(r+1)$; and for $n \ge 2$, $0 < \Delta_n^* < 1/n$, $\sum_{n \ge 2}(1/n - \Delta_n^*) < \infty$, and $c := \lim_{n \to \infty}(M_n - \log n) \in [-\gamma_{\mathrm{EM}}, 0]$ exists.
 \item \emph{Coordinate block compression} (\cite[Lemma~2.6]{Ju2026III}): For any cutoff-invariant closed subspace $H \subseteq L^2(\Delta_d)$ obeying $\sum_{i=1}^d b_i J_i^{(d, L)}(f) \le c L \|f\|^2$ on $L\Delta_d$, restricting $A_{(b, v)}$ on $\Delta_{d+m}$ to functions with $x$-sections in $H$ gives Rayleigh quotient at most $M(c, v)$.
 \end{enumerate}
 
@@ -118,7 +118,7 @@ M(1^n, b_1, \dots, b_h) - M_n \;=\; (1 + o(1))\, e^c Q
 \begin{theorem}[Symmetry, Exact Upper Spectrum in Dimensions $3$ and $4$, and Spectral Gaps]\label{thm:upper-spectrum}
 For the unweighted Maynard--Tao operator $A_k$ on $L^2(\Delta_k)$:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
-\item \emph{Transposition-antisymmetric sectors and symmetry ($k \ge 2$):} The restriction of $A_k$ to functions odd under any fixed coordinate transposition has operator norm exactly $M_{k-1}$, with $M_{k-1}$ in its essential spectrum. Every spectral subspace of $A_k$ contained in $(M_{k-1}, \infty)$ consists entirely of fully symmetric functions, and $0 < \gamma_k \le M_k - M_{k-1} \le 1/k$.
+\item \emph{Complete spectrum of transposition-antisymmetric sectors and symmetry ($k \ge 2$):} The restriction of $A_k$ to functions odd under any fixed coordinate transposition $(i\,j)$ has purely essential spectrum $\sigma(A_k|_{\mathrm{odd}(ij)}) = \sigma_{\mathrm{ess}}(A_k|_{\mathrm{odd}(ij)}) = [0, M_{k-1}]$. Consequently, every spectral subspace of $A_k$ contained in $(M_{k-1}, \infty)$ consists entirely of fully symmetric functions, and $0 < \gamma_k \le M_k - M_{k-1} < 1/k$.
 \item \emph{Exact upper spectrum in dimensions three and four:} For $k \in \{3, 4\}$,
 \begin{equation}\label{eq:exact-spec-34}
 \sigma(A_k) \cap (M_{k-1}, \infty) \;=\; \{M_k\}, \qquad \gamma_k \;=\; M_k - M_{k-1},
@@ -127,11 +127,11 @@ with one-dimensional top eigenspace. For $k = 3$, the proof is purely analytic; 
 \item \emph{Quantitative gaps in dimensions five through ten:} Strict rational bounds give $\gamma_5 > 0.087$, $\gamma_6 > 0.043$, $\gamma_7 > 0.022$, $\gamma_8 > 0.016$, $\gamma_9 > 0.010$, and $\gamma_{10} > 0.005$ (Table~\ref{tab:gaps-5-10}).
 \item \emph{High-dimensional lower bound:} There exists an absolute constant $C' > 0$ such that for all sufficiently large $n$,
 \begin{equation}\label{eq:gap-high-dim}
-\exp\!\left(-C'\, \frac{n(\log\log n)^2}{(\log n)^2}\right) \;\le\; \gamma_n \;\le\; M_n - M_{n-1} \;\le\; \frac{1}{n}.
+\exp\!\left(-C'\, \frac{n(\log\log n)^2}{(\log n)^2}\right) \;\le\; \gamma_n \;\le\; M_n - M_{n-1} \;<\; \frac{1}{n}.
 \end{equation}
 \end{enumerate}
 \end{theorem}
-\leanref{Part~(a): \nolinkurl{MaynardTaoAnalytic.transposition_antisymmetric_norm_le}, \nolinkurl{eigenspace_above_Mk_prev_symmetric}, \nolinkurl{spectralGap_Mk_le_inv}.}
+\leanref{Part~(a) upper norm bound $\|A_k|_{\mathrm{odd}(ij)}\| \le M_{k-1}$, symmetry above $M_{k-1}$, and $\gamma_k \le 1/k$: \nolinkurl{MaynardTaoAnalytic.transposition_antisymmetric_norm_le}, \nolinkurl{eigenspace_above_Mk_prev_symmetric}, \nolinkurl{spectralGap_Mk_le_inv}; reverse Weyl-sequence inclusion $[0, M_{k-1}] \subseteq \sigma_{\mathrm{ess}}(A_k|_{\mathrm{odd}(ij)})$ proved in Proposition~\ref{prop:transposition-odd}.}
 \certref{Parts~(b)--(c): \nolinkurl{scripts/verify_paper3_3d_poly.py} ($3$D degree-$400$ integer Bernstein polynomial), \nolinkurl{scripts/verify_paper3_dim4_gap.py} ($1{,}144$ outward-rounded $4$D slabs), and \nolinkurl{scripts/verify_paper3_clique_collapse.py} (Certificate~D, dims $4$--$10$).}
 
 \subsection*{Organization}
@@ -415,7 +415,7 @@ On a single truncated fiber $D := [\max(0, \ell - a), \ell]$, the $V$-weighted q
 \]
 We bound the parenthetical coefficient across three regimes for $\ell$, with every constant independent of $n$:
 \begin{itemize}[leftmargin=1.8em]
-\item If $\ell < \tau$, then $W(\ell)/W(0) \le 2 (H(0)/H(\tau))^8 \le 2$ for large $n$, so the coefficient is at most $2 L_0 \le 2\log(1 + L)$.
+\item If $\ell < \tau$, then since $H$ is decreasing ($H(\ell) \le H(0)$), we have $W(\ell)/W(0) = \frac{\ell + \tau}{\tau}\bigl(\frac{H(\ell)}{H(0)}\bigr)^8 \le 2$, so the coefficient is at most $2 L_0 \le 2\log(1 + L)$.
 \item If $\tau \le \ell \le 2a$, then~\eqref{eq:W-fiber-ints} bounds the coefficient by $L_0 + 1 + \frac{4}{7} H(\ell)$. Using $1 + n L \ell \le n L (\ell + \tau)$ gives $L_0 \le L + \log L + 10 - H(\ell)$, and since $\ell \le 2a = \eta/2$ gives $H(\ell) \ge 100\log L$, the coefficient is at most $L + \log L + 11 - \frac{3}{7} H(\ell) \le L - 4\log L$ for large $n$.
 \item If $\ell > 2a$, then $D = [\ell - a, \ell] \subseteq [\ell/2, \ell]$, so $\int_D q^{-1} \le \log 2$ and $H(\ell) = O(\log L)$; thus~\eqref{eq:W-fiber-ints} on $D$ bounds the coefficient by $O(\log L)$.
 \end{itemize}
@@ -453,65 +453,65 @@ On $\{x_i, x_j \ge a\}$, slicing at $(x_i, x_j)$ bounds $\|(M - A_{\widehat i, \
 \end{proof}
 
 \begin{lemma}[Radius Perturbations Supported on Large Coordinates]\label{lem:radius-pert}
-Suppose $f$ is a nonnegative, coordinatewise nonincreasing, Lipschitz unit function on $\Delta_n$ (with $g_j := T_j f$) satisfying $\|f\,\one_{\{\#\{i : x_i \ge \eta\} \le 3\}}\|_2 = \cE$ and~\eqref{eq:tangential-bound} (in particular, the top eigenfunction of $A_n$ by Lemmas~\ref{lem:loc-large}--\ref{lem:tangential-deriv}). Then for every $|y| \le \eta/8$, setting $R := 1 - y$, there exists a measurable trial $F_y$ on $R\Delta_n$ such that
+Fix $B_0 \ge 1$, and let $w = (w_1, \dots, w_k) \in [1, B_0]^k$ be a weight vector with $n \le k \le 3 n$ and $m := M(w) = \log n + O_{B_0}(1)$ (in particular, $w = 1^n$ with $m = M_n$). Suppose $f$ is a nonnegative, coordinatewise nonincreasing, Lipschitz unit function on $\Delta_k$ (with $g_j := T_j f$) satisfying $\|f\,\one_{\{\#\{i : x_i \ge \eta\} \le 3\}}\|_2 = \cE$ and $\sum_{i \ne j} \int_{x_i, x_j \ge \eta/4}(|(\partial_i - \partial_j) f|^2 + |\partial_i g_j|^2)\,dx = O_{B_0}(L^{C_0})$ (in particular, the top eigenfunction of $A_n$ by Lemmas~\ref{lem:loc-large}--\ref{lem:tangential-deriv}). Then for every $|y| \le \eta/8$, setting $R := 1 - y$, there exists a measurable trial $F_y$ on $R\Delta_k$ such that
 \begin{equation}\label{eq:radius-pert}
-0 \;\le\; R M \|F_y\|^2 - \sum_{j=1}^n \|T_j^R F_y\|^2 \;\le\; O_*(1) y^2 + \cE + R\bigl(M - \langle f, A_n f \rangle\bigr),
+0 \;\le\; R m \|F_y\|^2 - \sum_{j=1}^k w_j \|T_j^R F_y\|^2 \;\le\; 2\bigl(m - \langle f, A_w f \rangle\bigr) + O_{*, B_0}(1)\, y^2 + \cE,
 \end{equation}
-and for $y \ge 0$, $0 \le F_y \le f$ (after zero extension) and $1 - \|F_y\|^2 \le O_*(1) y + \cE$. (Here $T_j^R$ denotes coordinate integration on $R\Delta_n$; for the exact top eigenfunction $f$, the final term in~\eqref{eq:radius-pert} vanishes.)
+and for $y \ge 0$, $0 \le F_y \le f$ (after zero extension) and $1 - \|F_y\|^2 \le O_{*, B_0}(1)\, y + \cE$. (Here $T_j^R$ denotes coordinate integration on $R\Delta_k$, and $O_{*, B_0}(1)$ denotes $O_{B_0}(L^C)$ for an absolute exponent $C$ depending only on $C_0$; for the exact top eigenfunction $f$ of $A_w$, the defect term $2(m - \langle f, A_w f \rangle)$ vanishes identically.)
 \end{lemma}
 \begin{proof}
-Fix a smooth cutoff $\chi : \RR \to [0, 1]$ with $\chi \equiv 0$ on $(-\infty, 1/16]$ and $\chi \equiv 1$ on $[1/8, \infty)$, and set $r(t) := \chi(t/\eta^3)/t$ ($r(0) := 0$). On $\RR_{\ge 0}^n$, define
+Fix a smooth cutoff $\chi : \RR \to [0, 1]$ with $\chi \equiv 0$ on $(-\infty, 1/16]$ and $\chi \equiv 1$ on $[1/8, \infty)$, and set $r(t) := \chi(t/\eta^3)/t$ ($r(0) := 0$). On $\RR_{\ge 0}^k$, define
 \[
-h_i := (x_i - \eta/2)_+^3, \qquad H := \sum_{i=1}^n h_i, \qquad a_i := h_i r(H), \qquad b_{ij} := h_i r(H - h_j)\quad (i \ne j).
+h_i := (x_i - \eta/2)_+^3, \qquad H := \sum_{i=1}^k h_i, \qquad a_i := h_i r(H), \qquad b_{ij} := h_i r(H - h_j)\quad (i \ne j).
 \]
-These nonnegative functions have first and second partial derivatives bounded by $O_*(1)$ on bounded coordinate ranges, vanish (together with their derivatives) whenever $x_i \le \eta/2$, and satisfy $\sum_i a_i \le 1$ and $\sum_{i \ne j} b_{ij} \le 1$; moreover, whenever at least two coordinates are $\ge \eta$, we have $H - h_j \ge (\eta/2)^3 = \eta^3/8$ for every $j$, so $\sum_i a_i = \sum_{i \ne j} b_{ij} = 1$ and $a_i = (1 - a_j) b_{ij}$ for all $i \ne j$. At any point of $R\Delta_n$, at most $4/\eta$ numerators $h_i$ are nonzero.
+These nonnegative functions have first and second partial derivatives bounded by $O_*(1)$ on bounded coordinate ranges, vanish (together with their derivatives) whenever $x_i \le \eta/2$, and satisfy $\sum_i a_i \le 1$ and $\sum_{i \ne j} b_{ij} \le 1$; moreover, whenever at least two coordinates are $\ge \eta$, we have $H - h_j \ge (\eta/2)^3 = \eta^3/8$ for every $j$, so $\sum_i a_i = \sum_{i \ne j} b_{ij} = 1$ and $a_i = (1 - a_j) b_{ij}$ for all $i \ne j$. At any point of $R\Delta_k$, at most $4/\eta$ numerators $h_i$ are nonzero.
 
-Extend $f$ and $g_j$ by zero where their arguments leave $\Delta_n$. On $R\Delta_n$, define
+Extend $f$ and $g_j$ by zero where their arguments leave $\Delta_k$. On $R\Delta_k$, define
 \[
-f_i(x) := f(x + y e_i), \qquad F_y := \sum_{i=1}^n a_i f_i, \qquad G_j := \sum_{i \ne j} b_{ij} f_i.
+f_i(x) := f(x + y e_i), \qquad F_y := \sum_{i=1}^k a_i f_i, \qquad G_j := \sum_{i \ne j} b_{ij} f_i.
 \]
-Note that for $|y| \le \eta/8$, whenever $x \in R\Delta_n$ has $x_i > \eta/2$, the shifted point $x + y e_i$ has coordinate sum $\le R + y = 1$ and $i$-th coordinate $> \eta/2 - \eta/8 > \eta/4$, so $x + y e_i \in \Delta_n$ for \emph{both} signs of $y$. Because $b_{ij}$ is independent of $x_j$, $T_j^R G_j = \sum_{i \ne j} b_{ij} g_{j, i}$ where $g_{j, i}(x) := g_j(x + y e_i)$. Any contribution involving $f_i$ on the set where at most one coordinate exceeds $\eta$ (or $g_{j, i}$ where at most one coordinate outside $j$ exceeds $\eta$) translates back into $\{\#\{l : z_l \ge \eta\} \le 3\}$ and therefore has norm $\cE$ (using Cauchy--Schwarz along the $j$-fiber for $g_{j, i}$). Write $E_y := O_*(1) y^2 + \cE$ throughout.
+Note that for $|y| \le \eta/8$, whenever $x \in R\Delta_k$ has $x_i > \eta/2$, the shifted point $x + y e_i$ has coordinate sum $\le R + y = 1$ and $i$-th coordinate $> \eta/2 - \eta/8 > \eta/4$, so $x + y e_i \in \Delta_k$ for \emph{both} signs of $y$. Because $b_{ij}$ is independent of $x_j$, $T_j^R G_j = \sum_{i \ne j} b_{ij} g_{j, i}$ where $g_{j, i}(x) := g_j(x + y e_i)$. Any contribution involving $f_i$ on the set where at most one coordinate exceeds $\eta$ (or $g_{j, i}$ where at most one coordinate outside $j$ exceeds $\eta$) translates back into $\{\#\{l : z_l \ge \eta\} \le 3\}$ and therefore has norm $\cE$ (using Cauchy--Schwarz along the $j$-fiber for $g_{j, i}$). Write $E_y := O_{*, B_0}(1)\, y^2 + \cE$ throughout.
 
-For $i \ne l$, set $V_{il} := \one_{\{x_i, x_l > \eta/2\}}(f_i - f_l)$. By the fundamental theorem of calculus along the segment joining $x + y e_l$ and $x + y e_i$ (all points of which stay in $\Delta_n$ with $i$-th and $l$-th coordinates $\ge \eta/4$ by the same shift check) and Cauchy--Schwarz, \eqref{eq:tangential-bound} yields
+For $i \ne l$, set $V_{il} := \one_{\{x_i, x_l > \eta/2\}}(f_i - f_l)$. By the fundamental theorem of calculus along the segment joining $x + y e_l$ and $x + y e_i$ (all points of which stay in $\Delta_k$ with $i$-th and $l$-th coordinates $\ge \eta/4$) and Cauchy--Schwarz, the tangential derivative hypothesis yields
 \[
-\sum_{i \ne l} \|V_{il}\|^2 \;\le\; y^2 \sum_{i \ne l} \int_{z_i, z_l \ge \eta/4} |(\partial_i - \partial_l) f(z)|^2\,dz \;=\; O_*(1) y^2,
+\sum_{i \ne l} \|V_{il}\|^2 \;\le\; y^2 \sum_{i \ne l} \int_{z_i, z_l \ge \eta/4} |(\partial_i - \partial_l) f(z)|^2\,dz \;=\; O_{*, B_0}(1)\, y^2,
 \]
-and hence $\sum_{i \ne l} \sum_{j \ne i, l} \|T_j^R V_{il}\|^2 \le R M \sum_{i \ne l} \|V_{il}\|^2 = O_*(1) y^2$ (since the cutoffs $x_i, x_l > \eta/2$ are fixed along the $j$-fiber for $j \ne i, l$). Applying the variance identity $\sum p_i u_i^2 - (\sum p_i u_i)^2 = \frac{1}{2}\sum_{i,l} p_i p_l (u_i - u_l)^2$ (with missing weights only on the $\cE$-negligible set) gives
+and hence $\sum_{i \ne l} \sum_{j \ne i, l} w_j \|T_j^R V_{il}\|^2 \le R m \sum_{i \ne l} \|V_{il}\|^2 = O_{*, B_0}(1)\, y^2$ (since the cutoffs $x_i, x_l > \eta/2$ are fixed along the $j$-fiber for $j \ne i, l$). Applying the variance identity $\sum p_i u_i^2 - (\sum p_i u_i)^2 = \frac{1}{2}\sum_{i,l} p_i p_l (u_i - u_l)^2$ (with missing weights only on the $\cE$-negligible set, and $w_j \in [1, B_0]$) gives
 \[
-\|F_y\|^2 \;=\; \sum_{i=1}^n \int_{R\Delta_n} a_i f_i^2 + E_y, \qquad
-\sum_{j=1}^n \|T_j^R G_j\|^2 \;=\; \sum_{j=1}^n \sum_{i \ne j} \int_{R\Delta_{n-1}} b_{ij} g_{j, i}^2 + E_y.
+\|F_y\|^2 \;=\; \sum_{i=1}^k \int_{R\Delta_k} a_i f_i^2 + E_y, \qquad
+\sum_{j=1}^k w_j \|T_j^R G_j\|^2 \;=\; \sum_{j=1}^k w_j \sum_{i \ne j} \int_{R\Delta_{k-1}} b_{ij} g_{j, i}^2 + E_y.
 \]
-In each term, changing variables $z := x + y e_i$ maps the support into $\Delta_n$ (resp.\ $\Delta_{n-1}$) identically for both signs of $y$, replacing $a_i(x)$ by $a_i(z - y e_i)$ next to $f(z)^2$ and $b_{ij}(x)$ by $b_{ij}(z - y e_i)$ next to $g_j(z)^2$. Since at most $O(\eta^{-1})$ indices $i$ are active at any $z$, the smooth $O_*(1)$ second-derivative bounds on $a_i, b_{ij}$ and $\sum_j \int g_j^2 \le M$ give Taylor expansions valid uniformly for $|y| \le \eta/8$:
+In each term, changing variables $z := x + y e_i$ maps the support into $\Delta_k$ (resp.\ $\Delta_{k-1}$) identically for both signs of $y$, replacing $a_i(x)$ by $a_i(z - y e_i)$ next to $f(z)^2$ and $b_{ij}(x)$ by $b_{ij}(z - y e_i)$ next to $g_j(z)^2$. Since at most $O(\eta^{-1})$ indices $i$ are active at any $z$, the smooth $O_*(1)$ second-derivative bounds on $a_i, b_{ij}$ and $\sum_j w_j \int g_j^2 \le m$ give Taylor expansions valid uniformly for $|y| \le \eta/8$:
 \[
 \|F_y\|^2 \;=\; \|f\|^2 + \alpha_1 y + E_y, \qquad
-\sum_{j=1}^n \|T_j^R G_j\|^2 \;=\; \sum_{j=1}^n \|g_j\|^2 + \beta_1 y + E_y,
+\sum_{j=1}^k w_j \|T_j^R G_j\|^2 \;=\; \sum_{j=1}^k w_j \|g_j\|^2 + \beta_1 y + E_y,
 \]
-with explicit $y$-independent coefficients $\alpha_1 := -\sum_i \int (\partial_i a_i) f^2$ and $\beta_1 := -\sum_{j, i \ne j} \int (\partial_i b_{ij}) g_j^2$, both bounded by $O_*(1)$.
+with explicit $y$-independent coefficients $\alpha_1 := -\sum_i \int (\partial_i a_i) f^2$ and $\beta_1 := -\sum_{j, i \ne j} w_j \int (\partial_i b_{ij}) g_j^2$, both bounded by $O_{*, B_0}(1)$.
 
-It remains to expand $\sum_j (\|T_j^R F_y\|^2 - \|T_j^R G_j\|^2)$. Outside the $\cE$-negligible set, $F_y - G_j = \sum_{i \ne j} a_j b_{ij}(f_j - f_i)$, so $\sum_j \|T_j^R(F_y - G_j)\|^2 \le R\sum_j \|F_y - G_j\|^2 \le R\sum_{j, i \ne j} \|V_{ji}\|^2 + \cE = E_y$. In the cross term $2\sum_j \langle T_j^R G_j, T_j^R(F_y - G_j) \rangle$, replacing $T_j^R G_j$ by $g_{j, i}$ next to $a_j b_{ij}(f_j - f_i)$ costs at most $E_y$ by Cauchy--Schwarz (using the variance bound on $\sum_{i \ne j} b_{ij}(g_{j, i} - T_j^R G_j)^2$ and $\int a_j\,dx_j \le R$). Translating $z := x + y e_i$ and writing $d_{ji} := e_j - e_i$, half the remaining cross sum equals
+It remains to expand $\sum_j w_j (\|T_j^R F_y\|^2 - \|T_j^R G_j\|^2)$. Outside the $\cE$-negligible set, $F_y - G_j = \sum_{i \ne j} a_j b_{ij}(f_j - f_i)$, so $\sum_j w_j \|T_j^R(F_y - G_j)\|^2 \le R B_0 \sum_j \|F_y - G_j\|^2 \le R B_0 \sum_{j, i \ne j} \|V_{ji}\|^2 + \cE = E_y$. In the cross term $2\sum_j w_j \langle T_j^R G_j, T_j^R(F_y - G_j) \rangle$, replacing $T_j^R G_j$ by $g_{j, i}$ next to $a_j b_{ij}(f_j - f_i)$ costs at most $E_y$ by Cauchy--Schwarz (using the variance bound on $\sum_{i \ne j} b_{ij}(g_{j, i} - T_j^R G_j)^2$, $w_j \le B_0$, and $\int a_j\,dx_j \le R$). Translating $z := x + y e_i$ and writing $d_{ji} := e_j - e_i$, half the remaining cross sum equals
 \[
-S_{\mathrm{cross}}(y) \;:=\; \sum_{j=1}^n \sum_{i \ne j} \int_{\Delta_n} (a_j b_{ij})(z - y e_i)\, g_j(z)\, \bigl[f(z + y d_{ji}) - f(z)\bigr]\,dz.
+S_{\mathrm{cross}}(y) \;:=\; \sum_{j=1}^k w_j \sum_{i \ne j} \int_{\Delta_k} (a_j b_{ij})(z - y e_i)\, g_j(z)\, \bigl[f(z + y d_{ji}) - f(z)\bigr]\,dz.
 \]
-Writing $f(z + y d_{ji}) - f(z) = y \int_0^1 \partial_{d_{ji}} f(z + t y d_{ji})\,dt$ and changing variables to $w := z + t y d_{ji}$ (which preserves $\sum w_l = \sum z_l$ and keeps $w_i, w_j \ge \eta/4$ on the support), we obtain
+Writing $f(z + y d_{ji}) - f(z) = y \int_0^1 \partial_{d_{ji}} f(z + t y d_{ji})\,dt$ and changing variables to $w' := z + t y d_{ji}$ (which preserves $\sum w'_l = \sum z_l$ and keeps $w'_i, w'_j \ge \eta/4$ on the support), we obtain
 \[
-S_{\mathrm{cross}}(y) \;=\; y \sum_{j=1}^n \sum_{i \ne j} \int_0^1 \int_{\Delta_n} (a_j b_{ij})(w - t y d_{ji} - y e_i)\, g_j(w - t y d_{ji})\, \partial_{d_{ji}} f(w)\,dw\,dt.
+S_{\mathrm{cross}}(y) \;=\; y \sum_{j=1}^k w_j \sum_{i \ne j} \int_0^1 \int_{\Delta_k} (a_j b_{ij})(w' - t y d_{ji} - y e_i)\, g_j(w' - t y d_{ji})\, \partial_{d_{ji}} f(w')\,dw'\,dt.
 \]
-We compare the integrand factor $(a_j b_{ij})(w - t y d_{ji} - y e_i)\, g_j(w - t y d_{ji})$ against its $y = 0$ value $(a_j b_{ij})(w) g_j(w)$ uniformly for $t \in [0, 1]$: varying the smooth coefficient $(a_j b_{ij})$ changes its squared norm (summed over $i, j$) by at most $O_*(1) y^2$ (using $\sum_j \int g_j^2 \le M$ and $O(\eta^{-1})$ active $i$'s per point), while varying $g_j$ uses $\partial_{d_{ji}} g_j = -\partial_i g_j$ (as $g_j$ is independent of $x_j$) and~\eqref{eq:tangential-bound} along the segment, also contributing $O_*(1) y^2$. Applying Cauchy--Schwarz against $\sum_{i \ne j} \int_{w_i, w_j \ge \eta/4} |\partial_{d_{ji}} f|^2 = O_*(1)$ yields
+Comparing the integrand factor $(a_j b_{ij})(w' - t y d_{ji} - y e_i)\, g_j(w' - t y d_{ji})$ against its $y = 0$ value $(a_j b_{ij})(w') g_j(w')$ uniformly for $t \in [0, 1]$: varying $(a_j b_{ij})$ changes its squared norm (summed over $i, j$) by at most $O_{*, B_0}(1)\, y^2$ (using $\sum_j w_j \int g_j^2 \le m$ and $O(\eta^{-1})$ active $i$'s per point), while varying $g_j$ uses $\partial_{d_{ji}} g_j = -\partial_i g_j$ (as $g_j$ is independent of $x_j$) and the high-pair derivative bound along the segment, also contributing $O_{*, B_0}(1)\, y^2$. Applying Cauchy--Schwarz against $\sum_{i \ne j} \int_{w'_i, w'_j \ge \eta/4} |\partial_{d_{ji}} f|^2 = O_{*, B_0}(1)$ yields
 \[
 2 S_{\mathrm{cross}}(y) \;=\; \gamma_1 y + E_y, \qquad
-\gamma_1 := 2\sum_{j, i \ne j} \int_{\Delta_n} (a_j b_{ij})(w) g_j(w) \partial_{d_{ji}} f(w)\,dw,
+\gamma_1 := 2\sum_{j, i \ne j} w_j \int_{\Delta_k} (a_j b_{ij})(w') g_j(w') \partial_{d_{ji}} f(w')\,dw',
 \]
 with $\gamma_1$ strictly independent of $y$ (and its sign).
 
-Combining all three expansions, the Rayleigh deficit $\mathcal{D}(y) := R M \|F_y\|^2 - \sum_{j=1}^n \|T_j^R F_y\|^2$ satisfies, uniformly for all $|y| \le \eta/8$,
+Combining all three expansions, the Rayleigh deficit $\mathcal{D}(y) := R m \|F_y\|^2 - \sum_{j=1}^k w_j \|T_j^R F_y\|^2$ satisfies, uniformly for all $|y| \le \eta/8$,
 \[
-\mathcal{D}(y) \;=\; \bigl(M - \langle f, A_n f \rangle\bigr) + c_1 y + O_*(1) y^2 + \cE,
+\mathcal{D}(y) \;=\; \bigl(m - \langle f, A_w f \rangle\bigr) + c_1 y + O_{*, B_0}(1)\, y^2 + \cE,
 \]
-where $c_1 := M(\alpha_1 - 1) - \beta_1 - \gamma_1$ is independent of $y$. Because $\mathcal{D}(y) \ge 0$ and $\mathcal{D}(-y) \ge 0$ by radius scaling of $M_n$, adding the two expansions cancels $c_1 y$ identically:
+where $c_1 := m(\alpha_1 - 1) - \beta_1 - \gamma_1$ is independent of $y$. Because $\mathcal{D}(y) \ge 0$ and $\mathcal{D}(-y) \ge 0$ by radius scaling of $M(w)$, adding the two expansions cancels $c_1 y$ identically:
 \[
-\mathcal{D}(y) \;\le\; \mathcal{D}(y) + \mathcal{D}(-y) \;\le\; 2\bigl(M - \langle f, A_n f \rangle\bigr) + O_*(1) y^2 + \cE.
+0 \;\le\; \mathcal{D}(y) \;\le\; \mathcal{D}(y) + \mathcal{D}(-y) \;\le\; 2\bigl(m - \langle f, A_w f \rangle\bigr) + O_{*, B_0}(1)\, y^2 + \cE,
 \]
-(Note that $(1 - y) \ge 1/2$ absorbs the factor $2$ into $R$ up to a constant when the defect is nonzero; for the exact eigenfunction $M = \langle f, A_n f \rangle$ the constant term vanishes completely.) Finally, when $y \ge 0$, coordinatewise monotonicity of $f$ implies $0 \le f(x + y e_i) \le f(x)$, hence $0 \le F_y \le f$ after zero extension, and the already proved expansion $\|F_y\|^2 = 1 + \alpha_1 y + E_y$ with $\alpha_1 = O_*(1)$ gives $1 - \|F_y\|^2 \le O_*(1) y + \cE$.
+proving~\eqref{eq:radius-pert}. Finally, when $y \ge 0$, coordinatewise monotonicity of $f$ implies $0 \le f(x + y e_i) \le f(x)$, hence $0 \le F_y \le f$ after zero extension, and $\|F_y\|^2 = 1 + \alpha_1 y + E_y$ with $\alpha_1 = O_{*, B_0}(1)$ gives $1 - \|F_y\|^2 \le O_{*, B_0}(1)\, y + \cE$.
 \end{proof}
 
 \begin{lemma}[Top-Vector Resolvent Bounds]\label{lem:top-resolvent}
@@ -539,6 +539,23 @@ Replacing $m + \delta$ by $m$ costs at most $\delta \int_0^{1-Y} (m - p u)^{-2}\
 \end{proof}
 
 \subsection{Relative Asymptotics on Both Sides of One and the Uniform Implicit Formula}
+
+We first record the elementary slack-and-slicing bounds governing both heavy-weight additions and the uniform implicit lower bound.
+
+\begin{lemma}[Slack-Controlled Heavy-Weight Slicing Bounds]\label{lem:prelim-heavy}
+Fix $B_0 \ge 1$ and put $m_0 := M_n$. Let $a = (1^n, a_1, \dots, a_r)$ with $a_i \in (1, B_0]$ and $Q_{\mathrm{h}} := \sum_{i=1}^r e^{-m_0/a_i} \le 1/8$, and let $B \in (1, B_0]$ with $Q_{\mathrm{h}} + e^{-m_0/B} \le 1/8$. Then uniformly for all large $n$,
+\begin{equation}\label{eq:prelim-heavy}
+0 \;\le\; M(a) - m_0 \;=\; O_{B_0}(Q_{\mathrm{h}}), \qquad
+0 \;\le\; M(a, B) - M(a) \;=\; O_{B_0}\bigl(e^{-m_0/B}\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Assign fiber size $s_i = 1/(2n)$ to each of the $n$ unit coordinates (fiber coefficient $\frac{\log(2n)}{1 - 1/(2n)} = m_0 + O(1) \ge m_0$) and $s_j = 2 e^{-m_0/a_j}$ to each heavy coordinate (coefficient $a_j \frac{m_0/a_j - \log 2}{1 - 2 e^{-m_0/a_j}} \le m_0$ for large $n$). Since $\sum_i s_i \le \frac{1}{2} + 2 Q_{\mathrm{h}} \le \frac{3}{4}$, for any unit trial $F$ on $\Delta_{n+r}$ with expected slack $S := \int s F^2$, the weighted fiber Cauchy--Schwarz bound yields
+\[
+\langle F, A_a F \rangle \;\le\; (m_0 + C_1)\bigl(1 - \tfrac{1}{4} S\bigr),
+\]
+so any trial with energy $\ge m_0$ obeys $S = O(1/m_0) = O(1/\log n)$. On the other hand, slicing on the $r$ heavy coordinates bounds the unit-core contribution by $m_0(1 - \int (\sum_{j=1}^r y_j) F^2)$, while applying the fiber bound with $s_j = 2 e^{-m_0/a_j}$ to each heavy coordinate bounds its contribution by $m_0 \int (y_j + 2 e^{-m_0/a_j} s) F^2$; summing yields $\langle F, A_a F \rangle \le m_0 + 2 m_0 Q_{\mathrm{h}} S = m_0 + O(Q_{\mathrm{h}})$. Applying the identical argument to $(a, B)$---first obtaining $S = O(1/\log n)$ for trials of energy $\ge M(a) \ge m_0$, and then slicing at the last coordinate $y_{\mathrm{last}}$ with fiber size $2 e^{-m_0/B}$ against core bound $M(a)(1 - \int y_{\mathrm{last}} F^2)$---gives $\langle F, A_{(a, B)} F \rangle \le M(a) + 2 M(a) e^{-m_0/B} S = M(a) + O(e^{-m_0/B})$, proving~\eqref{eq:prelim-heavy}.
+\end{proof}
 
 \begin{theorem}[Relative Asymptotics with Bounded Weights on Both Sides of One]\label{thm:rel-asymp-both}
 Fix $B_0 \ge 1$ and $A > 0$. Let $u = (1^n, b_1, \dots, b_h)$ with $1 \le h \le n^A$ and $0 < b_i \le B_0$, and set $m_0 := M_n$ and $Q := \sum_{i=1}^h e^{-m_0/b_i}$. For a sufficiently large absolute $D > 0$, uniformly for $0 < Q \le (\log n)^{-D}$,
@@ -576,7 +593,7 @@ contradicting~\eqref{eq:D1-dual} for large $n$. Letting $\alpha \uparrow 1$ prov
 \end{equation}
 uniformly in $B$ and the core $a$ (with $O_*(1)$ denoting $O_{B_0}(L^C)$).
 
-First, assigning fiber size $1/(2n)$ to each unit coordinate (coefficient $m_0 + O(1) \ge m_0$) and $2 e^{-m_0/a_i}$ to each heavy coordinate (coefficient $\le m_0$) gives total size $\le 1/2 + 2 Q$, showing by slicing that $m - m_0 = O(Q)$ and $\delta = O(e^{-m_0/B})$. To establish~\eqref{eq:H1-heavy}, fix $\xi > 0$ and suppose for contradiction that along a sequence,
+First, Lemma~\ref{lem:prelim-heavy} supplies the uniform baseline bounds $m - m_0 = O(Q)$ and $\delta = O(e^{-m_0/B})$. To establish~\eqref{eq:H1-heavy}, fix $\xi > 0$ and suppose for contradiction that along a sequence,
 \begin{equation}\label{eq:H2-heavy}
 \delta \;\ge\; (1 + \xi) e^c e^{-m_0/B}.
 \end{equation}
@@ -647,7 +664,15 @@ By scaling~(T3), for any $0 < z \le w$, $T > 0$, and core $v$,
 \end{equation}
 which may be applied sequentially with adaptive choice of $w$. For the upper bound in~\eqref{eq:implicit-formula}, round every entry $u_i \le 1$ to $\{0, 1\}$ at threshold $\tau$, obtaining a Bernoulli sum $Z$ of mean $\mu = e^{\tau - c}$ and variance $\le \mu$; then $(M(u) - \tau)_+ \le \EE(M_Z - \tau)_+ = O(\frac{\log\tau}{\tau})$ by~\eqref{eq:Mn-rate} and~(T3).
 
-For the lower bound, note $M_j \ge \log j + c$ for all $j \ge 1$ (since $M_j - \log j$ is nonincreasing by~(T3)), and $M(u) \ge \tau - 1$ by~\eqref{eq:weighted-radius} and $c < 0$. Set $r := (\sum_i e^{-2\tau/u_i})^{1/2}$. We prove $M(u) \ge \tau - 4 K r$ (for a large absolute $K$ and all $\tau \ge \tau_0$) by induction on $\lceil \log_3(1/\min_i u_i) \rceil$ (the uniform case is $M_j \ge \log j + c$). Put $T := \tau - 4 K r$, $A := \{i : u_i > 1/3\}$, $\mu_1 := \sum_{i \in A} e^{T(3 - 1/u_i)}$, and $H := \lfloor \mu_1 \rfloor$. Form $v$ from $\{u_i : i \notin A\}$ and $H$ copies of $1/3$. Then $\tau(v) \ge T + K r$, and $3v$ has strictly smaller induction index with root $3\tau(v) > \tau$, so induction gives $M(v) \ge T + K r - o(r)$. Sequentially round the $H$ copies of $1/3$ at threshold $T$ toward the targets $(u_i)_{i \in A}$ via~\eqref{eq:I2-scaled} (advancing to the next target upon each success). The time $J$ to fill all targets is a sum of independent geometric variables with $\EE J = \mu_1$ and $\Var J \le 2 e^{6T} r^2$, so the expected surplus thirds satisfy $\EE(H - J)_+ \le \sqrt{2}\, e^{3T} r$. Fiber bounds give $M(u, (\frac{1}{3})^j) - M(u) \le C j e^{-3\tau}$ uniformly for $0 \le j \le H$. Iterating~\eqref{eq:I2-scaled} gives $K r - o(r) \le (M(v) - T)_+ \le (M(u) - T)_+ + C' r$ with $C'$ independent of $K$; choosing $K > C' + 1$ closes the induction.
+For the lower bound, note $M_j \ge \log j + c$ for all $j \ge 1$ (since $M_j - \log j$ is nonincreasing by~(T3)), and $M(u) \ge \tau - 1$ by~\eqref{eq:weighted-radius} and $c < 0$. Set $r := (\sum_i e^{-2\tau/u_i})^{1/2}$. We prove $M(u) \ge \tau - 4 K r$ (for a large absolute $K$ and all $\tau \ge \tau_0$) by induction on $\lceil \log_3(1/\min_i u_i) \rceil$ (the uniform case is $M_j \ge \log j + c$). Put $T := \tau - 4 K r$, $A := \{i : u_i > 1/3\}$, $\mu_1 := \sum_{i \in A} e^{T(3 - 1/u_i)}$, and $H := \lfloor \mu_1 \rfloor$. Form $v$ from $\{u_i : i \notin A\}$ and $H$ copies of $1/3$. Then $\tau(v) \ge T + K r$, and $3v$ has strictly smaller induction index with root $3\tau(v) > \tau$, so induction gives $M(v) \ge T + K r - o(r)$. Sequentially round the $H$ copies of $1/3$ at threshold $T$ toward the targets $(u_i)_{i \in A}$ via~\eqref{eq:I2-scaled} (advancing to the next target upon each success). The time $J$ to fill all targets is a sum of independent geometric variables with $\EE J = \mu_1$ and $\Var J \le 2 e^{6T} r^2$, so the expected surplus thirds satisfy $\EE(H - J)_+ \le \sqrt{2}\, e^{3T} r$.
+
+We verify that uniformly for all $0 \le j \le H$,
+\begin{equation}\label{eq:surplus-thirds}
+M\bigl(u, (\tfrac{1}{3})^j\bigr) - M(u) \;\le\; C j e^{-3\tau}
+\end{equation}
+for an absolute constant $C > 0$. Indeed, put $m := M(u) \ge \tau - 1$, and let $p \in (0, 1)$ solve $\frac{1}{3}\frac{\log(1/p)}{1-p} = m$, so $p = O(e^{-3\tau})$. For any unit trial $F$ on $(u, (\frac{1}{3})^j)$ with expected slack $S := \int s F^2$, slicing on the $j$ appended coordinates bounds the core contribution by $m(1 - \int (\sum_{l=1}^j y_l) F^2)$ while applying the fiber bound~(T2) with size $p$ to each appended coordinate contributes at most $m \int (y_l + p s) F^2$, giving $\langle F, A F \rangle \le m + m j p S$. On the other hand, note that $H \le \mu_1 \le e^{3T} \sum_{i \in A} e^{-T/u_i} = O(e^{3\tau})$ (using $r \le e^{-\tau/2}$ and $T = \tau - O(r)$). Choosing a large absolute constant $C_0 > 0$ so that assigning fiber size $s_i := e^{-(\tau + C_0)/u_i}$ to each coordinate of $u$ and $s_* := e^{-3(\tau + C_0)}$ to each of the $j \le H$ copies of $1/3$ has total sum $\sum_i s_i + j s_* \le 1/2$, fiber Cauchy--Schwarz yields $\langle F, A F \rangle \le (\tau + C_1)(1 - S/2)$ for an absolute $C_1$. Hence any trial of energy $\ge m \ge \tau - 1$ obeys $S = O(1/\tau)$; substituting this into $\langle F, A F \rangle \le m + m j p S$ proves~\eqref{eq:surplus-thirds}.
+
+Iterating~\eqref{eq:I2-scaled} with~\eqref{eq:surplus-thirds} gives $K r - o(r) \le (M(v) - T)_+ \le (M(u) - T)_+ + C' r$ with $C'$ independent of $K$; choosing $K > C' + 1$ closes the induction.
 \end{proof}
 
 \subsection{Critical Transitions, Energy Marginals, and Clique Joins with \texorpdfstring{$\alpha(H) \le 2$}{alpha(H) <= 2}}
@@ -676,7 +701,7 @@ m \sum_{p_i > 0} p_i \log\frac{p_i}{\pi_i} \;\le\; 2\epsilon + O\!\left(\frac{\l
 \]
 \end{proposition}
 \begin{proof}
-Set $z_i := \frac{1}{2}\log(p_i/\pi_i)$ and $v_i := (1/u_i - z_i/\tau)^{-1} \in [0, 3]$ for $p_i > 0$ ($v_i = 0$ if $p_i = 0$). By Cauchy--Schwarz, $\sum_{v_i > 0} e^{-\tau/v_i} = e^{-c}\sum_i \sqrt{\pi_i p_i} \le e^{-c}$. Rounding each $v_i$ to $\{0, 3\}$ via~\eqref{eq:I2-scaled} yields $(M(v) - \tau)_+ = O(\log\tau/\tau)$, while $v_i - u_i \ge u_i^2 z_i/\tau$ gives $\frac{m}{2}\sum_{p_i > 0} p_i \log(p_i/\pi_i) \le M(v) - M(u) + \epsilon \le \epsilon + O(\log\tau/\tau)$; Pinsker's inequality gives the $L^1$ bound.
+Set $z_i := \frac{1}{2}\log(p_i/\pi_i)$ and $v_i := (1/u_i - z_i/\tau)^{-1} \in [0, 3]$ for $p_i > 0$ ($v_i = 0$ if $p_i = 0$). By Cauchy--Schwarz, $\sum_{v_i > 0} e^{-\tau/v_i} = e^{-c}\sum_i \sqrt{\pi_i p_i} \le e^{-c}$. Rounding each $v_i$ to $\{0, 3\}$ via~\eqref{eq:I2-scaled} yields $(M(v) - \tau)_+ = O(\log\tau/\tau)$, while $v_i - u_i \ge u_i^2 z_i/\tau$ gives $\frac{m}{2}\sum_{p_i > 0} p_i \log(p_i/\pi_i) \le M(v) - M(u) + \epsilon \le \epsilon + O(\log\tau/\tau)$; Pinsker's inequality gives the $L^1$ bound. (Notice that when weights satisfy a uniform lower bound $u_i \ge a > 0$, dividing the $L^1$ bound by $u_i$ immediately recovers the energy-marginal concentration of Theorem~\ref{thm:energy-marginals}(a) directly from relative entropy, without implicit differentiation.)
 \end{proof}
 
 \begin{theorem}[Uniform Energy Marginals, Moments, and Mass Concentration]\label{thm:energy-marginals}
@@ -693,7 +718,32 @@ In particular, in the critical join $h/n^{1/b} \to D$ of Theorem~\ref{thm:weight
 \begin{proof}
 Implicitly differentiating $\sum_i e^{-\tau/u_i} = e^{-c}$ along $u_i \mapsto u_i + t v_i$ ($\|v\|_\infty \le 1$, $|t| \le a/2$) gives $\tau'(0) = \frac{\tau}{R}\sum_i \pi_i v_i/u_i^2$ with $\tau'' = O_{a,B}(L^2)$. Testing $F$ against~\eqref{eq:implicit-formula} at $u + t v$ gives $t(\sum_i v_i J_i(F) - \tau'(0)) \le O_{a,B}(r + \epsilon + L^2 t^2)$; setting $v_i = \operatorname{sgn}(J_i(F) - \tau\pi_i/(R u_i^2))$ and $t = \sqrt{r+\epsilon}/L$ proves~(a).
 
-For~(b), choosing $C_0 = C_0(a, B)$ so $z_i := e^{-(\tau + C_0)/u_i}$ sum to $\le 1/2$, fiber Cauchy--Schwarz yields $\langle H, A_u H \rangle \le (M + C_1)\int (1 - s/2) H^2$ for every real $H$. Thus $S_1 := \EE s = O(1/L)$, and slicing outside $S$ (and its complement) combines with~(a) to give $|\int (X - p(S)) F^2|^2 = O(r + \epsilon)$. Writing $\ell_i := x_i + s$, $g_i := T_i|F|$, and $S_j := \EE s^j$, multiplying the fiber inequality by $\ell_i^j$ gives $B_j := \sum_i \int_{\Delta_{N-1}} \ell_i^j g_i^2 \le C_j L(\EE\Sigma_{j+1} + S_j)$, while the section eigenvalue bound $(M t/2)\|F_t\| \le u_i \|(T_i F)|_{(1-t)\Delta_{N-1}}\|$ for $t \ge t_0 := 2/(M L)$ yields $\EE\Sigma_{j+1} = O_j(L^{-2j} + S_j/L)$. Freezing $p$-tuples of distinct coordinates shows $\EE\Sigma_2^p = O_p(L^{-2p})$ whenever $2p \le j + 1$ and $S_1, \dots, S_j$ obey $S_m = O_m(L^{-m})$. Testing $s^{j/2} F$ in the slack inequality yields $\frac{M}{2} S_{j+1} \le C S_j + C_j \sqrt{B_k}(\EE\sum_i \ell_i^{2j-1-k} x_i^2)^{1/2}$ (taking $k = j$ for odd $j$ and $k = j + 1$ for even $j$), closing the induction $S_{j+1} = O_j(L^{-j-1})$ and establishing $\EE s^j + \EE\Sigma_j + \EE\Sigma_2^{j/2} = O_j(L^{-j})$. Finally, choosing a smooth quadratic partition of unity $\sum_k \chi_k(X)^2 = 1$ of width $w := L^{-1/2}$ and setting $H_k := \chi_k(X) F$ bounds $\sum_k \langle H_k, (M - A_u) H_k \rangle \le M - \lambda + C w^{-2}\sqrt{B_1 \EE\Sigma_4} = O(1/L)$; applying the mean discrepancy bound to each normalized $H_k$ (whose $X$-variance is $\le 4 w^2$) and summing with weights $\|H_k\|^2$ proves $\EE(X - p(S))^2 = O(r)$.
+For~(b), choosing $C_0 = C_0(a, B)$ so $z_i := e^{-(\tau + C_0)/u_i}$ sum to $\le 1/2$, fiber Cauchy--Schwarz yields $\langle H, A_u H \rangle \le (M + C_1)\int (1 - s/2) H^2$ for every real $H$. Thus $S_1 := \EE s = O(1/L)$, and slicing outside $S$ (and its complement) combines with~(a) to give $|\int (X - p(S)) F^2|^2 = O(r + \epsilon)$. Writing $\ell_i := x_i + s$, $g_i := T_i|F|$, and $S_j := \EE s^j$, multiplying the fiber inequality by $\ell_i^j$ gives $B_j := \sum_i \int_{\Delta_{N-1}} \ell_i^j g_i^2 \le C_j L(\EE\Sigma_{j+1} + S_j)$, while on each section at $x_i = t \ge t_0 := 2/(M L)$ the operator omitting coordinate $i$ has norm $\le (1 - t) M$, so the eigenvalue equation yields $(M t / 2)\|F_t\|_2 \le u_i \|(T_i F)|_{(1-t)\Delta_{N-1}}\|_2$; squaring, integrating against $t^{j-1}$, summing over $i$ (bounding $x_i < t_0$ by $t_0^j x_i$), and absorbing $C_j \EE\Sigma_{j+1}/L$ yields
+\begin{equation}\label{eq:sigma-j-bound}
+\EE\Sigma_{j+1} \;=\; O_j\bigl(L^{-2j} + S_j/L\bigr).
+\end{equation}
+
+We now show by induction on $j \ge 1$ that $S_j = O_j(L^{-j})$ (starting at $S_1 = O(1/L)$). Assume $S_m = O_m(L^{-m})$ for all $1 \le m \le j$; then~\eqref{eq:sigma-j-bound} gives $\EE\Sigma_{m+1} = O_m(L^{-m-1})$ and $B_m = O_m(L^{1-m})$ for $1 \le m \le j$. We claim that every integer $p \ge 1$ with $2p \le j + 1$ obeys
+\begin{equation}\label{eq:sigma2p-bound}
+Z_p \;:=\; \EE\Sigma_2^p \;=\; O_p(L^{-2p}).
+\end{equation}
+The base $p = 1$ holds by~\eqref{eq:sigma-j-bound}. For $p \ge 2$, put $r_i := x_i^2$ and $D_p := \sum_{i_1, \dots, i_p\text{ distinct}} r_{i_1} \cdots r_{i_p}$. Pointwise, $\Sigma_2^p \le C_p(\Sigma_{2p} + D_p)$: if $\max_i r_i \ge \Sigma_2 / p^2$, then $\Sigma_2^p \le p^{2p} \Sigma_{2p}$; otherwise sampling $p$ indices independently with probabilities $r_i / \Sigma_2$ repeats an index with probability at most $\binom{p}{2}\max_i r_i / \Sigma_2 < 1/2$, so $D_p \ge \frac{1}{2}\Sigma_2^p$. For a fixed tuple $I = (i_1, \dots, i_p)$ of distinct indices, freeze the coordinates $x_I$ and write $t := \sum_{i \in I} x_i$. On $\{t < t_0\}$, summing over $I$ contributes at most $(\sum_{x_i < t_0} x_i^2)^p \le t_0^p = O_p(L^{-2p})$. On $\{t \ge t_0\}$, the operator on the unfrozen coordinates has norm at most $(1 - t) M$, while each frozen coordinate term is bounded in absolute value by $B g_i$, so the eigenvalue equation gives
+\[
+\Bigl(\frac{M t}{2}\Bigr)^2 \|F_{x_I}\|_2^2 \;\le\; p B^2 \sum_{i \in I} \|(g_i)_{x_{I \setminus \{i\}}}\|_2^2.
+\]
+Multiplying by $(\prod_{i \in I} r_i)/t^2$, dropping $r_i / t^2 \le 1$ in the $i$-th summand, integrating all variables, and summing over all distinct $p$-tuples yields
+\[
+\EE D_p \;\le\; C_p L^{-2p} + \frac{C_p}{L^2}\sum_{i=1}^N \int_{\Delta_{N-1}} (\Sigma_2 - x_i^2)^{p-1} \ell_i g_i^2 \;\le\; C_p L^{-2p} + \frac{C_p}{L} \EE\bigl[\Sigma_2^{p-1}(\Sigma_2 + s)\bigr],
+\]
+since $\Sigma_2 - x_i^2$ is independent of $x_i$ and the fiber bound applies with multiplier $(\Sigma_2 - x_i^2)^{p-1} \ell_i$. Combining with $\EE\Sigma_{2p} = O_p(L^{-2p})$ (from~\eqref{eq:sigma-j-bound} and $2p - 1 \le j$) and applying H\"older's inequality to $\EE[s \Sigma_2^{p-1}] \le S_p^{1/p} Z_p^{1 - 1/p} \le O_p(L^{-1}) Z_p^{1 - 1/p}$ yields $Z_p \le C_p'(L^{-2p} + Z_p/L + L^{-2} Z_p^{1 - 1/p})$. Absorbing $C_p' Z_p / L$ on the left for large $N$ and applying Young's inequality proves~\eqref{eq:sigma2p-bound}.
+
+Next, applying $\langle H, A_u H \rangle \le (M + C_1)\int(1 - s/2) H^2$ to $H = s^{j/2} F$ and subtracting from $\lambda S_j$ yields
+\[
+\frac{M}{2} S_{j+1} \;\le\; C S_j + C_j \sqrt{B_k}\Bigl(\EE\sum_{i=1}^N \ell_i^{2j - 1 - k} x_i^2\Bigr)^{1/2}
+\]
+for any $1 \le k \le 2j - 1$ (using $(s^{j/2} - (s')^{j/2})^2 \le C_j \ell_i^{j-1}(x_i + x_i')$ and Cauchy--Schwarz on each fiber). Taking $k = j$ for odd $j$ (using~\eqref{eq:sigma2p-bound} at $p = (j+1)/2$) and $k = j + 1$ for even $j$ (using~\eqref{eq:sigma2p-bound} at $p = j/2$ and $B_{j+1} \le C_j(L S_{j+1} + L^{-2j-1})$) gives $S_{j+1} = O_j(L^{-j-1})$, closing the induction for every $j \ge 2$ and establishing $\EE s^j + \EE\Sigma_j + \EE\Sigma_2^{j/2} = O_j(L^{-j})$.
+
+Finally, note that the mass-concentration bound $\EE(X - p(S))^2 = O_{a,B}(r)$ uses only the low-order base cases $j \le 3$ ($\EE s^3 = O(L^{-3})$, $\EE\Sigma_4 = O(L^{-4})$, and $B_1 = O(1/L)$): choosing a smooth quadratic partition of unity $\sum_k \chi_k(X)^2 = 1$ of width $w := L^{-1/2}$ and setting $H_k := \chi_k(X) F$ bounds $\sum_k \langle H_k, (M - A_u) H_k \rangle \le M - \lambda + C w^{-2}\sqrt{B_1 \EE\Sigma_4} = O(1/L)$; applying the mean discrepancy bound to each normalized $H_k$ (whose $X$-variance is $\le 4 w^2$) and summing with weights $\|H_k\|^2$ proves $\EE(X - p(S))^2 = O(r)$.
 \end{proof}
 
 \begin{remark}[Necessity of the Lower Weight Bound in Theorem~\ref{thm:energy-marginals}(a)]
@@ -717,16 +767,31 @@ Shearer's bound~\cite[Lemma~3.6]{Ju2026III} on $\overline{H}$ gives $h = O(s^2/\
 
 \subsection{Transposition-Antisymmetric Sectors and Purely Analytic 3D Gap}
 
-\begin{proposition}[Transposition-Antisymmetric Sector and Symmetry Above $M_{k-1}$]\label{prop:transposition-odd}
-For every $k \ge 2$, the restriction of $A_k$ to the subspace of functions odd under any fixed transposition $(i\,j)$ has operator norm exactly $M_{k-1}$, and $M_{k-1}$ lies in its essential spectrum. Every spectral subspace of $A_k$ contained in $(M_{k-1}, \infty)$ consists entirely of fully symmetric functions, and $0 < \gamma_k \le M_k - M_{k-1} \le 1/k$.
+\begin{proposition}[Complete Spectrum of Transposition-Antisymmetric Sectors and Symmetry Above $M_{k-1}$]\label{prop:transposition-odd}
+For every $k \ge 2$ and every fixed coordinate transposition $(i\,j)$, the restriction $T := A_k|_{\mathrm{odd}(ij)}$ of $A_k$ to functions odd under $(i\,j)$ has purely essential spectrum
+\begin{equation}\label{eq:odd-complete-spec}
+\sigma\bigl(A_k|_{\mathrm{odd}(ij)}\bigr) \;=\; \sigma_{\mathrm{ess}}\bigl(A_k|_{\mathrm{odd}(ij)}\bigr) \;=\; [0, M_{k-1}],
+\end{equation}
+and in particular $\|A_k|_{\mathrm{odd}(ij)}\| = M_{k-1}$. Every spectral subspace of $A_k$ contained in $(M_{k-1}, \infty)$ consists entirely of fully symmetric functions, and $0 < \gamma_k \le M_k - M_{k-1} < 1/k$.
 \end{proposition}
-\leanref{\nolinkurl{MaynardTaoAnalytic.transposition_antisymmetric_norm_le}, \nolinkurl{eigenspace_above_Mk_prev_symmetric}, \nolinkurl{spectralGap_Mk_le_inv}.}
+\leanref{Upper norm bound $\|T\| \le M_{k-1}$, full symmetry above $M_{k-1}$, and $\gamma_k \le 1/k$: \nolinkurl{MaynardTaoAnalytic.transposition_antisymmetric_norm_le}, \nolinkurl{eigenspace_above_Mk_prev_symmetric}, \nolinkurl{spectralGap_Mk_le_inv}; reverse Weyl-sequence inclusion $[0, M_{k-1}] \subseteq \sigma_{\mathrm{ess}}(T)$ proved below.}
 \begin{proof}
-By symmetry take the transposition $(1\,2)$. For an odd function $f$ on $L\Delta_2$, extend by zero to $[0, L]^2$, and let $P_1, P_2$ be normalized averaging in $x_1$ and $x_2$ on $[0, L]^2$. These are commuting orthogonal projections with $P_1 P_2 f = 0$ (since $f$ is odd), so $(P_1 + P_2) f = (P_1 + P_2 - P_1 P_2) f$, where $P_1 + P_2 - P_1 P_2$ is an orthogonal projection. Hence $J_1^{(2,L)}(f) + J_2^{(2,L)}(f) = L\langle f, (P_1 + P_2) f\rangle \le L\|f\|^2$. Since the odd subspace is invariant under block-sum cutoffs, block compression~(T4) with $c = 1$ gives norm at most $M(1, 1^{k-2}) = M_{k-1}$.
+By symmetry take the transposition $\tau = (1\,2)$. For an odd function $f$ on $L\Delta_2$, extend by zero to $[0, L]^2$, and let $P_1, P_2$ be normalized averaging in $x_1$ and $x_2$ on $[0, L]^2$. These are commuting orthogonal projections with $P_1 P_2 f = 0$ (since $f$ is odd), so $(P_1 + P_2) f = (P_1 + P_2 - P_1 P_2) f$, where $P_1 + P_2 - P_1 P_2$ is an orthogonal projection. Hence $J_1^{(2,L)}(f) + J_2^{(2,L)}(f) = L\langle f, (P_1 + P_2) f\rangle \le L\|f\|^2$. Since the odd subspace $H_{\mathrm{odd}}$ is invariant under block-sum cutoffs, block compression~(T4) with $c = 1$ gives $\|T\| \le M(1, 1^{k-2}) = M_{k-1}$. Because $T \ge 0$, we obtain $\sigma_{\mathrm{ess}}(T) \subseteq \sigma(T) \subseteq [0, M_{k-1}]$.
 
-Conversely, pick a unit $f \in C_c^\infty(\Delta_{k-1}^\circ)$ with Rayleigh quotient arbitrarily close to $M_{k-1}$; choose $\eta > 0$ with $\sum_{i=2}^k x_i \le 1 - \eta$ and $x_2 \ge \eta$ on $\operatorname{supp}(f)$. For $0 < \varepsilon < \eta$, put $h_\varepsilon := \varepsilon^{-1/2}\one_{[0,\varepsilon]}$ and $p(x) := h_\varepsilon(x_1) f(x_2, \dots, x_k)$. Then $p$ and its transposition $p^\tau$ have disjoint supports (and disjoint $i$-th marginals for $i \ge 3$), while for $i \in \{1, 2\}$ one marginal norm is $\sqrt{\varepsilon}$ and the other is $\le 1$. Thus the odd unit vectors $q_\varepsilon := (p - p^\tau)/\sqrt{2}$ are weakly null as $\varepsilon \downarrow 0$ with $\langle q_\varepsilon, A_k q_\varepsilon \rangle \to \langle f, A_{k-1} f \rangle$. Choosing a diagonal sequence approaching $M_{k-1}$ gives a singular Weyl sequence for the odd restriction $T$ (since $(M_{k-1}I - T)^2 \le M_{k-1}(M_{k-1}I - T)$), proving $\|T\| = M_{k-1}$ and $M_{k-1} \in \sigma_{\mathrm{ess}}(T)$.
+For the reverse inclusion, fix any $t \in (0, 1)$ and set $\lambda := (1 - t) M_{k-1}$. Let $F_{k-1} \in C^\omega(\Delta_{k-1})$ be the positive unit top eigenfunction of $A_{k-1}$ from Paper~I~\cite{Ju2026I}, and put $f_t(y) := (1 - t)^{-(k-1)/2} F_{k-1}(y/(1 - t))$ on $(1 - t)\Delta_{k-1}$, so $A_{k-1, 1 - t} f_t = \lambda f_t$. For small $\varepsilon \in (0, \min(t, 1 - t)/4)$, define
+\[
+h_\varepsilon(x_1) := \varepsilon^{-1/2}\one_{[t, t + \varepsilon]}(x_1), \qquad
+\tilde{f}_\varepsilon(x_2, \dots, x_k) := f_t(x_2, \dots, x_k)\,\one_{(1 - t - \varepsilon)\Delta_{k-1}}\,\one_{\{|x_2 - t| > 2\varepsilon\}},
+\]
+and set $p_\varepsilon(x) := h_\varepsilon(x_1)\tilde{f}_\varepsilon(x_2, \dots, x_k)$. On $\operatorname{supp}(p_\varepsilon)$, $x_1 \in [t, t + \varepsilon]$ and $\sum_{j=2}^k x_j \le 1 - t - \varepsilon$, so $\operatorname{supp}(p_\varepsilon) \subseteq \Delta_k$; moreover, $|x_2 - t| > 2\varepsilon$ on $\operatorname{supp}(p_\varepsilon)$ while $x_2 \in [t, t + \varepsilon]$ on $\operatorname{supp}(p_\varepsilon^\tau)$, so $p_\varepsilon$ and $p_\varepsilon^\tau$ have disjoint supports.
 
-Every transposition commutes with $A_k$, so its odd projection annihilates any spectral subspace in $(M_{k-1}, \infty)$; hence all such spectral subspaces are fully symmetric. Finally, orthogonalizing the weakly null odd trials against any fixed vector changes them by $o(1)$ in norm, giving $\lambda_2(A_k) \ge M_{k-1}$ and hence $\gamma_k \le M_k - M_{k-1} \le 1/k$ by~(T3) (with $\gamma_k > 0$ from Paper~I~\cite{Ju2026I}).
+As $\varepsilon \downarrow 0$, the deleted boundary shell and strip have measure $O(\varepsilon)$, so $\|\tilde{f}_\varepsilon - f_t\|_{L^2((1 - t)\Delta_{k-1})} \to 0$ and $\|\tilde{f}_\varepsilon\|_2 \to 1$. Furthermore, $(T_1 p_\varepsilon)(x_{\widehat 1}) = \sqrt{\varepsilon}\,\tilde{f}_\varepsilon(x_{\widehat 1})$, whence $\|A_1 p_\varepsilon\|_2 = \|T_1^* T_1 p_\varepsilon\|_2 \le \sqrt{\varepsilon}\|\tilde{f}_\varepsilon\|_2 \to 0$. On each slice $x_1 \in [t, t + \varepsilon]$, the sum $\sum_{i=2}^k A_i p_\varepsilon$ acts as $h_\varepsilon(x_1)(A_{k-1, 1 - x_1}\tilde{f}_\varepsilon)(y)$. Put $I_\varepsilon := [1 - t - \varepsilon, 1 - t]$. Writing $A_{k-1, r} = P_r A_{k-1, 1 - t} P_r$ for $r \in I_\varepsilon$, dominated convergence gives $\sup_{r \in I_\varepsilon} \|A_{k-1, r} f_t - \lambda f_t\|_2 \to 0$ as $\varepsilon \downarrow 0$, while $\|A_{k-1, r}(\tilde{f}_\varepsilon - f_t)\|_2 \le M_{k-1}\|\tilde{f}_\varepsilon - f_t\|_2 \to 0$. Hence
+\[
+\bigl\|(A_k - \lambda I) p_\varepsilon\bigr\|_2 \;\le\; \|A_1 p_\varepsilon\|_2 + \sup_{r \in I_\varepsilon} \|A_{k-1, r}\tilde{f}_\varepsilon - \lambda \tilde{f}_\varepsilon\|_2 \;\longrightarrow\; 0 \qquad (\varepsilon \downarrow 0).
+\]
+Now set $q_\varepsilon := (p_\varepsilon - p_\varepsilon^\tau)/(\sqrt{2}\|\tilde{f}_\varepsilon\|_2) \in H_{\mathrm{odd}}$. Disjointness of supports yields $\|q_\varepsilon\|_2 = 1$; since $A_k$ commutes with $\tau$, $\|(T - \lambda I) q_\varepsilon\|_2 \le \sqrt{2}\|\tilde{f}_\varepsilon\|_2^{-1}\|(A_k - \lambda I) p_\varepsilon\|_2 \to 0$; and for every bounded $\phi \in L^\infty(\Delta_k)$, $|\langle \phi, p_\varepsilon \rangle| \le \sqrt{\varepsilon}\|\phi\|_\infty \|f_t\|_2 \to 0$ (likewise for $p_\varepsilon^\tau$), so $q_\varepsilon \rightharpoonup 0$ weakly in $H_{\mathrm{odd}}$. Thus $(q_\varepsilon)$ is a singular Weyl sequence for $T$ at $\lambda = (1 - t) M_{k-1}$, showing $(1 - t) M_{k-1} \in \sigma_{\mathrm{ess}}(T)$ for every $t \in (0, 1)$. Because $\sigma_{\mathrm{ess}}(T)$ is closed, $[0, M_{k-1}] \subseteq \sigma_{\mathrm{ess}}(T)$, establishing~\eqref{eq:odd-complete-spec}.
+
+Every transposition commutes with $A_k$, so its odd projection annihilates any spectral subspace in $(M_{k-1}, \infty)$; hence all such spectral subspaces are fully symmetric. Finally, since $M_{k-1} \in \sigma_{\mathrm{ess}}(T) \subseteq \sigma_{\mathrm{ess}}(A_k)$, we have $\lambda_2(A_k) \ge M_{k-1}$ and hence $0 < \gamma_k \le M_k - M_{k-1} < 1/k$ by~(T3) (with $\gamma_k > 0$ from Paper~I~\cite{Ju2026I}).
 \end{proof}
 
 \begin{lemma}[Common Rank-One Upper Bound on All Subintervals]\label{lem:rank-one}
@@ -772,7 +837,7 @@ with $P > 0.43$ and $\|\partial^\alpha P\|_\infty$ bounded for orders $0, 1, 2, 
 \end{lemma}
 \certref{Pure integer arithmetic verification (zero floats) in \nolinkurl{scripts/verify_paper3_3d_poly.py}.}
 \begin{proof}
-Representing $q$ in the nonnegative triangular Bernstein basis $\binom{d}{i,j,r} x^i y^j \ell^r$, exact integer recursions produce degree-$401$ Bernstein tables $U$ (for $\cL p$) and $V$ (for $p$ elevated), yielding the $40$-digit pointwise ratio enclosure for $M_3$ and exact Bernstein difference bounds for $\partial^\alpha p$ ($|\alpha| \le 4$). Setting $B := \cL/\lambda$ and $u_j := B^j(B - I)p$, the ratio spread is $< \epsilon := 10^{-31}$, bounding the first $1{,}000$ derivative norms by $2000\epsilon \cdot 2800^k$, while for $j \ge 1{,}000$, Theorem~\ref{thm:dim3-gap} gives $\|\ell u_j\|_2 \le 2\epsilon (17/20)^j$ (since $M_2/\lambda < 17/20$). A Markov-type triangle inequality $\max_{|\alpha| \le 4}\|\partial^\alpha w\|_\infty \le 7(8 d^3)^6 \|\ell w\|_2$ sums the tail $j \ge 1{,}000$ below $10^{-34}$, proving convergence of $P = p + \sum_{j \ge 0} u_j$ with all claimed bounds.
+Representing $q$ in the nonnegative triangular Bernstein basis $\binom{d}{i,j,r} x^i y^j \ell^r$, exact integer recursions produce degree-$401$ Bernstein tables $U$ (for $\cL p$) and $V$ (for $p$ elevated), yielding the $40$-digit pointwise ratio enclosure for $M_3$ and exact Bernstein difference bounds for $\partial^\alpha p$ ($|\alpha| \le 4$). Setting $B := \cL/\lambda$ and $u_j := B^j(B - I)p$, the ratio spread is $< \epsilon := 10^{-31}$, bounding the first $1{,}000$ derivative norms by $2000\epsilon \cdot 2800^k$, while for $j \ge 1{,}000$, Theorem~\ref{thm:dim3-gap} gives $\|\ell u_j\|_2 \le 2\epsilon (17/20)^j$ (since $M_2/\lambda < 17/20$). A Markov-type triangle inequality $\max_{|\alpha| \le 4}\|\partial^\alpha w\|_\infty \le 7(8 d^3)^6 \|\ell w\|_2$ holds for every polynomial $w$ of degree $d \ge 1$ on $\Delta_2$: indeed, any univariate degree-$d$ polynomial $q$ on $[0, 1]$ with $|q| \le m$ becomes a cosine polynomial $\sum_{r=0}^d a_r \cos(r\theta)$ under $t = (1 + \cos\theta)/2$ with $|a_r| \le 2m$ by $L^2$-orthogonality, so $|\sin(r\theta)/\sin\theta| \le r$ yields $|q'(t)| \le 2\sum_{r=1}^d r^2 |a_r| \le 4 d^3 m$; applying this on segments from any $z \in \Delta_2$ to the three vertices and subtracting directional derivatives gives $\|\nabla w\|_\infty \le 8 d^3 \|w\|_\infty$. At a maximizer $z \in \Delta_2$ of $|w|$, the subtriangle $(1 - \rho) z + \rho \Delta_2$ ($\rho := 1/(8 d^3)$) obeys $|w| \ge \|w\|_\infty / 2$ and $\ell((1 - \rho) z + \rho t) \ge \rho \ell(t)$; since $\int_{\Delta_2} \ell^2 = 1/12$, this yields $\|\ell w\|_2^2 \ge \frac{\rho^4}{48}\|w\|_\infty^2$, i.e.\ $\|w\|_\infty \le \sqrt{48}\,\rho^{-2}\|\ell w\|_2 < 7(8 d^3)^2\|\ell w\|_2$, and iterating $\|\nabla u\|_\infty \le 8 d^3 \|u\|_\infty$ four times gives the stated bound. Applying it to $u_j$ ($j \ge 1{,}000$, degree $401 + j$) sums the tail below $10^{-34}$, proving convergence of $P = p + \sum_{j \ge 0} u_j$ with all claimed bounds.
 \end{proof}
 
 \begin{theorem}[Full Upper Spectral Gap in Dimension Four]\label{thm:dim4-gap}
@@ -796,7 +861,7 @@ proving $\sigma(A_4) \cap (M_3, \infty) = \{M_4\}$ exactly as in Theorem~\ref{th
 
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
 \item \emph{Tensor Bernstein transformation and polynomial-to-true error propagation:} From the degree-$400$ polynomial $p$ of Lemma~\ref{lem:3d-poly}, $S_p(s, u) := \int_0^1 (1 - t + t u) p(s, (1-s)(1-u)t)\,dt - u p(s, (1-s) u)$ is computed exactly in the tensor Bernstein basis of bidegree $(400, 401)$ by row-wise integration and degree elevation. For the true function $S$ (replacing $p$ by $P$), applying the chain rule to the bilinear substitutions $(s, (1-s)(1-u)t)$ and $(s, (1-s) u)$ (whose higher derivatives beyond mixed order $2$ vanish) bounds each $k$-th derivative of $S - S_p$ ($0 \le k \le 4$) by $2(T_k + k T_{k-1})\max_{|\alpha| \le k}\|\partial^\alpha(P - p)\|_\infty$, where $T_{-1} = 0$, $T_0 = 1$, $T_1 = 2$, $T_k = 2 T_{k-1} + (k-1) T_{k-2}$ ($T_2 = 5$, $T_3 = 14$, $T_4 = 43$). By Lemma~\ref{lem:3d-poly}, this gives $\|S - S_p\|_{C^4} < 2\cdot 10^{-11}$. Taking forward Bernstein differences of $S_p$ bounds $\max|\partial_1^{k-j}\partial_2^j S|$ uniformly on $[0, 1]^2$ for $k = 0, 1, 2, 3, 4$ by: $(0.59)$; $(2.3, 1.3)$; $(27, 7, 11)$; $(448, 92, 31, 153)$; and $(9929, 2003, 225, 546, 3197)$.
-\item \emph{Grid tabulation, outward arithmetic guard, and quadrature of $H, c_0, N_e$:} Every elementary binary64 operation (without FMA) has roundoff error at most $2^{-52}|x| + 2^{-1074}$; enlarging every interval endpoint outward by $2\cdot 10^{-14}(1 + |\text{endpoint}|)$ strictly dominates IEEE-754 roundoff. Contracting the bidegree-$(400, 401)$ Bernstein arrays at the dyadic grid $(i/1024, j/1024)$ passes each entry through fewer than $4{,}000$ rounding steps, contributing $< 10^{-10}$ total error (including $S - S_p$), safely enclosed within radius $10^{-8}$ at every node. On any rectangle with displacements $(\xi, \zeta)$ from its nearest node ($h := \sup|\xi| + \sup|\zeta|$), $S$, $\nabla S$, and $\nabla^2 S$ are enclosed by Taylor polynomials with remainders $450 h^3/6$, $10000 h^2/6$, and $10000 h^2/2$, respectively. Expressing $H(s) = \int_0^1 (1-u)^2 S(s, u)(1 - (1-s)u) S((1-s)u, \frac{s}{1-(1-s)u})\,du$ and its derivatives $H', H''$ via bounded integrands, midpoint quadrature with derivative-radius remainder $\pm \operatorname{rad}(J_u)/(4N)$ on $2{,}049$ nodes $s_i = i/2048$ ($N = 1{,}024$ $u$-cells for $H, H'$ and $256$ cells for $H''$) encloses $H \in [0.01848, 0.06512]$, $H' \in [-0.209, 0.277]$, $H'' \in [0.099, 3.10]$, $c_0 \in (0.004402, 0.004404)$ ($8{,}192$ cells), and $N_e \in (0.026311, 0.026312)$ ($16{,}384$ cells).
+\item \emph{Grid tabulation, outward arithmetic guard, and quadrature of $H, c_0, N_e$:} Every elementary binary64 operation (without FMA) has roundoff error at most $2^{-52}|x| + 2^{-1074}$; enlarging every interval endpoint outward by $2\cdot 10^{-14}(1 + |\text{endpoint}|)$ strictly dominates IEEE-754 roundoff. In \nolinkurl{verify_paper3_dim4_gap.py}, the Bernstein basis rows $B_i^m(k/1024)$ ($m \le 401$) are formed via the nonnegative convex Pascal recurrence $B^{(d)} = (1 - x) B^{(d-1)} + x B^{(d-1),\mathrm{shift}}$, accumulating at most $2m$ rounding factors per entry; contracting $B^{(m)} C (B^{(l)})^T$ across the two indices ($\le 402$ entries each, with $\max|C| \le 448$ through order $3$) passes each summand through fewer than $1{,}606$ binary64 rounding factors, giving absolute arithmetic error at most $448\bigl((1 + 2^{-52})^{1606} - 1\bigr) < 2\cdot 10^{-10}$ (while $10^{-24}$-coefficient truncation contributes at most $404\cdot 10^{-24}\cdot 802^3 < 3\cdot 10^{-13}$ and $\|S - S_p\|_{C^3} < 10^{-13}$), safely inside the $10^{-8}$ node enclosure radius by a factor $> 50$. On any rectangle with displacements $(\xi, \zeta)$ from its nearest node ($h := \sup|\xi| + \sup|\zeta|$), $S$, $\nabla S$, and $\nabla^2 S$ are enclosed by Taylor polynomials with remainders $450 h^3/6$, $10000 h^2/6$, and $10000 h^2/2$, respectively. Expressing $H(s) = \int_0^1 (1-u)^2 S(s, u)(1 - (1-s)u) S((1-s)u, \frac{s}{1-(1-s)u})\,du$ and its derivatives $H', H''$ via bounded integrands, midpoint quadrature with derivative-radius remainder $\pm \operatorname{rad}(J_u)/(4N)$ on $2{,}049$ nodes $s_i = i/2048$ ($N = 1{,}024$ $u$-cells for $H, H'$ and $256$ cells for $H''$) encloses $H \in [0.01848, 0.06512]$, $H' \in [-0.209, 0.277]$, $H'' \in [0.099, 3.10]$, $c_0 \in (0.004402, 0.004404)$ ($8{,}192$ cells), and $N_e \in (0.026311, 0.026312)$ ($16{,}384$ cells).
 \item \emph{Near-zero certificate on $[0, 1/128]$:} Set $\delta := 1/128$, lower envelope $D_*(b) := \beta - \frac{\beta^2\delta}{2} - \rho\beta\frac{\delta}{1-(1-\delta)b}\one_{b \ge \theta} > 0$, and $a_z := (D_z - \beta) p / z$ ($0 < z \le \delta$). On $128$ slabs $X_j = [j/16384, (j+1)/16384]$ and $512$ cells $I_i = [t_i^2, t_{i+1}^2]$ ($t_i := i/512$, using mean-value axis enclosures $V(x, b, 0) = 0$ where $b$ or $c$ touches $0$), \nolinkurl{verify_paper3_dim4_gap.py} verifies $U(x, 0, 0) > 1.4$ and
 \begin{gather*}
 \bigl\|D_*^{-1/2}(W_x - \beta p \otimes p) D_*^{-1/2}\bigr\|_{\mathrm{HS}} < 0.64 < \frac{3}{4}, \\
@@ -825,6 +890,38 @@ Lower bound on every pivot & $0.80$ & $0.85$ & $0.87$ & $0.87$ & $0.90$ & $0.95$
 
 \subsection{Quantitative Spectral Gaps in Dimensions Four Through Ten}
 
+We first isolate the analytic tensor-projection reduction that converts four univariate inequalities into a rigorous upper bound on $\lambda_2(A_k)$.
+
+\begin{lemma}[Tensor-Projection Comparison for $\lambda_2(A_k)$]\label{lem:tensor-proj-comp}
+Fix $k \ge 4$, set $p := k - 2$, and choose parameters $T, \sigma, A > 0$, $q > r > 0$, and $B > C > 0$. Let $\psi$ be a polynomial on $[0, 1]$ with $\psi(0) = 1$, and on $\cH := L^2([0, 1], x\,dx)$ with the averaging operator $(P h)(x) = x^{-1}\int_{1-x}^1 h(y)\,dy$ from Lemma~\ref{lem:rank-one} define
+\[
+D_L := \bigl(1 + T(q - r + r L)\bigr) I + P, \qquad a_L(x) := \frac{1 - \psi(L x)}{x}, \qquad J(L) := 1 - \langle a_L, D_L^{-1} a_L \rangle_{\cH}
+\]
+for $L \in [0, 1]$ (since $P \ge -\frac{1}{2} I$ and $q > r$, each $D_L$ is strictly positive and invertible). If there exists $m > 0$ such that
+\begin{equation}\label{eq:G1-univ}
+\begin{aligned}
+e^{\sigma L} J(L) &\ge m \quad (0 \le L \le 1), &
+e^{\sigma t}(1 - q t + r t^2) &\ge A + B t \quad (0 \le t \le 1), \\
+e^{\sigma t}(1 - q t) &\ge A + B t - C t^2 \quad (0 \le t \le 1), &
+p e^\sigma \int_0^1 \frac{\psi(x)^2 e^{\sigma x}}{A + p(B x - C x^2)}\,dx &\le m T,
+\end{aligned}
+\end{equation}
+then $M_{k-1} \le 1 + T$ and $\lambda_2(A_k) \le 1 + T$.
+\end{lemma}
+\begin{proof}
+Decomposing $\int_0^1 h = \int_0^1 \psi(L x) h(x)\,dx + \langle a_L, h \rangle_{\cH}$ and applying Cauchy--Schwarz against the weights $J(L)$ and $1 - J(L) = \langle a_L, D_L^{-1} a_L \rangle_{\cH}$ gives $|\int_0^1 h|^2 \le J(L)^{-1}|\int_0^1 \psi(L x) h(x)\,dx|^2 + \langle h, D_L h \rangle_{\cH}$. Recalling $\langle h, (K_1 - Y) h \rangle = |\int_0^1 h|^2 - \langle h, (I + P) h \rangle_{\cH}$, using the first inequality of~\eqref{eq:G1-univ}, and scaling $[0, 1] \to [0, L]$ yields
+\[
+\langle h, (K_L - Y) h \rangle \;\le\; m^{-1} e^{\sigma L}\left|\int_0^L \psi(x) h(x)\,dx\right|^2 + T(q - r(1 - L))\int_0^L x h(x)^2\,dx.
+\]
+Now consider the symmetric marginal map $T_{\mathrm{sym}} : L^2_{\mathrm{sym}}(\Delta_{n+1}) \to L^2_{\mathrm{sym}}(\Delta_n)$ for $n \in \{p, p + 1\}$, where $T_{\mathrm{sym}}^* T_{\mathrm{sym}} = A_{n+1}$. Write $X := \sum_{i=1}^n x_i$, $Z := \sum_{i=1}^n x_i^2$, extend a marginal trial $h \in L^2_{\mathrm{sym}}(\Delta_n)$ by zero to $[0, 1]^n$, and put $g := e^{-\sigma X / 2} h$ and $v(x) := e^{\sigma x / 2} \psi(x)$. Summing the fiber bound with $L_i = 1 - X + x_i$ over $i = 1, \dots, n$ shows that
+\[
+\langle h, (T_{\mathrm{sym}} T_{\mathrm{sym}}^* - I) h \rangle \;\le\; m^{-1} e^\sigma \sum_{i=1}^n \langle g, (v \otimes v)_i g \rangle + T \int_{\Delta_n} (q X - r X^2 + r Z) h^2.
+\]
+Because $0 \le Z \le X^2$, convex interpolation between the second and third inequalities of~\eqref{eq:G1-univ} yields $e^{\sigma X}(1 - q X + r X^2 - r Z) \ge A + B X - C Z$ on $\Delta_n$, so $\langle h, (T_{\mathrm{sym}} T_{\mathrm{sym}}^* - (1 + T) I) h \rangle \le 0$ follows whenever $\sum_{i=1}^n S_i \le T A I$ on $g$, where $S := m^{-1} e^\sigma (v \otimes v) - T(B Y - C Y^2)$ acts in each coordinate.
+
+By weighted Cauchy--Schwarz against $T(A/p + B x - C x^2) > 0$, the fourth inequality of~\eqref{eq:G1-univ} implies $S \le (T A / p) I$; since $B > C > 0$, $S \le 0$ on $v^\perp$, so $S$ has at most a one-dimensional positive eigenspace, whence $S \le (T A / p) Q$ for an orthogonal projection $Q$ of rank $\le 1$. Because the coordinate projections $Q_1, \dots, Q_n$ commute, $\sum_{i=1}^n Q_i \le p I$ holds everywhere when $n = p$ (proving $M_{p+1} = M_{k-1} \le 1 + T$) and holds on the codimension-one subspace $(\operatorname{ran} Q^{\otimes(p+1)})^\perp$ when $n = p + 1$ (which imposes at most one linear constraint on $h$, bounding the second variational value of $A_k$ on $L^2_{\mathrm{sym}}(\Delta_k)$ by $1 + T$ exactly as in Theorem~\ref{thm:dim3-gap}). Proposition~\ref{prop:transposition-odd} bounds every nonsymmetric sector by $M_{k-1} \le 1 + T$, completing the proof.
+\end{proof}
+
 \begin{proposition}[Quantitative Spectral Gaps for $4 \le k \le 10$]\label{prop:gaps-4-10}
 The unweighted operators satisfy the following quantitative spectral-gap bounds:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
@@ -833,7 +930,7 @@ The unweighted operators satisfy the following quantitative spectral-gap bounds:
 \lambda_2(A_k) \;\le\; 1 + (k - 2) a I_{k-3}^*,
 \]
 giving rationally $\lambda_2(A_4) < 1.706$, $\lambda_2(A_5) < 1.980$, $\gamma_4 > 0.197$ (using $\lambda_2(A_4) = M_3 < 1.646441$), and $\gamma_5 > 0.02$.
-\item Optimizing degree-$7$ trial polynomials $\psi(x) = 1 + \sum_{i=1}^7 c_i x^i$ with parameters $(\sigma, q, r, A, B, C) = (1.09, 0.63, 0.33, 0.8965, 0.8505, 0.6473)$ in the commuting tensor-projection bound and pairing with divided-monomial Krylov lower bounds yields the strict rational spectral-gap certificates in Table~\ref{tab:gaps-5-10}.
+\item Applying Lemma~\ref{lem:tensor-proj-comp} with $(\sigma, q, r, A, B, C) = (1.09, 0.63, 0.33, 0.8965, 0.8505, 0.6473)$ and explicit degree-$7$ trial polynomials $\psi(x) = 1 + \sum_{i=1}^7 c_i x^i$, paired with divided-monomial Krylov lower bounds, yields the strict rational spectral-gap certificates in Table~\ref{tab:gaps-5-10}.
 \end{enumerate}
 \end{proposition}
 \certref{Pure rational Bernstein/Krylov verification of all bounds in Table~\ref{tab:gaps-5-10} and part~(a) in \nolinkurl{scripts/verify_paper3_clique_collapse.py} (Certificate~D).}
@@ -855,7 +952,18 @@ Strict lower bound for $\gamma_k$ & $0.087$ & $0.043$ & $0.022$ & $0.016$ & $0.0
 \end{table}
 
 \begin{proof}
-For~(a), the sharper ratio bound $B_L/A_L \in [5/9, 1]$ gives $L J'(L) \ge J(L)$ for $J(L) = \langle A_L, R A_L \rangle_{\cH}$, whence $m/(1 - J(L)) \le a/(1 + 2 a(1 - L)) \le a e^{-\sigma(1-L)}$. Passing to $g = (\prod D_j^{1/2}) h$ and decomposing the one-body operators $S = b \otimes b - \tau(d^{-1} - 1) \le (\tau/p) Q$ ($p = k - 2$ on the hyperplane perpendicular to $Q^{\otimes(k-1)}$) bounds $\lambda_2(A_k)$ on the symmetric sector by $1 + (k-2) a I_{k-3}^*$ (and $M_{k-1}$ by the same expression, covering all nonsymmetric sectors via Proposition~\ref{prop:transposition-odd}). For~(b), the identical tensor-projection argument with $D_L = (1 + T(q - r + r L)) I + P$ and $S = m^{-1} e^\sigma v \otimes v - T(B Y - C Y^2)$ reduces $\lambda_2(A_k) \le 1 + T$ to four univariate inequalities on $[0, 1]$ certified in exact rational arithmetic via Bernstein positivity on $32$ subintervals, $16$ exact $7 \times 7$ inverse matrices $G_j$, and a $100$-term Neumann integral series, paired with divided-monomial Krylov elimination (last indices $7, 6, 9, 8, 9, 10$).
+For~(a), the sharper ratio bound $B_L/A_L \in [5/9, 1]$ in Lemma~\ref{lem:rank-one} gives $L J'(L) \ge J(L)$ for $J(L) = \langle A_L, R A_L \rangle_{\cH}$, whence $m/(1 - J(L)) \le a/(1 + 2 a(1 - L)) \le a e^{-\sigma(1-L)}$. Passing to $g = (\prod D_j^{1/2}) h$ and decomposing $S = b \otimes b - \tau(d^{-1} - 1) \le (\tau/p) Q$ exactly as in Lemma~\ref{lem:tensor-proj-comp} yields $\lambda_2(A_k) \le 1 + (k-2) a I_{k-3}^*$.
+
+For~(b), take $T = \lambda_2^{\mathrm{ub}}(A_k) - 1$ from Table~\ref{tab:gaps-5-10} together with the exact rational degree-$7$ coefficients $10^6(c_1, \dots, c_7)$ ($5 \le k \le 10$):
+\begin{quote}\scriptsize\ttfamily
+k=5:\; -7851946,\, 47613769,\, -178994308,\, 387906936,\, -474218183,\, 303503654,\, -78979759\\
+k=6:\; -8916798,\, 59098677,\, -230803804,\, 508794475,\, -626676312,\, 402049754,\, -104565148\\
+k=7:\; -9358375,\, 64485237,\, -257609911,\, 575998613,\, -718303973,\, 466710810,\, -122938382\\
+k=8:\; -9719526,\, 68875172,\, -279161142,\, 629953603,\, -793129727,\, 521377894,\, -139220446\\
+k=9:\; -10232815,\, 74401409,\, -302620037,\, 679218927,\, -848256991,\, 553225974,\, -146763217\\
+k=10: -10880404,\, 81672406,\, -334939547,\, 751195993,\, -933783516,\, 605207176,\, -159499898.
+\end{quote}
+Writing $E(z) := \sum_{j=0}^{20} (\sigma z)^j / j!$ and $H := E(1) + \sigma^{21}/(21!(1 - \sigma/22))$ (so $0 \le e^{\sigma z} - E(z) \le H - E(1)$ on $[0, 1]$), exact rational Bernstein lower bounds over $32$ equal subintervals certify the second and third inequalities of~\eqref{eq:G1-univ} with margins $> 4\cdot 10^{-5}$ and $> 7\cdot 10^{-4}$. For the first inequality of~\eqref{eq:G1-univ}, because $L \mapsto D_L^{-1}$ is operator-convex (in the polynomial eigenbasis of $P$, each eigenvalue is the reciprocal of a positive affine function of $L$), computing the $17$ exact $7 \times 7$ rational inverse matrices $G_j$ of $D_{j/16}$ ($0 \le j \le 16$) bounds $J(z)$ from below by its piecewise-linear chord on each $[j/16, (j+1)/16]$, and rational Bernstein minima certify $e^{\sigma L} J(L) \ge m > 0.96$ in every row. For the fourth inequality of~\eqref{eq:G1-univ}, noting $A \le V(z) := A + p(B z - C z^2) \le 4$ on $[0, 1]$, a $100$-term exact rational Neumann series $\frac{1}{4}\sum_{j=0}^{99} (1 - V/4)^j$ bounds the integral above and certifies $m T - p H U_* > 0.0038 > 0$ across all six rows. By Lemma~\ref{lem:tensor-proj-comp}, this establishes the $\lambda_2(A_k)$ upper bounds in Table~\ref{tab:gaps-5-10}. Finally, exact rational divided-monomial Krylov elimination~\cite[Lemma~3.3]{Ju2026III} (last indices $7, 6, 9, 8, 9, 10$) certifies strictly negative final pivots (scaled by $10^6$: floors $-150, -169, -204, -2304, -142, -420$) for the $M_k$ lower-bound row; subtracting yields Table~\ref{tab:gaps-5-10}.
 \end{proof}
 
 % ============================================================================
@@ -928,9 +1036,9 @@ Finally, adding the lower bounds $u_j \ge c(j/n)^2$ and $1 - u_j \ge c((n+1-j)/n
 
 All formal verification code, build logs, and independent certificate scripts for this paper and its companions~\cite{Ju2026I,Ju2026II,Ju2026III} are publicly archived at \url{https://github.com/fbhou/maynard-tao-sieve-lean}. Every result of this paper falls into one of three explicitly demarcated tiers (Table~\ref{tab:paper4-audit}):
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.8em]
-\item \emph{Lean~4 kernel-verified theorems} (\texttt{lean\_analytic/}, \texttt{MaynardTaoAnalytic}, Lean~4 \texttt{v4.36.0} + Mathlib4): $3$ audited headline declarations mechanize Proposition~\ref{prop:transposition-odd} (Theorem~\ref{thm:upper-spectrum}(a): exact norm $M_{k-1}$ of transposition-antisymmetric sectors, full symmetry of spectral subspaces above $M_{k-1}$, and $\gamma_k \le 1/k$), completing the $214$-declaration kernel-verified quartet archive (strictly within $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, zero \texttt{sorry}, zero warnings).
+\item \emph{Lean~4 kernel-verified theorems} (\texttt{lean\_analytic/}, \texttt{MaynardTaoAnalytic}, Lean~4 \texttt{v4.36.0} + Mathlib4): $3$ audited headline declarations mechanize the upper-bound half of Proposition~\ref{prop:transposition-odd} (Theorem~\ref{thm:upper-spectrum}(a): the norm upper bound $\|A_k|_{\mathrm{odd}(ij)}\| \le M_{k-1}$, full symmetry of all spectral subspaces in $(M_{k-1}, \infty)$, and $\gamma_k \le 1/k$), completing the $214$-declaration kernel-verified quartet archive (strictly within $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, zero \texttt{sorry}, zero warnings). The reverse Weyl-sequence inclusion $[0, M_{k-1}] \subseteq \sigma_{\mathrm{ess}}(A_k|_{\mathrm{odd}(ij)})$ is proved conventionally in Proposition~\ref{prop:transposition-odd}.
 \item {\sloppy\emph{Independent exact Python certificate verifiers} (all executed with active \texttt{\_\_debug\_\_} assertion guards): (i) {\small\nolinkurl{scripts/verify_paper3_3d_poly.py}} (pure integer arithmetic, zero floats) independently verifies Lemma~\ref{lem:3d-poly}; (ii) {\small\nolinkurl{scripts/verify_paper3_dim4_gap.py}} (outward-rounded interval arithmetic with guard $2\cdot 10^{-14}(1 + |\text{endpoint}|)$) independently verifies all $1{,}144$ slabs of Theorem~\ref{thm:dim4-gap}; and (iii) {\small\nolinkurl{scripts/verify_paper3_clique_collapse.py}} (Certificate~D, pure rational arithmetic) independently verifies Proposition~\ref{prop:gaps-4-10} and Table~\ref{tab:gaps-5-10}.\par}
-\item \emph{Conventional mathematical proofs}: the high-dimensional asymptotic, empirical-concentration, weighted-perturbation, and spectral-gap analyses in Sections~\ref{sec:asymptotics}, \ref{sec:weights}, and~\ref{sec:high-dim-gap}, together with the analytic reductions in Section~\ref{sec:low-dim-spec} (Lemma~\ref{lem:rank-one}, Theorem~\ref{thm:dim3-gap}, and Step~1 of Theorem~\ref{thm:dim4-gap}), are presented as complete human-readable mathematical proofs.
+\item \emph{Conventional mathematical proofs}: the high-dimensional asymptotic, empirical-concentration, weighted-perturbation, and spectral-gap analyses in Sections~\ref{sec:asymptotics}, \ref{sec:weights}, and~\ref{sec:high-dim-gap}, together with the Weyl-sequence inclusion in Proposition~\ref{prop:transposition-odd} and the analytic reductions in Section~\ref{sec:low-dim-spec} (Lemma~\ref{lem:rank-one}, Theorem~\ref{thm:dim3-gap}, Step~1 of Theorem~\ref{thm:dim4-gap}, and Lemma~\ref{lem:tensor-proj-comp}), are presented as complete human-readable mathematical proofs.
 \end{enumerate}
 
 \begin{table}[htbp]
@@ -946,14 +1054,15 @@ All formal verification code, build logs, and independent certificate scripts fo
 \toprule
 Paper~IV Result & Source & Verified Lean~4 Declarations / Exact Certificate & Status \\
 \midrule
-Prop.~\ref{prop:transposition-odd} (Thm.~\ref{thm:upper-spectrum}(a)) & \texttt{BCM}/\texttt{WD} & \nolinkurl{transposition_antisymmetric_norm_le}, \nolinkurl{eigenspace_above_Mk_prev_symmetric}, \nolinkurl{spectralGap_Mk_le_inv} & Lean~4 \\
+Prop.~\ref{prop:transposition-odd} (upper/symm.) & \texttt{BCM}/\texttt{WD} & \nolinkurl{transposition_antisymmetric_norm_le} ($\|T\| \le M_{k-1}$), \nolinkurl{eigenspace_above_Mk_prev_symmetric}, \nolinkurl{spectralGap_Mk_le_inv} ($\gamma_k \le 1/k$) & Lean~4 \\
+Prop.~\ref{prop:transposition-odd} (Weyl lower) & Prose & Singular Weyl sequences giving $[0, M_{k-1}] \subseteq \sigma_{\mathrm{ess}}(A_k|_{\mathrm{odd}(ij)})$ & Analytic \\
 \midrule
 Lem.~\ref{lem:3d-poly} & Python & \nolinkurl{verify_paper3_3d_poly.py} (deg-$400$ integer Bernstein, $40$-digit $M_3$, orders $0$--$4$) & Pure $\ZZ$ \\
 Thm.~\ref{thm:dim4-gap} & Python & \nolinkurl{verify_paper3_dim4_gap.py} ($128$ endpoint + $1{,}016$ Cholesky $320\times 320$ slabs) & Interval \\
 Prop.~\ref{prop:gaps-4-10} & Python & \nolinkurl{verify_paper3_clique_collapse.py} (Cert~D: Table~\ref{tab:gaps-5-10}, dims $4$--$10$) & Pure $\QQ$ \\
 \midrule
 Secs.~\ref{sec:asymptotics}, \ref{sec:weights}, \ref{sec:high-dim-gap} & Prose & Conventional proofs (Thms.~\ref{thm:pointwise-inc}, \ref{thm:quant-rates}, \ref{thm:emp-conc}, \ref{thm:rel-asymp-both}, \ref{thm:weighted-asymp}(a), \ref{thm:energy-marginals}, \ref{thm:subexp-gap}, Cor.~\ref{cor:explicit-gap}) & Analytic \\
-Sec.~\ref{sec:low-dim-spec} (analytic) & Prose & Conventional proofs (Lem.~\ref{lem:rank-one}, Thm.~\ref{thm:dim3-gap}, Step~1 of Thm.~\ref{thm:dim4-gap}) & Analytic \\
+Sec.~\ref{sec:low-dim-spec} (analytic) & Prose & Conventional proofs (Lem.~\ref{lem:rank-one}, Thm.~\ref{thm:dim3-gap}, Step~1 of Thm.~\ref{thm:dim4-gap}, Lem.~\ref{lem:tensor-proj-comp}) & Analytic \\
 \bottomrule
 \multicolumn{4}{@{}p{15.8cm}@{}}{\raggedright\smallskip\emph{Axioms:} All $3$ Lean~4 declarations lie strictly within $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$. \emph{Modules}: \texttt{BCM} = \nolinkurl{BlockCompressionMain}, \texttt{WD} = \nolinkurl{WeightedDeletion} (part of the $214$-declaration quartet archive).}
 \end{tabular}

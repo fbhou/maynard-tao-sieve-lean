@@ -54,7 +54,7 @@ in the Maynard--Tao Sieve}
 \begin{abstract}
 We introduce two operator-theoretic inequalities for the multidimensional Maynard--Tao sieve functional $M(u) = \|A_u\|$ on $L^2(\Delta_k)$ and use them to prove the \emph{Clique-Collapse Conjecture} (Conjecture~1.4 of~\cite{Ju2026II}) for every finite simple graph, together with quantitative stability and an exact classification of all maximizing detectors.
 
-First, we establish \emph{coordinate block compression} ($M(b, v) \le M(M(b), v)$ for arbitrary nonnegative weight blocks $b, v$, proved via a mesh-approximated Hilbert-space dilation isometry preserving outside marginals and simplex support) and a \emph{weighted deletion inequality} $m(b)(m(b) - m_0) \le b^2 m'(b)$ for $m(b) := M(a, b)$ and $m_0 := M(a)$. Integrating this differential inequality yields both a sharp \emph{exponential harmonic-mean interpolation} $m(b) \le \bigl(\frac{1-q}{m_0} + \frac{q}{m(1)}\bigr)^{-1}$ ($q = e^{-m_0(1/b - 1)}$, $0 < b \le 1$, strictly strengthening the arithmetic bound $(1-q)m_0 + q m(1)$) and an immediate resolution of the classical constant-term limit: $0 < M_n - M_{n-1} \le 1/n$, convergence of $\sum_{n \ge 2}(1/n - (M_n - M_{n-1}))$, and existence of the finite limit $c := \lim_{n \to \infty}(M_n - \log n) \in [-\gamma_{\mathrm{EM}}, 0]$.
+First, we establish \emph{coordinate block compression} ($M(b, v) \le M(M(b), v)$ for arbitrary nonnegative weight blocks $b, v$, proved via a mesh-approximated Hilbert-space dilation isometry preserving outside marginals and simplex support) and a \emph{weighted deletion inequality} $m(b)(m(b) - m_0) \le b^2 m'(b)$ for $m(b) := M(a, b)$ and $m_0 := M(a)$. Integrating this differential inequality yields both a strengthened \emph{exponential harmonic-mean interpolation} $m(b) \le \bigl(\frac{1-q}{m_0} + \frac{q}{m(1)}\bigr)^{-1}$ ($q = e^{-m_0(1/b - 1)}$, $0 < b \le 1$, strictly strengthening the arithmetic bound $(1-q)m_0 + q m(1)$) and an immediate resolution of the classical constant-term limit: $0 < M_n - M_{n-1} < 1/n$ strictly for every $n \ge 2$, convergence of $\sum_{n \ge 2}(1/n - (M_n - M_{n-1}))$, and existence of the finite limit $c := \lim_{n \to \infty}(M_n - \log n) \in [-\gamma_{\mathrm{EM}}, 0]$.
 
 Second, combining block compression, weighted deletion, threshold rounding against random $\{0,1\}$-weights, Shearer--Ramsey tier bounds, exact pure-rational certificates for clique numbers $w \le 36$ and residual clique numbers $4 \le s \le 9{,}999$, and an unconditional analytic bound for all $s \ge 10{,}000$, we prove the \emph{uniform prefix comparison} $M(1^r, u) \le M_{r+s}$ for all integers $r, s \ge 0$, every finite simple graph $\Gamma$ with $\omega(\Gamma) \le s$, and every feasible detector $u \in P_\Gamma$. Setting $r = 0$ establishes universal clique collapse $\cM(\Gamma) = M_{\omega(\Gamma)}$ and universal stable-set membership $(J_1(F), \dots, J_k(F))/(M_{\omega(\Gamma)} I_k(F)) \in \STAB(\Gamma)$ for every nonzero $F \in L^2(\Delta_k)$. Refining every regime to a uniform margin gives the quantitative stability estimate $M_w - M(1^r, u) \ge 10^{-6}\,(M_w - M_{w-1})(1 - u_{(s)})$ and proves that the maximizing detectors in $P_\Gamma$ are precisely the indicators of maximum cliques. In the companion Lean~4 (\texttt{v4.36.0}, Mathlib4) archive, $51$ kernel-audited headline theorems mechanize the entire infinite-graph structural backbone (weighted deletion, block compression, small clique numbers $\omega \le 4$, Shearer--Ramsey bounds, threshold rounding, all $s \ge 10{,}000$, and the full reduction of clique collapse and stability to the finite certificates), complemented by an independent zero-float rational Python verifier.
 \end{abstract}
@@ -86,7 +86,7 @@ and the stable-set polytope is $\STAB(\Gamma) := \operatorname{conv}\{\one_I : I
 
 Our proof rests on two general operator inequalities (Lemmas~\ref{lem:weighted-deletion} and~\ref{lem:block-compression}) of independent interest for the weighted simplex functional $M(u)$:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
-\item \emph{Weighted deletion and exponential interpolation:} For any $a \in \RR_{\ge 0}^k$, $m_0 := M(a)$, and $m(b) := M(a, b)$ ($b > 0$), we have $m(b)(m(b) - m_0) \le b^2 m'(b)$ a.e. Integrating this differential inequality yields both the sharp exponential harmonic-mean bound
+\item \emph{Weighted deletion and exponential interpolation:} For any $a \in \RR_{\ge 0}^k$, $m_0 := M(a)$, and $m(b) := M(a, b)$ ($b > 0$), we have $m(b)(m(b) - m_0) \le b^2 m'(b)$ a.e. Integrating this differential inequality yields both the strengthened exponential harmonic-mean bound
 \[
 m(b) \;\le\; \left(\frac{1 - q}{m_0} + \frac{q}{m(1)}\right)^{-1} \;\le\; (1 - q) m_0 + q m(1), \qquad q := \exp\bigl[-m_0(1/b - 1)\bigr]
 \]
@@ -138,10 +138,10 @@ and the maximizing detectors attaining $\cM(\Gamma) = M_s$ (or $M(1^r, u) = M_{r
 
 Weighted deletion also immediately resolves the classical question of whether the $O(1)$ remainder in Polymath~8b's asymptotic $M_n = \log n + O(1)$~\cite{Polymath8b} converges to a definite limit, and yields an elementary $O(r^{-2})$ bound for the five-half-weight join $K_r + C_5$.
 
-\begin{theorem}[Increment Upper Bound, Constant-Term Limit Existence, and Five-Half-Weights Bound]\label{thm:limit-existence}
+\begin{theorem}[Strict Increment Bound, Constant-Term Limit Existence, and Five-Half-Weights Bound]\label{thm:limit-existence}
 For every integer $n \ge 2$,
 \begin{equation}\label{eq:Mn-inc-intro}
-0 \;<\; M_n - M_{n-1} \;\le\; \frac{1}{n}, \qquad \sum_{n=2}^\infty \left(\frac{1}{n} - (M_n - M_{n-1})\right) \;<\; \infty.
+0 \;<\; M_n - M_{n-1} \;<\; \frac{1}{n}, \qquad \sum_{n=2}^\infty \left(\frac{1}{n} - (M_n - M_{n-1})\right) \;<\; \infty.
 \end{equation}
 Consequently, the finite limit $c := \lim_{n \to \infty}(M_n - \log n)$ exists and satisfies
 \begin{equation}\label{eq:c-bounds-intro}
@@ -154,7 +154,7 @@ Moreover, for every integer $r \ge 1$, the non-clique extreme point $u = (1^r, (
 M\bigl(1^r, (\tfrac{1}{2})^5\bigr) \;<\; M_{r+2}.
 \end{equation}
 \end{theorem}
-\leanref{\nolinkurl{MaynardTaoAnalytic.Mk_increment_le_inv}, \nolinkurl{summable_inv_sub_Mk_increment}, \nolinkurl{exists_Mk_sub_log_limit}, \nolinkurl{five_halves_join_strict_collapse}.}
+\leanref{\nolinkurl{MaynardTaoAnalytic.Mk_increment_le_inv}, \nolinkurl{summable_inv_sub_Mk_increment}, \nolinkurl{exists_Mk_sub_log_limit}, \nolinkurl{five_halves_join_strict_collapse} (nonstrict $M_n - M_{n-1} \le 1/n$ and limit existence kernel-verified; strictness $< 1/n$ deduced in Lemma~\ref{lem:weighted-deletion}(c) from Paper~I's kernel-verified closed-simplex strict positivity).}
 
 In the companion paper~\cite{Ju2026IV}, we strengthen~\eqref{eq:Mn-inc-intro}--\eqref{eq:five-half-elementary} to $n(M_n - M_{n-1}) = 1 + O(\frac{\log\log n}{(\log n)^2})$, $M_n = \log n + c + O(\frac{\log\log n}{\log n})$, strict negativity $c < 0$, the exact asymptotic $M(1^r, (\frac{1}{2})^5) - M_r \sim 5 e^{-c} r^{-2}$, $M_{r+2} - M(1^r, (\frac{1}{2})^5) \sim 2/r$, a uniform implicit formula for general positive weight vectors, and upper spectral-gap theorems for $A_k$.
 
@@ -232,7 +232,7 @@ Let $a \in \RR_{\ge 0}^k$ be a fixed weight vector, $m_0 := M(a)$, and $m(b) := 
 \begin{equation}\label{eq:weighted-del}
 m(m - m_0) \;\le\; b^2 \liminf_{\nu \to \infty} J_{\mathrm{last}}(F_\nu).
 \end{equation}
-\item Consequently, for every $0 < b \le 1$ with $q := \exp\bigl[-m_0(1/b - 1)\bigr]$, we have (for $m_0 > 0$) the sharp exponential harmonic-mean bound and its arithmetic consequence
+\item Consequently, for every $0 < b \le 1$ with $q := \exp\bigl[-m_0(1/b - 1)\bigr]$, we have (for $m_0 > 0$) the strengthened exponential harmonic-mean bound and its arithmetic consequence
 \begin{equation}\label{eq:weighted-interp}
 M(a, b) \;\le\; \left(\frac{1 - q}{m_0} + \frac{q}{M(a, 1)}\right)^{-1} \;\le\; (1 - q) M(a) + q M(a, 1)
 \end{equation}
@@ -242,12 +242,12 @@ M(a, b) \;\le\; \left(\frac{1 - q}{m_0} + \frac{q}{M(a, 1)}\right)^{-1} \;\le\; 
 \end{equation}
 \item Whenever $a$ contains at least $r \ge 1$ unit entries (i.e.\ $r$ coordinates equal to $1$), we have $M(a, 1) - M(a) \le \frac{1}{r+1}$. In particular, for every $n \ge 2$,
 \begin{equation}\label{eq:Mn-inc-upper}
-0 \;<\; M_n - M_{n-1} \;\le\; \frac{1}{n},
+0 \;<\; M_n - M_{n-1} \;<\; \frac{1}{n}
 \end{equation}
-the series $\sum_{n=2}^\infty (1/n - (M_n - M_{n-1}))$ converges, and $c := \lim_{n \to \infty}(M_n - \log n)$ exists and lies in $[-\gamma_{\mathrm{EM}}, 0]$.
+strictly, the series $\sum_{n=2}^\infty (1/n - (M_n - M_{n-1}))$ converges, and $c := \lim_{n \to \infty}(M_n - \log n)$ exists and lies in $[-\gamma_{\mathrm{EM}}, 0]$.
 \end{enumerate}
 \end{lemma}
-\leanref{\nolinkurl{MaynardTaoAnalytic.weighted_deletion_ineq_pos}, \nolinkurl{weighted_interpolation_le}, \nolinkurl{threshold_interpolation_le}, \nolinkurl{weighted_unit_addition_le}, \nolinkurl{Mk_increment_le_inv}, \nolinkurl{summable_inv_sub_Mk_increment}, \nolinkurl{exists_Mk_sub_log_limit} (with the harmonic-mean sharpening in~\eqref{eq:weighted-interp} obtained in four lines directly from \nolinkurl{weighted_deletion_ineq_pos}).}
+\leanref{\nolinkurl{MaynardTaoAnalytic.weighted_deletion_ineq_pos}, \nolinkurl{weighted_interpolation_le}, \nolinkurl{threshold_interpolation_le}, \nolinkurl{weighted_unit_addition_le}, \nolinkurl{Mk_increment_le_inv}, \nolinkurl{summable_inv_sub_Mk_increment}, \nolinkurl{exists_Mk_sub_log_limit} (harmonic-mean sharpening in~\eqref{eq:weighted-interp} and strictness $< 1/n$ in~\eqref{eq:Mn-inc-upper} proved directly below).}
 \begin{proof}
 For $k = 0$, parts~(a)--(b) follow from $M(b) = b$. Suppose $k \ge 1$. If $m = m_0$, \eqref{eq:weighted-del} is trivial; assume $\delta := m - m_0 > 0$. In $\cH := L^2(\Delta_k)$, let $P_s$ denote restriction to $s\Delta_k$ extended by zero ($s \in [0, 1]$), and set $B_s := P_s A_a P_s$ on $P_s\cH$, which has norm $s m_0$ by scaling. For $\lambda > s m_0$, let $R_s(\lambda) := (\lambda I - B_s)^{-1} P_s$ (extended by zero on $(P_s\cH)^\perp$), measurable in $s$ via its norm-convergent Neumann series.
 
@@ -270,13 +270,33 @@ For~(b), the function $m(t) = M(a, t)$ is convex and $1$-Lipschitz (since $J_{\m
 \[
 \frac{d}{dt}\log\frac{m(t) - m_0}{m(t)} \;=\; \frac{m_0 m'(t)}{m(t)(m(t) - m_0)} \;\ge\; \frac{m_0}{t^2} \qquad \text{a.e.\ on } [b, 1].
 \]
-Integrating over $[b, 1]$ yields $\frac{m(b) - m_0}{m(b)} \le q \frac{m(1) - m_0}{m(1)}$, i.e.\ $\frac{m_0}{m(b)} \ge 1 - q\bigl(1 - \frac{m_0}{m(1)}\bigr) = (1-q) + q \frac{m_0}{m(1)}$, which rearranges immediately to the harmonic-mean inequality in~\eqref{eq:weighted-interp}; the arithmetic bound follows by convexity of $x \mapsto 1/x$ on $(0, \infty)$ (and directly from $\frac{d}{dt}\log(m(t)-m_0) \ge m_0/t^2$ even when $m_0 = 0$). Similarly, if $m(b) > \max(T, m_0)$, then $m(t) \ge T$ on $[b, 1]$ so $\frac{d}{dt}\log(m(t) - T) \ge \frac{m(t)}{t^2} \ge \frac{T}{t^2}$ a.e., integrating to~\eqref{eq:thresh-interp}; the remaining cases $m(b) \le T$ or $m(b) = m_0$ or $b = 0$ are immediate by monotonicity and zero padding.
+Integrating over $[b, 1]$ yields $\frac{m(b) - m_0}{m(b)} \le q \frac{m(1) - m_0}{m(1)}$, i.e.\ $\frac{m_0}{m(b)} \ge 1 - q\bigl(1 - \frac{m_0}{m(1)}\bigr) = (1-q) + q \frac{m_0}{m(1)}$, which rearranges immediately to the harmonic-mean inequality in~\eqref{eq:weighted-interp}; the arithmetic bound follows by convexity of $x \mapsto 1/x$ on $(0, \infty)$ (and directly from $\frac{d}{dt}\log(m(t)-m_0) \ge m_0/t^2$ even when $m_0 = 0$). For~\eqref{eq:thresh-interp}, the cases $m(b) \le T$ or $b = 0$ are immediate by monotonicity and zero padding; assume $b \in (0, 1]$ and $m(b) > T$. We consider two cases:
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Case $m_0 \le T$:} Then $m(t) \ge m(b) > T \ge m_0$ for all $t \in [b, 1]$, so $m(t) - m_0 \ge m(t) - T > 0$ and~\eqref{eq:weighted-del} gives
+\[
+\frac{d}{dt}\log\bigl(m(t) - T\bigr) \;=\; \frac{m'(t)}{m(t) - T} \;\ge\; \frac{m(t)}{t^2}\frac{m(t) - m_0}{m(t) - T} \;\ge\; \frac{m(t)}{t^2} \;\ge\; \frac{T}{t^2} \qquad \text{a.e.\ on } [b, 1].
+\]
+Integrating over $[b, 1]$ yields $m(b) - T \le q_T(b)(m(1) - T) = (1 - q_T(b))(m_0 - T)_+ + q_T(b)(m(1) - T)_+$.
+\item \emph{Case $m_0 > T$:} Subtracting $T$ from the already proved arithmetic bound in~\eqref{eq:weighted-interp} gives $m(b) - T \le (1 - q)(m_0 - T) + q(m(1) - T)$. Because $m_0 > T$ and $1/b - 1 \ge 0$, we have $q = e^{-m_0(1/b - 1)} \le e^{-T(1/b - 1)} = q_T(b)$; since $m(1) \ge m_0$, replacing $q$ by $q_T(b)$ only increases the right-hand side, proving~\eqref{eq:thresh-interp}.
+\end{itemize}
 
 For~(c), suppose $a$ has $r$ coordinates equal to $1$, so $(a, 1)$ has $r + 1$ unit coordinates. Applying~\eqref{eq:weighted-del} simultaneously to each of these $r + 1$ unit coordinates along the same maximizing sequence $(F_\nu)$ for $(a, 1)$ (which all share the same deletion value $M(a)$ by symmetry) and summing gives
 \[
 (r + 1)\, M(a, 1)\bigl(M(a, 1) - M(a)\bigr) \;\le\; \liminf_{\nu \to \infty} \sum_{i \in U} J_i(F_\nu) \;\le\; \liminf_{\nu \to \infty} \langle F_\nu, A_{(a,1)} F_\nu \rangle \;=\; M(a, 1),
 \]
-where $U$ is the set of $r + 1$ unit coordinates (since all weights of $a$ are nonnegative). Dividing by $(r + 1) M(a, 1) > 0$ gives $M(a, 1) - M(a) \le \frac{1}{r+1}$. Specializing to $a = 1^{n-1}$ gives~\eqref{eq:Mn-inc-upper} (strict positivity follows from Lemma~\ref{lem:uncond-inc-lower}). Thus $H_n - M_n$ is nondecreasing and bounded above by Lemma~\ref{lem:radius-lower} (since $E(1/n) = \log n - \gamma_{\mathrm{EM}} + o(1)$), establishing convergence of $\sum_{n \ge 2}(1/n - (M_n - M_{n-1}))$ and of $M_n - \log n = (H_n - \log n) - (H_n - M_n)$ to a limit $c \ge -\gamma_{\mathrm{EM}}$; Lemma~\ref{lem:fiber-block} gives $M_n \le \frac{n}{n-1}\log n = \log n + o(1)$, so $c \le 0$.
+where $U$ is the set of $r + 1$ unit coordinates (since all weights of $a$ are nonnegative). Dividing by $(r + 1) M(a, 1) > 0$ gives $M(a, 1) - M(a) \le \frac{1}{r+1}$.
+
+Specializing to $a = 1^{n-1}$ ($n \ge 2$) yields $0 < M_n - M_{n-1} \le \frac{1}{n}$ (with strict positivity from Lemma~\ref{lem:uncond-inc-lower}). To upgrade this to the \emph{strict} inequality~\eqref{eq:Mn-inc-upper}, let $f \in C^\omega(\Delta_n)$ be the normalized top eigenfunction of $A_n$ from Paper~I~\cite{Ju2026I}, with $m := M_n$, $m_0 := M_{n-1}$, and $g := T_n f$ ($\|g\|^2 = m/n$ by symmetry). Its sections satisfy $f_s = R_s(m) g$ for all $s \in [0, 1]$, so repeating the radius-difference bound from part~(a) directly on $f$ (without passing through $\|R_s(m)\| \le 1/\delta$) gives
+\[
+h m \int_0^{1-h} \|R_s(m) g\|^2\,ds \;\le\; \int_{1-h}^1 \langle g, R_s(m) g \rangle\,ds.
+\]
+On $P_s \cH$, $(m - B_s)(P_s R_1(m) g - R_s(m) g) = P_s A_{n-1}(I - P_s) R_1(m) g$, whence $\|R_1(m) g - R_s(m) g\|_2 \le (1 + \frac{m_0}{m - m_0})\|(I - P_s) R_1(m) g\|_2 \to 0$ as $s \uparrow 1$ by dominated convergence. Dividing by $h$ and letting $h \downarrow 0$ therefore yields
+\[
+m \;=\; m \int_0^1 \|R_s(m) g\|^2\,ds \;\le\; \langle g, R_1(m) g \rangle \;\le\; \frac{\|g\|^2}{m - m_0}.
+\]
+Because $\frac{1}{m - m_0} I - R_1(m) = \frac{1}{m - m_0}(m_0 I - A_{n-1}) R_1(m) \ge 0$, equality in the rightmost inequality would require $(m_0 I - A_{n-1}) g = 0$, i.e.\ $g$ would be a nonzero scalar multiple of the unique top eigenfunction $F_{n-1} \in C^\omega(\Delta_{n-1})$ of $A_{n-1}$. However, $g(x_1, \dots, x_{n-1}) = \int_0^{1 - \sum_{i=1}^{n-1} x_i} f(x_1, \dots, x_{n-1}, t)\,dt$ is continuous and vanishes identically on the top face $\{\sum_{i=1}^{n-1} x_i = 1\}$, whereas by Paper~I~\cite[Theorem~1.1(a)]{Ju2026I} $F_{n-1}$ is strictly positive everywhere on the closed simplex $\Delta_{n-1}$ (including its top face). Hence $\langle g, R_1(m) g \rangle < \|g\|^2/(m - m_0)$ strictly, giving $m(m - m_0) < \|g\|^2 = m/n$ and thus $M_n - M_{n-1} < 1/n$ for every $n \ge 2$.
+
+Finally, $H_n - M_n$ is strictly increasing and bounded above by Lemma~\ref{lem:radius-lower} (since $E(1/n) = \log n - \gamma_{\mathrm{EM}} + o(1)$), establishing convergence of $\sum_{n \ge 2}(1/n - (M_n - M_{n-1}))$ and of $M_n - \log n = (H_n - \log n) - (H_n - M_n)$ to a limit $c \ge -\gamma_{\mathrm{EM}}$; Lemma~\ref{lem:fiber-block} gives $M_n \le \frac{n}{n-1}\log n = \log n + o(1)$, so $c \le 0$.
 \end{proof}
 
 \begin{lemma}[Compression of a Block of Simplex Coordinates]\label{lem:block-compression}
@@ -519,10 +539,11 @@ Independent of the proof above, degree-$11$ Krylov evaluations (using the divide
 \section{Lean~4 Formalization, Exact Certificates, and AI Disclosure}\label{sec:formalization}
 % ============================================================================
 
-All formal verification code, build logs, and independent certificate scripts for this paper and its companions~\cite{Ju2026I,Ju2026II,Ju2026IV} are publicly archived at \url{https://github.com/fbhou/maynard-tao-sieve-lean}. Every main theorem of this paper is machine-verified across two clearly demarcated tiers:
+All formal verification code, build logs, and independent certificate scripts for this paper and its companions~\cite{Ju2026I,Ju2026II,Ju2026IV} are publicly archived at \url{https://github.com/fbhou/maynard-tao-sieve-lean}. To make the exact scope of machine verification completely transparent, every result in this paper is demarcated across three tiers (Table~\ref{tab:paper3-audit}):
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.8em]
-\item {\sloppy\emph{Lean~4 kernel-verified theorems} (\texttt{lean\_analytic/}, {\small\texttt{MaynardTaoAnalytic}}, Lean~4 \texttt{v4.36.0} + Mathlib4): $51$ kernel-audited headline declarations across $9$ modules (part of the $214$-declaration quartet archive together with the $160$ declarations of Papers~I--II~\cite{Ju2026I,Ju2026II} and the $3$ transposition-symmetry declarations of Paper~IV~\cite{Ju2026IV}) mechanize the entire infinite-graph structural backbone of this paper---Lemmas~\ref{lem:radius-lower}--\ref{lem:block-compression}, Theorem~\ref{thm:limit-existence}, Proposition~\ref{prop:unit-norm-le3}, Corollary~\ref{cor:omega4}, Lemma~\ref{lem:linear-ramsey}, Lemma~\ref{lem:thresh-rounding}, Proposition~\ref{prop:res-ge-10000} ($s \ge 10{,}000$), and the complete infinite-graph reduction of Theorems~\ref{thm:clique-collapse} and~\ref{thm:stability} to the finite numerical certificates ($5 \le w \le 36$ and $4 \le s \le 9{,}999$). Every declaration is audited via \texttt{\#print axioms} strictly within $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, with zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, and zero compiler warnings.\par}
+\item {\sloppy\emph{Lean~4 kernel-verified theorems} (\texttt{lean\_analytic/}, {\small\texttt{MaynardTaoAnalytic}}, Lean~4 \texttt{v4.36.0} + Mathlib4): $51$ kernel-audited headline declarations across $9$ modules (part of the $214$-declaration quartet archive together with the $160$ declarations of Papers~I--II~\cite{Ju2026I,Ju2026II} and the $3$ transposition-symmetry declarations of Paper~IV~\cite{Ju2026IV}) mechanize the entire infinite-graph structural backbone of this paper---Lemmas~\ref{lem:radius-lower}--\ref{lem:block-compression} (arithmetic/threshold interpolation and nonstrict $M_n - M_{n-1} \le 1/n$), limit existence in Theorem~\ref{thm:limit-existence}, Proposition~\ref{prop:unit-norm-le3}, Corollary~\ref{cor:omega4}, Lemma~\ref{lem:linear-ramsey}, Lemma~\ref{lem:thresh-rounding}, Proposition~\ref{prop:res-ge-10000} ($s \ge 10{,}000$), and the complete infinite-graph reduction of Theorems~\ref{thm:clique-collapse} and~\ref{thm:stability} to the finite numerical certificates ($5 \le w \le 36$ and $4 \le s \le 9{,}999$). Every declaration is audited via \texttt{\#print axioms} strictly within $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, with zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, and zero compiler warnings.\par}
 \item {\sloppy\emph{Independent zero-float Python certificate verifier}: {\small\nolinkurl{scripts/verify_paper3_clique_collapse.py}} (pure integer and \texttt{Fraction} arithmetic with an active \texttt{\_\_debug\_\_} assertion guard) independently verifies Lemma~\ref{lem:three-krylov} (Certificate~A: $n \in \{20, 32, 36\}$ divided-monomial Krylov pivots), Theorem~\ref{thm:collapse-36} (Certificate~B: $33$ caps and all $560$ pairs $(w, s)$), and Proposition~\ref{prop:res-4-9999} (Certificate~C: all $9{,}996$ residual cases $4 \le s \le 9{,}999$ and stability margins).\par}
+\item \emph{Short conventional analytic steps:} three elementary analytic arguments remain conventional prose proofs---the calculus/Taylor lower estimate $B(n)$ in Lemma~\ref{lem:rounding-lower} (feeding Certificate~C), the four-line harmonic-mean sharpening in Lemma~\ref{lem:weighted-deletion}(b), and the boundary-vanishing upgrade from $\le 1/n$ to $< 1/n$ in Lemma~\ref{lem:weighted-deletion}(c).
 \end{enumerate}
 
 \begin{table}[htbp]
@@ -554,7 +575,7 @@ Thm.~\ref{thm:stability} & \texttt{LRCB} & \nolinkurl{residual_stability_one}, \
 \midrule
 Lem.~\ref{lem:three-krylov}, Thm.~\ref{thm:collapse-36} & Python & \nolinkurl{verify_paper3_clique_collapse.py} (Certs~A--B: $n \in \{20,32,36\}$ Krylov; $33$ caps, $560$ pairs) & Pure $\QQ$ \\
 Prop.~\ref{prop:res-4-9999} & Python & \nolinkurl{verify_paper3_clique_collapse.py} (Cert~C: $9{,}996$ cases $4 \le s \le 9{,}999$ + stability check) & Pure $\ZZ/\QQ$ \\
-Lem.~\ref{lem:rounding-lower} & Prose & Elementary calculus/Taylor lower estimate $B(n)$ feeding Certificate~C & Analytic \\
+Lems.~\ref{lem:weighted-deletion}(b,c), \ref{lem:rounding-lower} & Prose & Harmonic-mean \& strict $< 1/n$ refinements; calculus lower estimate $B(n)$ feeding Cert~C & Analytic \\
 \bottomrule
 \multicolumn{4}{@{}p{15.8cm}@{}}{\raggedright\smallskip\emph{Axioms:} $\mathsf{P}=\texttt{propext}$, $\mathsf{C}=\texttt{Classical.choice}$, $\mathsf{Q}=\texttt{Quot.sound}$. \emph{Modules} (\texttt{MaynardTaoAnalytic}): \texttt{FRB} = \nolinkurl{FiberAndRadiusBounds}, \texttt{RIL} = \nolinkurl{RadiusAndIncrementLower}, \texttt{WD} = \nolinkurl{WeightedDeletion}, \texttt{RTR} = \nolinkurl{RamseyAndThresholdRounding}, \texttt{BCS} = \nolinkurl{BlockCompressionAndSymmetry}, \texttt{AIL} = \nolinkurl{AsymptoticsAndIncrementLower}, \texttt{BCM} = \nolinkurl{BlockCompressionMain}, \texttt{TRCC} = \nolinkurl{ThresholdRoundingAndCliqueCollapse}, \texttt{LRCB} = \nolinkurl{LargeResidualCliqueBounds}.}
 \end{tabular}
@@ -564,7 +585,7 @@ Lem.~\ref{lem:rounding-lower} & Prose & Elementary calculus/Taylor lower estimat
 \begin{itemize}[leftmargin=1.8em]
 \item \emph{Contributor:} Quanxi Ju (problem formulation, research direction, multi-model research and review coordination, and repository submission responsibility).
 \item \emph{Declared AI tools:} Gemini~4~Neon, GPT-6.2~Sol, and GPT-6.3~Astra (primary mathematical derivations, exact rational certificate design, LaTeX drafting, Mathlib4 Lean~4 formalization, and independent Python certificate verification).
-\item \emph{Text origin and verification scope:} Primarily AI-generated text and proofs developed under human guidance and iterative cross-model auditing. All $51$ Paper~III Lean~4 declarations (within the $214$-declaration quartet archive) are verified in Lean~4 \texttt{v4.36.0} with zero \texttt{sorry}, zero custom axioms, and zero warnings, and all finite rational/integer certificates (Certificates~A--C) are independently reproduced by \nolinkurl{verify_paper3_clique_collapse.py}. As with all formalizations, correspondence between the formal Lean statements, Python certificates, and the LaTeX prose---as well as Lemma~\ref{lem:rounding-lower} and the four-line harmonic-mean sharpening in Lemma~\ref{lem:weighted-deletion}(b)---has not yet been line-by-line verified by a human mathematician.
+\item \emph{Text origin and verification scope:} Primarily AI-generated text and proofs developed under human guidance and iterative cross-model auditing. All $51$ Paper~III Lean~4 declarations (within the $214$-declaration quartet archive) are verified in Lean~4 \texttt{v4.36.0} with zero \texttt{sorry}, zero custom axioms, and zero warnings, and all finite rational/integer certificates (Certificates~A--C) are independently reproduced by \nolinkurl{verify_paper3_clique_collapse.py}. As with all formalizations, correspondence between the formal Lean statements, Python certificates, and the LaTeX prose---as well as the three short conventional analytic steps in Table~\ref{tab:paper3-audit}---has not yet been line-by-line verified by a human mathematician.
 \end{itemize}
 
 \begin{thebibliography}{99}
