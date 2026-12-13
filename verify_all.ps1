@@ -126,7 +126,7 @@ if ($BuildAnalytic) {
 Pop-Location
 
 if ($CompilePdf) {
-    Write-Host "`n=== [4/4] LaTeX PDF Compilation Check (Papers I, II & III) ===" -ForegroundColor Cyan
+    Write-Host "`n=== [4/4] LaTeX PDF Compilation Check (Papers I, II, III & IV) ===" -ForegroundColor Cyan
     $PdfLatex = Get-Command pdflatex -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source
     if (-not $PdfLatex -and (Test-Path "C:\texlive\2021\bin\win32\pdflatex.exe")) {
         $PdfLatex = "C:\texlive\2021\bin\win32\pdflatex.exe"
@@ -136,7 +136,8 @@ if ($CompilePdf) {
     $Papers = @(
         @{ Dir = "paper1"; Base = "paper1_maynard_tao_spectral_theory_2026" },
         @{ Dir = "paper2"; Base = "paper2_chromatic_polytopes_smooth_prime_gaps_2026" },
-        @{ Dir = "paper3"; Base = "paper3_clique_collapse_and_spectrum_2026" }
+        @{ Dir = "paper3"; Base = "paper3_clique_collapse_and_weighted_deletion_2026" },
+        @{ Dir = "paper4"; Base = "paper4_asymptotics_and_upper_spectrum_2026" }
     )
     foreach ($p in $Papers) {
         Write-Host ("--- Compiling {0}/{1}.tex ---" -f $p.Dir, $p.Base) -ForegroundColor Yellow
@@ -157,7 +158,7 @@ if ($CompilePdf) {
         Write-Host ("{0}.pdf PASSED (0 errors, 0 warnings, 0 overfull/underfull)." -f $p.Base) -ForegroundColor Green
     }
 } else {
-    Write-Host "`n=== [4/4] Skipped pdflatex (pass -CompilePdf to rebuild all three PDFs) ===" -ForegroundColor Yellow
+    Write-Host "`n=== [4/4] Skipped pdflatex (pass -CompilePdf to rebuild all four PDFs) ===" -ForegroundColor Yellow
 }
 
 Write-Host "`nALL VERIFICATION CHECKS PASSED (69 discrete + 145 continuous = 214 audited Lean 4 declarations)." -ForegroundColor Green
