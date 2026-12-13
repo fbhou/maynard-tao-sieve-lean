@@ -106,6 +106,10 @@ and equivalently, for every nonzero $F \in L^2(\Delta_k)$,
 \leanref{\nolinkurl{MaynardTaoAnalytic.uniform_comparison_of_finite_range}, \nolinkurl{universal_clique_collapse_of_finite_range}, \nolinkurl{universal_stab_membership_of_finite_range} (kernel-verifying the complete infinite-graph reduction to the finite exact certificates $5 \le w \le 36$ and $4 \le s \le 9{,}999$, together with unconditional Lean~4 proofs for $\omega \le 4$ and all $s \ge 10{,}000$).}
 \certref{Pure integer/rational verification of all $560$ pairs $(w, s)$ with $5 \le w \le 36$ and all $9{,}996$ residual cases $4 \le s \le 9{,}999$ in \nolinkurl{scripts/verify_paper3_clique_collapse.py}.}
 
+\begin{remark}[Structural necessity of nonlinear pair-penalty detectors]\label{rem:nonlinear-necessity}
+Theorem~\ref{thm:clique-collapse} completely closes the linear-detector regime of~\cite{Ju2026II}: on every finite simple target difference graph $\Gamma$, no valid linear prime-edge detector on the standard simplex can surpass the clique-number ceiling $M_{\omega(\Gamma)}$. Consequently, nonlinear quadratic prime-pair subtractions---as in the block-separation sieve of Banks--Freiberg--Maynard~\cite[Theorem~4.3]{BFM2016} and recent Hexagon prime-gap refinements by Kapila~\cite{Kapila2026} and Allahyar--Yianni~\cite{AllahyarYianni2026} (which subtracts long non-edge prime pairs on a diameter-$182$ admissible $39$-tuple to reach $H_1 \le 180$)---are structurally necessary to break past $M_{\omega(\Gamma)}$ on non-complete difference graphs.
+\end{remark}
+
 \begin{theorem}[Uniform Stability and Classification of All Maximizing Detectors]\label{thm:stability}
 Set $\kappa := 10^{-6}$ and $\Delta M_w := M_w - M_{w-1}$ for $w \ge 1$. Let $r \ge 0$, $s \ge 1$, $w := r + s$, let $\Gamma$ be a finite simple graph with $\omega(\Gamma) \le s$, and let $u \in P_\Gamma$. Writing $u_{(s)}$ for the $s$-th largest coordinate of $u$ (or $0$ if $|V(\Gamma)| < s$), we have
 \begin{equation}\label{eq:uniform-stability}
@@ -1021,6 +1025,17 @@ Determine the numerical value and closed-form or analytic characterization of $c
 
 \clearpage
 \begin{thebibliography}{99}
+\raggedright
+
+\bibitem{AllahyarYianni2026}
+S.~Allahyar and T.~Yianni,
+\emph{Infinitely many small prime gaps of $180$ or less},
+preprint (Dec.~2026), \texttt{hexagon:2612.00427}.
+
+\bibitem{BFM2016}
+W.~D.~Banks, T.~Freiberg, and J.~Maynard,
+\emph{On limit points of the sequence of normalized prime gaps},
+Proc.\ London Math.\ Soc.\ (3) \textbf{113} (2016), no.~4, 515--539.
 
 \bibitem{ErdosSzekeres1935}
 P.~Erd\H{o}s and G.~Szekeres,
@@ -1041,6 +1056,11 @@ companion preprint (2026), \texttt{hexagon:2612.00877}.
 Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.2~Sol),
 \emph{Chromatic obstructions, detector polytopes, and clique collapse in the Maynard--Tao sieve, with applications to smooth prime differences},
 companion preprint (2026), \texttt{hexagon:2612.00999}.
+
+\bibitem{Kapila2026}
+A.~Kapila,
+\emph{Finite prime gaps from weighted Selberg sieves and pair penalties},
+preprint (Oct.~2026), \texttt{hexagon:2610.00419}.
 
 \bibitem{Maynard2015}
 J.~Maynard,

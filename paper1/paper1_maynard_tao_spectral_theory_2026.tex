@@ -88,7 +88,7 @@ Explicitly, for $f \in L^2(\Delta_k)$ and $x \in \Delta_k$,
 so each $A_i$ is positive semidefinite with $\langle f, A_i f \rangle = J_i^{(k)}(f)$, and $A_u \ge 0$ satisfies $\langle f, A_u f \rangle = \sum_{i=1}^k u_i J_i^{(k)}(f)$ and operator norm $\|A_u\| = M(u)$.
 
 \subsection*{Relation to Prior Work on the Maynard--Tao Variational Problem}
-Maynard~\cite{Maynard2015} introduced the multidimensional Selberg sieve variational problem $M_k$ and proved $M_k > \log k - 2\log\log k - 2$ for large $k$ via explicit symmetric trial functions. Polymath 8b~\cite{Polymath8b} sharpened both asymptotic and numerical bounds---proving $M_k = \log k + O(1)$, the explicit upper bound $M_k \le \frac{k}{k-1}\log k$ for all $k \ge 2$ (\cite[Corollary~37]{Polymath8b}), Krylov and finite-basis approximations for small and moderate $k$, and an explicit scalar integral-equation solution for $k = 2$ yielding $M_2 = 1/(1 - W(1/e))$ (\cite[Corollary~36]{Polymath8b})---while posing after Corollary~36 the conjecture that a positive eigenfunction attaining $M_k$ exists for every $k \ge 2$. During the November 2013 Polymath 8b discussions~\cite{Tao2013}, Tao also observed heuristically that strict dimension monotonicity $M_k > M_{k-1}$ should be intimately connected to the existence of a top eigenfunction (because functions concentrating near a coordinate face $x_i = 0$ reproduce the $(k-1)$-dimensional problem), while noting that a general proof of $M_k > M_{k-1}$ was lacking. Subsequent prime-gap and prime-cluster studies (e.g.\ Maynard~\cite{Maynard2016} on dense clusters in subsets and Banks--Freiberg--Maynard~\cite{BFM2016} on limit points of normalized prime gaps) relied on explicit lower-bound trial functions for $M_k$ rather than on an operator-theoretic analysis of $A_u$.
+Maynard~\cite{Maynard2015} introduced the multidimensional Selberg sieve variational problem $M_k$ and proved $M_k > \log k - 2\log\log k - 2$ for large $k$ via explicit symmetric trial functions. Polymath 8b~\cite{Polymath8b} sharpened both asymptotic and numerical bounds---proving $M_k = \log k + O(1)$, the explicit upper bound $M_k \le \frac{k}{k-1}\log k$ for all $k \ge 2$ (\cite[Corollary~37]{Polymath8b}), Krylov and finite-basis approximations for small and moderate $k$, and an explicit scalar integral-equation solution for $k = 2$ yielding $M_2 = 1/(1 - W(1/e))$ (\cite[Corollary~36]{Polymath8b})---while posing after Corollary~36 the conjecture that a positive eigenfunction attaining $M_k$ exists for every $k \ge 2$. During the November 2013 Polymath 8b discussions~\cite{Tao2013}, Tao also observed heuristically that strict dimension monotonicity $M_k > M_{k-1}$ should be intimately connected to the existence of a top eigenfunction (because functions concentrating near a coordinate face $x_i = 0$ reproduce the $(k-1)$-dimensional problem), while noting that a general proof of $M_k > M_{k-1}$ was lacking. Subsequent prime-gap and prime-cluster studies---including Maynard~\cite{Maynard2016} on dense clusters in subsets, Banks--Freiberg--Maynard~\cite{BFM2016} on limit points of normalized prime gaps, and recent 2026 refinements using smooth-moduli Type~I/II estimates or quadratic pair penalties~\cite{Kapila2026,NiedbalaGiraudin2026Sm,AllahyarYianni2026}---relied on explicit or support-restricted trial functions rather than on an operator-theoretic spectral analysis of $A_u$.
 
 The purpose of this paper is to establish a complete analytic, spectral, and convex-geometric theory of the operator family $\{A_u\}$ and the functional $u \mapsto M(u)$ across all dimensions $k \ge 1$ and all weight vectors $u \in (0, \infty)^k$. To delineate clearly between prior baselines and new results: whereas $M_1 = 1$, the classical unweighted two-dimensional evaluation $M_2 = 1/(1 - W(1/e))$, and the asymptotic/upper bounds $M_k = \log k + O(1)$ and $M_k \le \frac{k}{k-1}\log k$ are due to Maynard~\cite{Maynard2015} and Polymath~8b~\cite{Polymath8b}, the new contributions of this paper are (i) all-dimension existence, uniqueness, closed-simplex strict positivity, strict coordinate decrease, $C^\omega(\Delta_k)$ real analyticity, and uniform complex holomorphic extension for arbitrary positive weights $u \in (0, \infty)^k$, together with strict dimension monotonicity $M(u,b) > M(u)$ ($1 = M_1 < M_2 < \cdots$) and the attainability dichotomy (Theorem~\ref{thm:maximizers}); (ii) the exact essential spectrum $\sigma_{\mathrm{ess}}(A_u) = [0, B(u)]$, positive spectral gap, worst-case optimal power-iteration convergence, analytic perturbation with Hellmann--Feynman gradient, and universal gap upper bound / strict decay of $M_k/k$ (Theorem~\ref{thm:ess-spec} and Corollary~\ref{cor:gap-upper}); (iii) exact Hessian rank $k - 1$ with $\ker \nabla^2 M(u) = \RR u$, strict convexity on $\Sigma_k^\circ$, and exact subadditivity and Abel layer-cake equality classifications (Theorem~\ref{thm:hessian}); and (iv) the complete spectrum $\sigma(A_{(a,b)}) = [0, \max(a,b)] \cup \{M(a,b)\}$ and scalar transcendental equation for arbitrary positive two-dimensional weights $(a, b) \in (0, \infty)^2$, recovering the classical $k = 2$ value as a specialization (Theorem~\ref{thm:2d-spec}).
 
@@ -813,6 +813,12 @@ Discrete cores & \texttt{Wcnt} & \nolinkurl{cauchy_schwarz_int}, \nolinkurl{disc
 
 \clearpage
 \begin{thebibliography}{99}
+\raggedright
+
+\bibitem{AllahyarYianni2026}
+S.~Allahyar and T.~Yianni,
+\emph{Infinitely many small prime gaps of $180$ or less},
+preprint (Dec.~2026), \texttt{hexagon:2612.00427}.
 
 \bibitem{BFM2016}
 W.~D.~Banks, T.~Freiberg, and J.~Maynard,
@@ -823,6 +829,11 @@ Proc.\ London Math.\ Soc.\ (3) \textbf{113} (2016), no.~4, 515--539.
 Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.2~Sol),
 \emph{Chromatic obstructions, detector polytopes, and clique collapse in the Maynard--Tao sieve, with applications to smooth prime differences},
 companion preprint (2026), \texttt{hexagon:2612.00999}.
+
+\bibitem{Kapila2026}
+A.~Kapila,
+\emph{Finite prime gaps from weighted Selberg sieves and pair penalties},
+preprint (Oct.~2026), \texttt{hexagon:2610.00419}.
 
 \bibitem{Kato1995}
 T.~Kato,
@@ -838,6 +849,11 @@ Ann.\ of Math.\ (2) \textbf{181} (2015), no.~1, 383--413.
 J.~Maynard,
 \emph{Dense clusters of primes in subsets},
 Compositio Math.\ \textbf{152} (2016), no.~7, 1517--1554.
+
+\bibitem{NiedbalaGiraudin2026Sm}
+D.~Niedbala~Giraudin,
+\emph{A sharper Type I/II estimate for primes in arithmetic progressions to smooth moduli, and $H_m \ll e^{3.8043 m}$},
+preprint (Nov.~2026), \texttt{hexagon:2611.00072}.
 
 \bibitem{Polymath8b}
 D.~H.~J.~Polymath,

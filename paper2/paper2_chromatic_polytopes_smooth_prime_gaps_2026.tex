@@ -102,7 +102,7 @@ satisfying the independent-set constraint
 \begin{equation}\label{eq:indep-constraint}
 \sum_{i \in I} c_i \;\le\; \tau \qquad \text{for every } I \in \mathcal{I}(\Gamma).
 \end{equation}
-Condition~\eqref{eq:indep-constraint} guarantees that whenever $\cL(n) > 0$, the active prime subset $\{i : n + h_i \in \PP\}$ cannot be independent in $\Gamma$ and therefore contains at least one target prime edge $(i, j) \in E$. Note that coefficients $c_i$ are allowed to be negative or unequal; requiring $\tau > 0$ excludes degenerate non-positive forms (such as $c_1 = -1$, $c_2 = \dots = c_k = 0$, $\tau = 0$) and ensures that the normalized ratio $c_i/\tau$ is well-defined. By contrast, block-separation arguments such as Banks--Freiberg--Maynard~\cite[Theorem~4.3]{BFM2016} (targeting prime pairs across distinct blocks of a partition, i.e.\ complete multipartite target graphs) employ \emph{nonlinear} quadratic prime-indicator subtractions $-\sum \one_{\PP}(n+h_i)\one_{\PP}(n+h_j)$ inside each block; restricting to~\eqref{eq:indep-constraint} isolates the exact boundary of linear prime-edge detectors and motivates nonlinear graph detectors as a distinct direction.
+Condition~\eqref{eq:indep-constraint} guarantees that whenever $\cL(n) > 0$, the active prime subset $\{i : n + h_i \in \PP\}$ cannot be independent in $\Gamma$ and therefore contains at least one target prime edge $(i, j) \in E$. Note that coefficients $c_i$ are allowed to be negative or unequal; requiring $\tau > 0$ excludes degenerate non-positive forms (such as $c_1 = -1$, $c_2 = \dots = c_k = 0$, $\tau = 0$) and ensures that the normalized ratio $c_i/\tau$ is well-defined. By contrast, block-separation and pair-penalty arguments---such as Banks--Freiberg--Maynard~\cite[Theorem~4.3]{BFM2016} (targeting prime pairs across distinct blocks of a partition, i.e.\ complete multipartite target graphs) and recent 2026 Hexagon preprints by Kapila~\cite{Kapila2026} (with refinements~\cite{NiedbalaGiraudin2026H5,NiedbalaGiraudin2026H2} for $H_2,\dots,H_5$) and Allahyar--Yianni~\cite{AllahyarYianni2026} (obtaining $H_1 \le 180$ on a diameter-$182$ admissible $39$-tuple)---employ \emph{nonlinear} quadratic prime-indicator subtractions $-\sum \one_{\PP}(n+h_i)\one_{\PP}(n+h_j)$ over forbidden or long non-edges; restricting to~\eqref{eq:indep-constraint} isolates the exact boundary of linear prime-edge detectors and shows why nonlinear graph detectors form a structurally distinct regime.
 
 In the standard-simplex Maynard--Tao sieve with level of prime distribution $\theta \in (0, 1]$ and any smooth compactly supported (or piecewise-smooth) test function $F \in C_c^\infty(\Delta_k^\circ) \setminus \{0\}$, the arithmetic Selberg/Maynard--Tao weight $w_F(n)$ is well-defined via discrete divisor evaluations~\cite{Maynard2015,Polymath8b}, and the weighted detector sum $\sum_{n \sim X} w_F(n) \cL(n)$ is asymptotically positive whenever the variational ratio satisfies
 \[
@@ -245,7 +245,7 @@ then there exists a specific admissible sub-tuple $\cH' \subseteq \cH$ of cardin
 \end{theorem}
 \leanref{\nolinkurl{WcntSmoothGaps.method_independent_linear_sieve_sharpness}, \nolinkurl{isAdmissible_of_subset}; see Table~\ref{tab:lean-audit}.}
 
-Turning to explicit applications to Problem WCNT 96:12, recall the strict distinction between a \emph{concrete bounded prime-gap record} ($H_1 := \liminf_{n\to\infty}(p_{n+1} - p_n) \le B$, which requires only a single narrow admissible tuple) and the \emph{universal Dickson--Hardy--Littlewood statement} $\DHL[k_0,2]$ (which asserts that for \emph{every} admissible $k_0$-tuple $\cH$, there are infinitely many $n \ge 1$ with at least two primes among $n+h_1, \dots, n+h_{k_0}$). In this paper, universal $\DHL[k_0,2]$ serves as a convenient sufficient condition for deriving smooth prime-difference bounds from any explicit smooth admissible $k_0$-tuple (logically, proving infinitely many prime pairs for a single structured smooth tuple would already suffice, pointing to an open direction for tuple-tailored sieve weights). Between August and December 2026, several preprints have reported bounded prime-gap improvements below Polymath 8b's peer-reviewed $\DHL[50,2]$~\cite[Theorem~16(i)]{Polymath8b} (including additional preprints reporting intermediate concrete bounds such as $H_1 \le 180$); Table~\ref{tab:provenance} records the four representative preprints directly relevant to the sharp thresholds $k_0 \in \{49, 40, 39, 38\}$ used below. Because none of these 2026 preprints has completed journal peer review, we keep strict logical separation: our unconditional bound relies \emph{exclusively} on Polymath 8b's peer-reviewed Theorem~16(i), while every conditional bound takes universal $\DHL[k_0,2]$ as an explicit hypothesis. Moreover, we separate two distinct performance metrics: (i) the minimum prime-factor set size $|S|$ (governed by Lemma~\ref{lem:smooth-tuple-char}: $S_{\min}(k_0) = \{p \le k_0\}$), and (ii) the numerical smooth prime-difference upper bound $\diam(\cH)$.
+Turning to explicit applications to Problem WCNT 96:12, recall the strict distinction between a \emph{concrete bounded prime-gap record} ($H_1 := \liminf_{n\to\infty}(p_{n+1} - p_n) \le B$, which requires only a single narrow admissible tuple) and the \emph{universal Dickson--Hardy--Littlewood statement} $\DHL[k_0,2]$ (which asserts that for \emph{every} admissible $k_0$-tuple $\cH$, there are infinitely many $n \ge 1$ with at least two primes among $n+h_1, \dots, n+h_{k_0}$). In this paper, universal $\DHL[k_0,2]$ serves as a convenient sufficient condition for deriving smooth prime-difference bounds from any explicit smooth admissible $k_0$-tuple (logically, proving infinitely many prime pairs for a single structured smooth tuple would already suffice, pointing to an open direction for tuple-tailored sieve weights). Between August and December 2026, several preprints have reported bounded prime-gap improvements below Polymath 8b's peer-reviewed $\DHL[50,2]$~\cite[Theorem~16(i)]{Polymath8b} (including Hexagon preprints obtaining concrete bounds via nonlinear pair penalties or sharper smooth-moduli Type~I/II estimates: $H_1 \le 180$ on a diameter-$182$ $39$-tuple~\cite{AllahyarYianni2026}, improved multi-prime gap bounds $H_2$--$H_5$~\cite{Kapila2026,NiedbalaGiraudin2026H5,NiedbalaGiraudin2026H2}, and $H_m \ll e^{3.8043 m}$~\cite{NiedbalaGiraudin2026Sm}, none of which lowers universal $\DHL[k_0,2]$ below $k_0 = 38$); Table~\ref{tab:provenance} records the four representative preprints directly relevant to the sharp thresholds $k_0 \in \{49, 40, 39, 38\}$ used below. Because none of these 2026 preprints has completed journal peer review, we keep strict logical separation: our unconditional bound relies \emph{exclusively} on Polymath 8b's peer-reviewed Theorem~16(i), while every conditional bound takes universal $\DHL[k_0,2]$ as an explicit hypothesis. Moreover, we separate two distinct performance metrics: (i) the minimum prime-factor set size $|S|$ (governed by Lemma~\ref{lem:smooth-tuple-char}: $S_{\min}(k_0) = \{p \le k_0\}$), and (ii) the numerical smooth prime-difference upper bound $\diam(\cH)$.
 
 \begin{table}[htbp]
 \centering
@@ -1133,7 +1133,7 @@ The equivalence between bipartiteness, $\chi_f(\Gamma) \le 2$, and balanced inde
 \end{proof}
 
 \begin{remark}[Scope of the Algebraic Parity Model]\label{rem:geh-heuristic}
-Theorem~\ref{thm:wbip}(b) provides an exact \emph{combinatorial and algebraic parity-barrier model} paralleling Polymath 8b~\cite[Section~8]{Polymath8b}. Under the M\"obius randomness heuristic that shifted correlations $\sum_n f(n+h_m) \prod_{r \in S} \lambda(n+h_r)$ ($|S| \ge 2$ even) are $o(\sum_n f(n+h_m))$, the vanishing of all singletons $|S| = 1$ in~\eqref{eq:wbip-expansion} models a nonnegative weight banning prime edges while reproducing single-coordinate convolutions. Upgrading this model to an unconditional analytic impossibility theorem under $\GEH[1]$ remains open (controlling $\sum_n \Lambda(n+h_1)\lambda(n+h_2)$ already lies beyond $\GEH[1]$). By contrast, on Polymath 8b's $\GEH$ triple $\cH_3 = \{0, 2, 6\}$ ($\Gamma = K_3$, $\chi_f(K_3) = 3 > 2$), any distribution banning adjacent negative Liouville signs obeys $\mathbb{E}[\#\{i : \lambda_i = -1\}] \le \alpha(K_3) = 1 < \frac{3}{2}$, contradicting $\mathbb{E}[\lambda_i] = 0$. Non-fixed-tuple dyadic directions motivated by overcoming this bipartite barrier are summarized briefly in the Concluding Outlook of Section~\ref{sec:lean}.
+Theorem~\ref{thm:wbip}(b) provides an exact \emph{combinatorial and algebraic parity-barrier model} paralleling Polymath 8b~\cite[Section~8]{Polymath8b}. Under the M\"obius randomness heuristic that shifted correlations $\sum_n f(n+h_m) \prod_{r \in S} \lambda(n+h_r)$ ($|S| \ge 2$ even) are $o(\sum_n f(n+h_m))$, the vanishing of all singletons $|S| = 1$ in~\eqref{eq:wbip-expansion} models a nonnegative weight banning prime edges while reproducing single-coordinate convolutions. Upgrading this model to an unconditional analytic impossibility theorem under $\GEH[1]$ remains open (controlling $\sum_n \Lambda(n+h_1)\lambda(n+h_2)$ already lies beyond $\GEH[1]$). By contrast, on Polymath 8b's $\GEH$ triple $\cH_3 = \{0, 2, 6\}$ ($\Gamma = K_3$, $\chi_f(K_3) = 3 > 2$), any distribution banning adjacent negative Liouville signs obeys $\mathbb{E}[\#\{i : \lambda_i = -1\}] \le \alpha(K_3) = 1 < \frac{3}{2}$, contradicting $\mathbb{E}[\lambda_i] = 0$. For contemporaneous Hexagon analyses of parity obstructions in the Ford--Maynard Type~I/II and Bombieri asymptotic-sieve frameworks, see Aquila~\cite{Aquila2026} and Reichardt~\cite{Reichardt2026}. Non-fixed-tuple dyadic directions motivated by overcoming this bipartite barrier are summarized briefly in the Concluding Outlook of Section~\ref{sec:lean}.
 \end{remark}
 
 \section{Two-Tier Lean~4 Formalization and Concluding Remarks}\label{sec:lean}
@@ -1220,7 +1220,7 @@ Prop.~\ref{prop:admissible-realize} (CRT/$S_0$) & Sec.~\ref{sec:polytope} & Prim
 \subsection*{Concluding Outlook}
 The progression from $\chi(\Gamma)$ to $\chi_f(\Gamma)$, $M(1,\dots,1,\eta)$, and the detector polytope $P_\Gamma$ establishes a systematic graph-theoretic obstruction framework for multidimensional Maynard--Tao sieves and focuses attention on our central \textbf{Clique-Collapse Conjecture} (Conjecture~\ref{conj:clique-collapse}): whether $\cM(\Gamma) = M_{\omega(\Gamma)}$ holds universally---equivalently (Proposition~\ref{prop:stab-dual}), whether $\bigl(J_1^{(k)}(F),\dots,J_k^{(k)}(F)\bigr) \in M_{\omega(\Gamma)} I_k(F)\,\mathrm{STAB}(\Gamma)$ for all nonzero $F \in L^2(\Delta_k)$. By Proposition~\ref{prop:admissible-realize}, every finite simple graph arises arithmetically as an admissible $S$-smooth difference graph $G_S[\cH]$. Combining Theorem~\ref{thm:polytope}, Corollary~\ref{cor:clique-cutset}, Theorem~\ref{thm:hom-mono}, and the analytic-spectral theory of the companion paper~\cite{Ju2026I} (Theorem~\ref{thm:companion-spectral}) settles clique collapse affirmatively across all $h$-perfect graphs, odd cycles, odd anticycles, odd-hole/odd-antihole polytopes, $W_5$, and their clique-sums and homomorphic equivalents, while narrowing any vertex-minimal counterexample to a non-perfect, clique-cutset-free graph core whose full-support optimal detector $u^*$ is a strictly exposed extreme point of $P_\Gamma$ obeying $\nabla M(u^*)/M_{\omega(\Gamma)} \notin \mathrm{STAB}(\Gamma)$, admitting a unique real-analytic, uniformly strictly decreasing, everywhere positive eigenfunction solving $(A_{u^*} F^*)(x) = \cM(\Gamma) F^*(x)$, and satisfying the quantitative excess bound $0 < \cM(\Gamma) - M_{\omega(\Gamma)} < M_{\omega(\Gamma)}/(k - 1)$ (Proposition~\ref{prop:minimal-excess}). Resolving Conjecture~\ref{conj:clique-collapse}---alongside breaking past fixed-tuple linear-detector barriers toward $S = \{2\}$ and lowering the unconditional smooth prime-difference threshold below $k = 50$---stands as a compelling meeting point between polyhedral combinatorics, spectral analysis, and analytic sieve theory.
 
-For the extremal dyadic problem $S = \{2\}$ (\textbf{WCNT 019:06}, $q - p = 2^k$), because $G_{\{2\}}[\cH]$ is always bipartite ($\chi \le 2$), Theorems~\ref{thm:chromatic}--\ref{thm:wbip} show that any viable sieve approach must move beyond fixed-tuple linear detectors toward growing-shift Romanoff--Erd\H{o}s constructions~\cite{Romanoff1934,Erdos1950}. Two algebraic observations recorded in our Lean~4 library highlight a concrete independent research direction here. First, classical Artin-primitive-root selection for moduli avoiding $2^k$ invokes Kummer fields $K_q = \QQ(\zeta_q, 2^{1/q})$ ($q \ge 3$ odd), whose Galois group $\Aff_1(\FF_q) = \FF_q \rtimes \FF_q^\times$ has non-central complex conjugation (\nolinkurl{kummer_galois_complex_conj_noncentral}), placing $K_q$ outside CM-field GRH frameworks. Second, a quadratic nonresidue $W$-trick bypasses Kummer fields entirely: choosing a growing modulus $W$ supported on primes $\ell \equiv \pm 1 \pmod 8$ (where $2$ is a quadratic residue) and a residue class $a \pmod W$ that is a quadratic nonresidue modulo every $\ell \mid W$ yields unconditional modular avoidance $\gcd(n - 2^k, W) = 1$ for every $n \equiv a \pmod W$ and all $k \ge 1$ (\nolinkurl{qnr_w_trick_coprimality}), while restricting shifts to even powers $4^j$ extends this coprimality to all odd primes $\ell \ge 3$ (\nolinkurl{qnr_even_power_coprimality}). Combining this quadratic nonresidue $W$-trick with Dirichlet GRH and linear-sieve rough-target counts naturally points toward diverging mean dyadic prime-predecessor degrees over rough integers in progressions (where primes retain positive density), leaving the cross-distribution between dyadic prime predecessors and the prime subset itself as the central open parity problem for independent future work.
+For the extremal dyadic problem $S = \{2\}$ (\textbf{WCNT 019:06}, $q - p = 2^k$), because $G_{\{2\}}[\cH]$ is always bipartite ($\chi \le 2$), Theorems~\ref{thm:chromatic}--\ref{thm:wbip} show that any viable sieve approach must move beyond fixed-tuple linear detectors toward growing-shift Romanoff--Erd\H{o}s constructions~\cite{Romanoff1934,Erdos1950} (see also~\cite{Tomar2026,NiedbalaGiraudin2026Rom} for recent computer-certified lower bounds on Romanoff's constant reaching $0.11096505$). Two algebraic observations recorded in our Lean~4 library highlight a concrete independent research direction here. First, classical Artin-primitive-root selection for moduli avoiding $2^k$ invokes Kummer fields $K_q = \QQ(\zeta_q, 2^{1/q})$ ($q \ge 3$ odd), whose Galois group $\Aff_1(\FF_q) = \FF_q \rtimes \FF_q^\times$ has non-central complex conjugation (\nolinkurl{kummer_galois_complex_conj_noncentral}), placing $K_q$ outside CM-field GRH frameworks. Second, a quadratic nonresidue $W$-trick bypasses Kummer fields entirely: choosing a growing modulus $W$ supported on primes $\ell \equiv \pm 1 \pmod 8$ (where $2$ is a quadratic residue) and a residue class $a \pmod W$ that is a quadratic nonresidue modulo every $\ell \mid W$ yields unconditional modular avoidance $\gcd(n - 2^k, W) = 1$ for every $n \equiv a \pmod W$ and all $k \ge 1$ (\nolinkurl{qnr_w_trick_coprimality}), while restricting shifts to even powers $4^j$ extends this coprimality to all odd primes $\ell \ge 3$ (\nolinkurl{qnr_even_power_coprimality}). Combining this quadratic nonresidue $W$-trick with Dirichlet GRH and linear-sieve rough-target counts naturally points toward diverging mean dyadic prime-predecessor degrees over rough integers in progressions (where primes retain positive density), leaving the cross-distribution between dyadic prime predecessors and the prime subset itself as the central open parity problem for independent future work.
 
 \subsection*{AI Disclosure and Attribution}
 \begin{itemize}[leftmargin=1.8em]
@@ -1230,6 +1230,17 @@ For the extremal dyadic problem $S = \{2\}$ (\textbf{WCNT 019:06}, $q - p = 2^k$
 \end{itemize}
 
 \begin{thebibliography}{99}
+\raggedright
+
+\bibitem{AllahyarYianni2026}
+S.~Allahyar and T.~Yianni,
+\emph{Infinitely many small prime gaps of $180$ or less},
+preprint (Dec.~2026), \texttt{hexagon:2612.00427}.
+
+\bibitem{Aquila2026}
+W.~Aquila,
+\emph{Hooley's twisted cancellation below level $4/15$ does not force primes},
+preprint (Nov.~2026), \texttt{hexagon:2611.00798}.
 
 \bibitem{BFM2016}
 W.~D.~Banks, T.~Freiberg, and J.~Maynard,
@@ -1266,6 +1277,11 @@ Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.2~Sol),
 \emph{Real-analytic maximizers, exact essential spectrum, and convex geometry of the Maynard--Tao sieve operator},
 companion preprint (2026), \texttt{hexagon:2612.00877}.
 
+\bibitem{Kapila2026}
+A.~Kapila,
+\emph{Finite prime gaps from weighted Selberg sieves and pair penalties},
+preprint (Oct.~2026), \texttt{hexagon:2610.00419}.
+
 \bibitem{Lovasz1972}
 L.~Lov\'asz,
 \emph{Normal hypergraphs and the perfect graph conjecture},
@@ -1281,6 +1297,26 @@ G.~L.~Nemhauser and L.~E.~Trotter, Jr.,
 \emph{Properties of vertex packing and independence system polyhedra},
 Math.\ Programming \textbf{6} (1974), 48--61.
 
+\bibitem{NiedbalaGiraudin2026Sm}
+D.~Niedbala~Giraudin,
+\emph{A sharper Type I/II estimate for primes in arithmetic progressions to smooth moduli, and $H_m \ll e^{3.8043 m}$},
+preprint (Nov.~2026), \texttt{hexagon:2611.00072}.
+
+\bibitem{NiedbalaGiraudin2026Rom}
+D.~Niedbala~Giraudin,
+\emph{A lower bound $0.11096505$ for Romanoff's constant},
+preprint (Nov.~2026), \texttt{hexagon:2611.00515}.
+
+\bibitem{NiedbalaGiraudin2026H5}
+D.~Niedbala~Giraudin,
+\emph{An admissible $232\,465\,000$-tuple with few long pairs, and $H_5 \le 4\,817\,211\,684$},
+preprint (Nov.~2026), \texttt{hexagon:2611.00516}.
+
+\bibitem{NiedbalaGiraudin2026H2}
+D.~Niedbala~Giraudin,
+\emph{A conditional bound $H_2 \le 19\,284$ from the sharp minorant of the $182$ argument},
+preprint (Nov.~2026), \texttt{hexagon:2611.00988}.
+
 \bibitem{OpenAI2026}
 OpenAI,
 \emph{PrimeGaps186: Bounded gaps between primes via $\DHL[40,2]$},
@@ -1290,6 +1326,11 @@ provisional preprint and Lean~4 artifact (Aug.~30, 2026), \texttt{github.com/ope
 D.~H.~J.~Polymath,
 \emph{Variants of the Selberg sieve, and bounded intervals containing many primes},
 Res.\ Math.\ Sci.\ \textbf{1} (2014), Paper No.~12, 83~pp., \texttt{arXiv:1407.4897}.
+
+\bibitem{Reichardt2026}
+J.~B.~Reichardt,
+\emph{M\"obius cancellation in Bombieri's asymptotic sieve: global cancellation does not force primes, cancellation at level $x^\alpha$ does},
+preprint (Dec.~2026), \texttt{hexagon:2612.01296}.
 
 \bibitem{Romanoff1934}
 N.~P.~Romanoff,
@@ -1304,7 +1345,7 @@ Publ.\ Math.\ Debrecen \textbf{79} (2011), no.~3--4, 675--685.
 \bibitem{Sharifi2026}
 GPT-6 Astra (prompted and guided by R.~T.~Sharifi),
 \emph{A fixed-profile proof for prime gaps of at most $182$},
-provisional preprint, UCLA (Sep.~4, 2026).
+provisional preprint, UCLA (Sep.~4, 2026), \url{https://www.math.ucla.edu/~sharifi/AI/prime_gaps_182_expository_bundle.pdf}.
 
 \bibitem{SongYue2026}
 Z.~Song and S.~Yue,
@@ -1315,6 +1356,11 @@ provisional preprint (Dec.~2, 2026), \texttt{arXiv:2612.03693}.
 J.~Stadlmann,
 \emph{Bounded gaps between primes},
 preprint (Aug.~31, 2026), \texttt{arXiv:2608.31126}.
+
+\bibitem{Tomar2026}
+T.~S.~Tomar,
+\emph{New lower bounds for Romanoff's constant},
+preprint (Nov.~2026), \texttt{hexagon:2611.00472}.
 
 \bibitem{Walsh1996}
 P.~G.~Walsh,
