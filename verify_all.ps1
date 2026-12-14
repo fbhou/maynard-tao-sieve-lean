@@ -16,8 +16,8 @@ function Test-AxiomAuditOutput {
         [string[]]$ExpectedDecls,
         [string]$Label
     )
-    if ($RawOutput -match "(?m)^warning:") {
-        throw ("{0} emitted compiler warnings!" -f $Label)
+    if ($RawOutput -match '(?im)(?:^|\s)(?:warning|error):') {
+        throw ("{0} contains a compiler warning or error." -f $Label)
     }
     $Collapsed = $RawOutput -replace "`r?`n\s+", " "
     $AuditMatches = [regex]::Matches($Collapsed, "'([^']+)' (depends on axioms: \[([^\]]+)\]|does not depend on any axioms)")
@@ -29,18 +29,18 @@ function Test-AxiomAuditOutput {
         if ($m.Groups[3].Success) {
             $axList = $m.Groups[3].Value -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" }
             foreach ($ax in $axList) {
-                if ($AllowedAxioms -notcontains $ax) {
+                if ($AllowedAxioms -cnotcontains $ax) {
                     $BadAxioms += ("{0}: {1}" -f $declName, $ax)
                 }
             }
         }
     }
-    $ObservedUnique = $ObservedList | Sort-Object -Unique
+    $ObservedUnique = $ObservedList | Sort-Object -CaseSensitive -Unique
     if ($ObservedList.Count -ne $ObservedUnique.Count) {
         throw ("{0}: duplicate declaration(s) in #print axioms output ({1} total vs {2} unique)." -f $Label, $ObservedList.Count, $ObservedUnique.Count)
     }
-    $MissingDecls = $ExpectedDecls | Where-Object { $ObservedUnique -notcontains $_ }
-    $ExtraDecls = $ObservedUnique | Where-Object { $ExpectedDecls -notcontains $_ }
+    $MissingDecls = $ExpectedDecls | Where-Object { $ObservedUnique -cnotcontains $_ }
+    $ExtraDecls = $ObservedUnique | Where-Object { $ExpectedDecls -cnotcontains $_ }
     if ($MissingDecls.Count -gt 0 -or $ExtraDecls.Count -gt 0) {
         throw ("{0}: declaration set mismatch! Missing: [{1}]; Extra: [{2}]" -f $Label, ($MissingDecls -join ", "), ($ExtraDecls -join ", "))
     }
@@ -59,7 +59,7 @@ if ($LASTEXITCODE -ne 0) { throw "Python verification failed: verify_paper3_cliq
 & $PythonExe "verify_paper3_3d_poly.py"
 if ($LASTEXITCODE -ne 0) { throw "Python verification failed: verify_paper3_3d_poly.py." }
 if ($IncludeDim4) {
-    Write-Host "--- Running full 1,144-slab outward-rounded interval verification (Paper III Thm. 6.4) ---" -ForegroundColor Yellow
+    Write-Host "--- Running alternative 1,144-slab interval verification (earlier Paper IV proof) ---" -ForegroundColor Yellow
     & $PythonExe "verify_paper3_dim4_gap.py"
     if ($LASTEXITCODE -ne 0) { throw "Python verification failed: verify_paper3_dim4_gap.py." }
 } else {
@@ -76,10 +76,10 @@ if (Test-Path (Join-Path $ElanHome "bin\lake.exe")) {
     $LakeExe = "lake"
 }
 Push-Location (Join-Path $Root "lean")
-$ExpectedDiscrete = Get-Content "AuditAxioms.lean" |
+$ExpectedDiscrete = Get-Content -Encoding UTF8 "AuditAxioms.lean" |
     Where-Object { $_ -match '^#print axioms (\S+)' } |
     ForEach-Object { "WcntSmoothGaps." + $Matches[1] } |
-    Sort-Object -Unique
+    Sort-Object -CaseSensitive -Unique
 if ($ExpectedDiscrete.Count -ne 69) {
     throw ("Expected 69 unique #print axioms lines in lean/AuditAxioms.lean, found {0}." -f $ExpectedDiscrete.Count)
 }
@@ -93,12 +93,12 @@ Pop-Location
 
 Write-Host "`n=== [3/4] Mathlib4 Continuous-Analysis Lean 4 Audit (lean_analytic/) ===" -ForegroundColor Cyan
 Push-Location (Join-Path $Root "lean_analytic")
-$ExpectedAnalytic = Get-Content "AuditAnalyticAxioms.lean" |
+$ExpectedAnalytic = Get-Content -Encoding UTF8 "AuditAnalyticAxioms.lean" |
     Where-Object { $_ -match '^#print axioms (\S+)' } |
     ForEach-Object { $Matches[1] } |
-    Sort-Object -Unique
-if ($ExpectedAnalytic.Count -ne 145) {
-    throw ("Expected 145 unique #print axioms lines in lean_analytic/AuditAnalyticAxioms.lean, found {0}." -f $ExpectedAnalytic.Count)
+    Sort-Object -CaseSensitive -Unique
+if ($ExpectedAnalytic.Count -ne 1104) {
+    throw ("Expected 1104 unique #print axioms lines in lean_analytic/AuditAnalyticAxioms.lean, found {0}." -f $ExpectedAnalytic.Count)
 }
 if ($BuildAnalytic) {
     $BuildLib = Join-Path (Get-Location) ".lake\build\lib\lean"
@@ -161,4 +161,4 @@ if ($CompilePdf) {
     Write-Host "`n=== [4/4] Skipped pdflatex (pass -CompilePdf to rebuild all four PDFs) ===" -ForegroundColor Yellow
 }
 
-Write-Host "`nALL VERIFICATION CHECKS PASSED (69 discrete + 145 continuous = 214 audited Lean 4 declarations)." -ForegroundColor Green
+Write-Host "`nALL VERIFICATION CHECKS PASSED (69 discrete + 1104 continuous = 1173 audited Lean 4 declarations)." -ForegroundColor Green

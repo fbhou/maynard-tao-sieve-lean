@@ -23,8 +23,8 @@ This module completes the formalization of Paper III's clique-collapse and stabi
 4. **Finite-Range Reductions** (`uniform_comparison_of_finite_range`,
    `universal_clique_collapse_of_finite_range`, `universal_stab_membership_of_finite_range`):
    reduces Universal Clique Collapse `M(Γ) = M_{ω(Γ)}` and `STAB(Γ)` membership solely to the
-   finite range `4 ≤ s ≤ 9999` (independently verified by exact rational arithmetic in
-   `verify_paper3_clique_collapse.py`).
+   range `4 ≤ s ≤ 9999`. The separate numerical tests do not by themselves discharge
+   the universal graph and prefix hypotheses.
 5. **Uniform Quantitative Stability & All Maximizing Detectors** (`uniform_stability_of_certs`,
    `maximizer_distance_to_max_clique`, `all_maximizing_detectors_eq_max_cliques`):
    establishes the quantitative defect bound `M_w - M(1^r, u) ≥ κ ΔM_w (1 - u_{(s)})`,
@@ -577,11 +577,34 @@ theorem mixed_weight_mean_bound {k s : ℕ} {Γ : FinGraph k} (hΓ : IsSimpleFin
 
 /-! ### Section 3: Unconditional Large-Residual Theorem (`s ≥ 10000`) & Finite-Range Reduction -/
 
+/-- **Stability Margin Certificate at Residual Clique Bound `s` and Constant `κ > 0`:**
+Captures the two quantitative margin inequalities from Paper III's Stability Theorem:
+1. Above cap `a₀`: `M_var ![a₀, (1 - a₀) * M_s] ≤ 1 - κ * (1 - a₀)` (hence by convexity
+   `M_var ![a, (1 - a) * M_s] ≤ 1 - κ * (1 - a)` for all `a ∈ [a₀, 1]`).
+2. Below cap `a₀`: for every `r : ℕ`, simple graph `Γ` with `ω(Γ) ≤ s`, and `u ∈ P_Γ` with
+   `∀ i, u i ≤ a₀`, `M(1^r, u) ≤ M_{r+s} - κ * (M_{r+s} - M_{r+s-1})`. -/
+def ResidualStabilityCert (κ : ℝ) (s : ℕ) : Prop :=
+  ∃ cap : ℝ, 0 ≤ cap ∧ cap < 1 ∧
+    M_var ![cap, (1 - cap) * Mk_val s] ≤ 1 - κ * (1 - cap) ∧
+    ∀ (r k : ℕ) (Γ : FinGraph k), IsSimpleFinGraph Γ → CliqueBound Γ.adj s →
+      ∀ u : Fin k → ℝ, u ∈ DetectorPolytope Γ → (∀ i, u i ≤ cap) →
+        M_var_any (Fin.append (fun _ : Fin r => (1 : ℝ)) u) ≤
+          Mk_val (r + s) - κ * (Mk_val (r + s) - Mk_val (r + s - 1))
+
+/-- Every `ResidualStabilityCert κ s` (`κ ≥ 0`) implies `ResidualCapCertificate s` (for `s ≥ 1`). -/
+lemma residualCap_of_stability {κ : ℝ} (hκ : 0 ≤ κ) {s : ℕ} (hs : 1 ≤ s)
+    (hstab : ResidualStabilityCert κ s) : ResidualCapCertificate s := by
+  obtain ⟨cap, hcap0, hcap1, hcomp, hsub⟩ := hstab
+  refine ⟨cap, hcap0, hcap1, le_trans hcomp (by nlinarith), fun r k Γ hΓ hcl u hu hle => ?_⟩
+  have hinc : 0 ≤ Mk_val (r + s) - Mk_val (r + s - 1) :=
+    sub_nonneg.mpr (Mk_val_mono (by omega))
+  exact le_trans (hsub r k Γ hΓ hcl u hu hle) (by nlinarith)
+
 set_option maxHeartbeats 800000 in
 /-- **Unconditional Large-Residual Theorem (Paper III, Proposition "All residual clique numbers at least 10000"):**
-For EVERY `s ≥ 10000`, `ResidualCapCertificate s` holds UNCONDITIONALLY! -/
-theorem residual_cap_ge_10000 (s : ℕ) (hs : 10000 ≤ s) :
-    ResidualCapCertificate s := by
+For EVERY `s ≥ 10000`, `ResidualStabilityCert (1/10^6) s` holds unconditionally. -/
+theorem residual_stability_ge_10000 (s : ℕ) (hs : 10000 ≤ s) :
+    ResidualStabilityCert (1 / 10^6) s := by
   have hs_pos : (0 : ℝ) < (s : ℝ) := by exact_mod_cast (by omega : 0 < s)
   have hs_ge : (10000 : ℝ) ≤ (s : ℝ) := by exact_mod_cast hs
   have hs_gt_e : Real.exp 1 < (s : ℝ) := lt_of_lt_of_le (lt_trans Real.exp_one_lt_d9 (by norm_num)) hs_ge
@@ -618,22 +641,26 @@ theorem residual_cap_ge_10000 (s : ℕ) (hs : 10000 ≤ s) :
     nlinarith
   -- Witness `cap = 1 - p`!
   refine ⟨1 - p, by linarith, by linarith, ?_, ?_⟩
-  · -- Part 1: Complementary block `M_var ![1 - p, p * Mk_val s] ≤ 1` via fiber sizes `(1 - p, p)`!
+  · -- Part 1: Complementary block `M_var ![1 - p, p * Mk_val s] ≤ 1 - 10⁻⁶ p` via fiber sizes `(1 - p, p)`!
     have hsub : 1 - (1 - p) = p := by ring
     rw [hsub]
     refine M_var_two_le_of_fiber (s := 1 - p) (by linarith) (mul_nonneg hp_pos.le (Mk_val_nonneg s))
-      zero_le_one (by linarith) (by linarith) ?_ ?_
+      (by norm_num; linarith) (by linarith) (by linarith) ?_ ?_
     · rw [show 1 - (1 - p) = p by ring]
-      have hlog : Real.log (1 / (1 - p)) ≤ p / (1 - p) := by
-        have h1mp : 0 < 1 - p := by linarith
-        have h1 : Real.log (1 / (1 - p)) ≤ 1 / (1 - p) - 1 :=
-          Real.log_le_sub_one_of_pos (div_pos one_pos h1mp)
-        have h2 : 1 / (1 - p) - 1 = p / (1 - p) := by field_simp [ne_of_gt h1mp]; ring
-        linarith
-      calc (1 - p) * (Real.log (1 / (1 - p)) / p)
-          ≤ (1 - p) * ((p / (1 - p)) / p) :=
-            mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right hlog hp_pos.le) (by linarith)
-        _ = 1 := by field_simp [ne_of_gt hp_pos, ne_of_gt (show 0 < 1 - p by linarith)]
+      let y := Real.log (1 / (1 - p))
+      have hp1 : 0 < 1 - p := by linarith
+      have hy : p ≤ y := by
+        unfold y; rw [one_div, Real.log_inv]
+        linarith [Real.log_le_sub_one_of_pos hp1]
+      have hex := Real.quadratic_le_exp_of_nonneg (hp_pos.le.trans hy)
+      rw [show Real.exp y = 1 / (1 - p) from Real.exp_log (by positivity),
+        le_div_iff₀ hp1] at hex
+      have hsquare : p^2 ≤ y^2 := pow_le_pow_left₀ hp_pos.le hy 2
+      have hrem := mul_le_mul_of_nonneg_left hsquare hp1.le
+      have hsmall := mul_le_mul_of_nonneg_right hp_lt.le (sq_nonneg p)
+      change (1-p) * (y / p) ≤ _
+      rw [← mul_div_assoc, div_le_iff₀ hp_pos]
+      linarith [sq_nonneg p]
     · rw [show 1 - (1 - p) = p by ring]
       have hlogp : Real.log (1 / p) = D + Real.log D := by
         have h1 : 1 / p = (2 * Us) * D := by dsimp only [p]; field_simp [ne_of_gt hUs_pos, ne_of_gt hD_pos]
@@ -652,9 +679,10 @@ theorem residual_cap_ge_10000 (s : ℕ) (hs : 10000 ≤ s) :
             ≤ (p * Us) * (Real.log (1 / p) / (1 - p)) := mul_le_mul_of_nonneg_right h1 hnn
           _ = (D + Real.log D) / (2 * D * (1 - p)) := by
               rw [hpUs, hlogp]; field_simp [ne_of_gt hD_pos, ne_of_gt (show 0 < 1 - p by linarith)]
-      have hle2 : (D + Real.log D) / (2 * D * (1 - p)) ≤ 1 := by
-        rw [div_le_one (by nlinarith)]; nlinarith
-      exact le_trans hle1 hle2
+      have hle2 : (D + Real.log D) / (2 * D * (1 - p)) ≤ 9/10 := by
+        rw [div_le_iff₀ (by nlinarith)]
+        linarith [mul_le_mul_of_nonneg_left hp_lt.le hD_pos.le]
+      exact le_trans (hle1.trans hle2) (by norm_num; linarith)
   · -- Part 2: Sub-cap comparison `M(1^r, u) ≤ M_{r + s}` whenever `∀ i, u i ≤ 1 - p`!
     intro r k Γ hΓ hcl u hu hu_cap
     set w := r + s
@@ -683,12 +711,14 @@ theorem residual_cap_ge_10000 (s : ℕ) (hs : 10000 ≤ s) :
       dsimp only [g]; rw [hw1, hn]
       exact h
     have hg_pos : 0 < g := lt_of_lt_of_le (by positivity) hg_ge
-    -- Apply `threshold_rounding_bernoulli_bound` with `E = 1`!
+    -- Apply `threshold_rounding_bernoulli_bound` with `E = 1/2`.
     suffices hE : ∑ S ∈ Finset.univ.filter (fun S : Finset (Fin k) => s ≤ S.card),
         bernoulliSubsetWeight (fun i => qThresh T (u i)) S *
-          (1 + ((S.card - s : ℕ) : ℝ) / g) ≤ 1 by
+          (1 + ((S.card - s : ℕ) : ℝ) / g) ≤ 1 / 2 by
       have htr := threshold_rounding_bernoulli_bound (r := r) (s := s) (by omega) hu.1
         (fun i => le_trans (hu_cap i) (by linarith)) hE
+      have hΔ : 0 ≤ Mk_val (r+s) - Mk_val (r+s-1) :=
+        sub_nonneg.mpr (Mk_val_mono (by omega))
       linarith
     -- Case `μ = 0`: every `qThresh T (u i) = 0`, so every `S` with `|S| ≥ s ≥ 1` has weight 0!
     set μ : ℝ := ∑ i : Fin k, qThresh T (u i)
@@ -1163,28 +1193,28 @@ theorem residual_cap_ge_10000 (s : ℕ) (hs : 10000 ≤ s) :
           Real.exp_nat_mul, Real.exp_log hs_pos, Real.exp_log (div_pos hw_pos hs_pos), inv_eq_one_div]
         field_simp [ne_of_gt hs_pos, ne_of_gt hw_pos]
       linarith
-    have hfinal : (1 + (s : ℝ) / g) * Real.exp (-(s : ℝ) * (μ / (s : ℝ) - 1 - Real.log (μ / (s : ℝ)))) ≤ 1 := by
+    have hfinal : (1 + (s : ℝ) / g) * Real.exp (-(s : ℝ) * (μ / (s : ℝ) - 1 - Real.log (μ / (s : ℝ)))) ≤ 1/2 := by
       calc (1 + (s : ℝ) / g) * Real.exp (-(s : ℝ) * (μ / (s : ℝ) - 1 - Real.log (μ / (s : ℝ))))
           ≤ (1 + (w : ℝ) * (s : ℝ)) * (1 / ((s : ℝ) * (w : ℝ) ^ 2)) :=
             mul_le_mul hpref hexp_le (Real.exp_pos _).le (by positivity)
-        _ ≤ 1 := by
-            rw [mul_one_div, div_le_one (by positivity)]
-            have hws_ge : (1 : ℝ) + (w : ℝ) * (s : ℝ) ≤ (w : ℝ) * (s : ℝ) * (w : ℝ) := by
-              have hw2 : (2 : ℝ) ≤ (w : ℝ) := by linarith
-              have hws1 : (1 : ℝ) ≤ (w : ℝ) * (s : ℝ) := by
-                have := mul_le_mul_of_nonneg_right hs_le_w hs_pos.le
-                have := mul_le_mul_of_nonneg_right hs_ge (show (0 : ℝ) ≤ 10000 by norm_num)
-                linarith [mul_le_mul_of_nonneg_left hs_ge (show (0 : ℝ) ≤ (w : ℝ) by linarith)]
-              have := mul_le_mul_of_nonneg_left hw2 (show (0 : ℝ) ≤ (w : ℝ) * (s : ℝ) by positivity)
-              linarith
-            linarith [show (s : ℝ) * (w : ℝ) ^ 2 = (w : ℝ) * (s : ℝ) * (w : ℝ) by ring]
+        _ ≤ 1/2 := by
+            rw [mul_one_div, div_le_div_iff₀ (by positivity) (by norm_num)]
+            have hws : 1 ≤ (w : ℝ) * (s : ℝ) := by nlinarith
+            have hw4 : (4:ℝ) ≤ w := by linarith
+            linarith [mul_le_mul_of_nonneg_right hw4
+              (show 0 ≤ (w:ℝ)*(s:ℝ) by positivity)]
     exact le_trans hch hfinal
+
+/-- Forget the quantitative margin to recover the original comparison. -/
+theorem residual_cap_ge_10000 (s : ℕ) (hs : 10000 ≤ s) :
+    ResidualCapCertificate s :=
+  residualCap_of_stability (by norm_num) (by omega) (residual_stability_ge_10000 s hs)
 
 /-- **Finite-Range Reduction for Uniform Comparison (Paper III):**
 Since `s ≤ 3` (`uniform_comparison_clique_le_three`) and `s ≥ 10000` (`residual_cap_ge_10000`)
 are both proved unconditionally in Lean 4, the full Uniform Comparison Theorem reduces solely
-to the finite range `4 ≤ s ≤ 9999` (verified by exact rational certificates in
-`verify_paper3_clique_collapse.py`). -/
+to the finite range `4 ≤ s ≤ 9999` of residual indices. The hypotheses remain quantified over
+all graphs and prefix lengths. -/
 theorem uniform_comparison_of_finite_range
     (hfin : ∀ s : ℕ, 4 ≤ s → s ≤ 9999 → ResidualCapCertificate s) :
     ∀ (k r s : ℕ) {Γ : FinGraph k}, IsSimpleFinGraph Γ → CliqueBound Γ.adj s →
@@ -1216,29 +1246,6 @@ theorem universal_stab_membership_of_finite_range
     hw hΓ hcl hF
 
 /-! ### Section 4: Uniform Quantitative Stability & Complete Characterization of All Maximizers -/
-
-/-- **Stability Margin Certificate at Residual Clique Bound `s` and Constant `κ > 0`:**
-Captures the two quantitative margin inequalities from Paper III's Stability Theorem:
-1. Above cap `a₀`: `M_var ![a₀, (1 - a₀) * M_s] ≤ 1 - κ * (1 - a₀)` (hence by convexity
-   `M_var ![a, (1 - a) * M_s] ≤ 1 - κ * (1 - a)` for all `a ∈ [a₀, 1]`).
-2. Below cap `a₀`: for every `r : ℕ`, simple graph `Γ` with `ω(Γ) ≤ s`, and `u ∈ P_Γ` with
-   `∀ i, u i ≤ a₀`, `M(1^r, u) ≤ M_{r+s} - κ * (M_{r+s} - M_{r+s-1})`. -/
-def ResidualStabilityCert (κ : ℝ) (s : ℕ) : Prop :=
-  ∃ cap : ℝ, 0 ≤ cap ∧ cap < 1 ∧
-    M_var ![cap, (1 - cap) * Mk_val s] ≤ 1 - κ * (1 - cap) ∧
-    ∀ (r k : ℕ) (Γ : FinGraph k), IsSimpleFinGraph Γ → CliqueBound Γ.adj s →
-      ∀ u : Fin k → ℝ, u ∈ DetectorPolytope Γ → (∀ i, u i ≤ cap) →
-        M_var_any (Fin.append (fun _ : Fin r => (1 : ℝ)) u) ≤
-          Mk_val (r + s) - κ * (Mk_val (r + s) - Mk_val (r + s - 1))
-
-/-- Every `ResidualStabilityCert κ s` (`κ ≥ 0`) implies `ResidualCapCertificate s` (for `s ≥ 1`). -/
-lemma residualCap_of_stability {κ : ℝ} (hκ : 0 ≤ κ) {s : ℕ} (hs : 1 ≤ s)
-    (hstab : ResidualStabilityCert κ s) : ResidualCapCertificate s := by
-  obtain ⟨cap, hcap0, hcap1, hcomp, hsub⟩ := hstab
-  refine ⟨cap, hcap0, hcap1, le_trans hcomp (by nlinarith), fun r k Γ hΓ hcl u hu hle => ?_⟩
-  have hinc : 0 ≤ Mk_val (r + s) - Mk_val (r + s - 1) :=
-    sub_nonneg.mpr (Mk_val_mono (by omega))
-  exact le_trans (hsub r k Γ hΓ hcl u hu hle) (by nlinarith)
 
 /-- Convexity along `[a₀, 1]` for the stability complementary block:
 if `M(a₀, (1 - a₀) * C) ≤ 1 - κ * (1 - a₀)`, then `M(a, (1 - a) * C) ≤ 1 - κ * (1 - a)`
@@ -1411,13 +1418,35 @@ theorem residual_stability_one : ResidualStabilityCert (1 / 10 ^ 6 : ℝ) 1 := b
     rw [hsub1]
     nlinarith
 
+/-- Prefix-dependent stability, needed when r+s switches the numerical regime. -/
+def ResidualStabilityAt (κ : ℝ) (s r : ℕ) : Prop :=
+  ∃ cap : ℝ, 0 ≤ cap ∧ cap < 1 ∧
+    M_var ![cap, (1-cap)*Mk_val s] ≤ 1 - κ*(1-cap) ∧
+    ∀ (k : ℕ) (Γ : FinGraph k), IsSimpleFinGraph Γ → CliqueBound Γ.adj s →
+      ∀ u : Fin k → ℝ, u ∈ DetectorPolytope Γ → (∀ i, u i ≤ cap) →
+        M_var_any (Fin.append (fun _ : Fin r => (1:ℝ)) u) ≤
+          Mk_val (r+s) - κ*(Mk_val (r+s)-Mk_val (r+s-1))
+
+lemma ResidualStabilityCert.atPrefix {κ : ℝ} {s : ℕ} (h : ResidualStabilityCert κ s) (r : ℕ) :
+    ResidualStabilityAt κ s r := by
+  obtain ⟨a, ha, ha', hm, hsub⟩ := h
+  exact ⟨a, ha, ha', hm, hsub r⟩
+
+lemma ResidualStabilityAt.toCap {κ : ℝ} {s r : ℕ} (h : ResidualStabilityAt κ s r)
+    (hκ : 0 ≤ κ) : ResidualCapAt s r := by
+  obtain ⟨a, ha, ha', hm, hsub⟩ := h
+  refine ⟨a, ha, ha', hm.trans (sub_le_self _ (mul_nonneg hκ (by linarith))), ?_⟩
+  intro k Γ hΓ hcl u hu hmax
+  exact (hsub k Γ hΓ hcl u hu hmax).trans
+    (sub_le_self _ (mul_nonneg hκ (sub_nonneg.mpr (Mk_val_mono (by omega)))))
+
 /-- **Uniform Quantitative Stability Theorem (Paper III, Theorem "Uniform stability and all maximizing detectors"):**
 Given `ResidualStabilityCert κ s` for all `s ≥ 1` (`0 < κ ≤ 1`), for EVERY `r : ℕ`, `s ≥ 1`,
 every finite simple graph `Γ` on `Fin k` with `CliqueBound Γ.adj s`, every `u ∈ DetectorPolytope Γ`,
 and every threshold `t ∈ [0, 1]` such that `# {i | t < u i} < s` (equivalently `u_{(s)} ≤ t`),
 `M_{r+s} - M(1^r, u) ≥ κ * (M_{r+s} - M_{r+s-1}) * (1 - t)`. -/
-theorem uniform_stability_of_certs {κ : ℝ} (hκ0 : 0 ≤ κ) (hκ1 : κ ≤ 1)
-    (hcerts : ∀ s : ℕ, 1 ≤ s → ResidualStabilityCert κ s) :
+theorem uniform_stability_of_prefix_certs {κ : ℝ} (hκ0 : 0 ≤ κ) (hκ1 : κ ≤ 1)
+    (hcerts : ∀ s : ℕ, 1 ≤ s → ∀ r, ResidualStabilityAt κ s r) :
     ∀ (s k r : ℕ), 1 ≤ s → ∀ {Γ : FinGraph k}, IsSimpleFinGraph Γ → CliqueBound Γ.adj s →
     ∀ {u : Fin k → ℝ}, u ∈ DetectorPolytope Γ →
     ∀ {t : ℝ}, 0 ≤ t → t ≤ 1 →
@@ -1428,7 +1457,7 @@ theorem uniform_stability_of_certs {κ : ℝ} (hκ0 : 0 ≤ κ) (hκ1 : κ ≤ 1
   have hcomp_all : ∀ (k r s : ℕ) {Γ : FinGraph k}, IsSimpleFinGraph Γ → CliqueBound Γ.adj s →
       ∀ {u : Fin k → ℝ}, u ∈ DetectorPolytope Γ →
         M_var_any (Fin.append (fun _ : Fin r => (1 : ℝ)) u) ≤ Mk_val (r + s) :=
-    uniform_comparison_of_caps fun s hs4 => residualCap_of_stability hκ0 (by omega) (hcerts s (by omega))
+    uniform_comparison_of_prefix_caps fun s hs4 r => (hcerts s (by omega) r).toCap hκ0
   intro s
   induction s with
   | zero => intro _ _ hs; omega
@@ -1437,10 +1466,10 @@ theorem uniform_stability_of_certs {κ : ℝ} (hκ0 : 0 ≤ κ) (hκ1 : κ ≤ 1
     set s := s' + 1
     set w := r + s
     have hΔ_nn : 0 ≤ Mk_val w - Mk_val (w - 1) := sub_nonneg.mpr (Mk_val_mono (by omega))
-    obtain ⟨a₀, ha₀0, ha₀1, hcomp_end, hsub_cap⟩ := hcerts s (by omega)
+    obtain ⟨a₀, ha₀0, ha₀1, hcomp_end, hsub_cap⟩ := hcerts s (by omega) r
     -- Case 1: `∀ i, u i ≤ a₀` -> sub-cap margin directly gives `κ * ΔM_w ≥ κ * ΔM_w * (1 - t)`!
     by_cases hall : ∀ i : Fin k, u i ≤ a₀
-    · have h1 := hsub_cap r k Γ hΓ hcl u hu hall
+    · have h1 := hsub_cap k Γ hΓ hcl u hu hall
       have h2 : κ * (Mk_val w - Mk_val (w - 1)) * (1 - t) ≤ κ * (Mk_val w - Mk_val (w - 1)) := by
         nlinarith [mul_nonneg hκ0 hΔ_nn]
       linarith
@@ -1650,8 +1679,8 @@ If `Γ` is a simple graph on `Fin (n + 1)` with clique number `w ≥ 1` (`Clique
 containing a `w`-clique), and `u ∈ DetectorPolytope Γ` satisfies the stability bound with `κ > 0`,
 then there exists a maximum `w`-clique `C` of `Γ` such that for every vertex `i`:
 `|u i - indVec C i| ≤ 2 * (Mk_val w - M_var u) / (κ * (Mk_val w - Mk_val (w - 1)))`. -/
-theorem maximizer_distance_to_max_clique {κ : ℝ} (hκ0 : 0 < κ) (hκ1 : κ ≤ 1)
-    (hcerts : ∀ s : ℕ, 1 ≤ s → ResidualStabilityCert κ s)
+theorem maximizer_distance_of_prefix_certs {κ : ℝ} (hκ0 : 0 < κ) (hκ1 : κ ≤ 1)
+    (hcerts : ∀ s : ℕ, 1 ≤ s → ∀ r, ResidualStabilityAt κ s r)
     {n w : ℕ} (hw : 1 ≤ w) {Γ : FinGraph (n + 1)} (hΓ : IsSimpleFinGraph Γ)
     (hcl : CliqueBound Γ.adj w)
     (hex : ∃ K : Finset (Fin (n + 1)), IsClique Γ K ∧ K.card = w)
@@ -1722,7 +1751,7 @@ theorem maximizer_distance_to_max_clique {κ : ℝ} (hκ0 : 0 < κ) (hκ1 : κ �
           Finset.mem_filter.mpr ⟨Finset.mem_univ i, lt_trans hm_gt hgt⟩⟩
       have hle := Finset.card_le_card hsub
       rw [Finset.card_erase_of_mem hv0, hH_eq] at hle; omega
-    have hstab := uniform_stability_of_certs hκ0.le hκ1 hcerts w (n + 1) 0 hw hΓ hcl hu
+    have hstab := uniform_stability_of_prefix_certs hκ0.le hκ1 hcerts w (n + 1) 0 hw hΓ hcl hu
       (by linarith) hm_le1 hcnt
     rw [M_var_any_append_zero_left hu.1, zero_add] at hstab
     refine ⟨H, hH_cl, hH_eq, fun i => ?_⟩
@@ -1743,7 +1772,7 @@ theorem maximizer_distance_to_max_clique {κ : ℝ} (hκ0 : 0 < κ) (hκ1 : κ �
   · -- Case 2: `|H| < w`: apply stability with `t = 1 / 2`!
     have hcnt : (Finset.univ.filter (fun i : Fin (n + 1) => (1 / 2 : ℝ) < u i)).card < w := by
       change H.card < w; omega
-    have hstab := uniform_stability_of_certs hκ0.le hκ1 hcerts w (n + 1) 0 hw hΓ hcl hu
+    have hstab := uniform_stability_of_prefix_certs hκ0.le hκ1 hcerts w (n + 1) 0 hw hΓ hcl hu
       (by norm_num) (by norm_num) hcnt
     rw [M_var_any_append_zero_left hu.1, zero_add] at hstab
     change κ * (Mk_val w - Mk_val (w - 1)) * (1 - 1 / 2) ≤ Mk_val w - M_var u at hstab
@@ -1759,8 +1788,8 @@ theorem maximizer_distance_to_max_clique {κ : ℝ} (hκ0 : 0 < κ) (hκ1 : κ �
 /-- **Complete Characterization of All Maximizing Detectors (Paper III, Theorem "Uniform stability and all maximizing detectors"):**
 For every finite simple graph `Γ` on `Fin (n + 1)` with clique number `w ≥ 1`, a detector `u ∈ DetectorPolytope Γ`
 attains `M_var u = Mk_val w` IF AND ONLY IF `u = indVec C` for some maximum `w`-clique `C` of `Γ`! -/
-theorem all_maximizing_detectors_eq_max_cliques {κ : ℝ} (hκ0 : 0 < κ) (hκ1 : κ ≤ 1)
-    (hcerts : ∀ s : ℕ, 1 ≤ s → ResidualStabilityCert κ s)
+theorem maximizing_detectors_of_prefix_certs {κ : ℝ} (hκ0 : 0 < κ) (hκ1 : κ ≤ 1)
+    (hcerts : ∀ s : ℕ, 1 ≤ s → ∀ r, ResidualStabilityAt κ s r)
     {n w : ℕ} (hw : 1 ≤ w) {Γ : FinGraph (n + 1)} (hΓ : IsSimpleFinGraph Γ)
     (hcl : CliqueBound Γ.adj w)
     (hex : ∃ K : Finset (Fin (n + 1)), IsClique Γ K ∧ K.card = w)
@@ -1768,7 +1797,7 @@ theorem all_maximizing_detectors_eq_max_cliques {κ : ℝ} (hκ0 : 0 < κ) (hκ1
     M_var u = Mk_val w ↔ ∃ C : Finset (Fin (n + 1)), IsClique Γ C ∧ C.card = w ∧ u = indVec C := by
   constructor
   · intro hMeq
-    obtain ⟨C, hC_cl, hC_card, hdist⟩ := maximizer_distance_to_max_clique hκ0 hκ1 hcerts hw hΓ hcl hex hu
+    obtain ⟨C, hC_cl, hC_card, hdist⟩ := maximizer_distance_of_prefix_certs hκ0 hκ1 hcerts hw hΓ hcl hex hu
     refine ⟨C, hC_cl, hC_card, funext fun i => ?_⟩
     have h0 := hdist i
     rw [hMeq, sub_self, mul_zero, zero_div] at h0
@@ -1784,5 +1813,46 @@ theorem all_maximizing_detectors_eq_max_cliques {κ : ℝ} (hκ0 : 0 < κ) (hκ1
     have hC1 : restrictWeight (indVec C) C = fun _ => 1 := by
       ext a; simp only [restrictWeight, indVec, (C.equivFin.symm a).2, ↓reduceIte]
     rw [hCc0, hC1, M_var_any_append_zero (fun _ => zero_le_one), M_var_any_ones, hC_card]
+
+theorem uniform_stability_of_certs {κ : ℝ} (hκ0 : 0 ≤ κ) (hκ1 : κ ≤ 1)
+    (hcerts : ∀ s : ℕ, 1 ≤ s → ResidualStabilityCert κ s) :
+    ∀ (s k r : ℕ), 1 ≤ s → ∀ {Γ : FinGraph k}, IsSimpleFinGraph Γ → CliqueBound Γ.adj s →
+    ∀ {u : Fin k → ℝ}, u ∈ DetectorPolytope Γ →
+    ∀ {t : ℝ}, 0 ≤ t → t ≤ 1 →
+      (Finset.univ.filter (fun i : Fin k => t < u i)).card < s →
+      κ * (Mk_val (r + s) - Mk_val (r + s - 1)) * (1 - t) ≤
+        Mk_val (r + s) - M_var_any (Fin.append (fun _ : Fin r => (1 : ℝ)) u) :=
+  uniform_stability_of_prefix_certs hκ0 hκ1 (fun s hs => (hcerts s hs).atPrefix)
+
+theorem maximizer_distance_to_max_clique {κ : ℝ} (hκ0 : 0 < κ) (hκ1 : κ ≤ 1)
+    (hcerts : ∀ s : ℕ, 1 ≤ s → ResidualStabilityCert κ s)
+    {n w : ℕ} (hw : 1 ≤ w) {Γ : FinGraph (n + 1)} (hΓ : IsSimpleFinGraph Γ)
+    (hcl : CliqueBound Γ.adj w)
+    (hex : ∃ K : Finset (Fin (n + 1)), IsClique Γ K ∧ K.card = w)
+    {u : Fin (n + 1) → ℝ} (hu : u ∈ DetectorPolytope Γ) :
+    ∃ C : Finset (Fin (n + 1)), IsClique Γ C ∧ C.card = w ∧
+      ∀ i : Fin (n + 1), |u i - indVec C i| ≤
+        2 * (Mk_val w - M_var u) / (κ * (Mk_val w - Mk_val (w - 1))) :=
+  maximizer_distance_of_prefix_certs hκ0 hκ1 (fun s hs => (hcerts s hs).atPrefix) hw hΓ hcl hex hu
+
+theorem all_maximizing_detectors_eq_max_cliques {κ : ℝ} (hκ0 : 0 < κ) (hκ1 : κ ≤ 1)
+    (hcerts : ∀ s : ℕ, 1 ≤ s → ResidualStabilityCert κ s)
+    {n w : ℕ} (hw : 1 ≤ w) {Γ : FinGraph (n + 1)} (hΓ : IsSimpleFinGraph Γ)
+    (hcl : CliqueBound Γ.adj w)
+    (hex : ∃ K : Finset (Fin (n + 1)), IsClique Γ K ∧ K.card = w)
+    {u : Fin (n + 1) → ℝ} (hu : u ∈ DetectorPolytope Γ) :
+    M_var u = Mk_val w ↔ ∃ C : Finset (Fin (n + 1)), IsClique Γ C ∧ C.card = w ∧ u = indVec C :=
+  maximizing_detectors_of_prefix_certs hκ0 hκ1 (fun s hs => (hcerts s hs).atPrefix) hw hΓ hcl hex hu
+
+/-- Only residual indices 2 through 9999 remain in the stability hypothesis.
+Each such certificate still quantifies over all prefix lengths and graphs. -/
+theorem residual_stability_of_finite_range
+    (hfin : ∀ s : ℕ, 2 ≤ s → s ≤ 9999 → ResidualStabilityCert (1 / 10^6) s)
+    (s : ℕ) (hs : 1 ≤ s) : ResidualStabilityCert (1 / 10^6) s := by
+  by_cases h : s = 1
+  · subst s; exact residual_stability_one
+  by_cases h' : s ≤ 9999
+  · exact hfin s (by omega) h'
+  · exact residual_stability_ge_10000 s (by omega)
 
 end MaynardTaoAnalytic

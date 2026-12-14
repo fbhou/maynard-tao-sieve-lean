@@ -552,9 +552,12 @@ theorem weylEssSpectrum_A_u_subset {n : ℕ} {u : Fin (n + 2) → ℝ} (hu : ∀
 
 /-- Lower inclusion on the open interval `(0, M(w))` for a snoc weight `Fin.snoc w b`
 via explicit shrinking coordinate-slice Weyl sequences built from the continuous maximizer of `w`. -/
-lemma weylEssSpectrum_snoc_Ioo {n : ℕ} {w : Fin (n + 1) → ℝ} (hw : ∀ j, 0 < w j)
+lemma exists_localized_weyl_sequence {n : ℕ} {w : Fin (n + 1) → ℝ} (hw : ∀ j, 0 < w j)
     {b : ℝ} (hb : 0 ≤ b) {t : ℝ} (ht0 : 0 < t) (htM : t < M_var w) :
-    t ∈ weylEssSpectrum (A_u (Fin.snoc (α := fun _ => ℝ) w b)) := by
+    ∃ f : ℕ → L2Simplex (n + 2), (∀ k, ‖f k‖ = 1) ∧
+      (∀ ψ, Tendsto (fun k => ⟪f k, ψ⟫) atTop (𝓝 0)) ∧
+      Tendsto (fun k => ‖A_op (Fin.last (n + 1)) (f k)‖) atTop (𝓝 0) ∧
+      Tendsto (fun k => ‖A_u (Fin.snoc w b) (f k) - t • f k‖) atTop (𝓝 0) := by
   -- Step 1: Normalized continuous eigenfunction `gC ∈ C(Δ_{n+1})` for `w` with `‖toL2 gC‖ = 1`
   obtain ⟨g0, hg0_pos, hg0_eig_C, _, hg0_ne, _⟩ := maximizer_continuous_pos_lipschitz n w hw
   have hnorm_pos : 0 < ‖toL2 g0‖ := norm_pos_iff.mpr hg0_ne
@@ -1108,7 +1111,6 @@ lemma weylEssSpectrum_snoc_Ioo {n : ℕ} {w : Fin (n + 1) → ℝ} (hw : ∀ j, 
           (Real.sqrt_sq (norm_nonneg _)).symm
       _ ≤ Real.sqrt (2 * r k) := Real.sqrt_le_sqrt hnorm_sq
   -- Step 7: Combine Parts 6a & 6b and send `k → ∞`!
-  refine ⟨f, hf_norm, hf_weak, ?_⟩
   have htot_bd : ∀ k, ‖A_u (Fin.snoc (α := fun _ => ℝ) w b) (f k) - t • f k‖ ≤
       M_var w * r k + b * Real.sqrt (2 * r k) := fun k => by
     have hsplit : A_u (Fin.snoc (α := fun _ => ℝ) w b) (f k) - t • f k =
@@ -1129,7 +1131,18 @@ lemma weylEssSpectrum_snoc_Ioo {n : ℕ} {w : Fin (n + 1) → ℝ} (hw : ∀ j, 
     have h1 := hr_lim.const_mul (M_var w)
     have h2 := (Real.continuous_sqrt.continuousAt.tendsto.comp (hr_lim.const_mul 2)).const_mul b
     simpa only [Function.comp_def, mul_zero, Real.sqrt_zero, add_zero] using h1.add h2
-  exact squeeze_zero (fun _ => norm_nonneg _) htot_bd hlim_rhs
+  refine ⟨f, hf_norm, hf_weak, ?_, squeeze_zero (fun _ => norm_nonneg _) htot_bd hlim_rhs⟩
+  refine squeeze_zero (fun _ => norm_nonneg _) hAlast_bd ?_
+  simpa only [Function.comp_def, mul_zero, Real.sqrt_zero] using
+    Real.continuous_sqrt.continuousAt.tendsto.comp (hr_lim.const_mul 2)
+
+/-- Forget the localization estimate to obtain the usual Weyl inclusion. -/
+lemma weylEssSpectrum_snoc_Ioo {n : ℕ} {w : Fin (n + 1) → ℝ} (hw : ∀ j, 0 < w j)
+    {b : ℝ} (hb : 0 ≤ b) {t : ℝ} (ht0 : 0 < t) (htM : t < M_var w) :
+    t ∈ weylEssSpectrum (A_u (Fin.snoc (α := fun _ => ℝ) w b)) := by
+  obtain ⟨f, hn, hwk, _, he⟩ := exists_localized_weyl_sequence hw hb ht0 htM
+  exact ⟨f, hn, hwk, he⟩
+
 
 /-- **Paper I Theorem 1.2(a): Exact Essential Spectrum of `A_u`:**
 For every dimension `n + 2 ≥ 2` and strictly positive weight vector `u : Fin (n + 2) → ℝ`,

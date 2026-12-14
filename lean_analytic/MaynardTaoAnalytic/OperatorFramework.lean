@@ -1116,11 +1116,11 @@ theorem M_var_perm {n : ℕ} {u : Fin (n + 1) → ℝ} (hu : ∀ i, 0 ≤ u i) (
 
 /-! ### Weighted Coordinate Slicing and Thin-Collar Support Invariance (Paper I Lemma 2.1(b),(d)) -/
 
-/-- **Weighted Last-Coordinate Slicing on `L²(Δ_{n+2})`:**
-For any `u ≥ 0` and any `f ∈ L²(Δ_{n+2})`, `∑ i, u i * J_{i.castSucc}(f) ≤ M_var u * ‖f‖²`,
-with **strict inequality** whenever `f ≠ 0` and `M_var u > 0`. -/
-theorem L2_strict_last_coord_slicing {n : ℕ} {u : Fin (n + 1) → ℝ} (_hu : ∀ i, 0 ≤ u i)
+/-- Slicing with the first moment of the last coordinate retained. -/
+theorem L2_last_slicing_with_moment {n : ℕ} {u : Fin (n + 1) → ℝ} (_hu : ∀ i, 0 ≤ u i)
     (f : L2Simplex (n + 2)) :
+    (∑ i : Fin (n + 1), u i * J_func i.castSucc f ≤
+      M_var u * (‖f‖ ^ 2 - ∫ x in simplex (n+2), x (Fin.last (n+1)) * (f x)^2)) ∧
     (∑ i : Fin (n + 1), u i * J_func i.castSucc f ≤ M_var u * ‖f‖ ^ 2) ∧
     (0 < M_var u → f ≠ 0 → ∑ i : Fin (n + 1), u i * J_func i.castSucc f < M_var u * ‖f‖ ^ 2) := by
   have hF2 := L2Simplex.integrable_sq_onSimplex f
@@ -1386,6 +1386,50 @@ theorem L2_strict_last_coord_slicing {n : ℕ} {u : Fin (n + 1) → ℝ} (_hu : 
       rw [heq, integral_sub hslice_I_int hzh_int, hI_eq]
     rw [← hsplit, hJ_sum_eq, ← integral_const_mul]
     exact integral_mono_ae h_sum_int (h1zh_int.const_mul (M_var u)) hpt_ae
+  have hmoment : (∫ x in simplex (n+2), x (Fin.last (n+1)) * (f x)^2) =
+      ∫ z in Ioo (0:ℝ) 1, z * h z := by
+    let i := Fin.last (n+1)
+    let U := fun x : Fin (n+2) → ℝ => x i * (onSimplex (n+2) f x)^2
+    have hi : Integrable U volume := by
+      refine hF2.mono' ((measurable_pi_apply i).aestronglyMeasurable.mul
+        hF2.aestronglyMeasurable) ?_
+      filter_upwards with x
+      by_cases hx : x ∈ simplex (n+2)
+      · have hu := simplex_subset_unitCube _ hx i trivial
+        unfold U
+        rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg hu.1,
+          abs_of_nonneg (sq_nonneg _)]
+        exact mul_le_of_le_one_left (sq_nonneg _) hu.2
+      · simp [U,onSimplex,hx]
+    have he : (simplex (n+2)).indicator (fun x => x i * (f x)^2) = U := by
+      ext x; by_cases hx : x ∈ simplex (n+2) <;> simp [U,onSimplex,hx]
+    have hp : Integrable (fun p : ℝ × (Fin (n+1) → ℝ) => U (e.symm p)) (volume.prod volume) := by
+      rw [← Measure.volume_eq_prod]
+      exact (hmp_symm.integrable_comp_emb e.symm.measurableEmbedding).mpr hi
+    rw [← integral_indicator (simplex_measurableSet _), he, ← hmp_symm.integral_comp' (g := U),
+      Measure.volume_eq_prod, integral_prod _ hp]
+    rw [setIntegral_congr_set Ioo_ae_eq_Icc, ← integral_indicator measurableSet_Icc]
+    refine integral_congr_ae ?_
+    have ha : ∀ᵐ z : ℝ ∂volume, z ∈ Icc (0:ℝ) 1 → z ∈ Ioo (0:ℝ) 1 :=
+      (Ioo_ae_eq_Icc (a := (0:ℝ)) (b := 1) (μ := volume)).symm.mono (fun _ hz => hz.mp)
+    filter_upwards [ha] with z hz
+    have he' (x : Fin (n+1) → ℝ) : e.symm (z,x) = i.insertNth z x := rfl
+    simp_rw [he']
+    by_cases hm : z ∈ Icc (0:ℝ) 1
+    · rw [Set.indicator_of_mem hm]
+      change _ = z * ((1-z)^(n+1) * I_func (n+1) (g z))
+      rw [hI_slice_eq z (hz hm), ← integral_const_mul]
+      unfold U i; simp only [Fin.insertNth_apply_same]
+    · rw [Set.indicator_of_notMem hm]
+      have hzero (x : Fin (n+1) → ℝ) : U (i.insertNth z x) = 0 := by
+        have hn : i.insertNth (α := fun _ => ℝ) z x ∉ simplex (n+2) := by
+          intro hx
+          have hzi := simplex_subset_unitCube _ hx i trivial
+          rw [Fin.insertNth_apply_same] at hzi
+          exact hm hzi
+        simp [U,onSimplex,hn]
+      simp_rw [hzero, integral_zero]
+  refine ⟨by rw [hmoment]; exact hle_1z, ?_⟩
   have hzh_ge0 : 0 ≤ ∫ z in Ioo (0 : ℝ) 1, z * h z :=
     setIntegral_nonneg measurableSet_Ioo fun z hz => mul_nonneg (le_of_lt hz.1) (h_nonneg z hz)
   refine ⟨by nlinarith [M_var_nonneg u], fun hMpos hf_ne => ?_⟩
@@ -1402,6 +1446,15 @@ theorem L2_strict_last_coord_slicing {n : ℕ} {u : Fin (n + 1) → ℝ} (_hu : 
     have h0 : ‖f‖ ^ 2 = 0 := by rw [hI_eq, integral_congr_ae hae_h, integral_zero]
     linarith
   nlinarith
+
+/-- **Weighted Last-Coordinate Slicing on `L²(Δ_{n+2})`:**
+For any `u ≥ 0` and any `f ∈ L²(Δ_{n+2})`, `∑ i, u i * J_{i.castSucc}(f) ≤ M_var u * ‖f‖²`,
+with **strict inequality** whenever `f ≠ 0` and `M_var u > 0`. -/
+theorem L2_strict_last_coord_slicing {n : ℕ} {u : Fin (n + 1) → ℝ} (hu : ∀ i, 0 ≤ u i)
+    (f : L2Simplex (n + 2)) :
+    (∑ i : Fin (n + 1), u i * J_func i.castSucc f ≤ M_var u * ‖f‖ ^ 2) ∧
+    (0 < M_var u → f ≠ 0 → ∑ i : Fin (n + 1), u i * J_func i.castSucc f < M_var u * ‖f‖ ^ 2) := by
+  exact (L2_last_slicing_with_moment hu f).2
 
 /-- **Thin-Collar Support Invariance (Paper I Lemma 2.1(d)):**
 Appending a zero weight preserves `M_var`: `M_var (Fin.snoc u 0) = M_var u`. -/

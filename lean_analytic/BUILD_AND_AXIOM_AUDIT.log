@@ -1,161 +1,1660 @@
-✔ [6374/6381] Built MaynardTaoAnalytic.LargeResidualCliqueBounds (143s)
-✔ [6376/6381] Built MaynardTaoAnalytic (12s)
-ℹ [6379/6381] Built AuditAnalyticAxioms (12s)
-info: AuditAnalyticAxioms.lean:15:0: 'MaynardTaoAnalytic.STAB_downward_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:16:0: 'MaynardTaoAnalytic.bipolar_stab_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:17:0: 'MaynardTaoAnalytic.fulkerson_antiblocking_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:18:0: 'MaynardTaoAnalytic.antiblocking_variational_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:21:0: 'MaynardTaoAnalytic.two_dim_ode_first_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:22:0: 'MaynardTaoAnalytic.two_dim_ode_explicit_p' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:23:0: 'MaynardTaoAnalytic.partial_fraction_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:24:0: 'MaynardTaoAnalytic.boundary_cond_iff_transFn_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:25:0: 'MaynardTaoAnalytic.transcendental_exists_unique_root' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:26:0: 'MaynardTaoAnalytic.classical_A2_lambert_W_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:27:0: 'MaynardTaoAnalytic.two_dim_eigenvalue_must_solve_transcendental' depends on axioms: [propext,
+Lean 4 v4.36.0 / Mathlib v4.36.0    Final audit 2026-12-14 11:07:00 JST
+Direct lean -j2 rebuild from source in an isolated output tree with precompiled external dependencies.
+All 533 local modules were compiled from the files in this distribution. Successful compilations are listed in import order.
+Built MaynardTaoAnalytic.AntiblockingBipolar (10.3s)
+Built MaynardTaoAnalytic.TwoDimCompleteSpectrum (17.4s)
+Built MaynardTaoAnalytic.SimplexSlicing (12.7s)
+Built MaynardTaoAnalytic.ContinuousMainTheorems (17.3s)
+Built MaynardTaoAnalytic.OperatorFramework (30.8s)
+Built MaynardTaoAnalytic.MaximizerExistence (27.8s)
+Built MaynardTaoAnalytic.PositivityLipschitz (41.2s)
+Built MaynardTaoAnalytic.EssentialSpectrum (36s)
+Built MaynardTaoAnalytic.SmoothnessDecrease (31.4s)
+Built MaynardTaoAnalytic.RealAnalyticity (15.7s)
+Built MaynardTaoAnalytic.AnalyticPerturbationHessian (48.6s)
+Built MaynardTaoAnalytic.TopLevelBridges (23.5s)
+Built MaynardTaoAnalytic.FiberAndRadiusBounds (16.1s)
+Built MaynardTaoAnalytic.RadiusAndIncrementLower (25.2s)
+Built MaynardTaoAnalytic.WeightedDeletion (36.3s)
+Built MaynardTaoAnalytic.RamseyAndThresholdRounding (17.9s)
+Built MaynardTaoAnalytic.BlockCompressionAndSymmetry (33.4s)
+Built MaynardTaoAnalytic.AsymptoticsAndIncrementLower (45.6s)
+Built MaynardTaoAnalytic.BlockCompressionMain (42s)
+Built MaynardTaoAnalytic.ThresholdRoundingAndCliqueCollapse (37.5s)
+Built MaynardTaoAnalytic.LargeResidualCliqueBounds (105.3s)
+Built MaynardTaoAnalytic.SharpInterpolation (11.6s)
+Built MaynardTaoAnalytic.RadiusCalculus (13.9s)
+Built MaynardTaoAnalytic.RoundingLower (13.8s)
+Built MaynardTaoAnalytic.RadiusEnclosures (13.5s)
+Built MaynardTaoAnalytic.SmallResidualStability (10.6s)
+Built MaynardTaoAnalytic.CapEndpoints (12.7s)
+Built MaynardTaoAnalytic.ResidualEndpoints (11.8s)
+Built MaynardTaoAnalytic.MiddleCapTable (11.9s)
+Built MaynardTaoAnalytic.PrefixCertificates (12.1s)
+Built MaynardTaoAnalytic.AppendedWeights (10.7s)
+Built MaynardTaoAnalytic.OddSpectrum (12.6s)
+Built MaynardTaoAnalytic.IncrementLimits (13s)
+Built MaynardTaoAnalytic.WeightRounding (11.9s)
+Built MaynardTaoAnalytic.CriticalTransition (12.4s)
+Built MaynardTaoAnalytic.AdaptiveRounding (12.1s)
+Built MaynardTaoAnalytic.ImplicitLower (14s)
+Built MaynardTaoAnalytic.ImplicitFormula (11.9s)
+Built MaynardTaoAnalytic.EnergyEntropy (12.4s)
+Built MaynardTaoAnalytic.EnergyMarginals (12.5s)
+Built MaynardTaoAnalytic.CriticalEnergy (11.3s)
+Built MaynardTaoAnalytic.PackingTiers (11.7s)
+Built MaynardTaoAnalytic.PackingTable (12.2s)
+Built MaynardTaoAnalytic.PackingWitnesses (11.9s)
+Built MaynardTaoAnalytic.KrylovNumbers (93.7s)
+Built MaynardTaoAnalytic.KrylovMonomials (11.1s)
+Built MaynardTaoAnalytic.LowMomentNumbers (110.3s)
+Built MaynardTaoAnalytic.KrylovCounting (10.8s)
+Built MaynardTaoAnalytic.KrylovMoments (11.5s)
+Built MaynardTaoAnalytic.KrylovBounds (10.5s)
+Built MaynardTaoAnalytic.LowDimensionTrials (10.3s)
+Built MaynardTaoAnalytic.TierRamsey (12s)
+Built MaynardTaoAnalytic.TierCharge (12s)
+Built MaynardTaoAnalytic.TailEnvelope (12.6s)
+Built MaynardTaoAnalytic.TailThreshold (12.3s)
+Built MaynardTaoAnalytic.TailChernoff (12.6s)
+Built MaynardTaoAnalytic.TailArithmetic (11.2s)
+Built MaynardTaoAnalytic.TailWindows (11.4s)
+Built MaynardTaoAnalytic.TailCover (13.3s)
+Built MaynardTaoAnalytic.CliqueCollapse (12.6s)
+Built MaynardTaoAnalytic.DeletionSequences (10.4s)
+Built MaynardTaoAnalytic.SlackControl (10.4s)
+Built MaynardTaoAnalytic.FifthRounding (10.2s)
+Built MaynardTaoAnalytic.SharpImplicitLower (11.1s)
+Built MaynardTaoAnalytic.DeficitCoordinates (10.1s)
+Built MaynardTaoAnalytic.DeficitScores (12.3s)
+Built MaynardTaoAnalytic.DeficitGain (12s)
+Built MaynardTaoAnalytic.DeficitIntegrals (12.7s)
+Built MaynardTaoAnalytic.DeficitWeight (11.5s)
+Built MaynardTaoAnalytic.DeficitProfile (11.2s)
+Built MaynardTaoAnalytic.FiberComparison (11.3s)
+Built MaynardTaoAnalytic.DeficitSimplex (11.4s)
+Built MaynardTaoAnalytic.StrictNegativity (11.8s)
+Built MaynardTaoAnalytic.BoundedAppend (12s)
+Built MaynardTaoAnalytic.SpectralSubspace (11.6s)
+Built MaynardTaoAnalytic.CoordinateMultipliers (11s)
+Built MaynardTaoAnalytic.FiberMoments (11.2s)
+Built MaynardTaoAnalytic.EigenLocalization (13s)
+Built MaynardTaoAnalytic.CriticalMass (11.4s)
+Built MaynardTaoAnalytic.CriticalVariance (12.4s)
+Built MaynardTaoAnalytic.CliqueJoin (12.5s)
+Built MaynardTaoAnalytic.JoinDeficit (10.9s)
+Built MaynardTaoAnalytic.JoinRelative (13.9s)
+Built MaynardTaoAnalytic.ShortFiberDual (12.3s)
+Built MaynardTaoAnalytic.FockDomain (10.6s)
+Built MaynardTaoAnalytic.FockKernel (10.5s)
+Built MaynardTaoAnalytic.FockRadius (10.2s)
+Built MaynardTaoAnalytic.FockSlice (9.3s)
+Built MaynardTaoAnalytic.FockCreation (9.6s)
+Built MaynardTaoAnalytic.FockCommute (13.4s)
+Built MaynardTaoAnalytic.FockCross (9s)
+Built MaynardTaoAnalytic.FockBalance (17.3s)
+Built MaynardTaoAnalytic.FockGround (16.4s)
+Built MaynardTaoAnalytic.FockLift (16.1s)
+Built MaynardTaoAnalytic.FockOverlap (18.8s)
+Built MaynardTaoAnalytic.FockContraction (17.5s)
+Built MaynardTaoAnalytic.FockStep (17.2s)
+Built MaynardTaoAnalytic.PointwiseIncrement (14.6s)
+Built MaynardTaoAnalytic.SectionTest (17.8s)
+Built MaynardTaoAnalytic.SectionProfile (16.7s)
+Built MaynardTaoAnalytic.SectionLimit (18.9s)
+Built MaynardTaoAnalytic.WindowBalance (17.6s)
+Built MaynardTaoAnalytic.WindowMoments (16.6s)
+Built MaynardTaoAnalytic.TaperFiber (19.2s)
+Built MaynardTaoAnalytic.TaperMarginal (17.1s)
+Built MaynardTaoAnalytic.ThinLift (16.4s)
+Built MaynardTaoAnalytic.TaperLower (17.1s)
+Built MaynardTaoAnalytic.TaperNorm (17s)
+Built MaynardTaoAnalytic.RefinedBudget (19.1s)
+Built MaynardTaoAnalytic.RefinedStep (20.1s)
+Built MaynardTaoAnalytic.RefinedLimit (19.1s)
+Built MaynardTaoAnalytic.QuantileShape (17.8s)
+Built MaynardTaoAnalytic.ProductDistance (20.4s)
+Built MaynardTaoAnalytic.TopProduct (19.1s)
+Built MaynardTaoAnalytic.QuantileIntegral (18.3s)
+Built MaynardTaoAnalytic.QuantileCovariance (17.4s)
+Built MaynardTaoAnalytic.QuantileVariance (17.6s)
+Built MaynardTaoAnalytic.QuantileGrid (18.7s)
+Built MaynardTaoAnalytic.QuantileChange (16.7s)
+Built MaynardTaoAnalytic.CubeTests (16.7s)
+Built MaynardTaoAnalytic.JointQuantiles (18.2s)
+Built MaynardTaoAnalytic.CellTrial (15.2s)
+Built MaynardTaoAnalytic.CellScaling (17s)
+Built MaynardTaoAnalytic.CellSlice (17.3s)
+Built MaynardTaoAnalytic.CellPartition (16.8s)
+Built MaynardTaoAnalytic.LowCompletion (17.7s)
+Built MaynardTaoAnalytic.CellFiber (16.6s)
+Built MaynardTaoAnalytic.CellEnergy (17.3s)
+Built MaynardTaoAnalytic.CellPenalty (24.5s)
+Built MaynardTaoAnalytic.CellDeficit (17.9s)
+Built MaynardTaoAnalytic.NearQuantiles (18.6s)
+Built MaynardTaoAnalytic.ProductTail (18.3s)
+Built MaynardTaoAnalytic.MeanProduct (18.5s)
+Built MaynardTaoAnalytic.CoordinateProjection (17.9s)
+Built MaynardTaoAnalytic.SampledTests (18.2s)
+Built MaynardTaoAnalytic.SectorCross (16.7s)
+Built MaynardTaoAnalytic.SectorLayer (17s)
+Built MaynardTaoAnalytic.SectorBarrier (18.5s)
+Built MaynardTaoAnalytic.SectorDecay (17.9s)
+Built MaynardTaoAnalytic.TrialMoments (19.2s)
+Built MaynardTaoAnalytic.RateWeights (17.5s)
+Built MaynardTaoAnalytic.LineAlignment (18.5s)
+Built MaynardTaoAnalytic.MarginalBudget (18.8s)
+Built MaynardTaoAnalytic.RegularTrials (16.6s)
+Built MaynardTaoAnalytic.RateDeletion (16.7s)
+Built MaynardTaoAnalytic.MarginalAngle (18.4s)
+Built MaynardTaoAnalytic.ChainQuality (16.6s)
+Built MaynardTaoAnalytic.CountCells (16.3s)
+Built MaynardTaoAnalytic.CountLines (14.9s)
+Built MaynardTaoAnalytic.CountLevels (14.8s)
+Built MaynardTaoAnalytic.PositiveForms (14.9s)
+Built MaynardTaoAnalytic.NeighborCells (15.1s)
+Built MaynardTaoAnalytic.NormalizedLayer (16.5s)
+Built MaynardTaoAnalytic.LevelWindow (17.4s)
+Built MaynardTaoAnalytic.LayerPath (15.6s)
+Built MaynardTaoAnalytic.CountPath (17.3s)
+Built MaynardTaoAnalytic.LocalGrowth (18.2s)
+Built MaynardTaoAnalytic.RateScales (19.7s)
+Built MaynardTaoAnalytic.IncrementRate (18.1s)
+Built MaynardTaoAnalytic.DyadicRate (17.3s)
+Built MaynardTaoAnalytic.NormRate (16.5s)
+Built MaynardTaoAnalytic.ImplicitRate (18.1s)
+Built MaynardTaoAnalytic.CriticalRate (19s)
+Built MaynardTaoAnalytic.EnergyScale (17.2s)
+Built MaynardTaoAnalytic.EnergyRate (17.6s)
+Built MaynardTaoAnalytic.SimplexTests (16.3s)
+Built MaynardTaoAnalytic.FiberTests (17.2s)
+Built MaynardTaoAnalytic.JointSize (16.7s)
+Built MaynardTaoAnalytic.PowerSlopes (16.6s)
+Built MaynardTaoAnalytic.MomentForms (17.2s)
+Built MaynardTaoAnalytic.LengthEstimate (16.4s)
+Built MaynardTaoAnalytic.TupleWeights (15.7s)
+Built MaynardTaoAnalytic.TupleSlice (15.1s)
+Built MaynardTaoAnalytic.TupleSum (16.7s)
+Built MaynardTaoAnalytic.MomentInduction (18.5s)
+Built MaynardTaoAnalytic.UniformMoments (16.6s)
+Built MaynardTaoAnalytic.SharpLocalization (16.4s)
+Built MaynardTaoAnalytic.MeanBound (18.8s)
+Built MaynardTaoAnalytic.BiasShift (18.9s)
+Built MaynardTaoAnalytic.VarianceRate (17.5s)
+Built MaynardTaoAnalytic.TailForms (16.1s)
+Built MaynardTaoAnalytic.TailCompare (17s)
+Built MaynardTaoAnalytic.TailDual (17.5s)
+Built MaynardTaoAnalytic.TailLog (16.2s)
+Built MaynardTaoAnalytic.TailGain (18.5s)
+Built MaynardTaoAnalytic.TailStability (16.5s)
+Built MaynardTaoAnalytic.TailUniform (15.7s)
+Built MaynardTaoAnalytic.TailPrefix (16.1s)
+Built MaynardTaoAnalytic.TailRecursion (16.1s)
+Built MaynardTaoAnalytic.FiniteAppend (16.7s)
+Built MaynardTaoAnalytic.BoundedFunctions (15.9s)
+Built MaynardTaoAnalytic.RadialTrial (15.4s)
+Built MaynardTaoAnalytic.TrialRows (15.2s)
+Built MaynardTaoAnalytic.RowPair (15.4s)
+Built MaynardTaoAnalytic.WeightedGround (18s)
+Built MaynardTaoAnalytic.RowData (15.9s)
+Built MaynardTaoAnalytic.MarginalDual (16.3s)
+Built MaynardTaoAnalytic.RowCopy (16.9s)
+Built MaynardTaoAnalytic.BoundaryControl (15.7s)
+Built MaynardTaoAnalytic.RowEnvelope (15.9s)
+Built MaynardTaoAnalytic.SplitTrial (15.4s)
+Built MaynardTaoAnalytic.LayerDual (17.1s)
+Built MaynardTaoAnalytic.ShiftRows (15.7s)
+Built MaynardTaoAnalytic.LayerGain (15.9s)
+Built MaynardTaoAnalytic.RowPrimitives (16.5s)
+Built MaynardTaoAnalytic.EdgeGain (16.8s)
+Built MaynardTaoAnalytic.RowMismatch (17s)
+Built MaynardTaoAnalytic.PairMismatch (16.5s)
+Built MaynardTaoAnalytic.RowProduct (16.8s)
+Built MaynardTaoAnalytic.MiddleIntegral (17.1s)
+Built MaynardTaoAnalytic.OuterIntegral (15.9s)
+Built MaynardTaoAnalytic.OuterGain (16.6s)
+Built MaynardTaoAnalytic.MiddleGain (16.7s)
+Built MaynardTaoAnalytic.ShiftPenalty (15.9s)
+Built MaynardTaoAnalytic.TrialWindows (16.3s)
+Built MaynardTaoAnalytic.WindowEval (17.9s)
+Built MaynardTaoAnalytic.WindowCost (17.3s)
+Built MaynardTaoAnalytic.Reappend (16.5s)
+Built MaynardTaoAnalytic.WeightSlope (15.6s)
+Built MaynardTaoAnalytic.RoughGain (16.3s)
+Built MaynardTaoAnalytic.UpperDifferential (16.7s)
+Built MaynardTaoAnalytic.HeavyUpper (16.2s)
+Built MaynardTaoAnalytic.ConsecutiveUnits (17.8s)
+Built MaynardTaoAnalytic.UniformUpperStep (16.7s)
+Built MaynardTaoAnalytic.LightRatio (19.7s)
+Built MaynardTaoAnalytic.RelativeUpper (16.8s)
+Built MaynardTaoAnalytic.SaturatedStep (18.3s)
+Built MaynardTaoAnalytic.PrefixLoss (16.4s)
+Built MaynardTaoAnalytic.PrefixAccuracy (15.5s)
+Built MaynardTaoAnalytic.TailShift (16.3s)
+Built MaynardTaoAnalytic.BaseDrift (17.7s)
+Built MaynardTaoAnalytic.AverageLoss (16.3s)
+Built MaynardTaoAnalytic.PrefixAverage (17.1s)
+Built MaynardTaoAnalytic.AverageAppend (16.5s)
+Built MaynardTaoAnalytic.AverageScales (16s)
+Built MaynardTaoAnalytic.WindowFraction (18s)
+Built MaynardTaoAnalytic.WindowChoice (18s)
+Built MaynardTaoAnalytic.RelativeAsymptotics (16.5s)
+Built MaynardTaoAnalytic.EqualTail (18.4s)
+Built MaynardTaoAnalytic.PowerFamily (17.2s)
+Built MaynardTaoAnalytic.SharpTransitions (15.6s)
+Built MaynardTaoAnalytic.WeightedFock (15.1s)
+Built MaynardTaoAnalytic.RadiusStrip (16.7s)
+Built MaynardTaoAnalytic.RadiusBox (16s)
+Built MaynardTaoAnalytic.RadiusLine (16.1s)
+Built MaynardTaoAnalytic.RadiusScore (16.3s)
+Built MaynardTaoAnalytic.WeightedRadius (16.8s)
+Built MaynardTaoAnalytic.LightLog (16.6s)
+Built MaynardTaoAnalytic.LogMass (17.2s)
+Built MaynardTaoAnalytic.GrowingMass (16.9s)
+Built MaynardTaoAnalytic.GrowingList (17.7s)
+Built MaynardTaoAnalytic.WeakClass (16.2s)
+Built MaynardTaoAnalytic.WeakPerturbation (17.2s)
+Built MaynardTaoAnalytic.WeakPrediction (16.4s)
+Built MaynardTaoAnalytic.LowerCutoff (15.8s)
+Built MaynardTaoAnalytic.SecondEigen (19.5s)
+Built MaynardTaoAnalytic.EigenParts (16.4s)
+Built MaynardTaoAnalytic.OmittedForm (16.4s)
+Built MaynardTaoAnalytic.QuantileBand (16.3s)
+Built MaynardTaoAnalytic.BandTest (16.7s)
+Built MaynardTaoAnalytic.BandMean (18s)
+Built MaynardTaoAnalytic.BranchLocalization (16.5s)
+Built MaynardTaoAnalytic.BandRamp (18.2s)
+Built MaynardTaoAnalytic.SharpBand (17.4s)
+Built MaynardTaoAnalytic.QuantileEnds (17.3s)
+Built MaynardTaoAnalytic.FineGrid (16.2s)
+Built MaynardTaoAnalytic.QuantileScore (16s)
+Built MaynardTaoAnalytic.ScoreBound (18.2s)
+Built MaynardTaoAnalytic.ProductDensity (15.5s)
+Built MaynardTaoAnalytic.SelectTypical (17.4s)
+Built MaynardTaoAnalytic.ProductCovariance (16.2s)
+Built MaynardTaoAnalytic.ProductVariance (10.4s)
+Built MaynardTaoAnalytic.QuantileLog (12.3s)
+Built MaynardTaoAnalytic.QuantileOrder (10.7s)
+Built MaynardTaoAnalytic.LogCost (16.7s)
+Built MaynardTaoAnalytic.LowRanks (18.3s)
+Built MaynardTaoAnalytic.ReserveVolume (16.6s)
+Built MaynardTaoAnalytic.ReserveMean (15.4s)
+Built MaynardTaoAnalytic.CommonRegion (16.1s)
+Built MaynardTaoAnalytic.PointOverlap (17.8s)
+Built MaynardTaoAnalytic.BranchOverlap (17.8s)
+Built MaynardTaoAnalytic.CompleteDecrease (15.6s)
+Built MaynardTaoAnalytic.SymmetricAverage (16.9s)
+Built MaynardTaoAnalytic.PowerControl (18.9s)
+Built MaynardTaoAnalytic.OverlapGap (16.6s)
+Built MaynardTaoAnalytic.FiniteGap (18.7s)
+Built MaynardTaoAnalytic.GapScales (19.4s)
+Built MaynardTaoAnalytic.HighDimensionalGap (21.7s)
+Built MaynardTaoAnalytic.UpperRegularity (30.3s)
+Built MaynardTaoAnalytic.UpperIsolate (22.5s)
+Built MaynardTaoAnalytic.SymmetricRaw (17.5s)
+Built MaynardTaoAnalytic.PairMarginal (17.1s)
+Built MaynardTaoAnalytic.MarginalForm (17.7s)
+Built MaynardTaoAnalytic.MarginalRank (20.7s)
+Built MaynardTaoAnalytic.CornerForm (17.3s)
+Built MaynardTaoAnalytic.CornerBounds (17.4s)
+Built MaynardTaoAnalytic.CornerAlgebra (18.3s)
+Built MaynardTaoAnalytic.PlaneProfile (20.8s)
+Built MaynardTaoAnalytic.ProfileOrder (18.4s)
+Built MaynardTaoAnalytic.ProfileTransfer (18.7s)
+Built MaynardTaoAnalytic.RankOneLine (18.7s)
+Built MaynardTaoAnalytic.TensorCube (17.8s)
+Built MaynardTaoAnalytic.TensorProjection (16.3s)
+Built MaynardTaoAnalytic.TensorLoss (17.7s)
+Built MaynardTaoAnalytic.TensorBound (19s)
+Built MaynardTaoAnalytic.LineScaling (20s)
+Built MaynardTaoAnalytic.CubeFibers (11.1s)
+Built MaynardTaoAnalytic.PlaneTensor (15.5s)
+Built MaynardTaoAnalytic.OneDirection (16.6s)
+Built MaynardTaoAnalytic.TensorHypotheses (18.3s)
+Built MaynardTaoAnalytic.TensorCharge (18.1s)
+Built MaynardTaoAnalytic.TensorFiber (17.2s)
+Built MaynardTaoAnalytic.TensorComparison (17.3s)
+Built MaynardTaoAnalytic.IntegerPolynomial (17.9s)
+Built MaynardTaoAnalytic.RationalPolynomial (15.8s)
+Built MaynardTaoAnalytic.ParametricPolynomial (15.8s)
+Built MaynardTaoAnalytic.ExponentialBarrier (15.9s)
+Built MaynardTaoAnalytic.CornerDual (16.3s)
+Built MaynardTaoAnalytic.InverseWitness (15.3s)
+Built MaynardTaoAnalytic.CertificateData (15.8s)
+Built MaynardTaoAnalytic.RowTransfer (16.2s)
+Built MaynardTaoAnalytic.TensorCertificate (14.6s)
+Built MaynardTaoAnalytic.SpectralRow4 (17.7s)
+Built MaynardTaoAnalytic.SpectralRow5 (19.3s)
+Built MaynardTaoAnalytic.SpectralRow6 (19.9s)
+Built MaynardTaoAnalytic.SpectralRow7 (20.3s)
+Built MaynardTaoAnalytic.SpectralRow8 (20.1s)
+Built MaynardTaoAnalytic.SpectralRow9 (21.4s)
+Built MaynardTaoAnalytic.SpectralRow10 (25.3s)
+Built MaynardTaoAnalytic.SpectralRow11 (32.3s)
+Built MaynardTaoAnalytic.SpectralRow12 (51.9s)
+Built MaynardTaoAnalytic.UpperTable (14.9s)
+Built MaynardTaoAnalytic.ExtraMomentTables (64.5s)
+Built MaynardTaoAnalytic.CheckedMoments (18.5s)
+Built MaynardTaoAnalytic.LowerTable (17.2s)
+Built MaynardTaoAnalytic.Temple (17.2s)
+Built MaynardTaoAnalytic.ExactTemple (16.8s)
+Built MaynardTaoAnalytic.TopTable (20.1s)
+Built MaynardTaoAnalytic.QuantitativeGaps (16.4s)
+Built MaynardTaoAnalytic.ArrayBasis (15.1s)
+Built MaynardTaoAnalytic.CosineBound (16.3s)
+Built MaynardTaoAnalytic.ArrayShift (15.1s)
+Built MaynardTaoAnalytic.ArrayPrimitive (15.6s)
+Built MaynardTaoAnalytic.TriangleTrials (44.2s)
+Built MaynardTaoAnalytic.TriangleTransform (16s)
+Built MaynardTaoAnalytic.TriangleTests (125.6s)
+Built MaynardTaoAnalytic.TriangleCorrect (16.8s)
+Built MaynardTaoAnalytic.CompactIntegrals (15.1s)
+Built MaynardTaoAnalytic.SymmetricTriple (15.4s)
+Built MaynardTaoAnalytic.GroundTriple (15.2s)
+Built MaynardTaoAnalytic.ThirdCube (17.2s)
+Built MaynardTaoAnalytic.ModelThree (17.8s)
+Built MaynardTaoAnalytic.NormContact (15.8s)
+Built MaynardTaoAnalytic.BoxContact (16.8s)
+Built MaynardTaoAnalytic.GroundAccuracy (16.1s)
+Built MaynardTaoAnalytic.CertifiedProfile (15.6s)
+Built MaynardTaoAnalytic.SignedDigits (15.3s)
+Built MaynardTaoAnalytic.ArrayProduct (15.7s)
+Built MaynardTaoAnalytic.MovingIntegrals (14.7s)
+Built MaynardTaoAnalytic.TriangleDomain (15.1s)
+Built MaynardTaoAnalytic.SimplexBeta (16.1s)
+Built MaynardTaoAnalytic.Tetrahedron (15.5s)
+Built MaynardTaoAnalytic.RadialArray (14.7s)
+Built MaynardTaoAnalytic.ArrayMoments (14.8s)
+Built MaynardTaoAnalytic.MassCertificate (29.5s)
+Built MaynardTaoAnalytic.SectionMass (14.6s)
+Built MaynardTaoAnalytic.RationalLine (16.8s)
+Built MaynardTaoAnalytic.ProjectionTest (172.8s)
+Built MaynardTaoAnalytic.WedgeSquare (15.6s)
+Built MaynardTaoAnalytic.ProjectionMoment (16.5s)
+Built MaynardTaoAnalytic.ProjectionLoss (16.2s)
+Built MaynardTaoAnalytic.SectionCheck (15.4s)
+Built MaynardTaoAnalytic.SectionFirst (18.5s)
+Built MaynardTaoAnalytic.SectionEarly (40.2s)
+Built MaynardTaoAnalytic.SectionMiddle (42.8s)
+Built MaynardTaoAnalytic.SectionLate (45.4s)
+Built MaynardTaoAnalytic.SectionLast (37.9s)
+Built MaynardTaoAnalytic.SectionCoefficients (14.7s)
+Built MaynardTaoAnalytic.BernsteinRadius (15.4s)
+Built MaynardTaoAnalytic.BernsteinEnvelope (17.2s)
+Built MaynardTaoAnalytic.SectionSquares (15.3s)
+Built MaynardTaoAnalytic.ScaledResidual (16s)
+Built MaynardTaoAnalytic.RadiusDispersion (15.3s)
+Built MaynardTaoAnalytic.ThinInterval (16.1s)
+Built MaynardTaoAnalytic.SectionFlux (15.4s)
+Built MaynardTaoAnalytic.FluxChange (16.4s)
+Built MaynardTaoAnalytic.FluxError (16.9s)
+Built MaynardTaoAnalytic.ResidualChange (16.1s)
+Built MaynardTaoAnalytic.ResidualBound (17.1s)
+Built MaynardTaoAnalytic.GroundSquare (16.5s)
+Built MaynardTaoAnalytic.ChannelDiagonal (17.4s)
+Built MaynardTaoAnalytic.BiPolynomial (16.1s)
+Built MaynardTaoAnalytic.KernelTables (16.1s)
+Built MaynardTaoAnalytic.ArrayArea (15.8s)
+Built MaynardTaoAnalytic.KernelFactors (27.1s)
+Built MaynardTaoAnalytic.AreaTables (19.4s)
+Built MaynardTaoAnalytic.KernelWeights (15.2s)
+Built MaynardTaoAnalytic.CoreTests (292.5s)
+Built MaynardTaoAnalytic.RimTests (174.6s)
+Built MaynardTaoAnalytic.GramTests (107.3s)
+Built MaynardTaoAnalytic.HalfIntegral (17.1s)
+Built MaynardTaoAnalytic.OuterIntegrals (16.4s)
+Built MaynardTaoAnalytic.ReciprocalWeights (16.8s)
+Built MaynardTaoAnalytic.QuadraticTest (18s)
+Built MaynardTaoAnalytic.KernelPartition (17s)
+Built MaynardTaoAnalytic.KernelCenter (17s)
+Built MaynardTaoAnalytic.AreaIdentities (16.2s)
+Built MaynardTaoAnalytic.SquareBounds (16.6s)
+Built MaynardTaoAnalytic.KernelEstimate (17.3s)
+Built MaynardTaoAnalytic.KernelCaps (17.5s)
+Built MaynardTaoAnalytic.InteractionFormula (16s)
+Built MaynardTaoAnalytic.InteractionData (16.1s)
+Built MaynardTaoAnalytic.InteractionArrays (14.6s)
+Built MaynardTaoAnalytic.InteractionMixed (37.9s)
+Built MaynardTaoAnalytic.InteractionMixedSecond (36.5s)
+Built MaynardTaoAnalytic.JointKernel (15.3s)
+Built MaynardTaoAnalytic.MixedColumns (15.5s)
+Built MaynardTaoAnalytic.MixedValue (15.2s)
+Built MaynardTaoAnalytic.LinkForm (15.4s)
+Built MaynardTaoAnalytic.LinkMoments (16.5s)
+Built MaynardTaoAnalytic.LinkHorner (15.7s)
+Built MaynardTaoAnalytic.LinkValue (16s)
+Built MaynardTaoAnalytic.SectionShell (17s)
+Built MaynardTaoAnalytic.JointError (17s)
+Built MaynardTaoAnalytic.RecoilError (18.1s)
+Built MaynardTaoAnalytic.CenteredError (17s)
+Built MaynardTaoAnalytic.InteractionError (16.9s)
+Built MaynardTaoAnalytic.PairCenter (16s)
+Built MaynardTaoAnalytic.PackedSlack (15.7s)
+Built MaynardTaoAnalytic.PackedLink (17.1s)
+Built MaynardTaoAnalytic.BilinearIdentity (312.3s)
+Built MaynardTaoAnalytic.RowReflection (15.8s)
+Built MaynardTaoAnalytic.InteractionPieces (16.9s)
+Built MaynardTaoAnalytic.InteractionCombine (325.6s)
+Built MaynardTaoAnalytic.InteractionLink (15.8s)
+Built MaynardTaoAnalytic.AngularBeta (16.6s)
+Built MaynardTaoAnalytic.AngularConvolution (17s)
+Built MaynardTaoAnalytic.AlongSum (14.9s)
+Built MaynardTaoAnalytic.AngularMoments (16s)
+Built MaynardTaoAnalytic.AngularData (19.2s)
+Built MaynardTaoAnalytic.GramPair00 (25.6s)
+Built MaynardTaoAnalytic.GramPair10 (26.3s)
+Built MaynardTaoAnalytic.GramPair11 (26.1s)
+Built MaynardTaoAnalytic.GramPair20 (27.4s)
+Built MaynardTaoAnalytic.GramPair21 (28s)
+Built MaynardTaoAnalytic.GramPair22 (26.9s)
+Built MaynardTaoAnalytic.RadialIntegrals (17.4s)
+Built MaynardTaoAnalytic.CyclicRows (15.8s)
+Built MaynardTaoAnalytic.GramMoments (15.9s)
+Built MaynardTaoAnalytic.GramEntries (15.1s)
+Built MaynardTaoAnalytic.GramCalculation (15.1s)
+Built MaynardTaoAnalytic.GramCalculationTest (25.5s)
+Built MaynardTaoAnalytic.GramParts (15.8s)
+Built MaynardTaoAnalytic.GramSums (15.4s)
+Built MaynardTaoAnalytic.ConeCut (15.6s)
+Built MaynardTaoAnalytic.ChannelLift (15.6s)
+Built MaynardTaoAnalytic.GramSynthesis (17.1s)
+Built MaynardTaoAnalytic.GramRecovery (16.2s)
+Built MaynardTaoAnalytic.WaveError (16.7s)
+Built MaynardTaoAnalytic.WaveTransfer (17.2s)
+Built MaynardTaoAnalytic.TetrahedronForm (16.3s)
+Built MaynardTaoAnalytic.IntegratedFamily (15.1s)
+Built MaynardTaoAnalytic.WaveBound (16.1s)
+Built MaynardTaoAnalytic.BoundaryForm (15.5s)
+Built MaynardTaoAnalytic.LiftAction (15.8s)
+Built MaynardTaoAnalytic.LiftDiagonal (15.6s)
+Built MaynardTaoAnalytic.LiftLower (16.6s)
+Built MaynardTaoAnalytic.RowSize (16.2s)
+Built MaynardTaoAnalytic.FitIntegral (16.8s)
+Built MaynardTaoAnalytic.NormalMix (16.6s)
+Built MaynardTaoAnalytic.CubeTriples (15.3s)
+Built MaynardTaoAnalytic.CubeDirections (15.5s)
+Built MaynardTaoAnalytic.CubeRemainder (15.2s)
+Built MaynardTaoAnalytic.TripleProjection (15.8s)
+Built MaynardTaoAnalytic.TiltedCube (16.5s)
+Built MaynardTaoAnalytic.TraceBound (17.5s)
+Built MaynardTaoAnalytic.LineGain (15.8s)
+Built MaynardTaoAnalytic.LineBound (17.7s)
+Built MaynardTaoAnalytic.RemainderBound (18.2s)
+Built MaynardTaoAnalytic.ApproximateProjection (16.3s)
+Built MaynardTaoAnalytic.CoerciveLift (17.5s)
+Built MaynardTaoAnalytic.ThreeRowRank (18.2s)
+Built MaynardTaoAnalytic.ThreeCoordinates (15.5s)
+Built MaynardTaoAnalytic.RankFour (15.5s)
+Built MaynardTaoAnalytic.DimensionFour (18.2s)
+Built MaynardTaoAnalytic.AllHyperplanes (17.4s)
+Built MaynardTaoAnalytic.SecondMinMax (16.3s)
+Built MaynardTaoAnalytic.ExactTrialThree (17.0s)
+Built MaynardTaoAnalytic.ExactImageThree (28.7s)
+Built MaynardTaoAnalytic.ExactMomentXX (34.0s)
+Built MaynardTaoAnalytic.ExactMomentXY (36.5s)
+Built MaynardTaoAnalytic.ExactMomentYY (60.4s)
+Built MaynardTaoAnalytic.ContinuousMoment (15.5s)
+Built MaynardTaoAnalytic.SymmetricTrialForms (16.7s)
+Built MaynardTaoAnalytic.TrialMomentBound (17.5s)
+Built MaynardTaoAnalytic.ThreeMoments (16.2s)
+Built MaynardTaoAnalytic.FortyPlaces (11.5s)
+Built MaynardTaoAnalytic.PlaneDerivative (16.1s)
+Built MaynardTaoAnalytic.PlaneRange (18.3s)
+Built MaynardTaoAnalytic.PlaneMass (19.0s)
+Built MaynardTaoAnalytic.SlopePolynomial (16.9s)
+Built MaynardTaoAnalytic.PlaneSlope (17.1s)
+Built MaynardTaoAnalytic.DisjointCorner (16.8s)
+Built MaynardTaoAnalytic.PowerChord (15.7s)
+Built MaynardTaoAnalytic.DilationDecay (16.0s)
+Built MaynardTaoAnalytic.SharpLine (16.2s)
+Built MaynardTaoAnalytic.DecayIntegral (16.7s)
+Built MaynardTaoAnalytic.DecayFibers (15.8s)
+Built MaynardTaoAnalytic.ExponentialSum (15.8s)
+Built MaynardTaoAnalytic.UniversalTensor (16.2s)
+Built MaynardTaoAnalytic.UnitSurplus (20.6s)
+Built MaynardTaoAnalytic.SupportLine (17.7s)
+Built MaynardTaoAnalytic.MarkedSupport (18.0s)
+Built MaynardTaoAnalytic.CoordinatedScale (17.7s)
+Built MaynardTaoAnalytic.DimensionSupport (18.0s)
+Built MaynardTaoAnalytic.HorizontalLoss (17.9s)
+Built MaynardTaoAnalytic.VerticalMesh (19.2s)
+Built MaynardTaoAnalytic.MeshPotential (18.5s)
+Built MaynardTaoAnalytic.MeshTransfer (17.8s)
+Built MaynardTaoAnalytic.HarmonicSpan (18.1s)
+Built MaynardTaoAnalytic.MeshBudget (17.5s)
+Built MaynardTaoAnalytic.ScaledCap (17.3s)
+Built MaynardTaoAnalytic.UnitShare (17.5s)
+Built MaynardTaoAnalytic.ScaledAddition (19.5s)
+Built MaynardTaoAnalytic.AppendZone (16.9s)
+Built MaynardTaoAnalytic.ZoneAppend (16.9s)
+Built MaynardTaoAnalytic.ZoneLower (18.6s)
+Built MaynardTaoAnalytic.WideSpan (19.3s)
+Built MaynardTaoAnalytic.FineMesh (17.7s)
+Built MaynardTaoAnalytic.FineZone (11.8s)
+Built MaynardTaoAnalytic.ZoneChoice (17.9s)
+Built MaynardTaoAnalytic.RelativeMassLower (18.0s)
+Built MaynardTaoAnalytic.UniformRelative (18.0s)
+Built MaynardTaoAnalytic
+Built AuditAnalyticAxioms
+
+# Output of AuditAnalyticAxioms.lean
+'MaynardTaoAnalytic.STAB_downward_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.bipolar_stab_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.fulkerson_antiblocking_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.antiblocking_variational_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.two_dim_ode_first_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.two_dim_ode_explicit_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.partial_fraction_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.boundary_cond_iff_transFn_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.transcendental_exists_unique_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.classical_A2_lambert_W_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.two_dim_eigenvalue_must_solve_transcendental' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-info: AuditAnalyticAxioms.lean:28:0: 'MaynardTaoAnalytic.two_dim_eigenfunction_constructive' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:31:0: 'MaynardTaoAnalytic.bochner_cauchy_schwarz_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:32:0: 'MaynardTaoAnalytic.continuous_fiber_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:33:0: 'MaynardTaoAnalytic.continuous_minkowski_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:34:0: 'MaynardTaoAnalytic.single_coord_slicing_I' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:35:0: 'MaynardTaoAnalytic.continuous_enlarged_simplex_rescaling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:36:0: 'MaynardTaoAnalytic.cantelli_one_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:39:0: 'MaynardTaoAnalytic.last_coord_slicing_J' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:40:0: 'MaynardTaoAnalytic.continuous_strict_slice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:41:0: 'MaynardTaoAnalytic.continuous_L2_symmetrization_I' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:42:0: 'MaynardTaoAnalytic.continuous_L2_symmetrization_J' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:43:0: 'MaynardTaoAnalytic.logarithmic_dilation_strict_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:44:0: 'MaynardTaoAnalytic.continuous_weighted_strict_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:47:0: 'MaynardTaoAnalytic.separableSpace_L2Simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:48:0: 'MaynardTaoAnalytic.hilbert_weak_seq_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:49:0: 'MaynardTaoAnalytic.A_u_isSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:50:0: 'MaynardTaoAnalytic.inner_A_u_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:51:0: 'MaynardTaoAnalytic.M_var_eq_iSup_rayleigh' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:52:0: 'MaynardTaoAnalytic.M_var_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:53:0: 'MaynardTaoAnalytic.L2_strict_last_coord_slicing' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:54:0: 'MaynardTaoAnalytic.M_var_snoc_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:55:0: 'MaynardTaoAnalytic.step1_maximizer_implies_strict_dim_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:58:0: 'MaynardTaoAnalytic.A_u_pow_eq_C_add_R' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:59:0: 'MaynardTaoAnalytic.R_op_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:60:0: 'MaynardTaoAnalytic.step2_exists_maximizer_of_strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:61:0: 'MaynardTaoAnalytic.maximizer_exists_all_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:62:0: 'MaynardTaoAnalytic.maximizer_ae_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:63:0: 'MaynardTaoAnalytic.maximizer_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:64:0: 'MaynardTaoAnalytic.maximizer_perm_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:65:0: 'MaynardTaoAnalytic.strict_dim_mono_all' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:66:0: 'MaynardTaoAnalytic.strict_coord_mono_all' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:67:0: 'MaynardTaoAnalytic.Mk_strict_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:68:0: 'MaynardTaoAnalytic.attainability_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:71:0: 'MaynardTaoAnalytic.wordMask_l1_diff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:72:0: 'MaynardTaoAnalytic.complete_wordRaw_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:73:0: 'MaynardTaoAnalytic.isCompactOperator_wordOp_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:74:0: 'MaynardTaoAnalytic.isCompactOperator_C_op' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:75:0: 'MaynardTaoAnalytic.T_del_C_pow_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:76:0: 'MaynardTaoAnalytic.maximizer_continuous_pos_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:77:0: 'MaynardTaoAnalytic.strict_subadditivity_iff_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:78:0: 'MaynardTaoAnalytic.abel_layer_cake_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:79:0: 'MaynardTaoAnalytic.strict_abel_layer_cake_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:82:0: 'MaynardTaoAnalytic.weylEssSpectrum_isClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:83:0: 'MaynardTaoAnalytic.isCompactOperator_tendsto_zero_of_weak_null' depends on axioms: [propext,
+'MaynardTaoAnalytic.two_dim_eigenfunction_constructive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.bochner_cauchy_schwarz_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.continuous_fiber_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.continuous_minkowski_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.single_coord_slicing_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.continuous_enlarged_simplex_rescaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.cantelli_one_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.last_coord_slicing_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.continuous_strict_slice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.continuous_L2_symmetrization_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.continuous_L2_symmetrization_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.logarithmic_dilation_strict_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.continuous_weighted_strict_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.separableSpace_L2Simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.hilbert_weak_seq_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.A_u_isSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.inner_A_u_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.M_var_eq_iSup_rayleigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.M_var_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.L2_strict_last_coord_slicing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.M_var_snoc_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.step1_maximizer_implies_strict_dim_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.A_u_pow_eq_C_add_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.R_op_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.step2_exists_maximizer_of_strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.maximizer_exists_all_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.maximizer_ae_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.maximizer_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.maximizer_perm_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.strict_dim_mono_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.strict_coord_mono_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Mk_strict_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.attainability_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.wordMask_l1_diff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.complete_wordRaw_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.isCompactOperator_wordOp_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.isCompactOperator_C_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.T_del_C_pow_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.maximizer_continuous_pos_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.strict_subadditivity_iff_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.abel_layer_cake_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.strict_abel_layer_cake_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.weylEssSpectrum_isClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.isCompactOperator_tendsto_zero_of_weak_null' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-info: AuditAnalyticAxioms.lean:84:0: 'MaynardTaoAnalytic.weylEssSpectrum_A_u' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:85:0: 'MaynardTaoAnalytic.weylEssSpectrum_Ak' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:86:0: 'MaynardTaoAnalytic.approx_eigen_is_eigen_above_B' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:87:0: 'MaynardTaoAnalytic.eigenspace_finiteDim_above_B' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:88:0: 'MaynardTaoAnalytic.B_const_le_lambda2' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:89:0: 'MaynardTaoAnalytic.lambda2_lt_M_var' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:90:0: 'MaynardTaoAnalytic.spectralGap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:91:0: 'MaynardTaoAnalytic.power_iteration_exp_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:92:0: 'MaynardTaoAnalytic.cor51_weighted_gap_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:93:0: 'MaynardTaoAnalytic.cor51_unweighted_Mk_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:94:0: 'MaynardTaoAnalytic.strict_convexity_on_weight_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:97:0: 'MaynardTaoAnalytic.maximizer_C1_and_strict_decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:98:0: 'MaynardTaoAnalytic.complete_word_P_word_fold_zero' depends on axioms: [propext]
-info: AuditAnalyticAxioms.lean:99:0: 'MaynardTaoAnalytic.T_dir_pow_opNorm_le_R_C' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:100:0: 'MaynardTaoAnalytic.iterDir_hasSimplexGrad' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:101:0: 'MaynardTaoAnalytic.maximizer_contDiffOn_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:104:0: 'MaynardTaoAnalytic.iterDir_norm_factorial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:105:0: 'MaynardTaoAnalytic.maximizer_cauchy_factorial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:106:0: 'MaynardTaoAnalytic.maximizer_real_analytic_and_holomorphic_extension' depends on axioms: [propext,
+'MaynardTaoAnalytic.weylEssSpectrum_A_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.weylEssSpectrum_Ak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.approx_eigen_is_eigen_above_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.eigenspace_finiteDim_above_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.B_const_le_lambda2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.lambda2_lt_M_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.spectralGap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.power_iteration_exp_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.cor51_weighted_gap_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.cor51_unweighted_Mk_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.strict_convexity_on_weight_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.maximizer_C1_and_strict_decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.complete_word_P_word_fold_zero' depends on axioms: [propext]
+'MaynardTaoAnalytic.T_dir_pow_opNorm_le_R_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.iterDir_hasSimplexGrad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.maximizer_contDiffOn_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.iterDir_norm_factorial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.maximizer_cauchy_factorial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.maximizer_real_analytic_and_holomorphic_extension' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-info: AuditAnalyticAxioms.lean:109:0: 'MaynardTaoAnalytic.M_var_hasFPowerSeriesAt' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:110:0: 'MaynardTaoAnalytic.M_var_real_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:111:0: 'MaynardTaoAnalytic.Fhat_real_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:112:0: 'MaynardTaoAnalytic.hellmann_feynman_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:113:0: 'MaynardTaoAnalytic.hellmann_feynman_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:114:0: 'MaynardTaoAnalytic.cor51_weighted_gap_upper_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:115:0: 'MaynardTaoAnalytic.M_var_second_fderiv_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:116:0: 'MaynardTaoAnalytic.M_var_second_fderiv_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:117:0: 'MaynardTaoAnalytic.M_var_second_deriv_along_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:118:0: 'MaynardTaoAnalytic.M_var_hessian_psd_ker_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:121:0: 'MaynardTaoAnalytic.strict_fractional_chromatic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:122:0: 'MaynardTaoAnalytic.integer_fractional_chromatic_eq_iff_clique' depends on axioms: [propext,
+'MaynardTaoAnalytic.M_var_hasFPowerSeriesAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.M_var_real_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fhat_real_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.hellmann_feynman_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.hellmann_feynman_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.cor51_weighted_gap_upper_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.M_var_second_fderiv_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.M_var_second_fderiv_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.M_var_second_deriv_along_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.M_var_hessian_psd_ker_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.strict_fractional_chromatic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.integer_fractional_chromatic_eq_iff_clique' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-info: AuditAnalyticAxioms.lean:123:0: 'MaynardTaoAnalytic.weylEssSpectrum_complexification_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:124:0: 'MaynardTaoAnalytic.weylEssSpectrum_complex_A_u' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:125:0: 'MaynardTaoAnalytic.power_iteration_rate_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:126:0: 'MaynardTaoAnalytic.two_dim_complete_operator_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:127:0: 'MaynardTaoAnalytic.classical_A2_complete_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:134:0: 'MaynardTaoAnalytic.fiber_weighted_cs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:135:0: 'MaynardTaoAnalytic.fiber_block_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:136:0: 'MaynardTaoAnalytic.Mk_le_k_log_k_div' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:137:0: 'MaynardTaoAnalytic.Mk_ge_two_k_div' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:138:0: 'MaynardTaoAnalytic.M4_ge_384_div_217' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:139:0: 'MaynardTaoAnalytic.M4_gt_seven_fourths' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:142:0: 'MaynardTaoAnalytic.Mk_ge_double_integral_div_radiusE' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:143:0: 'MaynardTaoAnalytic.Mk_ge_radius_E' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:144:0: 'MaynardTaoAnalytic.Mk_ge_log_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:147:0: 'MaynardTaoAnalytic.weighted_deletion_ineq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:148:0: 'MaynardTaoAnalytic.weighted_interpolation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:149:0: 'MaynardTaoAnalytic.threshold_interpolation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:150:0: 'MaynardTaoAnalytic.weighted_unit_addition_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:151:0: 'MaynardTaoAnalytic.Mk_increment_le_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:152:0: 'MaynardTaoAnalytic.spectralGap_Mk_le_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:155:0: 'MaynardTaoAnalytic.ramsey_binomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:156:0: 'MaynardTaoAnalytic.ramsey_R34_le_8' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:157:0: 'MaynardTaoAnalytic.ramsey_R3_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:158:0: 'MaynardTaoAnalytic.ramsey_omega3_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:159:0: 'MaynardTaoAnalytic.shearer_triangle_free_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:160:0: 'MaynardTaoAnalytic.ramsey_indep_two_shearer' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:161:0: 'MaynardTaoAnalytic.linear_ramsey_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:164:0: 'MaynardTaoAnalytic.exists_symm_sqrt_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:165:0: 'MaynardTaoAnalytic.exists_grid_compression_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:168:0: 'MaynardTaoAnalytic.M1_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:169:0: 'MaynardTaoAnalytic.summable_inv_sub_Mk_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:170:0: 'MaynardTaoAnalytic.exists_Mk_sub_log_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:171:0: 'MaynardTaoAnalytic.Mk_increment_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:172:0: 'MaynardTaoAnalytic.Mk_ge_log_sub_seven_tenths' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:173:0: 'MaynardTaoAnalytic.g_w_ge_one_div_w' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:176:0: 'MaynardTaoAnalytic.block_compression_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:177:0: 'MaynardTaoAnalytic.block_compression_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:178:0: 'MaynardTaoAnalytic.transposition_antisymmetric_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:179:0: 'MaynardTaoAnalytic.eigenspace_above_Mk_prev_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:182:0: 'MaynardTaoAnalytic.block_compression_any' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:183:0: 'MaynardTaoAnalytic.five_halves_join_strict_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:184:0: 'MaynardTaoAnalytic.bernoulli_expectation_threshold_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:185:0: 'MaynardTaoAnalytic.threshold_rounding_bernoulli_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:186:0: 'MaynardTaoAnalytic.bernoulli_chernoff_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:187:0: 'MaynardTaoAnalytic.unit_norm_partition_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:188:0: 'MaynardTaoAnalytic.uniform_comparison_clique_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:189:0: 'MaynardTaoAnalytic.clique_collapse_omega_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:190:0: 'MaynardTaoAnalytic.uniform_comparison_of_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:191:0: 'MaynardTaoAnalytic.universal_clique_collapse_of_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:192:0: 'MaynardTaoAnalytic.universal_stab_membership_of_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:195:0: 'MaynardTaoAnalytic.mixed_weight_mean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:196:0: 'MaynardTaoAnalytic.residual_cap_ge_10000' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:197:0: 'MaynardTaoAnalytic.uniform_comparison_of_finite_range' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:198:0: 'MaynardTaoAnalytic.universal_clique_collapse_of_finite_range' depends on axioms: [propext,
+'MaynardTaoAnalytic.weylEssSpectrum_complexification_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.weylEssSpectrum_complex_A_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.power_iteration_rate_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.two_dim_complete_operator_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.classical_A2_complete_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.fiber_weighted_cs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.fiber_block_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Mk_le_k_log_k_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Mk_ge_two_k_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.M4_ge_384_div_217' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.M4_gt_seven_fourths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Mk_ge_double_integral_div_radiusE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Mk_ge_radius_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Mk_ge_log_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.weighted_deletion_ineq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.weighted_interpolation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.threshold_interpolation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.weighted_unit_addition_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Mk_increment_le_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.spectralGap_Mk_le_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.ramsey_binomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.ramsey_R34_le_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.ramsey_R3_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.ramsey_omega3_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.shearer_triangle_free_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.ramsey_indep_two_shearer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.linear_ramsey_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.exists_symm_sqrt_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.exists_grid_compression_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.M1_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.summable_inv_sub_Mk_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.exists_Mk_sub_log_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Mk_increment_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Mk_ge_log_sub_seven_tenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.g_w_ge_one_div_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.block_compression_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.block_compression_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.transposition_antisymmetric_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.eigenspace_above_Mk_prev_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.block_compression_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.five_halves_join_strict_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.bernoulli_expectation_threshold_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.threshold_rounding_bernoulli_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.bernoulli_chernoff_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.unit_norm_partition_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.uniform_comparison_clique_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.clique_collapse_omega_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.uniform_comparison_of_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.universal_clique_collapse_of_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.universal_stab_membership_of_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.mixed_weight_mean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.residual_cap_ge_10000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.uniform_comparison_of_finite_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.universal_clique_collapse_of_finite_range' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-info: AuditAnalyticAxioms.lean:199:0: 'MaynardTaoAnalytic.universal_stab_membership_of_finite_range' depends on axioms: [propext,
+'MaynardTaoAnalytic.universal_stab_membership_of_finite_range' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-info: AuditAnalyticAxioms.lean:200:0: 'MaynardTaoAnalytic.residual_stability_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:201:0: 'MaynardTaoAnalytic.uniform_stability_of_certs' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:202:0: 'MaynardTaoAnalytic.maximizer_distance_to_max_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAnalyticAxioms.lean:203:0: 'MaynardTaoAnalytic.all_maximizing_detectors_eq_max_cliques' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (6381 jobs).
+'MaynardTaoAnalytic.residual_stability_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.uniform_stability_of_certs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.maximizer_distance_to_max_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.all_maximizing_detectors_eq_max_cliques' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.exists_localized_weyl_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.weighted_deletion_strict_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.weighted_unit_addition_lt_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Mk_increment_lt_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.eq_zero_of_ae_scaled_norm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.partition_with_light_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.clique_four_with_light_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.uniform_comparison_of_prefix_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.universal_clique_collapse_of_prefix_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.universal_stab_membership_of_prefix_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.residual_stability_ge_10000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.uniform_stability_of_prefix_certs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.maximizer_distance_of_prefix_certs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.maximizing_detectors_of_prefix_certs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.residual_stability_of_finite_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.weighted_relative_interpolation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.weighted_harmonic_interpolation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.radiusE_ge_neg_gamma_sub_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Mk_ge_log_sub_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.exists_Mk_sub_log_limit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.radiusE_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.roundingB_log_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.radiusE_double_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Mk_ge_roundingB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.g_w_ge_three_halves_div_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.euler_constant_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.radiusE_rounding_enclosures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.residual_stability_two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.stability_certificates_of_middle_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.uniform_stability_of_middle_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.maximizing_detectors_of_middle_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.cap_endpoints_four_to_thirtysix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.residual_endpoint_of_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.cap_endpoints_four_to_9999' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.stability_from_packing_and_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.uniform_comparison_from_packing_and_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.clique_collapse_from_packing_and_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.stab_membership_from_packing_and_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.uniform_stability_from_packing_and_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.maximizing_detectors_from_packing_and_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MaynardTaoAnalytic.appended_weights_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.five_halves_join_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.odd_weyl_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.transposition_odd_complete_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.spectralGap_Mk_lt_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.weyl_subset_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.summable_slow_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.pointwise_increment_of_one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.five_halves_deficit_of_one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.scaled_threshold_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.two_class_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.exists_Mk_val_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.critical_root_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.critical_root_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.critical_two_class_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.critical_transition_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.adaptive_half_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.excess_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.implicit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.implicit_upper_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.implicit_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.relative_light_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.sieveConstant_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.implicit_root_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.implicit_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.uniform_implicit_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.energyError_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.entropy_l1_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.energy_relative_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.energy_marginal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.critical_energy_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.L2_last_slicing_with_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Packing.second_tier_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Packing.tier_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Packing.total_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Packing.valid_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Packing.level_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Packing.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.subcap_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Krylov.moment_table_twenty' does not depend on any axioms
+'MaynardTaoAnalytic.Krylov.moment_table_thirtytwo' does not depend on any axioms
+'MaynardTaoAnalytic.Krylov.moment_table_thirtysix' does not depend on any axioms
+'MaynardTaoAnalytic.Krylov.moment_table_fortysix' does not depend on any axioms
+'MaynardTaoAnalytic.Krylov.dp_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Krylov.mono_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Krylov.A_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Krylov.small_moment_tables' depends on axioms: [propext, Quot.sound]
+'MaynardTaoAnalytic.Krylov.scan_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Krylov.ways_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Krylov.count_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Krylov.operator_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Krylov.gain_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Krylov.lower_of_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Krylov.gains_positive' depends on axioms: [propext]
+'MaynardTaoAnalytic.Krylov.extra_gain' depends on axioms: [propext]
+'MaynardTaoAnalytic.krylov_strict_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.krylov_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.M46_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.residual_stability_through_36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Krylov.low_gains' depends on axioms: [propext]
+'MaynardTaoAnalytic.low_dimension_strict_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Tail.shearer_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Tail.tier_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Tail.tier_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Tail.tier_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Tail.charge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Tail.deep_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Tail.Envelope.mean_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Tail.BaseTest.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Tail.rounding_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Tail.threshold_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Tail.RateTest.weighted_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Tail.Window.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Tail.Fr.negExp_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Tail.Fr.rate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Tail.Row.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Tail.window_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.subcap_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.residual_stability_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.uniform_prefix_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.universal_clique_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.universal_stab_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.detectorRank_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.uniform_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.prefix_max_clique_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.maximizing_prefix_detectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.maximizing_detectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.deletion_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.weighted_deletion_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.coord_add_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.slack_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.slack_near_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.slack_excess_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.adaptive_variance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.implicit_lower_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Deficit.means_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Deficit.loads_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Deficit.main_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Deficit.score_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Deficit.density_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Deficit.density_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Deficit.density_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Deficit.profile_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Deficit.profile_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Deficit.general_fiber_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Deficit.defect_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Deficit.double_slack_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Deficit.Mk_log_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Deficit.eventually_log_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.sieveConstant_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.exists_Mk_limit_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.bounded_append_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.growing_tail_small_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.finite_bounded_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.subcritical_two_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.supercritical_two_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.invariant_subspaces_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.upper_spectral_subspace_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.axis_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.groupAxis_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.groupAxis_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.fiber_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.fiber_norm_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.slice_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.eigen_axis_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.fiberEnergy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.eigen_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.groupAxis_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.group_mass_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.norm_tendsto_of_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.critical_mass_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.groupAxis_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.critical_mean_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.critical_mean_square_log_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.cliqueJoin_simple' does not depend on any axioms
+'MaynardTaoAnalytic.halfJoin_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.join_shearer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.effectiveSize_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.halfJoin_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.effectiveSize_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.join_deficit_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.join_order_negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.effectiveSize_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.join_deficit_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.join_deficit_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.halfJoin_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.join_relative_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.join_relative_of_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.ShortFiber.invTail_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.ShortFiber.short_axis_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.ShortFiber.short_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.ShortFiber.short_fiber_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.Good.int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.rad_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.Good.K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.pair_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.Good.by_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.pair_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.Good.K_sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.H_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.H_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.H_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.create_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.DC_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.K_create' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.H_create' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.R_create' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.D_create' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.HC_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.cross_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.cross_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.diagonal_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.off_diag_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.neighboring_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.ground_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.Ground.lift_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.Ground.lift_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.Ground.D_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.Ground.part_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.Ground.contract_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.Ground.contraction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.sector_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.one_step_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.pointwise_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.five_halves_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.clique_join_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.last_section_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.section_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.profile_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.profile_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.section_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.section_L2_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.weighted_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.weighted_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.weighted_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.gain_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.taper_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.taper_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.fiber_taper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.Ground.trim_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.Ground.thin_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.Ground.thin_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.Ground.thin_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.Ground.taper_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.marginal_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.sector_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.combine_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.refined_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.refined_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.second_difference_limsup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.quantile_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.shape_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.product_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.product_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.product_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.productLoss_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.maximizing_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.maximizing_product_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.quantile_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.centered_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.top_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.product_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.covariance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.variance_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.variance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.maximizing_empirical_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.empirical_uniform_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.quantile_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.factor_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.coordinate_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.factor_zero_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.cube_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.avg_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.joint_quantile_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Fock.joint_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.Trial.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.Trial.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.translated_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.active_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.partition_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.high_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.low_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.fiber_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.cell_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.bill_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.count_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.bill_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.cell_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.near_top_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.Near.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.empirical_uniform_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.pMass_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.low_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.dist_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.meanDist_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.near_product_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.projection_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.projection_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.near_projection_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.replacement_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.cost_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.sampled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.sampled_quantile_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.Trial.short_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.short_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.score_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.form_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.barrier_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.eigen_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.layer_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Empirical.empirical_exponential_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.all_axis_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.near_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.unweighted_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.short_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.long_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.alignment_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.marginal_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.ground_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.Sym.insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.Regular.V_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.Regular.line_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.marginal_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.marginal_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.ground_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.Step.quality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.Step.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.cell_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.cell_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.ordered_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.cell_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.cell_energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.low_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.cell_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.level_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.level_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.form_sum_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.short_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.level_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.level_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.layer_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.layer_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.bump_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.Path.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.Plan.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.Plan.path_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.Plan.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.local_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.large_zone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.growth_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.local_increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.increment_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.increment_isBigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.dyadic_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.dyadic_isBigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.remainder_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.compensation_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.norm_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.norm_isBigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.rounded_excess_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.uniform_sharp_implicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.uniform_absolute_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.energy_error_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.entropy_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.root_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.critical_location_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.root_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.energy_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Rates.energy_marginal_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.Test.ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.Test.sqrt_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.test_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.test_localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.eigen_localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.Ws_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.Ws_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.slack_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.length_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.slack_young' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.cost_young' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.length_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.output_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.slack_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.sum_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.sum_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.sum_divided_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.tuple_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.tuple_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.total_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.coordinate_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.joint_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.moment_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.joint_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.coordinate_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.uniform_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.uniform_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.local_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.local_young' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.sharp_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.mean_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.mean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.bias_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.variance_of_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Moments.uniform_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Append.Nice.comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Append.section_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Append.section_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Append.section_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Append.section_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Append.dual_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Append.tilt_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Append.tilt_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Append.stability_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Append.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Append.q_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Append.step_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Append.gap_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Append.uniform_finite_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Append.finite_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.BFn.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.qForm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Fit.q_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Fit.energy_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.weighted_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Model.row_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Model.corr_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Fit.q_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Fit.dual_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.duplicate_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Model.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Model.row_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Model.corr_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Fit.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Model.layer_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Model.split_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Model.p_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Fit.gain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.log_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Model.short_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Model.defect_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Model.defect_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Model.cross_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.w_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.kernel_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Model.outer_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Model.outer_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Model.middle_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Model.budget_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Model.assembled_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.middle_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Model.window_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.reappend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.logGain_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.logGain_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.rough_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.rough_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.upper_differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.uniform_increment_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.marked_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.unit_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.upper_at_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.tiny_increment_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.relative_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.saturated_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.prefix_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.prefix_accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.shifted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.sum_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.regular_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.RegularBase.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.RegularBase.pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.lower_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.WindowData.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.scale_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.frequency_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.choose_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.unrestricted_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.relative_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.relative_asymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.equal_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.power_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.subcritical_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.supercritical_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.five_half_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Radial.weighted_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Radial.strip_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Radial.radius_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Radial.line_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Radial.section_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Radial.radius_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Radial.weighted_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Radial.radius_from_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Radial.weighted_radius_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.log_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.light_log_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.log_bound_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.large_mass_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.shifted_append_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.reduce_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.medium_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.growingConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.growing_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.repeated_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.weak_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.weak_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.weak_norm_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.fixed_mass_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.predicted_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.actual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.lower_cutoff_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.second_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.second_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.two_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.omit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.omit_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Band.line_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Band.probe_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.residual_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Params.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Params.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Branch.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Band.ramp_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Params.ramp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Params.exceptional_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.guard_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.fine_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Grid.typical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Narrow.total_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Cut.prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Narrow.find_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Cut.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Cut.noise_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.cap_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Below.permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Down.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.density_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.reserve_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Reserve.volume_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Reserve.center_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Reserve.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Reserve.common_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Narrow.overlap_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.complete_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.sym_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.complete_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Narrow.gap_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.Narrow.finite_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.scale_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.high_dimensional_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Gap.subexponential_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.continuous_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.spectrum_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.exact_of_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.raw_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.trace_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.symmetric_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Cap.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Rank.second_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.corner_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.corner_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.D_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.form_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.plane_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.plane_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Profile.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Profile.deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Profile.all_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.plane_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.cube_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.proj_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.successive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.tensor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.line_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.interaction_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.fiber_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.plane_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.second_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.dimension_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Data.Valid.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Data.Valid.curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Data.Valid.total_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Data.Valid.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Data.Valid.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.Z.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.RP.eval_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.RP.eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.Family.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.Family.average_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.RP.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.continuous_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.Family.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.RP.average_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.Row.transfer_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.Row.transfer_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.Row.transfer_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.Row.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.Row.apply_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.valid4' does not depend on any axioms
+'MaynardTaoAnalytic.Certificate.valid5' does not depend on any axioms
+'MaynardTaoAnalytic.Certificate.valid6' does not depend on any axioms
+'MaynardTaoAnalytic.Certificate.valid7' does not depend on any axioms
+'MaynardTaoAnalytic.Certificate.valid8' does not depend on any axioms
+'MaynardTaoAnalytic.Certificate.valid9' does not depend on any axioms
+'MaynardTaoAnalytic.Certificate.valid10' does not depend on any axioms
+'MaynardTaoAnalytic.Certificate.valid11' does not depend on any axioms
+'MaynardTaoAnalytic.Certificate.valid12' does not depend on any axioms
+'MaynardTaoAnalytic.Certificate.upper4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.upper5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.upper6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.upper7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.upper8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.upper9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.upper10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.upper11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.upper12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Krylov.eleven_table' does not depend on any axioms
+'MaynardTaoAnalytic.Krylov.twelve_table' does not depend on any axioms
+'MaynardTaoAnalytic.Certificate.table_eq' depends on axioms: [propext, Quot.sound]
+'MaynardTaoAnalytic.Certificate.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.matrix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.lower_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.lower3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.lower4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.lower5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.lower6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.lower7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.lower8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.lower9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.lower10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.lower11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.lower12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.temple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.lower_spectral_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.upper_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.upper3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.top3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.top4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.top5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.top6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.top7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.top8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.top9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.top10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.top11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.top12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.gap3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.gap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.gap5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.gap6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.gap7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.gap8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.gap9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.gap10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.gap11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.gap12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Certificate.quantitative_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Grid.val_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Grid.cosine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Grid.reflect_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Grid.hasDerivY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Grid.avg_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.target_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Grid.on_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Grid.transform_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.fine_defect' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.coarse_defect' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.small_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.small_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.small_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.large_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.large_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.table_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.swap_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.opThree_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.ground_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.box_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.model_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.norm_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Contact.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.close_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.profile_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.mean_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.certified_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Grid.decode_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Grid.times_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.bWedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.bCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.wedge_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.wedge_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.cone_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.cone_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.cone_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Grid.Linear2.compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Grid.radial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Test.lower_pass' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Test.upper_pass' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Test.section_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.factor1_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.line_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Test.edge_check' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.wedge_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.total_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Test.X2_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.section_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Section.degree_pass' does not depend on any axioms
+'MaynardTaoAnalytic.Quartic.Section.level0' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Section.level6' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Section.level12' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Section.level18' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Section.level22' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Section.all_pass' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Grid.bern_dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Section.envelope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Section.component_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Section.displacement_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Section.dispersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.stretch_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.wedge_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.rescale_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.flux_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.flux_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.error_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.flux_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.residual_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.pair_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.section_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Bi.eval_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Bi.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Bi.from0_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Bi.area_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Witness.centered_core' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Witness.centered_rim' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Witness.gram_edge' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Witness.left_test' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Witness.right_test' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Witness.rim_top' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Witness.rim_left' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Witness.rim_right' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Witness.gram_top' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Witness.gram_base' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Witness.cuts_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Witness.gram_triangle' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Witness.vg_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.UpperTest.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.sheet_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.cross_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.center_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Witness.core_fact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Witness.rim_fact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Witness.gram_fact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Witness.gram_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.sheet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Witness.gram_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Witness.interaction_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Witness.gram_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.kernel_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.kernel_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Interaction.piece0_test' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Interaction.piece1_test' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Interaction.joined_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Interaction.mixed_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Interaction.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Interaction.shared_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Interaction.link_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Interaction.joint_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Interaction.link_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.change_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.change_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.joint_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.recoil_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.var_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.var_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.var_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.pairing_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.pair_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Grid.zero_at_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Grid.pack_slack' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Interaction.verified_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Interaction.link_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Grid.quick_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Interaction.combined_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Interaction.polynomial_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Angular.beta_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Angular.full_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.wedge_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.along_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Angular.size_angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Angular.checked00' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Angular.checked10' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Angular.checked11' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Angular.checked20' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Angular.checked21' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Angular.checked22' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Angular.single_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Angular.cross_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.cone_turns_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.cone_turns_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Angular.moment_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Angular.combined_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Angular.entry_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Gram.check' depends on axioms: [propext]
+'MaynardTaoAnalytic.Quartic.Gram.part_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Gram.form_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.embed_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.cone_cut_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.liftSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.measurePair_reg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Gram.lead_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Gram.remove_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Gram.gram_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Gram.polynomial_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.fitted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.wave_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.wave_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.prod3_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.exchange_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.sweep_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.wave_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.deficit_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.deficit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.lift_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.main_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.lifted_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.lifted_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.lift_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.small_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.large_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.integral_fitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.refit_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.deficit_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.cubed_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.cubed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Cube.rem_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Cube.a_rem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Cube.b_rem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Cube.projection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Cube.b_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Cube.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Cube.b_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.deficit_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Cube.gain_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Cube.weighted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Cube.remainder_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.near_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Normal.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.Profile.close_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.approximate_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.rank_three_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.three_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.simplex_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.marginal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.marginal_rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.second_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.dimension_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.exact_upper_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Quartic.gap_four_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.MinMax.every_constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.MinMax.ker_isCoatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.MinMax.best_constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.MinMax.variational_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.MinMax.lambda2_eq_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Enclosure.den_pos' does not depend on any axioms
+'MaynardTaoAnalytic.Enclosure.mult_pos' does not depend on any axioms
+'MaynardTaoAnalytic.Enclosure.symmetry' depends on axioms: [propext]
+'MaynardTaoAnalytic.Enclosure.actual_eq' depends on axioms: [propext]
+'MaynardTaoAnalytic.Enclosure.measured_xx' depends on axioms: [propext]
+'MaynardTaoAnalytic.Enclosure.measured_xy' depends on axioms: [propext]
+'MaynardTaoAnalytic.Enclosure.measured_yy' depends on axioms: [propext]
+'MaynardTaoAnalytic.Enclosure.inner_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Enclosure.image_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Enclosure.lifted_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Enclosure.lift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Enclosure.trial_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Enclosure.from_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Enclosure.eval_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Enclosure.integer_test' depends on axioms: [propext]
+'MaynardTaoAnalytic.Enclosure.norm_three_40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Profile.continuous_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Profile.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Profile.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.plane_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.plane_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Profile.mass_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.DerivBound.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.DerivBound.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Profile.nine_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.disjoint_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.sign_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Profile.power_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Profile.square_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Profile.sharp_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Profile.exponential_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Decay.one_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Decay.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Decay.controlled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Decay.exp_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Decay.general_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Decay.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Decay.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Low.Decay.exponent_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.threshold_increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.choose_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.mark_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.mark_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.point_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.marked_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.gain_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.tax_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.shifted_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.mesh_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.Frame.initial_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.Frame.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.norm_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.span_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.Frame.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.Frame.payoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.tail_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.Bounded.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.Bounded.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.share_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.good_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.gain_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.full_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.charge_addition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.Zone.start_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.Zone.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.Zone.debt_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.Zone.addition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.Zone.accumulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.Zone.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.wide_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.choose_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.fine_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.Fine.frame_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.Fine.drift_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.Fine.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.zone_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.medium_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.Adapt.controlled_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.controlled_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.uniform_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.controlled_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaynardTaoAnalytic.Relative.polynomial_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+1104/1104 declaration names matched. No warnings. Axiom whitelist passed.

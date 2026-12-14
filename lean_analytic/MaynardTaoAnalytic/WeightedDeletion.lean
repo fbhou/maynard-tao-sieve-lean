@@ -2114,15 +2114,64 @@ lemma insertNth_castSucc_snoc {k : ℕ} (i : Fin (k + 1)) (r t : ℝ) (x : Fin (
       conv_rhs => rw [← h1, Fin.insertNth_apply_succAbove]
       rw [h1]
 
+/-- A nonzero vector cannot retain its norm under almost every shrinking cutoff.
+Equality for a projection forces support in the corresponding scaled simplex. -/
+lemma eq_zero_of_ae_scaled_norm_eq {k : ℕ} (g : L2Simplex (k + 1))
+    (heq : ∀ᵐ s ∂volume.restrict (Ioo (0 : ℝ) 1), ‖P_scaled (k + 1) s g‖ = ‖g‖) :
+    g = 0 := by
+  have hex : ∀ n : ℕ, ∃ s, s < 1 / ((n : ℝ) + 1) ∧ P_scaled (k + 1) s g = g := by
+    intro n
+    have hsub : Ioo (0 : ℝ) (1 / ((n : ℝ) + 1)) ⊆ Ioo (0 : ℝ) 1 :=
+      Ioo_subset_Ioo le_rfl (div_le_self zero_le_one (by linarith [Nat.cast_nonneg (α := ℝ) n]))
+    obtain ⟨s, hs, h⟩ := Measure.exists_mem_of_measure_ne_zero_of_ae
+      (show volume (Ioo (0 : ℝ) (1 / ((n : ℝ) + 1))) ≠ 0 by
+        rw [Real.volume_Ioo, sub_zero]; positivity)
+      (ae_mono (Measure.restrict_mono_set volume hsub) heq)
+    refine ⟨s, hs.2, ?_⟩
+    let P := P_scaled (k + 1) s
+    have hid : P (P g) = P g := by
+      apply Lp.ext
+      filter_upwards [P_scaled_coeFn _ s (P g), P_scaled_coeFn _ s g] with x hx hx'
+      rw [hx]
+      by_cases hm : x ∈ scaledSimplex (k + 1) s
+      · exact Set.indicator_of_mem hm _
+      · rw [Set.indicator_of_notMem hm, hx', Set.indicator_of_notMem hm]
+    have hp : ⟪P (P g), g⟫ = ⟪P g, P g⟫ := P_scaled_isSymmetric _ s (P g) g
+    rw [hid, real_inner_self_eq_norm_sq] at hp
+    change ‖P g‖ = ‖g‖ at h
+    apply sub_eq_zero.mp
+    apply norm_eq_zero.mp
+    apply sq_eq_zero_iff.mp
+    change ‖P g - g‖ ^ 2 = 0
+    rw [norm_sub_sq_real, hp, h]; ring
+  choose s hs hfix using hex
+  have hall : ∀ᵐ x ∂μSimplex (k + 1), ∀ n, g x = (scaledSimplex (k + 1) (s n)).indicator g x := by
+    rw [ae_all_iff]
+    intro n
+    have h := P_scaled_coeFn _ (s n) g
+    rwa [hfix n] at h
+  have hnz : ∀ᵐ x ∂μSimplex (k + 1), x ≠ 0 := ae_restrict_of_ae (by
+    simp [ae_iff])
+  apply Lp.ext
+  filter_upwards [hall, hnz, ae_restrict_mem (simplex_measurableSet (k + 1)),
+    Lp.coeFn_zero (E := ℝ) (p := 2) (μ := μSimplex (k + 1))] with x hx hne hm h0
+  have hpos : 0 < ∑ i, x i := by
+    refine lt_of_le_of_ne (sum_nonneg fun i _ => hm.1 i) fun he => hne ?_
+    ext i
+    exact (sum_eq_zero_iff_of_nonneg fun j _ => hm.1 j).mp he.symm i (mem_univ i)
+  obtain ⟨n, hn⟩ := exists_nat_one_div_lt hpos
+  have hnot : x ∉ scaledSimplex (k + 1) (s n) := fun h => (hs n).not_ge (hn.le.trans h.2)
+  exact (hx n).trans ((Set.indicator_of_notMem hnot g).trans h0.symm)
+
 /-- **Weighted Deletion Inequality (Paper III, eq. (3)):**
 For strictly positive weights `a : Fin (k + 1) → ℝ` and `b > 0`, the unit maximizer `Fhat hu`
 of `u = Fin.snoc a b` satisfies
-`M(a, b) * (M(a, b) - M(a)) / b² ≤ J_{last}(Fhat hu)`. -/
-theorem weighted_deletion_ineq_pos {k : ℕ} {a : Fin (k + 1) → ℝ} (ha : ∀ i, 0 < a i)
+`M(a, b) * (M(a, b) - M(a)) / b² < J_{last}(Fhat hu)`. -/
+theorem weighted_deletion_strict_pos {k : ℕ} {a : Fin (k + 1) → ℝ} (ha : ∀ i, 0 < a i)
     {b : ℝ} (hb : 0 < b) :
     let u : Fin (k + 2) → ℝ := Fin.snoc a b
     let hu : ∀ i, 0 < u i := Fin.lastCases (by simpa [u] using hb) (fun i => by simpa [u] using ha i)
-    M_var u * (M_var u - M_var a) / b ^ 2 ≤ J_func (Fin.last (k + 1)) (Fhat hu) := by
+    M_var u * (M_var u - M_var a) / b ^ 2 < J_func (Fin.last (k + 1)) (Fhat hu) := by
   intro u hu
   have ha_nn : ∀ i, 0 ≤ a i := fun i => le_of_lt (ha i)
   have hu_nn : ∀ i, 0 ≤ u i := fun i => le_of_lt (hu i)
@@ -2413,8 +2462,8 @@ theorem weighted_deletion_ineq_pos {k : ℕ} {a : Fin (k + 1) → ℝ} (ha : ∀
       dsimp only [f_raw]
       rw [extSimplex_of_notMem gC (fun hm => hxs ((hsnoc_mem x).mp hm)), mul_zero]
   -- Hence `f_L2 s = b • resolventB a s lam (P_scaled (k + 1) s gL2)` and `‖f_L2 s‖^2 ≤ b^2 (lam - s*m)⁻² ‖gL2‖^2`
-  have hf_norm_bound : ∀ s ∈ Ioo (0 : ℝ) 1,
-      ‖f_L2 s‖ ^ 2 ≤ b ^ 2 * ‖gL2‖ ^ 2 * (lam - s * m)⁻¹ ^ 2 := by
+  have hf_norm_projected : ∀ s ∈ Ioo (0 : ℝ) 1,
+      ‖f_L2 s‖ ^ 2 ≤ b ^ 2 * ‖P_scaled (k + 1) s gL2‖ ^ 2 * (lam - s * m)⁻¹ ^ 2 := by
     intro s hs
     have hslam : s * m < lam := by nlinarith [hs.1, hs.2, hm_nn, hm_lt_lam]
     have hf_sol : f_L2 s = b • resolventB a s lam (P_scaled (k + 1) s gL2) := by
@@ -2423,24 +2472,29 @@ theorem weighted_deletion_ineq_pos {k : ℕ} {a : Fin (k + 1) → ℝ} (ha : ∀
         f_L2 s at hinv
       rw [← hinv, hslice_eq s hs, map_smul]
     rw [hf_sol, norm_smul, Real.norm_of_nonneg (le_of_lt hb)]
-    have hR_le : ‖resolventB a s lam (P_scaled (k + 1) s gL2)‖ ≤ (lam - s * m)⁻¹ * ‖gL2‖ := by
-      have hP_le : ‖P_scaled (k + 1) s gL2‖ ≤ ‖gL2‖ := by
-        calc ‖P_scaled (k + 1) s gL2‖ ≤ ‖P_scaled (k + 1) s‖ * ‖gL2‖ := ContinuousLinearMap.le_opNorm _ _
-          _ ≤ 1 * ‖gL2‖ := mul_le_mul_of_nonneg_right (P_scaled_norm_le_one (k + 1) s) (norm_nonneg _)
-          _ = ‖gL2‖ := one_mul _
+    have hR_le : ‖resolventB a s lam (P_scaled (k + 1) s gL2)‖ ≤ (lam - s * m)⁻¹ * ‖P_scaled (k + 1) s gL2‖ := by
       calc ‖resolventB a s lam (P_scaled (k + 1) s gL2)‖
           ≤ ‖resolventB a s lam‖ * ‖P_scaled (k + 1) s gL2‖ := ContinuousLinearMap.le_opNorm _ _
-        _ ≤ (lam - s * m)⁻¹ * ‖gL2‖ :=
+        _ ≤ (lam - s * m)⁻¹ * ‖P_scaled (k + 1) s gL2‖ :=
             mul_le_mul (resolventB_norm_le ha_nn hs.1 (le_of_lt hs.2) hslam)
-              hP_le (norm_nonneg _)
+              le_rfl (norm_nonneg _)
               (inv_nonneg.mpr (le_of_lt (sub_pos.mpr hslam)))
     have hmul := mul_le_mul_of_nonneg_left hR_le (le_of_lt hb)
     have hsq := mul_self_le_mul_self (mul_nonneg (le_of_lt hb) (norm_nonneg _)) hmul
     calc (b * ‖resolventB a s lam (P_scaled (k + 1) s gL2)‖) ^ 2
         = (b * ‖resolventB a s lam (P_scaled (k + 1) s gL2)‖) *
           (b * ‖resolventB a s lam (P_scaled (k + 1) s gL2)‖) := sq _
-      _ ≤ (b * ((lam - s * m)⁻¹ * ‖gL2‖)) * (b * ((lam - s * m)⁻¹ * ‖gL2‖)) := hsq
-      _ = b ^ 2 * ‖gL2‖ ^ 2 * (lam - s * m)⁻¹ ^ 2 := by ring
+      _ ≤ (b * ((lam - s * m)⁻¹ * ‖P_scaled (k + 1) s gL2‖)) * (b * ((lam - s * m)⁻¹ * ‖P_scaled (k + 1) s gL2‖)) := hsq
+      _ = b ^ 2 * ‖P_scaled (k + 1) s gL2‖ ^ 2 * (lam - s * m)⁻¹ ^ 2 := by ring
+  have hP_le (s : ℝ) : ‖P_scaled (k + 1) s gL2‖ ≤ ‖gL2‖ :=
+    (ContinuousLinearMap.le_opNorm _ _).trans
+      (by simpa using mul_le_mul_of_nonneg_right (P_scaled_norm_le_one (k + 1) s) (norm_nonneg gL2))
+  have hf_norm_bound : ∀ s ∈ Ioo (0 : ℝ) 1,
+      ‖f_L2 s‖ ^ 2 ≤ b ^ 2 * ‖gL2‖ ^ 2 * (lam - s * m)⁻¹ ^ 2 := by
+    intro s hs
+    exact (hf_norm_projected s hs).trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) (hP_le s) 2)
+        (sq_nonneg b)) (sq_nonneg _))
   -- Integrate `‖f_L2 s‖^2` over `s ∈ Ioo 0 1` and equate with `‖F_L2‖^2` via Fubini
   have hF_sq_eq : ‖F_L2‖ ^ 2 = ∫ s in Ioo (0 : ℝ) 1, ‖f_L2 s‖ ^ 2 := by
     rw [← L2Simplex.I_func_eq_norm_sq]
@@ -2576,12 +2630,41 @@ theorem weighted_deletion_ineq_pos {k : ℕ} {a : Fin (k + 1) → ℝ} (ha : ∀
           setIntegral_mono_on hf_int hrhs_int measurableSet_Ioo hf_norm_bound
       _ = b ^ 2 * ‖gL2‖ ^ 2 * ∫ s in Ioo (0 : ℝ) 1, (lam - s * m)⁻¹ ^ 2 := integral_const_mul _ _
       _ = b ^ 2 * ‖gL2‖ ^ 2 * (lam * (lam - m))⁻¹ := by rw [integral_inv_linear_sq hm_nn hm_lt_lam]
-  rw [← hgL2_norm_sq, div_le_div_iff₀ (pow_pos hb 2) (pow_pos hF_norm_pos 2)]
-  have hmul := mul_le_mul_of_nonneg_left hmain (mul_nonneg (le_of_lt hlam_pos) (sub_nonneg.mpr (le_of_lt hm_lt_lam)))
+  have hstrict : ‖F_L2‖ ^ 2 < b ^ 2 * ‖gL2‖ ^ 2 * (lam * (lam - m))⁻¹ := by
+    refine lt_of_le_of_ne hmain fun he => ?_
+    let D (s : ℝ) := b ^ 2 * ‖gL2‖ ^ 2 * (lam - s * m)⁻¹ ^ 2 - ‖f_L2 s‖ ^ 2
+    have hzero : ∫ s in Ioo (0 : ℝ) 1, D s = 0 := by
+      unfold D
+      rw [integral_sub hrhs_int hf_int, integral_const_mul, integral_inv_linear_sq hm_nn hm_lt_lam,
+        ← hF_sq_eq, he, sub_self]
+    have hae : D =ᵐ[volume.restrict (Ioo (0 : ℝ) 1)] 0 :=
+      (integral_eq_zero_iff_of_nonneg_ae (by
+        filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+        exact sub_nonneg.mpr (hf_norm_bound s hs)) (hrhs_int.integrable.sub hf_int.integrable)).mp hzero
+    have hg0 : gL2 = 0 := by
+      apply eq_zero_of_ae_scaled_norm_eq
+      filter_upwards [hae, ae_restrict_mem measurableSet_Ioo] with s hz hs
+      refine (hP_le s).eq_or_lt.resolve_right fun hlt => ?_
+      have hpos : 0 < lam - s * m := by nlinarith [hs.2]
+      have hlt' := (hf_norm_projected s hs).trans_lt (mul_lt_mul_of_pos_right
+        (mul_lt_mul_of_pos_left (pow_lt_pow_left₀ hlt (norm_nonneg _) two_ne_zero)
+          (sq_pos_of_pos hb)) (sq_pos_of_pos (inv_pos.mpr hpos)))
+      exact (sub_pos.mpr hlt').ne' hz
+    rw [hg0, norm_zero, zero_pow two_ne_zero, mul_zero, zero_mul] at he
+    exact (sq_pos_of_pos hF_norm_pos).ne' he
+  rw [← hgL2_norm_sq, div_lt_div_iff₀ (pow_pos hb 2) (pow_pos hF_norm_pos 2)]
+  have hmul := mul_lt_mul_of_pos_left hstrict (mul_pos hlam_pos (sub_pos.mpr hm_lt_lam))
   have hprod_ne : lam * (lam - m) ≠ 0 := ne_of_gt (mul_pos hlam_pos (sub_pos.mpr hm_lt_lam))
   have hrew : lam * (lam - m) * (b ^ 2 * ‖gL2‖ ^ 2 * (lam * (lam - m))⁻¹) = b ^ 2 * ‖gL2‖ ^ 2 := by
     field_simp
   linarith [hmul, hrew]
+
+theorem weighted_deletion_ineq_pos {k : ℕ} {a : Fin (k + 1) → ℝ} (ha : ∀ i, 0 < a i)
+    {b : ℝ} (hb : 0 < b) :
+    let u : Fin (k + 2) → ℝ := Fin.snoc a b
+    let hu : ∀ i, 0 < u i := Fin.lastCases (by simpa [u] using hb) (fun i => by simpa [u] using ha i)
+    M_var u * (M_var u - M_var a) / b ^ 2 ≤ J_func (Fin.last (k + 1)) (Fhat hu) := by
+  exact (weighted_deletion_strict_pos ha hb).le
 
 /-- Lipschitz continuity of `M_var` in the `ℓ¹` norm: `|M_var u - M_var v| ≤ ∑ i, |u i - v i|`. -/
 lemma abs_M_var_sub_le {n : ℕ} {u v : Fin (n + 1) → ℝ} (hu : ∀ i, 0 ≤ u i) (hv : ∀ i, 0 ≤ v i) :
@@ -2914,6 +2997,78 @@ theorem threshold_interpolation_le {k : ℕ} {a : Fin (k + 1) → ℝ} (ha : ∀
       exact le_of_tendsto_of_tendsto ((htend_snoc (le_of_lt hb0)).sub_const T)
         (((htend_snoc zero_le_one).sub_const T).const_mul q) hev_ineq
 
+theorem weighted_unit_addition_lt_pos {k : ℕ} {a' : Fin (k + 1) → ℝ} (ha' : ∀ i, 0 < a' i)
+    (S : Finset (Fin (k + 1))) (hS' : ∀ i ∈ S, a' i = 1) :
+    M_var (Fin.snoc a' 1) - M_var a' < 1 / ((S.card + 1 : ℕ) : ℝ) := by
+  set u : Fin (k + 2) → ℝ := Fin.snoc a' 1
+  have hu : ∀ i, 0 < u i := Fin.lastCases (by simp [u]) (fun i => by simpa [u] using ha' i)
+  let S' : Finset (Fin (k + 2)) := insert (Fin.last (k + 1)) (S.map Fin.castSuccEmb)
+  have hS'_card : S'.card = S.card + 1 := by
+    rw [Finset.card_insert_of_notMem, Finset.card_map]
+    simp only [Finset.mem_map, Fin.castSuccEmb_apply, not_exists, not_and]
+    intro i _; exact Fin.castSucc_ne_last i
+  have hS'_ne : S'.Nonempty := ⟨Fin.last (k + 1), Finset.mem_insert_self _ _⟩
+  have hS'_one : ∀ j ∈ S', u j = 1 := fun j hj => by
+    rcases Finset.mem_insert.mp hj with rfl | hm
+    · simp [u]
+    · obtain ⟨i, hi, rfl⟩ := Finset.mem_map.mp hm
+      simp [u, hS' i hi]
+  obtain ⟨j₀, hj₀_mem, hj₀_min⟩ := Finset.exists_min_image S' (fun j => J_func j (Fhat hu)) hS'_ne
+  have hsum_le : ((S.card + 1 : ℕ) : ℝ) * J_func j₀ (Fhat hu) ≤ M_var u := by
+    have h1 : ((S.card + 1 : ℕ) : ℝ) * J_func j₀ (Fhat hu) ≤ ∑ j ∈ S', J_func j (Fhat hu) := by
+      rw [← hS'_card, ← nsmul_eq_mul, ← Finset.sum_const]
+      exact Finset.sum_le_sum fun j hj => hj₀_min j hj
+    have h2 : ∑ j ∈ S', J_func j (Fhat hu) ≤ ∑ j : Fin (k + 2), u j * J_func j (Fhat hu) := by
+      have hrew : ∑ j ∈ S', J_func j (Fhat hu) = ∑ j ∈ S', u j * J_func j (Fhat hu) :=
+        Finset.sum_congr rfl fun j hj => by rw [hS'_one j hj, one_mul]
+      rw [hrew]
+      exact Finset.sum_le_univ_sum_of_nonneg fun j =>
+        mul_nonneg (le_of_lt (hu j)) (by unfold J_func; exact integral_nonneg fun _ => sq_nonneg _)
+    have h3 : ∑ j : Fin (k + 2), u j * J_func j (Fhat hu) = M_var u := by
+      have heig := (Fhat_spec hu).2.2
+      have hnorm := (Fhat_spec hu).1
+      have hform : ⟪Fhat hu, A_u u (Fhat hu)⟫ = ∑ j : Fin (k + 2), u j * J_func j (Fhat hu) := by
+        unfold A_u; simp only [FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply,
+          inner_sum, inner_smul_right, inner_A_op_self]
+      rw [← hform, heig, inner_smul_right, real_inner_self_eq_norm_sq, hnorm, one_pow, mul_one]
+    linarith
+  -- Swap `j₀` with `Fin.last (k + 1)`: since `u j₀ = 1 = u (last)`, `u ∘ swap = u`!
+  let σ : Equiv.Perm (Fin (k + 2)) := Equiv.swap j₀ (Fin.last (k + 1))
+  have hu_perm : u ∘ σ = u := by
+    ext j; simp only [Function.comp_apply, σ]
+    by_cases h1 : j = j₀
+    · subst h1; simp only [Equiv.swap_apply_left, hS'_one j hj₀_mem, u, Fin.snoc_last]
+    · by_cases h2 : j = Fin.last (k + 1)
+      · subst h2; simp only [Equiv.swap_apply_right, hS'_one j₀ hj₀_mem, u, Fin.snoc_last]
+      · rw [Equiv.swap_apply_of_ne_of_ne h1 h2]
+  have hJ_swap : J_func j₀ (Fhat hu) = J_func (Fin.last (k + 1)) (Fhat hu) := by
+    -- Since `u ∘ σ = u`, `Fhat hu` is invariant under `σ` by `maximizer_perm_invariant`
+    have hinv := maximizer_perm_invariant hu hu_perm (by
+      intro h0; have := (Fhat_spec hu).1; rw [h0, norm_zero] at this; linarith)
+      (Fhat_spec hu).2.1 (Fhat_spec hu).2.2
+    have hJ_perm := J_func_permL2 (Fin.last (k + 1)) σ (Fhat hu)
+    have hσ_last : σ.symm (Fin.last (k + 1)) = j₀ := by
+      simp [σ, Equiv.symm_swap]
+    rw [hinv, hσ_last] at hJ_perm
+    exact hJ_perm.symm
+  have hdel := weighted_deletion_strict_pos ha' zero_lt_one
+  simp only [one_pow, div_one] at hdel
+  have hM_pos : 0 < M_var u := lt_of_le_of_lt (M_var_nonneg a') (by
+    rw [← M_var_snoc_zero (fun i => le_of_lt (ha' i))]
+    exact strict_coord_mono_all
+      (Fin.lastCases (by simp) (fun i => by simp [le_of_lt (ha' i)]))
+      (Fin.lastCases (by simp [u]) (fun i => by simp [u]))
+      ⟨Fin.last (k + 1), by simp [u]⟩)
+  rw [← hJ_swap] at hdel
+  have hmul : M_var u * (M_var u - M_var a') < M_var u / ((S.card + 1 : ℕ) : ℝ) := by
+    have h1 : J_func j₀ (Fhat hu) ≤ M_var u / ((S.card + 1 : ℕ) : ℝ) := by
+      rw [le_div_iff₀ (by positivity : (0 : ℝ) < ((S.card + 1 : ℕ) : ℝ)), mul_comm]
+      exact hsum_le
+    exact lt_of_lt_of_le hdel h1
+  rw [div_eq_mul_inv] at hmul
+  have h1 := lt_of_mul_lt_mul_left hmul hM_pos.le
+  simpa only [one_div] using h1
+
 /-- **Generalized Unit-Addition Increment Bound (Paper III, weighted deletion corollary):**
 If a nonnegative weight vector `a : Fin (k + 1) → ℝ` has `S ⊆ Fin (k + 1)` of cardinality `r`
 with `a i = 1` for all `i ∈ S`, then `M(a, 1) - M(a) ≤ 1 / (r + 1)`. -/
@@ -2923,74 +3078,7 @@ theorem weighted_unit_addition_le {k : ℕ} {a : Fin (k + 1) → ℝ} (ha : ∀ 
   have hpos_case : ∀ {a' : Fin (k + 1) → ℝ}, (∀ i, 0 < a' i) → (∀ i ∈ S, a' i = 1) →
       M_var (Fin.snoc a' 1) - M_var a' ≤ 1 / ((S.card + 1 : ℕ) : ℝ) := by
     intro a' ha' hS'
-    set u : Fin (k + 2) → ℝ := Fin.snoc a' 1
-    have hu : ∀ i, 0 < u i := Fin.lastCases (by simp [u]) (fun i => by simpa [u] using ha' i)
-    let S' : Finset (Fin (k + 2)) := insert (Fin.last (k + 1)) (S.map Fin.castSuccEmb)
-    have hS'_card : S'.card = S.card + 1 := by
-      rw [Finset.card_insert_of_notMem, Finset.card_map]
-      simp only [Finset.mem_map, Fin.castSuccEmb_apply, not_exists, not_and]
-      intro i _; exact Fin.castSucc_ne_last i
-    have hS'_ne : S'.Nonempty := ⟨Fin.last (k + 1), Finset.mem_insert_self _ _⟩
-    have hS'_one : ∀ j ∈ S', u j = 1 := fun j hj => by
-      rcases Finset.mem_insert.mp hj with rfl | hm
-      · simp [u]
-      · obtain ⟨i, hi, rfl⟩ := Finset.mem_map.mp hm
-        simp [u, hS' i hi]
-    obtain ⟨j₀, hj₀_mem, hj₀_min⟩ := Finset.exists_min_image S' (fun j => J_func j (Fhat hu)) hS'_ne
-    have hsum_le : ((S.card + 1 : ℕ) : ℝ) * J_func j₀ (Fhat hu) ≤ M_var u := by
-      have h1 : ((S.card + 1 : ℕ) : ℝ) * J_func j₀ (Fhat hu) ≤ ∑ j ∈ S', J_func j (Fhat hu) := by
-        rw [← hS'_card, ← nsmul_eq_mul, ← Finset.sum_const]
-        exact Finset.sum_le_sum fun j hj => hj₀_min j hj
-      have h2 : ∑ j ∈ S', J_func j (Fhat hu) ≤ ∑ j : Fin (k + 2), u j * J_func j (Fhat hu) := by
-        have hrew : ∑ j ∈ S', J_func j (Fhat hu) = ∑ j ∈ S', u j * J_func j (Fhat hu) :=
-          Finset.sum_congr rfl fun j hj => by rw [hS'_one j hj, one_mul]
-        rw [hrew]
-        exact Finset.sum_le_univ_sum_of_nonneg fun j =>
-          mul_nonneg (le_of_lt (hu j)) (by unfold J_func; exact integral_nonneg fun _ => sq_nonneg _)
-      have h3 : ∑ j : Fin (k + 2), u j * J_func j (Fhat hu) = M_var u := by
-        have heig := (Fhat_spec hu).2.2
-        have hnorm := (Fhat_spec hu).1
-        have hform : ⟪Fhat hu, A_u u (Fhat hu)⟫ = ∑ j : Fin (k + 2), u j * J_func j (Fhat hu) := by
-          unfold A_u; simp only [FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply,
-            inner_sum, inner_smul_right, inner_A_op_self]
-        rw [← hform, heig, inner_smul_right, real_inner_self_eq_norm_sq, hnorm, one_pow, mul_one]
-      linarith
-    -- Swap `j₀` with `Fin.last (k + 1)`: since `u j₀ = 1 = u (last)`, `u ∘ swap = u`!
-    let σ : Equiv.Perm (Fin (k + 2)) := Equiv.swap j₀ (Fin.last (k + 1))
-    have hu_perm : u ∘ σ = u := by
-      ext j; simp only [Function.comp_apply, σ]
-      by_cases h1 : j = j₀
-      · subst h1; simp only [Equiv.swap_apply_left, hS'_one j hj₀_mem, u, Fin.snoc_last]
-      · by_cases h2 : j = Fin.last (k + 1)
-        · subst h2; simp only [Equiv.swap_apply_right, hS'_one j₀ hj₀_mem, u, Fin.snoc_last]
-        · rw [Equiv.swap_apply_of_ne_of_ne h1 h2]
-    have hJ_swap : J_func j₀ (Fhat hu) = J_func (Fin.last (k + 1)) (Fhat hu) := by
-      -- Since `u ∘ σ = u`, `Fhat hu` is invariant under `σ` by `maximizer_perm_invariant`
-      have hinv := maximizer_perm_invariant hu hu_perm (by
-        intro h0; have := (Fhat_spec hu).1; rw [h0, norm_zero] at this; linarith)
-        (Fhat_spec hu).2.1 (Fhat_spec hu).2.2
-      have hJ_perm := J_func_permL2 (Fin.last (k + 1)) σ (Fhat hu)
-      have hσ_last : σ.symm (Fin.last (k + 1)) = j₀ := by
-        simp [σ, Equiv.symm_swap]
-      rw [hinv, hσ_last] at hJ_perm
-      exact hJ_perm.symm
-    have hdel := weighted_deletion_ineq_pos ha' zero_lt_one
-    simp only [one_pow, div_one] at hdel
-    have hM_pos : 0 < M_var u := lt_of_le_of_lt (M_var_nonneg a') (by
-      rw [← M_var_snoc_zero (fun i => le_of_lt (ha' i))]
-      exact strict_coord_mono_all
-        (Fin.lastCases (by simp) (fun i => by simp [le_of_lt (ha' i)]))
-        (Fin.lastCases (by simp [u]) (fun i => by simp [u]))
-        ⟨Fin.last (k + 1), by simp [u]⟩)
-    rw [← hJ_swap] at hdel
-    have hmul : M_var u * (M_var u - M_var a') ≤ M_var u / ((S.card + 1 : ℕ) : ℝ) := by
-      have h1 : J_func j₀ (Fhat hu) ≤ M_var u / ((S.card + 1 : ℕ) : ℝ) := by
-        rw [le_div_iff₀ (by positivity : (0 : ℝ) < ((S.card + 1 : ℕ) : ℝ)), mul_comm]
-        exact hsum_le
-      exact le_trans hdel h1
-    rw [div_eq_mul_inv] at hmul
-    have h1 := le_of_mul_le_mul_left hmul hM_pos
-    simpa only [one_div] using h1
+    exact (weighted_unit_addition_lt_pos ha' S hS').le
   -- Approximate `a` by `a_n(i) = if i ∈ S then 1 else a i + 1/(n+1)` so `S` stays identically `1`!
   let a_seq : ℕ → Fin (k + 1) → ℝ := fun n i => if i ∈ S then 1 else a i + 1 / ((n + 1 : ℕ) : ℝ)
   have hseq : ∀ n : ℕ, M_var (Fin.snoc (a_seq n) 1) - M_var (a_seq n) ≤ 1 / ((S.card + 1 : ℕ) : ℝ) :=
@@ -3056,6 +3144,18 @@ theorem Mk_increment_le_inv (n : ℕ) :
     Finset.univ (fun _ _ => rfl)
   rw [hsnoc, Finset.card_univ, Fintype.card_fin] at h
   exact h
+
+/-- Paper III, Lemma 2.5(c). Strictness follows from loss under the slice cutoffs. -/
+theorem Mk_increment_lt_inv (n : ℕ) :
+    0 < M_var (fun _ : Fin (n + 2) => (1 : ℝ)) - M_var (fun _ : Fin (n + 1) => (1 : ℝ)) ∧
+    M_var (fun _ : Fin (n + 2) => (1 : ℝ)) - M_var (fun _ : Fin (n + 1) => (1 : ℝ)) <
+      1 / ((n + 2 : ℕ) : ℝ) := by
+  have hsnoc : Fin.snoc (fun _ : Fin (n + 1) => (1 : ℝ)) (1 : ℝ) = fun _ : Fin (n + 2) => (1 : ℝ) := by
+    ext j; refine Fin.lastCases ?_ ?_ j <;> simp
+  have h := weighted_unit_addition_lt_pos (a' := fun _ : Fin (n + 1) => (1 : ℝ)) (fun _ => zero_lt_one)
+    Finset.univ (fun _ _ => rfl)
+  rw [hsnoc, Finset.card_univ, Fintype.card_fin] at h
+  exact ⟨(Mk_increment_le_inv n).1, h⟩
 
 /-- **Spectral-Gap Ceiling (Paper III, eq. (5) corollary):**
 For every dimension `k = n + 2 ≥ 2`, the spectral gap of the unweighted operator satisfies

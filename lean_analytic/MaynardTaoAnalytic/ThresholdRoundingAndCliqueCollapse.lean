@@ -1661,16 +1661,23 @@ lemma indepBound_of_weight_gt {k : ℕ} {Γ : FinGraph k} {u : Fin k → ℝ}
     rw [mul_one_div, le_div_iff₀ (by positivity : (0 : ℝ) < ((q + 1 : ℕ) : ℝ)), one_mul]; exact hge_r
   linarith
 
-/-- **Unconditional Unit-Norm Partitions for Clique Number at Most Three (Paper III, Proposition):**
-For `w ∈ {1, 2, 3}`, any finite simple graph `Γ` with `CliqueBound Γ.adj w`, and any
-`u ∈ DetectorPolytope Γ`, there is a partition `bin : Fin k → Fin w` into at most `w` blocks
-each having `M_var_any ≤ 1`. Consequently `M(1^r, u) ≤ M_{r+w}` for every `r : ℕ`. -/
-theorem unit_norm_partition_le_three :
+private lemma log_100_div_21_margin : Real.log (100 / 21 : ℝ) < 1579 / 1000 := by
+  refine log_lt_of_taylor (by norm_num) (by norm_num) 10 ?_
+  norm_num [Finset.sum_range_succ, Nat.factorial]
+
+private lemma log_50_div_3_margin : Real.log (50 / 3 : ℝ) < 2819 / 1000 := by
+  refine log_lt_of_taylor (by norm_num) (by norm_num) 12 ?_
+  norm_num [Finset.sum_range_succ, Nat.factorial]
+
+/-- For w = 2 or 3 and weights at most 1/2, every bin can be kept
+below 9999/10000. Unrestricted detector weights still give unit bins. -/
+theorem partition_with_light_margin :
     ∀ w : ℕ, 1 ≤ w → w ≤ 3 →
     ∀ {k : ℕ} {Γ : FinGraph k}, IsSimpleFinGraph Γ → CliqueBound Γ.adj w →
     ∀ {u : Fin k → ℝ}, u ∈ DetectorPolytope Γ →
+      ∀ C : ℝ, (C = 1 ∨ (2 ≤ w ∧ C = 9999/10000 ∧ ∀ i, u i ≤ 1/2)) →
       ∃ bin : Fin k → Fin w,
-        ∀ b : Fin w, M_var_any (restrictWeight u (Finset.univ.filter (fun i => bin i = b))) ≤ 1 := by
+        ∀ b : Fin w, M_var_any (restrictWeight u (Finset.univ.filter (fun i => bin i = b))) ≤ C := by
   -- Prove for `w = 1`, then `w = 2`, then `w = 3` by strong induction on `k`!
   have hw1 : ∀ {k : ℕ} {Γ : FinGraph k}, IsSimpleFinGraph Γ → CliqueBound Γ.adj 1 →
       ∀ {u : Fin k → ℝ}, u ∈ DetectorPolytope Γ →
@@ -1784,21 +1791,24 @@ theorem unit_norm_partition_le_three :
   -- Step 2: Prove `w = 2` by strong induction on `k`!
   have hw2 : ∀ (k : ℕ) {Γ : FinGraph k}, IsSimpleFinGraph Γ → CliqueBound Γ.adj 2 →
       ∀ {u : Fin k → ℝ}, u ∈ DetectorPolytope Γ →
+        ∀ C : ℝ, (C = 1 ∨ (C = 9999/10000 ∧ ∀ i, u i ≤ 1/2)) →
         ∃ bin : Fin k → Fin 2,
-          ∀ b : Fin 2, M_var_any (restrictWeight u (Finset.univ.filter (fun i => bin i = b))) ≤ 1 := by
+          ∀ b : Fin 2, M_var_any (restrictWeight u (Finset.univ.filter (fun i => bin i = b))) ≤ C := by
     intro k
     induction k using Nat.strong_induction_on with
     | ind k ih =>
-      intro Γ hΓ hcl u hu
+      intro Γ hΓ hcl u hu C hC
+      have hmin : 9999/10000 ≤ C := by rcases hC with rfl|⟨rfl, _⟩ <;> norm_num
+      have hC0 : 0 ≤ C := by linarith
       by_cases hk0 : k = 0
-      · subst hk0; exact ⟨fun i => i.elim0, fun _ => le_trans (M_var_any_le_sum (fun _ => hu.1 _)) (by simp)⟩
+      · subst hk0; exact ⟨fun i => i.elim0, fun _ => le_trans (M_var_any_le_sum (fun _ => hu.1 _)) (by simpa using hC0)⟩
       -- If some `u i = 0`, drop it by induction!
       by_cases hex0 : ∃ v : Fin k, u v = 0
       · obtain ⟨v, hv0⟩ := hex0
         let S := (Finset.univ.erase v : Finset (Fin k))
         have hScard : S.card < k := by rw [Finset.card_erase_of_mem (Finset.mem_univ v), Finset.card_univ, Fintype.card_fin]; omega
         obtain ⟨binS, hbinS⟩ := ih S.card hScard (restrictGraph_simple hΓ S) (restrictGraph_cliqueBound hcl S)
-          (restrictWeight_mem_detector hu S)
+          (restrictWeight_mem_detector hu S) C (hC.imp_right fun h => ⟨h.1, fun _ => h.2 _⟩)
         refine ⟨fun i => if hi : i ∈ S then binS (S.equivFin ⟨i, hi⟩) else 0, fun b => ?_⟩
         -- Adding a zero weight `u v = 0` to bin `0` does not change `M_var_any`!
         let Tb := Finset.univ.filter (fun i : Fin k => (if hi : i ∈ S then binS (S.equivFin ⟨i, hi⟩) else 0) = b)
@@ -1873,9 +1883,12 @@ theorem unit_norm_partition_le_three :
       -- Now every `u i > 0`!
       push Not at hex0
       have hu_pos : ∀ i, 0 < u i := fun i => lt_of_le_of_ne (hu.1 i) (Ne.symm (hex0 i))
-      -- Case A: some vertex has weight `≥ 1/2`
-      by_cases hheavy : ∃ v : Fin k, (1 / 2 : ℝ) ≤ u v
-      · obtain ⟨v, hv_ge⟩ := hheavy
+      -- Case A: some vertex has weight `> 1/2`
+      by_cases hheavy : ∃ v : Fin k, (1 / 2 : ℝ) < u v
+      · obtain ⟨v, hv_gt⟩ := hheavy
+        have hv_ge := hv_gt.le
+        have hC1 : C = 1 := hC.resolve_right (fun h => hv_gt.not_ge (h.2 v))
+        subst C
         have hv_le1 : u v ≤ 1 := by
           have := hu.2 {v} (fun x hx y hy => by simp at hx hy; subst hx; subst hy; exact hΓ.2 _)
           simpa using this
@@ -1909,7 +1922,7 @@ theorem unit_norm_partition_le_three :
               linarith [hu.1 ((B.equivFin.symm a : B) : Fin k)]
             rw [hB0, M_var_any_zero, hveq]; ring_nf; exact le_rfl
           · obtain ⟨binB, hbinB⟩ := ih B.card hB_card_lt (restrictGraph_simple hΓ B) (restrictGraph_cliqueBound hcl B)
-              (nonneighbors_scaled_detector hΓ hu v hvlt)
+              (nonneighbors_scaled_detector hΓ hu v hvlt) 1 (Or.inl rfl)
             have hcompB := M_var_any_compress_partition_gen (r := 0) (v := Fin.elim0) (fun j => j.elim0)
               (u := (1 - u v)⁻¹ • restrictWeight u B) (fun a => mul_nonneg (inv_nonneg.mpr (sub_pos.mpr hvlt).le) (hu.1 _))
               binB (c := fun _ => 1) (fun _ => zero_le_one) hbinB
@@ -1927,13 +1940,13 @@ theorem unit_norm_partition_le_three :
           exact le_trans (M_var_any_insert_subset_le hu.1 hNc hv_not hMB) (hcomp_w2 (u v) hv_ge hv_le1)
         exact hcombine_block N hu.1 hMNc (hw1 (restrictGraph_simple hΓ N) (neighborhood_cliqueBound hΓ hcl v)
           (restrictWeight_mem_detector hu N))
-      -- Case B: every vertex has `0 < u i < 1/2`, so `q_i = ⌊1 / u_i⌋ ≥ 2`!
+      -- Case B: every vertex has `0 < u i ≤ 1/2`, so `q_i = ⌊1 / u_i⌋ ≥ 2`!
       push Not at hheavy
       let q : Fin k → ℕ := fun i => ⌊(u i)⁻¹⌋₊
       have hq_ge2 : ∀ i, 2 ≤ q i := fun i => by
         dsimp only [q]
         refine Nat.le_floor ?_
-        have h1 : (2 : ℝ) < (u i)⁻¹ := (lt_inv_comm₀ (by norm_num) (hu_pos i)).mpr (by simpa using hheavy i)
+        have h1 : (2 : ℝ) ≤ (u i)⁻¹ := (le_inv_comm₀ (by norm_num) (hu_pos i)).mpr (by simpa using hheavy i)
         linarith
       have hu_le_invq : ∀ i, u i ≤ 1 / (q i : ℝ) := fun i => by
         have hqpos : (0 : ℝ) < (q i : ℝ) := by exact_mod_cast (by have := hq_ge2 i; omega : 0 < q i)
@@ -2014,7 +2027,7 @@ theorem unit_norm_partition_le_three :
       refine M_var_any_le_of_fiber
         (u := restrictWeight u S)
         (s := fun a => b (q (S.equivFin.symm a).1))
-        (fun _ => hu.1 _) zero_le_one
+        (fun _ => hu.1 _) hC0
         (fun a _ => by
           let i := (S.equivFin.symm a).1
           refine ⟨by dsimp only [b]; split_ifs <;> positivity, ?_⟩
@@ -2038,11 +2051,11 @@ theorem unit_norm_partition_le_three :
           _ ≤ 1 := hbin idx
       · -- Coefficient bound `u i * log (1 / b (q i)) / (1 - b (q i)) ≤ 1`!
         let i := (S.equivFin.symm a).1
-        change u i * (Real.log (1 / b (q i)) / (1 - b (q i))) ≤ 1
+        change u i * (Real.log (1 / b (q i)) / (1 - b (q i))) ≤ C
         by_cases hq2 : q i = 2
         · have hb2 : b (q i) = 1 / 4 := by simp [b, hq2]
           rw [hb2, show (1 : ℝ) / (1 / 4) = 4 by norm_num, show (1 : ℝ) - 1 / 4 = 3 / 4 by norm_num]
-          have hui : u i ≤ 1 / 2 := le_of_lt (hheavy i)
+          have hui : u i ≤ 1 / 2 := hheavy i
           have hmul : u i * (Real.log 4 / (3 / 4)) ≤ (1 / 2) * ((7 / 5) / (3 / 4)) :=
             mul_le_mul hui (div_le_div_of_nonneg_right (le_of_lt log_four_lt) (by norm_num))
               (div_nonneg (Real.log_nonneg (by norm_num)) (by norm_num)) (by norm_num)
@@ -2067,26 +2080,29 @@ theorem unit_norm_partition_le_three :
                   mul_le_mul huq (div_le_div_of_nonneg_left (Real.log_nonneg (by norm_num)) (by norm_num) hden_ge)
                     (div_nonneg (Real.log_nonneg (by norm_num)) (by linarith)) zero_le_one
               _ = Real.log (5 / 2) / (1 - (2 / 5 : ℝ) ^ 3) := one_mul _
-          have h2 : Real.log (5 / 2) / (1 - (2 / 5 : ℝ) ^ 3) ≤ 1 := by
-            rw [div_le_one (by norm_num)]; linarith [log_five_div_two_lt]
+          have h2 : Real.log (5 / 2) / (1 - (2 / 5 : ℝ) ^ 3) ≤ C := by
+            rw [div_le_iff₀ (by norm_num)]; linarith [log_five_div_two_lt]
           exact le_trans h1 h2
   -- Step 3: Prove `w = 3` by strong induction on `k` (using `hw2`, `hcomp_w3`, `ramsey_omega3_bound`, `bin_pack_three_of_sum_lt`)!
   have hw3 : ∀ (k : ℕ) {Γ : FinGraph k}, IsSimpleFinGraph Γ → CliqueBound Γ.adj 3 →
       ∀ {u : Fin k → ℝ}, u ∈ DetectorPolytope Γ →
+        ∀ C : ℝ, (C = 1 ∨ (C = 9999/10000 ∧ ∀ i, u i ≤ 1/2)) →
         ∃ bin : Fin k → Fin 3,
-          ∀ b : Fin 3, M_var_any (restrictWeight u (Finset.univ.filter (fun i => bin i = b))) ≤ 1 := by
+          ∀ b : Fin 3, M_var_any (restrictWeight u (Finset.univ.filter (fun i => bin i = b))) ≤ C := by
     intro k
     induction k using Nat.strong_induction_on with
     | ind k ih =>
-      intro Γ hΓ hcl u hu
+      intro Γ hΓ hcl u hu C hC
+      have hmin : 9999/10000 ≤ C := by rcases hC with rfl|⟨rfl, _⟩ <;> norm_num
+      have hC0 : 0 ≤ C := by linarith
       by_cases hk0 : k = 0
-      · subst hk0; exact ⟨fun i => i.elim0, fun _ => le_trans (M_var_any_le_sum (fun _ => hu.1 _)) (by simp)⟩
+      · subst hk0; exact ⟨fun i => i.elim0, fun _ => le_trans (M_var_any_le_sum (fun _ => hu.1 _)) (by simpa using hC0)⟩
       by_cases hex0 : ∃ v : Fin k, u v = 0
       · obtain ⟨v, hv0⟩ := hex0
         let S := (Finset.univ.erase v : Finset (Fin k))
         have hScard : S.card < k := by rw [Finset.card_erase_of_mem (Finset.mem_univ v), Finset.card_univ, Fintype.card_fin]; omega
         obtain ⟨binS, hbinS⟩ := ih S.card hScard (restrictGraph_simple hΓ S) (restrictGraph_cliqueBound hcl S)
-          (restrictWeight_mem_detector hu S)
+          (restrictWeight_mem_detector hu S) C (hC.imp_right fun h => ⟨h.1, fun _ => h.2 _⟩)
         refine ⟨fun i => if hi : i ∈ S then binS (S.equivFin ⟨i, hi⟩) else 0, fun b => ?_⟩
         let Tb := Finset.univ.filter (fun i : Fin k => (if hi : i ∈ S then binS (S.equivFin ⟨i, hi⟩) else 0) = b)
         let Tsm := Finset.univ.filter (fun a : Fin S.card => binS a = b)
@@ -2155,8 +2171,11 @@ theorem unit_norm_partition_le_three :
           rw [hfun]; exact hbinS b
       push Not at hex0
       have hu_pos : ∀ i, 0 < u i := fun i => lt_of_le_of_ne (hu.1 i) (Ne.symm (hex0 i))
-      by_cases hheavy : ∃ v : Fin k, (1 / 2 : ℝ) ≤ u v
-      · obtain ⟨v, hv_ge⟩ := hheavy
+      by_cases hheavy : ∃ v : Fin k, (1 / 2 : ℝ) < u v
+      · obtain ⟨v, hv_gt⟩ := hheavy
+        have hv_ge := hv_gt.le
+        have hC1 : C = 1 := hC.resolve_right (fun h => hv_gt.not_ge (h.2 v))
+        subst C
         have hv_le1 : u v ≤ 1 := by
           have := hu.2 {v} (fun x hx y hy => by simp at hx hy; subst hx; subst hy; exact hΓ.2 _)
           simpa using this
@@ -2188,7 +2207,7 @@ theorem unit_norm_partition_le_three :
               linarith [hu.1 ((B.equivFin.symm a : B) : Fin k)]
             rw [hB0, M_var_any_zero, hveq]; ring_nf; exact le_rfl
           · obtain ⟨binB, hbinB⟩ := ih B.card hB_card_lt (restrictGraph_simple hΓ B) (restrictGraph_cliqueBound hcl B)
-              (nonneighbors_scaled_detector hΓ hu v hvlt)
+              (nonneighbors_scaled_detector hΓ hu v hvlt) 1 (Or.inl rfl)
             have hcompB := M_var_any_compress_partition_gen (r := 0) (v := Fin.elim0) (fun j => j.elim0)
               (u := (1 - u v)⁻¹ • restrictWeight u B) (fun a => mul_nonneg (inv_nonneg.mpr (sub_pos.mpr hvlt).le) (hu.1 _))
               binB (c := fun _ => 1) (fun _ => zero_le_one) hbinB
@@ -2205,13 +2224,13 @@ theorem unit_norm_partition_le_three :
           have hv_not : v ∉ B := by simp [B]
           exact le_trans (M_var_any_insert_subset_le hu.1 hNc hv_not hMB) (hcomp_w3 (u v) hv_ge hv_le1)
         exact hcombine_block N hu.1 hMNc (hw2 N.card (restrictGraph_simple hΓ N) (neighborhood_cliqueBound hΓ hcl v)
-          (restrictWeight_mem_detector hu N))
-      -- Case B for `w = 3`: every `u i < 1/2`, so `q_i ≥ 2`; use `omega3RamseyCap` and `bin_pack_three_of_sum_lt`!
+          (restrictWeight_mem_detector hu N) 1 (Or.inl rfl))
+      -- Case B for `w = 3`: every `u i ≤ 1/2`, so `q_i ≥ 2`; use `omega3RamseyCap` and `bin_pack_three_of_sum_lt`!
       push Not at hheavy
       let q : Fin k → ℕ := fun i => ⌊(u i)⁻¹⌋₊
       have hq_ge2 : ∀ i, 2 ≤ q i := fun i => by
         dsimp only [q]; refine Nat.le_floor ?_
-        have h1 : (2 : ℝ) < (u i)⁻¹ := (lt_inv_comm₀ (by norm_num) (hu_pos i)).mpr (by simpa using hheavy i)
+        have h1 : (2 : ℝ) ≤ (u i)⁻¹ := (le_inv_comm₀ (by norm_num) (hu_pos i)).mpr (by simpa using hheavy i)
         linarith
       have hu_le_invq : ∀ i, u i ≤ 1 / (q i : ℝ) := fun i => by
         have hqpos : (0 : ℝ) < (q i : ℝ) := by exact_mod_cast (by have := hq_ge2 i; omega : 0 < q i)
@@ -2315,7 +2334,7 @@ theorem unit_norm_partition_le_three :
       refine M_var_any_le_of_fiber
         (u := restrictWeight u S)
         (s := fun a => b (q (S.equivFin.symm a).1))
-        (fun _ => hu.1 _) zero_le_one
+        (fun _ => hu.1 _) hC0
         (fun a _ => by
           let i := (S.equivFin.symm a).1
           refine ⟨by dsimp only [b]; split_ifs <;> positivity, ?_⟩
@@ -2338,20 +2357,20 @@ theorem unit_norm_partition_le_three :
                 (fun _ _ => rfl)
           _ ≤ 1 := hbin idx
       · let i := (S.equivFin.symm a).1
-        change u i * (Real.log (1 / b (q i)) / (1 - b (q i))) ≤ 1
+        change u i * (Real.log (1 / b (q i)) / (1 - b (q i))) ≤ C
         by_cases hq2 : q i = 2
         · have hb2 : b (q i) = 21 / 100 := by simp [b, hq2]
           rw [hb2, show (1 : ℝ) / (21 / 100) = 100 / 21 by norm_num, show (1 : ℝ) - 21 / 100 = 79 / 100 by norm_num]
-          have hmul : u i * (Real.log (100 / 21) / (79 / 100)) ≤ (1 / 2) * ((158 / 100) / (79 / 100)) :=
-            mul_le_mul (le_of_lt (hheavy i)) (div_le_div_of_nonneg_right (le_of_lt log_100_div_21_lt) (by norm_num))
+          have hmul : u i * (Real.log (100 / 21) / (79 / 100)) ≤ (1 / 2) * ((1579 / 1000) / (79 / 100)) :=
+            mul_le_mul (hheavy i) (div_le_div_of_nonneg_right (le_of_lt log_100_div_21_margin) (by norm_num))
               (div_nonneg (Real.log_nonneg (by norm_num)) (by norm_num)) (by norm_num)
           linarith
         · by_cases hq3 : q i = 3
           · have hb3 : b (q i) = 3 / 50 := by simp [b, hq3]
             rw [hb3, show (1 : ℝ) / (3 / 50) = 50 / 3 by norm_num, show (1 : ℝ) - 3 / 50 = 47 / 50 by norm_num]
             have hui : u i ≤ 1 / 3 := by simpa [hq3] using hu_le_invq i
-            have hmul : u i * (Real.log (50 / 3) / (47 / 50)) ≤ (1 / 3) * ((282 / 100) / (47 / 50)) :=
-              mul_le_mul hui (div_le_div_of_nonneg_right (le_of_lt log_50_div_3_lt) (by norm_num))
+            have hmul : u i * (Real.log (50 / 3) / (47 / 50)) ≤ (1 / 3) * ((2819 / 1000) / (47 / 50)) :=
+              mul_le_mul hui (div_le_div_of_nonneg_right (le_of_lt log_50_div_3_margin) (by norm_num))
                 (div_nonneg (Real.log_nonneg (by norm_num)) (by norm_num)) (by norm_num)
             linarith
           · have hq4 : 4 ≤ q i := by have := hq_ge2 i; omega
@@ -2375,14 +2394,28 @@ theorem unit_norm_partition_le_three :
                     mul_le_mul huq (div_le_div_of_nonneg_left (Real.log_nonneg (by norm_num)) (by norm_num) hden_ge)
                       (div_nonneg (Real.log_nonneg (by norm_num)) (by linarith)) zero_le_one
                 _ = Real.log (50 / 19) / (1 - (19 / 50 : ℝ) ^ 4) := one_mul _
-            have h2 : Real.log (50 / 19) / (1 - (19 / 50 : ℝ) ^ 4) ≤ 1 := by
-              rw [div_le_one (by norm_num)]; linarith [log_50_div_19_lt]
+            have h2 : Real.log (50 / 19) / (1 - (19 / 50 : ℝ) ^ 4) ≤ C := by
+              rw [div_le_iff₀ (by norm_num)]; linarith [log_50_div_19_lt]
             exact le_trans h1 h2
-  intro w hw1' hw3' k Γ hΓ hcl u hu
+  intro w hw1' hw3' k Γ hΓ hcl u hu C hC
   interval_cases w
-  · exact hw1 hΓ hcl hu
-  · exact hw2 k hΓ hcl hu
-  · exact hw3 k hΓ hcl hu
+  · have he : C = 1 := hC.resolve_right (fun h => by omega)
+    subst C; exact hw1 hΓ hcl hu
+  · exact hw2 k hΓ hcl hu C (hC.imp_right fun h => h.2)
+  · exact hw3 k hΓ hcl hu C (hC.imp_right fun h => h.2)
+
+/-- **Unconditional Unit-Norm Partitions for Clique Number at Most Three (Paper III, Proposition):**
+For `w ∈ {1, 2, 3}`, any finite simple graph `Γ` with `CliqueBound Γ.adj w`, and any
+`u ∈ DetectorPolytope Γ`, there is a partition `bin : Fin k → Fin w` into at most `w` blocks
+each having `M_var_any ≤ 1`. Consequently `M(1^r, u) ≤ M_{r+w}` for every `r : ℕ`. -/
+theorem unit_norm_partition_le_three :
+    ∀ w : ℕ, 1 ≤ w → w ≤ 3 →
+    ∀ {k : ℕ} {Γ : FinGraph k}, IsSimpleFinGraph Γ → CliqueBound Γ.adj w →
+    ∀ {u : Fin k → ℝ}, u ∈ DetectorPolytope Γ →
+      ∃ bin : Fin k → Fin w,
+        ∀ b : Fin w, M_var_any (restrictWeight u (Finset.univ.filter (fun i => bin i = b))) ≤ 1 := by
+  intro w hw hw' k Γ hΓ hcl u hu
+  exact partition_with_light_margin w hw hw' hΓ hcl hu 1 (Or.inl rfl)
 
 /-- Immediate corollary of `unit_norm_partition_le_three`: for `w ≤ 3`,
 `M(1^r, u) ≤ M_{r + w}` unconditionally for EVERY `r : ℕ`! -/
@@ -2407,13 +2440,11 @@ theorem uniform_comparison_clique_le_three {r w k : ℕ} (hw : w ≤ 3)
     rw [hones, M_var_any_ones] at hcomp
     exact hcomp
 
-/-- **Unconditional Clique Collapse for Clique Number Four (Paper III, Corollary):**
-For EVERY finite simple graph `Γ` with `CliqueBound Γ.adj 4` and EVERY `u ∈ DetectorPolytope Γ`,
-`M_var_any u ≤ Mk_val 4`. -/
-theorem clique_collapse_omega_le_four :
+/-- The light case retains the 7/4 bound needed for the stability margin. -/
+theorem clique_four_with_light_bound :
     ∀ (k : ℕ) {Γ : FinGraph k}, IsSimpleFinGraph Γ → CliqueBound Γ.adj 4 →
     ∀ {u : Fin k → ℝ}, u ∈ DetectorPolytope Γ →
-      M_var_any u ≤ Mk_val 4 := by
+      ∀ L : ℝ, (L = Mk_val 4 ∨ L = 7/4 ∧ ∀ i, u i < 3/5) → M_var_any u ≤ L := by
   have hcomp_w4 : ∀ a : ℝ, 3 / 5 ≤ a → a ≤ 1 → M_var ![a, (1 - a) * Mk_val 4] ≤ 1 := fun a ha0 ha1 => by
     refine complementary_block_of_endpoint (a₀ := 3 / 5) (by norm_num) ha0 ha1 (Mk_val_nonneg 4) ?_
     have hM4_le : Mk_val 4 ≤ 4 * Real.log 4 / 3 := by
@@ -2432,9 +2463,12 @@ theorem clique_collapse_omega_le_four :
   intro k
   induction k using Nat.strong_induction_on with
   | ind k ih =>
-    intro Γ hΓ hcl u hu
+    intro Γ hΓ hcl u hu L hL
     by_cases hk0 : k = 0
-    · subst hk0; exact Mk_val_nonneg 4
+    · subst hk0; change 0 ≤ L
+      rcases hL with rfl|⟨rfl, _⟩
+      · exact Mk_val_nonneg 4
+      · norm_num
     by_cases hex0 : ∃ v : Fin k, u v = 0
     · obtain ⟨v, hv0⟩ := hex0
       let S := (Finset.univ.erase v : Finset (Fin k))
@@ -2449,11 +2483,13 @@ theorem clique_collapse_omega_le_four :
         rw [hSc0, M_var_any_append_zero (u := restrictWeight u S) (fun _ => hu.1 _)]
       rw [hdrop]
       exact ih S.card hScard (restrictGraph_simple hΓ S) (restrictGraph_cliqueBound hcl S)
-        (restrictWeight_mem_detector hu S)
+        (restrictWeight_mem_detector hu S) L (hL.imp_right fun h => ⟨h.1, fun _ => h.2 _⟩)
     push Not at hex0
     have hu_pos : ∀ i, 0 < u i := fun i => lt_of_le_of_ne (hu.1 i) (Ne.symm (hex0 i))
     by_cases hheavy : ∃ v : Fin k, (3 / 5 : ℝ) ≤ u v
     · obtain ⟨v, hv_ge⟩ := hheavy
+      have heL : L = Mk_val 4 := hL.resolve_right (fun h => hv_ge.not_gt (h.2 v))
+      subst L
       have hv_le1 : u v ≤ 1 := by
         have := hu.2 {v} (fun x hx y hy => by simp at hx hy; subst hx; subst hy; exact hΓ.2 _)
         simpa using this
@@ -2485,7 +2521,7 @@ theorem clique_collapse_omega_le_four :
             linarith [hu.1 ((B.equivFin.symm a : B) : Fin k)]
           rw [hB0, M_var_any_zero, hveq]; ring_nf; exact le_rfl
         · have hih := ih B.card hB_card_lt (restrictGraph_simple hΓ B) (restrictGraph_cliqueBound hcl B)
-            (nonneighbors_scaled_detector hΓ hu v hvlt)
+            (nonneighbors_scaled_detector hΓ hu v hvlt) (Mk_val 4) (Or.inl rfl)
           rw [M_var_any_smul (inv_nonneg.mpr (sub_pos.mpr hvlt).le)] at hih
           exact (inv_mul_le_iff₀ (sub_pos.mpr hvlt)).mp hih
       have hMNc : M_var_any (restrictWeight u Nᶜ) ≤ 1 := by
@@ -2629,7 +2665,17 @@ theorem clique_collapse_omega_le_four :
               rw [div_le_iff₀ (by norm_num)]; linarith [log_five_lt]
             exact le_trans h1 h2)
     have hM4 : (7 : ℝ) / 4 < Mk_val 4 := M4_gt_seven_fourths
-    linarith
+    rcases hL with rfl|⟨rfl, _⟩ <;> linarith
+
+/-- **Unconditional Clique Collapse for Clique Number Four (Paper III, Corollary):**
+For EVERY finite simple graph `Γ` with `CliqueBound Γ.adj 4` and EVERY `u ∈ DetectorPolytope Γ`,
+`M_var_any u ≤ Mk_val 4`. -/
+theorem clique_collapse_omega_le_four :
+    ∀ (k : ℕ) {Γ : FinGraph k}, IsSimpleFinGraph Γ → CliqueBound Γ.adj 4 →
+    ∀ {u : Fin k → ℝ}, u ∈ DetectorPolytope Γ →
+      M_var_any u ≤ Mk_val 4 := by
+  intro k Γ hΓ hcl u hu
+  exact clique_four_with_light_bound k hΓ hcl hu _ (Or.inl rfl)
 
 /-! ### Section 6: Universal Clique Collapse, `STAB(Γ)` Membership, and Stability Reduction -/
 
@@ -2641,8 +2687,8 @@ A threshold `a₀ ∈ [0, 1)` such that:
    and every `u ∈ DetectorPolytope Γ` with `∀ i, u i ≤ a₀`, `M(1^r, u) ≤ M_{r + s}`.
 
 In Paper III, `ResidualCapCertificate s` holds unconditionally for `s ≤ 3` (`unit_norm_partition_le_three`)
-and `s ≥ 10000` (`LargeResidualCliqueBounds.residual_cap_ge_10000`), and is verified by exact rational
-certificates in `verify_paper3_clique_collapse.py` for the finite range `4 ≤ s ≤ 9999`. -/
+and `s ≥ 10000` (`LargeResidualCliqueBounds.residual_cap_ge_10000`), while the finite numerical checks for `4 ≤ s ≤ 9999` require additional
+analytic arguments. See `ResidualCapAt` for prefix-dependent caps. -/
 def ResidualCapCertificate (s : ℕ) : Prop :=
   ∃ cap : ℝ, 0 ≤ cap ∧ cap < 1 ∧
     M_var ![cap, (1 - cap) * Mk_val s] ≤ 1 ∧
@@ -2650,12 +2696,25 @@ def ResidualCapCertificate (s : ℕ) : Prop :=
       ∀ u : Fin k → ℝ, u ∈ DetectorPolytope Γ → (∀ i, u i ≤ cap) →
         M_var_any (Fin.append (fun _ : Fin r => (1 : ℝ)) u) ≤ Mk_val (r + s)
 
+/-- A cap may depend on the prefix length: the two certificate regimes
+use different caps for the same s on either side of r+s = 37. -/
+def ResidualCapAt (s r : ℕ) : Prop :=
+  ∃ cap : ℝ, 0 ≤ cap ∧ cap < 1 ∧ M_var ![cap, (1-cap)*Mk_val s] ≤ 1 ∧
+    ∀ (k : ℕ) (Γ : FinGraph k), IsSimpleFinGraph Γ → CliqueBound Γ.adj s →
+      ∀ u : Fin k → ℝ, u ∈ DetectorPolytope Γ → (∀ i, u i ≤ cap) →
+        M_var_any (Fin.append (fun _ : Fin r => (1:ℝ)) u) ≤ Mk_val (r+s)
+
+lemma ResidualCapCertificate.atPrefix {s : ℕ} (h : ResidualCapCertificate s) (r : ℕ) :
+    ResidualCapAt s r := by
+  obtain ⟨a, ha, ha', hm, hsub⟩ := h
+  exact ⟨a, ha, ha', hm, hsub r⟩
+
 /-- **Uniform Comparison Theorem (Paper III, Theorem "Uniform comparison with a unit prefix"):**
-Given `ResidualCapCertificate s` for every `s ≥ 4` (with `s ≤ 3` already proved unconditionally above),
+Given `ResidualCapAt s r` for each prefix length for every `s ≥ 4` (with `s ≤ 3` already proved unconditionally above),
 for EVERY `r, s : ℕ`, EVERY finite simple graph `Γ` with `CliqueBound Γ.adj s`, and EVERY
 `u ∈ DetectorPolytope Γ`, `M(1^r, u) ≤ M_{r + s}`! -/
-theorem uniform_comparison_of_caps
-    (hcaps : ∀ s : ℕ, 4 ≤ s → ResidualCapCertificate s) :
+theorem uniform_comparison_of_prefix_caps
+    (hcaps : ∀ s : ℕ, 4 ≤ s → ∀ r, ResidualCapAt s r) :
     ∀ (k r s : ℕ) {Γ : FinGraph k}, IsSimpleFinGraph Γ → CliqueBound Γ.adj s →
     ∀ {u : Fin k → ℝ}, u ∈ DetectorPolytope Γ →
       M_var_any (Fin.append (fun _ : Fin r => (1 : ℝ)) u) ≤ Mk_val (r + s) := by
@@ -2666,10 +2725,10 @@ theorem uniform_comparison_of_caps
     by_cases hs3 : s ≤ 3
     · exact uniform_comparison_clique_le_three hs3 hΓ hcl hu
     · have hs4 : 4 ≤ s := by omega
-      obtain ⟨a₀, ha₀0, ha₀1, hcomp_end, hsub_cap⟩ := hcaps s hs4
+      obtain ⟨a₀, ha₀0, ha₀1, hcomp_end, hsub_cap⟩ := hcaps s hs4 r
       -- Case 1: every `u i ≤ a₀`
       by_cases hall : ∀ i : Fin k, u i ≤ a₀
-      · exact hsub_cap r k Γ hΓ hcl u hu hall
+      · exact hsub_cap k Γ hΓ hcl u hu hall
       -- Case 2: some vertex `v` has `a₀ < u v ≤ 1`
       push Not at hall
       obtain ⟨v, hv_gt⟩ := hall
@@ -2801,11 +2860,11 @@ theorem uniform_comparison_of_caps
       exact le_trans hcomp (le_trans hmono hihN)
 
 /-- **Universal Clique-Collapse Theorem (`M(Γ) = M_{ω(Γ)}`, Paper III Main Theorem):**
-Given `ResidualCapCertificate s` for `s ≥ 4`, for EVERY finite simple graph `Γ` on `n + 1` vertices
+Given `ResidualCapAt s r` for each prefix length for `s ≥ 4`, for EVERY finite simple graph `Γ` on `n + 1` vertices
 with clique number `w` (`CliqueBound Γ.adj w` and containing a `w`-clique `K`),
 `M_graph Γ = Mk_val w`! -/
-theorem universal_clique_collapse_of_caps
-    (hcaps : ∀ s : ℕ, 4 ≤ s → ResidualCapCertificate s)
+theorem universal_clique_collapse_of_prefix_caps
+    (hcaps : ∀ s : ℕ, 4 ≤ s → ∀ r, ResidualCapAt s r)
     {n w : ℕ} {Γ : FinGraph (n + 1)} (hΓ : IsSimpleFinGraph Γ)
     (hcl : CliqueBound Γ.adj w)
     (hex : ∃ K : Finset (Fin (n + 1)), IsClique Γ K ∧ K.card = w) :
@@ -2815,7 +2874,7 @@ theorem universal_clique_collapse_of_caps
     refine csSup_le ?_ ?_
     · exact ⟨M_var 0, 0, ⟨fun _ => le_rfl, fun I _ => by simp⟩, rfl⟩
     · rintro _ ⟨u, hu, rfl⟩
-      have hcomp := uniform_comparison_of_caps hcaps (n + 1) 0 w hΓ hcl hu
+      have hcomp := uniform_comparison_of_prefix_caps hcaps (n + 1) 0 w hΓ hcl hu
       rw [M_var_any_append_zero_left hu.1, zero_add] at hcomp
       exact hcomp
   have hge : Mk_val w ≤ M_graph Γ := by
@@ -2847,7 +2906,7 @@ theorem universal_clique_collapse_of_caps
     refine le_csSup ?_ ⟨indVec K, hind_mem, rfl⟩
     refine ⟨Mk_val w, ?_⟩
     rintro _ ⟨u, hu, rfl⟩
-    have hcomp := uniform_comparison_of_caps hcaps (n + 1) 0 w hΓ hcl hu
+    have hcomp := uniform_comparison_of_prefix_caps hcaps (n + 1) 0 w hΓ hcl hu
     rw [M_var_any_append_zero_left hu.1, zero_add] at hcomp
     exact hcomp
   exact le_antisymm hle hge
@@ -2856,8 +2915,8 @@ theorem universal_clique_collapse_of_caps
 For EVERY finite simple graph `Γ` on `n + 1` vertices with `CliqueBound Γ.adj w` (`1 ≤ w`)
 and EVERY nonzero trial `F ∈ L²(Δ_{n+1})`, the normalized marginal-energy vector
 `y_i = J_i(F) / (M_w * ‖F‖²)` belongs to `STAB(Γ)`! -/
-theorem universal_stab_membership_of_caps
-    (hcaps : ∀ s : ℕ, 4 ≤ s → ResidualCapCertificate s)
+theorem universal_stab_membership_of_prefix_caps
+    (hcaps : ∀ s : ℕ, 4 ≤ s → ∀ r, ResidualCapAt s r)
     {n w : ℕ} (hw : 1 ≤ w) {Γ : FinGraph (n + 1)} (hΓ : IsSimpleFinGraph Γ)
     (hcl : CliqueBound Γ.adj w)
     {F : L2Simplex (n + 1)} (hF : F ≠ 0) :
@@ -2876,8 +2935,31 @@ theorem universal_stab_membership_of_caps
     rw [inner_A_u_self, Finset.sum_div]
     refine Finset.sum_congr rfl fun i _ => by ring
   rw [hsum_eq, div_le_one hden_pos]
-  have hcomp := uniform_comparison_of_caps hcaps (n + 1) 0 w hΓ hcl hu
+  have hcomp := uniform_comparison_of_prefix_caps hcaps (n + 1) 0 w hΓ hcl hu
   rw [M_var_any_append_zero_left hu.1, zero_add] at hcomp
   exact le_trans (inner_A_u_le_M_var u F) (mul_le_mul_of_nonneg_right hcomp hI_pos.le)
+
+theorem uniform_comparison_of_caps
+    (hcaps : ∀ s : ℕ, 4 ≤ s → ResidualCapCertificate s) :
+    ∀ (k r s : ℕ) {Γ : FinGraph k}, IsSimpleFinGraph Γ → CliqueBound Γ.adj s →
+    ∀ {u : Fin k → ℝ}, u ∈ DetectorPolytope Γ →
+      M_var_any (Fin.append (fun _ : Fin r => (1 : ℝ)) u) ≤ Mk_val (r + s) :=
+  uniform_comparison_of_prefix_caps (fun s hs => (hcaps s hs).atPrefix)
+
+theorem universal_clique_collapse_of_caps
+    (hcaps : ∀ s : ℕ, 4 ≤ s → ResidualCapCertificate s)
+    {n w : ℕ} {Γ : FinGraph (n + 1)} (hΓ : IsSimpleFinGraph Γ)
+    (hcl : CliqueBound Γ.adj w)
+    (hex : ∃ K : Finset (Fin (n + 1)), IsClique Γ K ∧ K.card = w) :
+    M_graph Γ = Mk_val w :=
+  universal_clique_collapse_of_prefix_caps (fun s hs => (hcaps s hs).atPrefix) hΓ hcl hex
+
+theorem universal_stab_membership_of_caps
+    (hcaps : ∀ s : ℕ, 4 ≤ s → ResidualCapCertificate s)
+    {n w : ℕ} (hw : 1 ≤ w) {Γ : FinGraph (n + 1)} (hΓ : IsSimpleFinGraph Γ)
+    (hcl : CliqueBound Γ.adj w)
+    {F : L2Simplex (n + 1)} (hF : F ≠ 0) :
+    (fun i : Fin (n + 1) => J_func i F / (Mk_val w * ‖F‖ ^ 2)) ∈ STAB Γ :=
+  universal_stab_membership_of_prefix_caps (fun s hs => (hcaps s hs).atPrefix) hw hΓ hcl hF
 
 end MaynardTaoAnalytic
