@@ -117,8 +117,8 @@ and equivalently, for every nonzero $F \in L^2(\Delta_k)$,
 \leanref{\nolinkurl{uniform_prefix_comparison}, \nolinkurl{universal_clique_collapse}, \nolinkurl{universal_stab_membership}.}
 \certref{Independent pure-integer/rational cross-check of all $560$ pairs $(w, s)$ with $5 \le w \le 36$ and all $9{,}996$ residual cases $4 \le s \le 9{,}999$ in \nolinkurl{scripts/verify_paper3_clique_collapse.py}.}
 
-\begin{remark}[Structural necessity of nonlinear pair-penalty detectors]\label{rem:nonlinear-necessity}
-Theorem~\ref{thm:clique-collapse} completely closes the linear-detector regime of~\cite{Ju2026II}: on every finite simple target difference graph $\Gamma$, no valid linear prime-edge detector on the standard simplex can surpass the clique-number ceiling $M_{\omega(\Gamma)}$. Consequently, nonlinear quadratic prime-pair subtractions---as in the block-separation sieve of Banks--Freiberg--Maynard~\cite[Theorem~4.3]{BFM2016} and recent Hexagon prime-gap refinements by Kapila~\cite{Kapila2026} and Allahyar--Yianni~\cite{AllahyarYianni2026} (which subtracts long non-edge prime pairs on a diameter-$182$ admissible $39$-tuple to reach $H_1 \le 180$)---are structurally necessary to break past $M_{\omega(\Gamma)}$ on non-complete difference graphs.
+\begin{remark}[Scope of the linear-detector ceiling]\label{rem:nonlinear-necessity}
+Theorem~\ref{thm:clique-collapse} gives the exact ceiling $M_{\omega(\Gamma)}$ for fixed linear prime-edge detectors in the standard-simplex comparison model of~\cite{Ju2026II}. Any improvement over this ceiling on a non-complete target difference graph must change at least one hypothesis of that comparison framework. Subtracting forbidden prime pairs---as in the block-separation sieve of Banks--Freiberg--Maynard~\cite[Theorem~4.3]{BFM2016}, Kapila~\cite{Kapila2026}, and Allahyar--Yianni~\cite[Theorem~1.1]{AllahyarYianni2026} (which reaches $H_1 \le 180$ on a diameter-$182$ admissible $39$-tuple conditionally on analytic assumptions A1--A4 and numerical conditions N1--N14 in version~2)---is one possible modification; asymmetric prime-versus-composite weight comparisons (such as the signed-$H$, nonnegative-cost $D \ge \max(H, 0)$ identity $rH - D \le (r - 1)D$ used in the conditional prime-gap bound $H_1 \le 158$~\cite{AstraPG158}) provide another. Theorem~\ref{thm:clique-collapse} does not establish that quadratic pair penalties are uniquely necessary.
 \end{remark}
 
 Sharpening every block-compression cap and sub-cap inequality across all regimes gives quantitative stability and a complete classification of all maximizing detectors.
@@ -557,7 +557,7 @@ Independent of the proof above, degree-$11$ Krylov evaluations (using the divide
 \section{Lean~4 Formalization, Exact Certificates, and AI Disclosure}\label{sec:formalization}
 % ============================================================================
 
-The companion repository \url{https://github.com/fbhou/maynard-tao-sieve-lean} archives the Lean~4 (\texttt{v4.36.0}, Mathlib4) library \nolinkurl{MaynardTaoAnalytic}, which supplies unconditional kernel-verified proofs of all main theorems of this paper without external numerical premises. Modular intermediate reductions taking explicit certificate hypotheses are also retained in the library and are discharged internally by kernel-verified finite witnesses. The complete list of audited declarations across the four-paper series appears in \nolinkurl{AuditAnalyticAxioms.lean}, with the build and \texttt{\#print axioms} report recorded in \nolinkurl{BUILD_AND_AXIOM_AUDIT.log} (using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, and zero compiler warnings). Table~\ref{tab:paper3-audit} lists the principal entry points for Paper~III relative to \nolinkurl{MaynardTaoAnalytic}.
+The companion repository \url{https://github.com/fbhou/maynard-tao-sieve-lean} archives the Lean~4 (\texttt{v4.36.0}, Mathlib4) library \nolinkurl{MaynardTaoAnalytic}, which supplies unconditional kernel-verified proofs of all main theorems of this paper without external numerical premises. Modular intermediate reductions taking explicit certificate hypotheses are also retained in the library and are discharged internally by kernel-verified finite witnesses. The complete list of audited declarations in the shared analytic library across the four-paper series ($1{,}104$ declarations across $533$ modules) appears in \nolinkurl{lean_analytic/AuditAnalyticAxioms.lean} (alongside $88$ audited zero-dependency discrete declarations in \nolinkurl{lean/AuditAxioms.lean}), with the analytic build and \texttt{\#print axioms} report recorded in \nolinkurl{lean_analytic/BUILD_AND_AXIOM_AUDIT.log} (using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, and zero compiler warnings). Table~\ref{tab:paper3-audit} lists the principal entry points for Paper~III relative to \nolinkurl{MaynardTaoAnalytic}.
 
 \begin{table}[htbp]
 \centering
@@ -607,7 +607,12 @@ For independent cross-validation, the zero-float Python script \nolinkurl{script
 \bibitem{AllahyarYianni2026}
 S.~Allahyar and T.~Yianni,
 \emph{Infinitely many small prime gaps of $180$ or less},
-preprint (Dec.~2026), \texttt{hexagon:2612.00427}.
+preprint (Dec.~2026), \texttt{hexagon:2612.00427} (Theorem~1.1 of version~2 is conditional on A1--A4 and N1--N14).
+
+\bibitem{AstraPG158}
+GPT-6.3~Astra (curated by E.~Glazer),
+\emph{Prime gaps of at most $158$ under a hybrid sieve estimate},
+conditional preprint and verification repository (Dec.~2026), \url{https://github.com/elliotglazer/astra-6-3-math/tree/main/prime-gaps}.
 
 \bibitem{BFM2016}
 W.~D.~Banks, T.~Freiberg, and J.~Maynard,

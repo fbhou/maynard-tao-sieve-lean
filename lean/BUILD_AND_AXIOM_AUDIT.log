@@ -1,10 +1,11 @@
-✔ [2/17] Built WcntSmoothGaps.Basic (939ms)
-✔ [4/17] Built WcntSmoothGaps.SharpnessAndChromatic (27s)
-✔ [6/17] Built WcntSmoothGaps.ParityBarrierAndAlgebra (27s)
-✔ [8/17] Built WcntSmoothGaps.ChampionTuples (27s)
-✔ [10/17] Built WcntSmoothGaps.FractionalChromaticAndL2 (5.9s)
-✔ [12/17] Built WcntSmoothGaps (832ms)
-ℹ [15/17] Built AuditAxioms (810ms)
+✔ [2/19] Built WcntSmoothGaps.Basic (900ms)
+✔ [4/19] Built WcntSmoothGaps.ChampionTuples (26s)
+✔ [6/19] Built WcntSmoothGaps.SharpnessAndChromatic (26s)
+✔ [8/19] Built WcntSmoothGaps.ParityBarrierAndAlgebra (26s)
+✔ [10/19] Built WcntSmoothGaps.FractionalChromaticAndL2 (5.0s)
+✔ [12/19] Built WcntSmoothGaps.TupleReview (19s)
+✔ [14/19] Built WcntSmoothGaps (710ms)
+ℹ [17/19] Built AuditAxioms (748ms)
 info: AuditAxioms.lean:13:0: 'WcntSmoothGaps.dhl_implies_infinite_smooth_prime_gaps' depends on axioms: [propext, Quot.sound]
 info: AuditAxioms.lean:14:0: 'WcntSmoothGaps.H50_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: AuditAxioms.lean:15:0: 'WcntSmoothGaps.H50_smooth47' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -78,4 +79,23 @@ info: AuditAxioms.lean:78:0: 'WcntSmoothGaps.simplex_kernel_origin_bridge' depen
 info: AuditAxioms.lean:79:0: 'WcntSmoothGaps.induced_subgraph_detector_restriction' does not depend on any axioms
 info: AuditAxioms.lean:80:0: 'WcntSmoothGaps.analytic_direction_set_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: AuditAxioms.lean:81:0: 'WcntSmoothGaps.complete_word_projection_annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (17 jobs).
+info: AuditAxioms.lean:82:0: 'WcntSmoothGaps.GapReview.published_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:83:0: 'WcntSmoothGaps.GapReview.data48' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:84:0: 'WcntSmoothGaps.GapReview.use48' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:85:0: 'WcntSmoothGaps.GapReview.data45' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:86:0: 'WcntSmoothGaps.GapReview.use45' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:87:0: 'WcntSmoothGaps.GapReview.data37' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:88:0: 'WcntSmoothGaps.GapReview.use37' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:89:0: 'WcntSmoothGaps.GapReview.data36' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:90:0: 'WcntSmoothGaps.GapReview.use36' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:91:0: 'WcntSmoothGaps.GapReview.data35' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:92:0: 'WcntSmoothGaps.GapReview.use35' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:93:0: 'WcntSmoothGaps.GapReview.single35' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:94:0: 'WcntSmoothGaps.GapReview.only_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:95:0: 'WcntSmoothGaps.GapReview.dichotomy37' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:96:0: 'WcntSmoothGaps.GapReview.exception_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:97:0: 'WcntSmoothGaps.GapReview.avoid_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:98:0: 'WcntSmoothGaps.GapReview.select_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:99:0: 'WcntSmoothGaps.GapReview.from_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditAxioms.lean:100:0: 'WcntSmoothGaps.GapReview.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (19 jobs).

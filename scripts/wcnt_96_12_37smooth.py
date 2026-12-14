@@ -382,21 +382,21 @@ def construct_champion_tuples() -> Dict[str, dict]:
                 "multiplier": 30,
                 "base_centered": p40_centered,
                 "tuple": h40,
-                "source_theorem": "DHL[40, 2] (OpenAI PrimeGaps186, Aug 30, 2026 — provisional/preprint)",
+                "source_theorem": "DHL[40, 2] (OpenAI, Improved Short Gaps Between Primes, Aug 30, 2026 — preprint)",
             },
             "H_39": {
                 "k": 39,
                 "multiplier": 6,
                 "base_centered": p39_centered,
                 "tuple": h39,
-                "source_theorem": "DHL[39, 2] (GPT-6 Astra, guided by R. T. Sharifi, UCLA, Sept 4, 2026 — provisional/preprint)",
+                "source_theorem": "DHL[39, 2] (GPT-6 Astra, guided by R. T. Sharifi, UCLA, Sept 4 / rev. Sept 18, 2026 — preprint)",
             },
             "H_38": {
                 "k": 38,
                 "multiplier": 6,
                 "base_centered": p38_centered,
                 "tuple": h38,
-                "source_theorem": "DHL[38, 2] (Zhao Song & Song Yue, arXiv:2612.03693, Dec 2, 2026 — provisional/preprint)",
+                "source_theorem": "DHL[38, 2] (Zhao Song & Song Yue, arXiv:2612.03693, Dec 2, 2026 — preprint)",
             },
         },
         "milestones": {
@@ -696,6 +696,7 @@ def main() -> None:
         ("EH_5smooth_k5", [0, 2, 6, 8, 12], 5, 5, 11),
         ("GEH_3smooth_k3", [0, 2, 6], 3, 3, 7),
     ]
+    results_summary["conditional"] = results_summary.get("conditional", {})
     for b_name, b_tup, bk, bmaxp, bchk in benchmarks:
         ver = zero_trust_verify(b_tup, expected_k=bk, max_allowed_prime=bmaxp, check_primes_up_to=bchk)
         assert ver["passed"], f"Benchmark {b_name} failed!"
@@ -712,6 +713,72 @@ def main() -> None:
             "tuple": b_tup,
             "passed": ver["passed"],
         }
+
+    # [4b] Independent Zero-Trust Verification of Extended Tuples (T_48, T_45, T_37, T_36, T_35)
+    print("\n[4b] Verification of Extended Smooth Tuples (T_48, T_45, T_37, T_36, T_35) & T_37 Single-Exception:")
+    t48 = h50_uncond[:48]
+    t45 = [
+        0, 1260, 2520, 3780, 5040, 6300, 6720, 7560, 8190,
+        8820, 9240, 9450, 9660, 10080, 10500, 10710, 10920, 11340,
+        11760, 11970, 12180, 13020, 13230, 13440, 13860, 14280, 14490,
+        14700, 15120, 15540, 15750, 15960, 16380, 16800, 17010, 17640,
+        18270, 18480, 18900, 20160, 21420, 22680, 23940, 25200, 27720,
+    ]
+    t37 = [
+        0, 360, 720, 900, 1080, 1200, 1260, 1320, 1350,
+        1440, 1500, 1530, 1560, 1620, 1680, 1710, 1728, 1740,
+        1860, 1872, 1890, 1920, 1944, 1980, 2040, 2070, 2100,
+        2160, 2250, 2280, 2340, 2400, 2520, 2700, 2880, 3240,
+        3600,
+    ]
+    t36 = [x for x in t37 if x != 1500]
+    t35 = [x - 360 for x in t36[1:]]
+
+    extended_specs = [
+        ("T_48", t48, 48, 47, 53, 30240),
+        ("T_45", t45, 45, 43, 53, 27720),
+        ("T_37", t37, 37, 37, 43, 3600),
+        ("T_36", t36, 36, 31, 43, 3600),
+        ("T_35", t35, 35, 31, 43, 3240),
+    ]
+    results_summary["extended_tuples"] = {}
+    ext_pairs_total = 0
+    for ename, etup, ek, emaxp, echk, ediam in extended_specs:
+        ver = zero_trust_verify(etup, expected_k=ek, max_allowed_prime=emaxp, check_primes_up_to=echk)
+        assert ver["passed"] and ver["diameter"] == ediam, f"Extended tuple {ename} failed!"
+        ext_pairs_total += ver["total_pairs_checked"]
+        print(
+            f"    {ename:6s}: k={ek:2d}, S={{p<={emaxp:2d}}}, diam={ver['diameter']:>6,d}, "
+            f"gcd={ver['gcd']:3d}, pairs={ver['total_pairs_checked']:4d}, used_primes={ver['used_primes']}, PASSED"
+        )
+        results_summary["extended_tuples"][ename] = {
+            "k": ek,
+            "max_allowed_prime": emaxp,
+            "diameter": ver["diameter"],
+            "gcd": ver["gcd"],
+            "total_pairs_checked": ver["total_pairs_checked"],
+            "used_primes": ver["used_primes"],
+            "tuple": etup,
+            "passed": ver["passed"],
+        }
+    assert ext_pairs_total == 1128 + 990 + 666 + 630 + 595 == 4009
+
+    # Exact single-exception verification for T_37 against 31-smoothness
+    t37_non31_pairs = [
+        (t37[i], t37[j], t37[j] - t37[i], independent_trial_factor(t37[j] - t37[i]))
+        for i in range(len(t37))
+        for j in range(i + 1, len(t37))
+        if any(p > 31 for p in independent_trial_factor(t37[j] - t37[i]))
+    ]
+    assert len(t37_non31_pairs) == 1
+    assert t37_non31_pairs[0][:3] == (1500, 1944, 444)
+    assert t37_non31_pairs[0][3] == {2: 2, 3: 1, 37: 1}
+    print("    T_37 unique non-31-smooth pair: (1500, 1944), diff = 444 = 2^2 * 3 * 37  PASSED")
+    results_summary["extended_tuples"]["T_37_unique_non31_pair"] = {
+        "pair": [1500, 1944],
+        "diff": 444,
+        "factorization": {"2": 2, "3": 1, "37": 1},
+    }
 
     # [5] Exact Detector-Polytope Extreme Points & Rational M_r Lower-Bound Certificates
     print("\n[5] Exact Detector-Polytope Extreme Points & Rational M_r Certificates:")

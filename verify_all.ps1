@@ -80,8 +80,8 @@ $ExpectedDiscrete = Get-Content -Encoding UTF8 "AuditAxioms.lean" |
     Where-Object { $_ -match '^#print axioms (\S+)' } |
     ForEach-Object { "WcntSmoothGaps." + $Matches[1] } |
     Sort-Object -CaseSensitive -Unique
-if ($ExpectedDiscrete.Count -ne 69) {
-    throw ("Expected 69 unique #print axioms lines in lean/AuditAxioms.lean, found {0}." -f $ExpectedDiscrete.Count)
+if ($ExpectedDiscrete.Count -ne 88) {
+    throw ("Expected 88 unique #print axioms lines in lean/AuditAxioms.lean, found {0}." -f $ExpectedDiscrete.Count)
 }
 & $LakeExe clean | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "lake clean failed in lean/ with exit code $LASTEXITCODE." }
@@ -161,4 +161,4 @@ if ($CompilePdf) {
     Write-Host "`n=== [4/4] Skipped pdflatex (pass -CompilePdf to rebuild all four PDFs) ===" -ForegroundColor Yellow
 }
 
-Write-Host "`nALL VERIFICATION CHECKS PASSED (69 discrete + 1104 continuous = 1173 audited Lean 4 declarations)." -ForegroundColor Green
+Write-Host "`nALL VERIFICATION CHECKS PASSED (88 discrete + 1104 continuous = 1192 audited Lean 4 declarations)." -ForegroundColor Green

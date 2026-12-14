@@ -3,3 +3,4 @@ import WcntSmoothGaps.ChampionTuples
 import WcntSmoothGaps.SharpnessAndChromatic
 import WcntSmoothGaps.ParityBarrierAndAlgebra
 import WcntSmoothGaps.FractionalChromaticAndL2
+import WcntSmoothGaps.TupleReview

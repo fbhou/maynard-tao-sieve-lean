@@ -1,7 +1,7 @@
 # Maynard–Tao Sieve Quartet — Publication & Lean 4 Formalization Archive (`2026`)
 
 **Contributor:** Quanxi Ju  
-**Declared AI tools:** Gemini 4 Neon, GPT-6.2 Sol (Papers I–II), and GPT-6.3 Astra (Papers III–IV) — primarily AI-generated mathematical derivations, proofs, Lean 4 formalizations, and independent certificate verifiers developed under human direction and iterative cross-model auditing. Statement-to-prose correspondence has not yet undergone a line-by-line human review.  
+**Declared AI tools:** Gemini 4 Neon, GPT-6.2 Sol (Papers I–II), and GPT-6.3 Astra (Paper II extended smooth tuples; Papers III–IV) — primarily AI-generated mathematical derivations, proofs, Lean 4 formalizations, and independent certificate verifiers developed under human direction and iterative cross-model auditing. Statement-to-prose correspondence has not yet undergone a line-by-line human review.  
 **Date:** December 14, 2026
 
 This repository archives four standalone companion papers on the analytic, spectral, asymptotic, and combinatorial theory of the multidimensional Maynard–Tao sieve operator, together with their two-tier Lean 4 (`v4.36.0`) formalization (zero-dependency discrete/combinatorial library `WcntSmoothGaps` + Mathlib4 continuous-analysis library `MaynardTaoAnalytic`), independent Python cross-check scripts, and unified verification workflow. The [verification map](lean_analytic/PAPERS_III_IV.md) links the main statements of Papers III and IV to their exact Lean 4 declarations and formal hypotheses.
@@ -13,9 +13,9 @@ This repository archives four standalone companion papers on the analytic, spect
 | Library | Local Proof Modules | Audited Declarations | Evidence |
 |---|---:|---:|---|
 | `MaynardTaoAnalytic` | 533 | 1,104 | [Lean source index](lean_analytic/README.md) · [Build and axiom audit](lean_analytic/BUILD_AND_AXIOM_AUDIT.log) |
-| `WcntSmoothGaps` | 5 | 69 | [Discrete library](lean/) · [Build and axiom audit](lean/BUILD_AND_AXIOM_AUDIT.log) |
+| `WcntSmoothGaps` | 6 | 88 | [Discrete library](lean/) · [Build and axiom audit](lean/BUILD_AND_AXIOM_AUDIT.log) |
 
-Across both libraries, **1,173 headline declarations** are kernel-audited in Lean 4 (`v4.36.0`) strictly within `{propext, Classical.choice, Quot.sound}` with zero `sorry`, zero custom axioms, zero `native_decide`, and zero compiler warnings. The Lean 4 proofs of Papers III and IV discharge all finite certificates internally; [independent Python runs](lean_analytic/PAPERS_III_IV_CERTIFICATES.log) cross-check alternative numerical certificates archived for comparison.
+Across both libraries, **1,192 headline declarations** are kernel-audited in Lean 4 (`v4.36.0`) strictly within `{propext, Classical.choice, Quot.sound}` with zero `sorry`, zero custom axioms, zero `native_decide`, and zero compiler warnings. The Lean 4 proofs of Papers III and IV discharge all finite certificates internally; [independent Python runs](lean_analytic/PAPERS_III_IV_CERTIFICATES.log) cross-check alternative numerical certificates archived for comparison.
 
 ---
 
@@ -29,13 +29,13 @@ Across both libraries, **1,173 headline declarations** are kernel-audited in Lea
    - **Theorem 1.3 & Theorem 1.4:** Exact Hessian structure $\nabla^2 M(u) \succeq 0$ with $\ker \nabla^2 M(u) = \mathbb{R} u$ ($\operatorname{rank} = k - 1$), strict convexity on the normalized weight simplex, strict subadditivity and Abel layer-cake equality classifications, and complete two-dimensional spectrum $\sigma(A_{(a,b)}) = [0, \max(a,b)] \cup \{M(a,b)\}$.
    - **Lean 4 mapping:** Inline pointers and Table 1 mapping all **82** Paper I Mathlib4 declarations and **8** zero-dependency discrete cores.
 
-2. **Paper II (Chromatic/Polyhedral Sieve Theory & Smooth Prime Differences — 35 pages, `hexagon:2612.00999`):**  
+2. **Paper II (Chromatic/Polyhedral Sieve Theory & Smooth Prime Differences — 38 pages, `hexagon:2612.00999`):**  
    *Chromatic Obstructions, Detector Polytopes, and Clique Collapse in the Maynard–Tao Sieve, with Applications to Smooth Prime Differences*  
    [PDF](paper2/paper2_chromatic_polytopes_smooth_prime_gaps_2026.pdf) · [LaTeX](paper2/paper2_chromatic_polytopes_smooth_prime_gaps_2026.tex) (0 errors, 0 warnings, 0 overfull/underfull boxes).
    - **Theorem 1.1 & Theorem 1.5:** Fractional chromatic variational reduction on the standard simplex $\Delta_k$ (showing $S = \{2,3,5\}$ is exact under full $\mathrm{EH}$ within the fixed-tuple linear-detector standard-simplex sieve) and rescaling bound on the $\mathrm{EH}$-type enlarged simplex $(1+\varepsilon)\Delta_k$, rational re-verification of $M_5 > 2$, and method-independent linear-sieve chromatic dimension reduction.
    - **Theorem 1.3, Conjecture 1.4, Section 4:** Detector polytope $P_\Gamma$, Fulkerson antiblocking duality, strict four-level separation, strict fractional-chromatic inequality ($\mathcal{M}(\Gamma) < M(1,\dots,1,\eta)$ for non-integer $\chi_f$) and integer-$\chi_f$ clique characterization ($\mathcal{M}(\Gamma) = M_r \iff \omega(\Gamma) = r$), clique collapse for $h$-perfect graphs, odd anticycles $\overline{C_{2r+1}}$, and $W_5$, clique-cutset closure, homomorphism monotonicity, admissible $S$-smooth realizability, minimal-counterexample excess bound, and dual $\mathrm{STAB}(\Gamma)$ characterization of the **Clique-Collapse Conjecture** ($\mathcal{M}(\Gamma) = M_{\omega(\Gamma)}$).
-   - **Theorem 1.6 & Theorem 1.7:** Explicit $47$-smooth unconditional admissible $50$-tuple $\mathcal{H}_{50}$ ($\operatorname{diam} = 35{,}280$ via $\mathrm{DHL}[50,2]$), conditional $37$- and $31$-smooth families, ambient-space optimality, and bipartite fractional-chromatic ($\chi_f(\Gamma) \le 2$) Liouville parity weights $W_{\mathrm{bip}}$.
-   - **Lean 4 mapping:** Inline pointers and Table 6 mapping all **61** Paper II zero-dependency declarations and **9** Paper II Mathlib4 continuous-analysis declarations.
+   - **Theorem 1.6 & Theorem 1.7:** Explicit $47$-smooth unconditional admissible $50$-tuple $\mathcal{H}_{50}$ ($\operatorname{diam} = 35{,}280$ via $\mathrm{DHL}[50,2]$), conditional $43$-, $37$-, and $31$-smooth families (including $T_{48}$ at $30{,}240$, $T_{45}$ at $27{,}720$, $T_{36}$ compressing the $31$-smooth bound under $\mathrm{DHL}[36,2]$ by $80\%$ from $18{,}000$ to $3{,}600$, $T_{35}$ at $3{,}240$, and the single-exception $37$-tuple $T_{37}$ isolating the unique non-$31$-smooth difference $444 = 2^2 \cdot 3 \cdot 37$), ambient-space optimality, and bipartite fractional-chromatic ($\chi_f(\Gamma) \le 2$) Liouville parity weights $W_{\mathrm{bip}}$.
+   - **Lean 4 mapping:** Inline pointers and Tables 6–7 mapping all **80** Paper II zero-dependency declarations (`61` baseline + `19` extended tuple/fixed-gap declarations in `TupleReview.lean`) and **9** Paper II Mathlib4 continuous-analysis declarations.
 
 3. **Paper III (Weighted Deletion, Block Compression & Universal Clique Collapse — 17 pages):**  
    *Weighted Deletion, Block Compression, and Universal Clique Collapse in the Maynard–Tao Sieve*  
@@ -55,18 +55,18 @@ Across both libraries, **1,173 headline declarations** are kernel-audited in Lea
 
 ---
 
-## Shared Formalization & Verification Contents (1,173 Kernel-Audited Lean 4 Declarations)
+## Shared Formalization & Verification Contents (1,192 Kernel-Audited Lean 4 Declarations)
 
 | Path | Description |
 | :--- | :--- |
 | `paper1/`, `paper2/`, `paper3/`, `paper4/` | LaTeX sources and compiled PDFs for Papers I, II, III, and IV. |
-| `lean/` | Zero-dependency Lean 4 (`v4.36.0`) library `WcntSmoothGaps` (5 proof modules, 236 theorems/lemmas, 5,072 lines + `AuditAxioms.lean`, **69** kernel-audited declarations, 0 `sorry`, 0 custom axioms, 0 `native_decide`, 0 warnings) + verbatim `BUILD_AND_AXIOM_AUDIT.log`. |
+| `lean/` | Zero-dependency Lean 4 (`v4.36.0`) library `WcntSmoothGaps` (6 proof modules, 256 theorems/lemmas, 5,269 lines + `AuditAxioms.lean`, **88** kernel-audited declarations, 0 `sorry`, 0 custom axioms, 0 `native_decide`, 0 warnings) + verbatim `BUILD_AND_AXIOM_AUDIT.log`. |
 | `lean_analytic/` | Mathlib4 (`v4.36.0`) continuous-analysis library `MaynardTaoAnalytic` (533 proof modules, 90,064 module lines + `MaynardTaoAnalytic.lean` + `AuditAnalyticAxioms.lean`, **1,104** kernel-audited declarations strictly within `{propext, Classical.choice, Quot.sound}`, 0 `sorry`, 0 custom axioms, 0 `native_decide`, 0 warnings) + `BUILD_AND_AXIOM_AUDIT.log` + `PAPERS_III_IV.md`. |
-| `scripts/wcnt_96_12_37smooth.py` | Pure-stdlib Python verifier for Papers I & II finite instances and exact rational/interval certificates + `wcnt_96_12_37smooth_verified.json`. |
+| `scripts/wcnt_96_12_37smooth.py` | Pure-stdlib Python verifier for Papers I & II finite instances (including extended tuples `T_48, T_45, T_37, T_36, T_35` and `T_37`'s unique non-31-smooth pair `(1500, 1944)`) and exact rational/interval certificates + `wcnt_96_12_37smooth_verified.json`. |
 | `scripts/verify_paper3_clique_collapse.py` | Zero-float integer/`Fraction` Python cross-check for alternative Paper III Certificates A–C ($n \in \{20, 32, 36\}$ Krylov pivots, $w \le 36$ packing, $4 \le s \le 9{,}999$ Poisson tails + stability) and alternative Paper IV Certificate D (rational spectral gaps in dimensions $4$–$10$). |
 | `scripts/verify_paper3_3d_poly.py` | Pure-integer Python cross-check computing a degree-$400$ triangular Bernstein approximation of the $3$D top marginal and derivative bounds through order four (independent of the degree-$56$ Lean enclosure in Proposition 4.9). |
 | `scripts/verify_paper3_dim4_gap.py` | Optional outward-rounded interval Python cross-check of an alternative $4$D Schur-complement argument ($128$ endpoint slabs and $1{,}016$ Cholesky slabs; independent of the kernel-verified proof of Theorem 4.8). |
-| `verify_all.ps1` | Unified 4-stage Windows PowerShell verifier: (1) Python cross-checks (fast default mode + optional `-IncludeDim4`), (2) clean zero-dependency Lean 4 build & exact 69/69 audit of `lean/`, (3) exact 1,104/1,104 strict-whitelist audit of `lean_analytic/` (with optional `-BuildAnalytic` live rebuild), and (4) spotless 3-pass `pdflatex` compilation of **all four papers** (`-CompilePdf`). |
+| `verify_all.ps1` | Unified 4-stage Windows PowerShell verifier: (1) Python cross-checks (fast default mode + optional `-IncludeDim4`), (2) clean zero-dependency Lean 4 build & exact 88/88 audit of `lean/`, (3) exact 1,104/1,104 strict-whitelist audit of `lean_analytic/` (with optional `-BuildAnalytic` live rebuild), and (4) spotless 3-pass `pdflatex` compilation of **all four papers** (`-CompilePdf`). |
 
 ## Reproducing the Archive Checks on Windows
 
