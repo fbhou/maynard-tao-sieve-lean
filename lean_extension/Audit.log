@@ -1,0 +1,490 @@
+'XorOpenProblems.Directions.finite_rank_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Directions.penalty_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Directions.close_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.threshold_of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Face.trace_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Face.section_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Face.marginal_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Face.adjacent_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Face.adjacent_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.Face.adjacent_gap (n : ℕ) :
+  have d := MaynardTaoAnalytic.Mk_val (n + 3) - MaynardTaoAnalytic.Mk_val (n + 2);
+  have x := d - MaynardTaoAnalytic.Gap.gap (n + 1);
+  have N := ↑(n + 3);
+  x * (N * (x + MaynardTaoAnalytic.Gap.gap n) - 1) ≤ (1 - N * d) * (d + MaynardTaoAnalytic.Gap.gap n)
+'XorOpenProblems.Face.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Face.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Face.window_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Face.forward_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Face.short_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Face.saturation_transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Face.all_upper_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.Face.all_upper_levels.{u_1} {ι : Type u_1} {n : ℕ} (s : Finset ι)
+  (f : ι → ↥(MaynardTaoAnalytic.L2Simplex (n + 3))) (lam : ι → ℝ) (hf : ∀ (i : ι), f i ≠ 0)
+  (ho : ∀ (i j : ι), i ≠ j → inner ℝ (f i) (f j) = 0) (hl : ∀ (i : ι), MaynardTaoAnalytic.Mk_val (n + 2) < lam i)
+  (he : ∀ (i : ι), (MaynardTaoAnalytic.A_u (MaynardTaoAnalytic.Gap.units (n + 3))) (f i) = lam i • f i) :
+  have x := fun i => lam i - MaynardTaoAnalytic.Mk_val (n + 2);
+  have N := ↑(n + 3);
+  ∑ i ∈ s, max 0 (x i * (N * (x i + MaynardTaoAnalytic.Gap.gap n) - 1)) ≤ MaynardTaoAnalytic.Gap.gap n
+XorOpenProblems.Face.saturation_transfers {m l : ℕ → ℕ} (hm : Filter.Tendsto m Filter.atTop Filter.atTop)
+  (hl : Filter.Tendsto (fun i => ↑(l i) * logCost (m i)) Filter.atTop (nhds 0))
+  (hs : Filter.Tendsto (fun i => ↑(m i + 2) * MaynardTaoAnalytic.Gap.gap (m i)) Filter.atTop (nhds 1)) :
+  Filter.Tendsto (fun i => ↑(m i + l i + 2) * MaynardTaoAnalytic.Gap.gap (m i + l i)) Filter.atTop (nhds 1)
+'XorOpenProblems.Tilt.weighted_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Tilt.unweighted_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Tilt.gamma_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Tilt.constant_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Tilt.constant_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Tilt.all_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.Tilt.constant_numeric : -(37136 / 100000) < MaynardTaoAnalytic.sieveConstant
+XorOpenProblems.Tilt.all_dimensions {n : ℕ} (hn : 0 < n) : Real.log ↑n - 37136 / 100000 < MaynardTaoAnalytic.Mk_val n
+'XorOpenProblems.Charge.spike_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Charge.nonneg_iterated_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Charge.trial_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Charge.diagonal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Charge.charge_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Charge.charge_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Charge.charge_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Charge.charge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Charge.threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Charge.canonical_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Charge.overlap_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Charge.extra_of_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.Charge.canonical_test (n : ℕ) :
+  ∃ v,
+    MaynardTaoAnalytic.toL2 v = MaynardTaoAnalytic.Fhat ⋯ ∧
+      (Charge.Inequality v ↔
+        spectrum ℝ (MaynardTaoAnalytic.A_u (MaynardTaoAnalytic.Gap.units (n + 3))) ∩
+              Set.Ioi (MaynardTaoAnalytic.Mk_val (n + 2)) =
+            {MaynardTaoAnalytic.Mk_val (n + 3)} ∧
+          MaynardTaoAnalytic.Gap.gap (n + 1) = MaynardTaoAnalytic.Mk_val (n + 3) - MaynardTaoAnalytic.Mk_val (n + 2))
+XorOpenProblems.Charge.overlap_test {n : ℕ} (v : MaynardTaoAnalytic.CSimplex (n + 2))
+  (hv : ‖MaynardTaoAnalytic.toL2 v‖ = 1)
+  (he :
+    (MaynardTaoAnalytic.A_u (MaynardTaoAnalytic.Gap.units (n + 2))) (MaynardTaoAnalytic.toL2 v) =
+      MaynardTaoAnalytic.Mk_val (n + 2) • MaynardTaoAnalytic.toL2 v)
+  (f : MaynardTaoAnalytic.CSimplex (n + 3)) (hf : ‖MaynardTaoAnalytic.toL2 f‖ = 1)
+  (ht :
+    (MaynardTaoAnalytic.A_u (MaynardTaoAnalytic.Gap.units (n + 3))) (MaynardTaoAnalytic.toL2 f) =
+      MaynardTaoAnalytic.Mk_val (n + 3) • MaynardTaoAnalytic.toL2 f)
+  (hb : MaynardTaoAnalytic.Gap.second (n + 1) ≤ MaynardTaoAnalytic.Mk_val (n + 2)) :
+  Charge.coeff (n + 2) * (MaynardTaoAnalytic.Mk_val (n + 3) - MaynardTaoAnalytic.Mk_val (n + 2)) ≤
+    ↑(n + 3) * inner ℝ (MaynardTaoAnalytic.toL2 v) (MaynardTaoAnalytic.toL2 (integrated f)) ^ 2
+'XorOpenProblems.Count.compact_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Count.power_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Count.threshold_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Count.free_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Count.edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Count.wave_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Count.lift_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Count.wave_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Count.total_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Count.finite_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Count.finite_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Count.negative_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Count.finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Count.upper_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Count.finite_upper_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.Count.finite_family {n : ℕ} {ι : Type} (f : ι → ↥(MaynardTaoAnalytic.L2Simplex (n + 3))) (t : ι → ℝ)
+  (h : ∀ (i : ι), (MaynardTaoAnalytic.A_u (MaynardTaoAnalytic.Gap.units (n + 3))) (f i) = t i • f i)
+  (ho : ∀ (i j : ι), i ≠ j → inner ℝ (f i) (f j) = 0) (ht : ∀ (i : ι), MaynardTaoAnalytic.Mk_val (n + 2) < t i)
+  (hn : ∀ (i : ι), f i ≠ 0) : Finite ι
+XorOpenProblems.Count.finite_upper_spectrum (n : ℕ) :
+  (spectrum ℝ (MaynardTaoAnalytic.A_u (MaynardTaoAnalytic.Gap.units (n + 3))) ∩
+      Set.Ioi (MaynardTaoAnalytic.Mk_val (n + 2))).Finite
+'XorOpenProblems.Marked.reciprocal_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Marked.row_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Marked.integral_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Marked.price_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Marked.isolated_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Marked.small_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Marked.spike_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Marked.spike_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Marked.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Marked.critical_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Marked.ratio_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Marked.sharp_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.Marked.small_spectrum {n : ℕ} {u : Fin (n + 2) → ℝ} {q : ℝ} (hu : ∀ (i : Fin (n + 2)), 0 < u i)
+  (hq : 0 < q)
+  (hcost :
+    q * (1 + Real.log (MaynardTaoAnalytic.M_var u / MaynardTaoAnalytic.spectralGap hu)) ≤ MaynardTaoAnalytic.M_var u) :
+  spectrum ℝ (MaynardTaoAnalytic.A_u (Fin.snoc u q)) ∩ Set.Ioi (MaynardTaoAnalytic.M_var u) =
+      {MaynardTaoAnalytic.M_var (Fin.snoc u q)} ∧
+    MaynardTaoAnalytic.spectralGap ⋯ = MaynardTaoAnalytic.M_var (Fin.snoc u q) - MaynardTaoAnalytic.M_var u
+XorOpenProblems.Marked.sharp_threshold {n : ℕ} {u : Fin (n + 2) → ℝ} (hu : ∀ (i : Fin (n + 2)), 0 < u i) :
+  ∃ v,
+    MaynardTaoAnalytic.toL2 v = MaynardTaoAnalytic.Fhat hu ∧
+      (Marked.ratios u v).Nonempty ∧
+        (Marked.charge hu)⁻¹ ≤ sInf (Marked.ratios u v) ∧
+          (∀ (i : Fin (n + 2)), sInf (Marked.ratios u v) ≤ u i) ∧
+            ∀ (q : ℝ) (hq : 0 < q),
+              spectrum ℝ (MaynardTaoAnalytic.A_u (Fin.snoc u q)) ∩ Set.Ioi (MaynardTaoAnalytic.M_var u) =
+                    {MaynardTaoAnalytic.M_var (Fin.snoc u q)} ∧
+                  MaynardTaoAnalytic.spectralGap ⋯ =
+                    MaynardTaoAnalytic.M_var (Fin.snoc u q) - MaynardTaoAnalytic.M_var u ↔
+                q ≤ sInf (Marked.ratios u v)
+'XorOpenProblems.Weighted.core_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Weighted.power_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Weighted.threshold_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Weighted.free_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Weighted.frozen_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Weighted.wave_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Weighted.total_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Weighted.finite_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Weighted.finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Weighted.finite_upper_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Weighted.family_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Weighted.spectrum_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.Weighted.finite_defect {n : ℕ} {u : Fin (n + 3) → ℝ} (hu : ∀ (i : Fin (n + 3)), 0 < u i) :
+  ∃ U, FiniteDimensional ℝ ↥Uᗮ ∧ ∀ f ∈ U, 0 ≤ Weighted.form u (MaynardTaoAnalytic.B_const u) f f
+XorOpenProblems.Weighted.spectrum_finite {n : ℕ} {u : Fin (n + 2) → ℝ} (hu : ∀ (i : Fin (n + 2)), 0 < u i) :
+  (spectrum ℝ (MaynardTaoAnalytic.A_u u) ∩ Set.Ioi (MaynardTaoAnalytic.B_const u)).Finite
+XorOpenProblems.Weighted.family_finite {n : ℕ} {u : Fin (n + 2) → ℝ} (hu : ∀ (i : Fin (n + 2)), 0 < u i) {ι : Type}
+  (f : ι → ↥(MaynardTaoAnalytic.L2Simplex (n + 2))) (t : ι → ℝ)
+  (h : ∀ (i : ι), (MaynardTaoAnalytic.A_u u) (f i) = t i • f i) (ho : ∀ (i j : ι), i ≠ j → inner ℝ (f i) (f j) = 0)
+  (ht : ∀ (i : ι), MaynardTaoAnalytic.B_const u < t i) (hn : ∀ (i : ι), f i ≠ 0) : Finite ι
+'XorOpenProblems.Bridge.dual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.ordered_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.signed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.dilation_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.integrated_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.scale_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.scale_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.critical_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.fixed_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.polynomial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.second_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.marked_spectrum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.isolated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.polynomial_iff_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.second_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.Bridge.fixed_weight (q : ℝ) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    Bridge.Stable n q →
+      Real.exp (-(74 + 1 / q)) * MaynardTaoAnalytic.Mk_val (n + 2) * ↑(n + 2) ^ (-(1 + 1 / q)) ≤
+        MaynardTaoAnalytic.Gap.gap n
+XorOpenProblems.Bridge.polynomial_iff_isolated :
+  (∃ c C, 0 < c ∧ 0 < C ∧ ∀ᶠ (n : ℕ) in Filter.atTop, c * ↑(n + 2) ^ (-C) ≤ MaynardTaoAnalytic.Gap.gap n) ↔
+    ∃ q, 0 < q ∧ ∀ᶠ (n : ℕ) in Filter.atTop, Bridge.Isolated n q
+XorOpenProblems.Bridge.second_above {q : ℝ} (n : ℕ) (hq : 0 < q) (hq' : q ≤ 1) (h : Bridge.critical n < q) :
+  have v := Fin.snoc (MaynardTaoAnalytic.Gap.units (n + 2)) q;
+  have t := MaynardTaoAnalytic.lambda2 ⋯;
+  MaynardTaoAnalytic.B_const v = MaynardTaoAnalytic.Mk_val (n + 2) ∧
+    MaynardTaoAnalytic.Mk_val (n + 2) < t ∧
+      t < MaynardTaoAnalytic.M_var v ∧ ∃ f, f ≠ 0 ∧ (MaynardTaoAnalytic.A_u v) f = t • f
+'XorOpenProblems.Variation.bounded_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Variation.mk_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Variation.first_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Variation.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Variation.finite_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Variation.variation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Variation.gap_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Variation.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.Variation.variation_bound {H : ℕ → ℝ} {j J : ℝ} {M : ℕ → ℕ} {R : ℝ}
+  (h : ∀ (n : ℕ), 0 ≤ Variation.scaled H n ∧ Variation.scaled H n ≤ J)
+  (hk : Variation.Curvature (Variation.levelSum j H) j) (hj : 0 ≤ j) (hm : ∀ᶠ (n : ℕ) in Filter.atTop, n ≤ M n)
+  (hR : 0 < R) (hM : Filter.Tendsto (fun n => ↑(M n) / ↑n) Filter.atTop (nhds R)) :
+  Filter.limsup (fun N => Variation.work H N (M N)) Filter.atTop ≤ J * j * Real.log R
+XorOpenProblems.Variation.dyadic (hk : Variation.TwoLevel) :
+  Filter.limsup
+      (fun N =>
+        ∑ n ∈ Finset.Ico N (2 * N),
+          (↑(n + 1) * MaynardTaoAnalytic.Gap.gamma (n + 1) - ↑n * MaynardTaoAnalytic.Gap.gamma n) ^ 2)
+      Filter.atTop ≤
+    2 * Real.log 2
+'XorOpenProblems.Signed.E_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Signed.Above.layer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Signed.Above.change_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Signed.advance_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Signed.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Signed.radial_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Signed.one_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Signed.many_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Signed.scaled_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Signed.all_dilations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.universal_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.reciprocal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.every_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Bridge.critical_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.Signed.scaled_L2 {n : ℕ} {r lam : ℝ} {f : MaynardTaoAnalytic.CSimplex (n + 2)} (hf : Signed.Above lam f)
+  (s : Finset (Fin (n + 2))) (hr : 1 / 2 ≤ r) (hr' : r < 1) :
+  r ^ s.card *
+      MaynardTaoAnalytic.Empirical.mass
+        (MaynardTaoAnalytic.extSimplex f ∘ Signed.move s r - MaynardTaoAnalytic.extSimplex f) ≤
+    516 * ↑s.card * (1 - r)
+XorOpenProblems.Bridge.every_dimension {n : ℕ} {q : ℝ} (ht : Bridge.Stable n q) :
+  Real.exp (-(9 + 1 / q)) * MaynardTaoAnalytic.Mk_val (n + 2) * ↑(n + 2) ^ (-(1 + 1 / q)) ≤ MaynardTaoAnalytic.Gap.gap n
+XorOpenProblems.Bridge.critical_bounds (n : ℕ) :
+  have m := MaynardTaoAnalytic.Mk_val (n + 2);
+  Real.log (m / MaynardTaoAnalytic.Gap.gap n) - Real.log ↑(n + 2) - 9 ≤ m / Bridge.critical n ∧
+    m / Bridge.critical n ≤ 1 + Real.log (m / MaynardTaoAnalytic.Gap.gap n)
+'XorOpenProblems.Coefficient.cross_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Coefficient.edge_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Coefficient.second_moment_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Coefficient.upper_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Coefficient.lower_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.Coefficient.upper_limit {β c p q m m₂ e a b v z W J l : ℝ} (hc : p + q = -c) (hc' : -c ≤ 261 / 1000)
+  (hq : 0 ≤ q) (hl : l = m - 1 - q) (he : e = p + c - l) (he' : e ≤ 0) (ha : a ≤ 0) (hb : b ≤ 0) (hv : 0 ≤ v)
+  (hv' : v ≤ -c * m + a) (hm₂ : 1 / 2 * m₂ - Real.log 2 * m ≤ v) (hz : z ≤ -c * m - v + b)
+  (hw : W ≤ 51 / 7 * p + 17 / 14 * z + 17 / 2 * (52 / 1000))
+  (hj : J ≤ 1645 / 1000 + a + p + (2405 / 1000 - 2 * m + m₂ / 2) / 4) (hβ : β ≤ W + J - (l - c) ^ 2) : β < 484 / 100
+XorOpenProblems.Coefficient.lower_limit {p q β : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (h : p + q ≤ 26095 / 100000)
+  (hs :
+    2 * √(β * (1 - Real.exp (-q))) ≥ (2 - 2 * Real.log 2) * Real.exp (-q / 2) - √(p * (2 * (2 - 2 * Real.log 2) - 1))) :
+  26 / 100 < β
+'XorOpenProblems.Coefficient.small_substitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Coefficient.reciprocal_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Coefficient.arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Coefficient.mixed_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Coefficient.cutoff_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.Coefficient.arrival {s a : ℝ} (e : ℝ → ℝ) (ha : 0 < a) (hs : a ≤ s)
+  (hi : MeasureTheory.IntegrableOn (fun x => e x / x) (Set.Icc a s) MeasureTheory.volume)
+  (hq : MeasureTheory.IntegrableOn (fun x => Coefficient.price s x * e x ^ 2 / x) (Set.Icc a s) MeasureTheory.volume) :
+  (∫ (x : ℝ) in Set.Icc a s, e x / x) ^ 2 ≤ ∫ (x : ℝ) in Set.Icc a s, Coefficient.price s x * e x ^ 2 / x
+'XorOpenProblems.Coefficient.alias_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Coefficient.aliases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Coefficient.fourier_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Coefficient.fourier_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Coefficient.fourier_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Coefficient.shift_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Coefficient.shift_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Coefficient.shift_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.DirectUpper.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.DirectUpper.fee_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.DirectUpper.bare_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.DirectUpper.uniform_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.DirectUpper.normalized_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.DirectUpper.part_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.DirectUpper.part_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.DirectUpper.motion_of_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.DirectUpper.finite_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.DirectUpper.direct_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.DirectUpper.finite_upper {h : DirectUpper.Table} {d C : ℝ} (hh : DirectUpper.Regular h C) (hd : -1 ≤ d)
+  (ht : DirectUpper.Bellman h d) {N : ℕ} (hN : 2 ≤ N) (hL : 500 ≤ Real.log ↑N) :
+  MaynardTaoAnalytic.Mk_val N ≤ Real.log ↑N + d + DirectUpper.error C (↑N)⁻¹ (Real.log ↑N + d)
+XorOpenProblems.DirectUpper.direct_upper {h : DirectUpper.Table} {d C : ℝ} (hh : DirectUpper.Regular h C) (hd : -1 ≤ d)
+  (ht : DirectUpper.Bellman h d) : MaynardTaoAnalytic.sieveConstant ≤ d
+'XorOpenProblems.Ladder.dilate_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.select_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.radius_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.parts_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.soft_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.marginal_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.paid_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.fill_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.mult_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.paid_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.dressed_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.dressing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.leaf_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.leaf_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.remove_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.return_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.return_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.pick_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.Data.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.Data.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.get_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.eventual_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.coefficient_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.coefficient_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.Ladder.compare {n m : ℕ} {L H h η : ℝ} (s : Ladder.Scale n L h η) (hm : n ≤ m) (he : H = Real.log ↑m)
+  (hl : L ≤ H) (hh : H ≤ L ^ 2) : L * (Ladder.excess m - Ladder.excess n) ≤ 101000 * h ^ 3
+XorOpenProblems.Ladder.coefficient_limit :
+  Filter.Tendsto (fun n => Real.log ↑n * (MaynardTaoAnalytic.Mk_val n - Real.log ↑n - MaynardTaoAnalytic.sieveConstant))
+    Filter.atTop (nhds Ladder.beta)
+XorOpenProblems.Ladder.expansion :
+  (fun n =>
+      MaynardTaoAnalytic.Mk_val n - Real.log ↑n - MaynardTaoAnalytic.sieveConstant -
+        Ladder.beta / Real.log ↑n) =o[Filter.atTop]
+    fun n => (Real.log ↑n)⁻¹
+'XorOpenProblems.Ladder.slope_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.curve_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.dual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.vertex_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.edge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.profile_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.variance_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.remote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.scaled_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.beta_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.beta_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.beta_lower_of_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.inverse_logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ladder.beta_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.Ladder.inverse_logarithm :
+  ∃ β,
+    15481 / 100000 < β ∧
+      Filter.Tendsto
+          (fun n => Real.log ↑n * (MaynardTaoAnalytic.Mk_val n - Real.log ↑n - MaynardTaoAnalytic.sieveConstant))
+          Filter.atTop (nhds β) ∧
+        (fun n =>
+            MaynardTaoAnalytic.Mk_val n - Real.log ↑n - MaynardTaoAnalytic.sieveConstant -
+              β / Real.log ↑n) =o[Filter.atTop]
+          fun n => (Real.log ↑n)⁻¹
+XorOpenProblems.Ladder.beta_lower_of_trial (htrial : -(260869 / 1000000) ≤ MaynardTaoAnalytic.sieveConstant) :
+  2602 / 10000 < Ladder.beta
+XorOpenProblems.Ladder.beta_unique {c b : ℝ}
+  (hc : Filter.Tendsto (fun n => MaynardTaoAnalytic.Mk_val n - Real.log ↑n) Filter.atTop (nhds c))
+  (hb : Filter.Tendsto (fun n => Real.log ↑n * (MaynardTaoAnalytic.Mk_val n - Real.log ↑n - c)) Filter.atTop (nhds b)) :
+  c = MaynardTaoAnalytic.sieveConstant ∧ b = Ladder.beta
+'XorOpenProblems.Ky.Block.tr_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.ky_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.Tests.trace_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.Tests.trace_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.Tests.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.Approx.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.active_bend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.curvature_from_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.total_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.choose_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.Wave.err_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.drift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.defect_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.small_pair_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.fee_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.smaller_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.change_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.kernel_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.mass_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.form_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.larger_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.seed_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.diagonal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.normalized_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.adjusted_config' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.crossing_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.crossing_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.cross_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.estimates_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.upper_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.two_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.gap_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Ky.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.Ky.curvature (ε : ℝ) (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ↑(n + 3) ^ 2 *
+        (2 * (MaynardTaoAnalytic.Mk_val (n + 3) + MaynardTaoAnalytic.Gap.second (n + 1)) -
+            (MaynardTaoAnalytic.Mk_val (n + 2) + MaynardTaoAnalytic.Gap.second n) -
+          (MaynardTaoAnalytic.Mk_val (n + 4) + MaynardTaoAnalytic.Gap.second (n + 2))) ≤
+      4 + ε
+XorOpenProblems.Ky.variation {M : ℕ → ℕ} {R : ℝ} (hm : ∀ᶠ (n : ℕ) in Filter.atTop, n ≤ M n) (hR : 0 < R)
+  (hM : Filter.Tendsto (fun n => ↑(M n) / ↑n) Filter.atTop (nhds R)) :
+  Filter.limsup
+      (fun N =>
+        ∑ n ∈ Finset.Ico N (M N),
+          (↑(n + 1) * MaynardTaoAnalytic.Gap.gamma (n + 1) - ↑n * MaynardTaoAnalytic.Gap.gamma n) ^ 2)
+      Filter.atTop ≤
+    2 * Real.log R
+XorOpenProblems.Ky.dyadic :
+  Filter.limsup
+      (fun N =>
+        ∑ n ∈ Finset.Ico N (2 * N),
+          (↑(n + 1) * MaynardTaoAnalytic.Gap.gamma (n + 1) - ↑n * MaynardTaoAnalytic.Gap.gamma n) ^ 2)
+      Filter.atTop ≤
+    2 * Real.log 2
+'XorOpenProblems.Laplace.moment_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.total_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.normalizer_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.Evaluates.shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.mark_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.bucket_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.cost_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.mass_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.radius_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.mixed_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.Pencil.pressure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.Pencil.raw_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.Pencil.mixed_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.Pencil.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.root_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.node_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.mix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.lower_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.endpoint_certificate' depends on axioms: [propext]
+'XorOpenProblems.Laplace.floor_certificate' depends on axioms: [propext]
+'XorOpenProblems.Laplace.real_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Laplace.beta_real_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.Laplace.Pencil.test {ι κ : Type} [Fintype ι] [Fintype κ] (b : Laplace.Pencil ι) {c : ℝ}
+  (hc : MaynardTaoAnalytic.sieveConstant ≤ c) (w r : κ → ℝ) (hr : ∀ (i : κ), 0 < r i) : Laplace.mix w r (b.limit c) ≤ 0
+XorOpenProblems.Laplace.real_lower : -(2648 / 10000) < MaynardTaoAnalytic.sieveConstant
+XorOpenProblems.Laplace.beta_real_lower : 2548 / 10000 < Ladder.beta
+'XorOpenProblems.Transition.relative_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.fine_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.fine_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.contraction_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.small_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.prev_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.gap_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.saturation_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.distance_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.trial_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.projected_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.short_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.short_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.front_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.front_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.appendix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.back_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.bound_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.active_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.upper_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.Transition.sharp_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.Transition.fine_profile {B : ℝ} (hb : 0 < B) (u : (n : ℕ) → Ky.Wave n) :
+  Filter.Tendsto (fun n => Ky.mid n * Ky.Wave.err B (u n)) Filter.atTop (nhds 0)
+XorOpenProblems.Transition.sharp_bridge :
+  Filter.Tendsto
+    (fun n =>
+      MaynardTaoAnalytic.Mk_val (n + 3) * ((Bridge.critical (n + 1))⁻¹ - 1) -
+        Real.log (1 / (↑(n + 3) * MaynardTaoAnalytic.Gap.gap (n + 1))))
+    Filter.atTop (nhds 0)
+'XorOpenProblems.PriceTable.bounds_ok' depends on axioms: [propext, Quot.sound]
+'XorOpenProblems.PriceTable.regular_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.PriceTable.tangent_data' depends on axioms: [propext]
+'XorOpenProblems.PriceTable.tangent_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.PriceTable.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.PriceTable.price_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.PriceTable.price_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.PriceTable.tables_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.PriceTable.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.PriceTable.pieces_ok' depends on axioms: [propext, Quot.sound]
+'XorOpenProblems.PriceTable.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.PriceTable.tile_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.PriceTable.tile_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.PriceTable.parcels_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.PriceTable.pay_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.PriceTable.rule_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.PriceTable.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.PriceTable.upper_of_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.PriceTable.nodal_checks' depends on axioms: [propext, Quot.sound]
+'XorOpenProblems.PriceTable.real_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.PriceTable.constant_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorOpenProblems.PriceTable.two_decimals' depends on axioms: [propext, Classical.choice, Quot.sound]
+XorOpenProblems.PriceTable.constant_interval :
+  -(2648 / 10000) < MaynardTaoAnalytic.sieveConstant ∧ MaynardTaoAnalytic.sieveConstant ≤ -(25501 / 100000)
+XorOpenProblems.PriceTable.two_decimals :
+  |MaynardTaoAnalytic.sieveConstant + 26 / 100| < 1 / 200 ∧
+    2548 / 10000 < Ladder.beta ∧
+      (fun n =>
+          MaynardTaoAnalytic.Mk_val n - Real.log ↑n - MaynardTaoAnalytic.sieveConstant -
+            Ladder.beta / Real.log ↑n) =o[Filter.atTop]
+        fun n => (Real.log ↑n)⁻¹

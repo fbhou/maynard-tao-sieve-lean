@@ -1,0 +1,84 @@
+"""Computations of the mixed kernel with all local cross terms retained."""
+from one import *
+from kernels import homogeneous,outer,trans,triangle,scaled,sx,action,integral
+from profiles import simple,add
+
+def kernels(s,C,w,G,ranks,height):
+    n=s['n']
+    K=homogeneous(s['K'])
+    ZZ,ZV,ZH=s['A']
+    z=homogeneous(ZZ)
+    assert trans(z)==z and all(i>0 and j>0 for i,j in z)
+    t=homogeneous(ZV)
+    assert all(i>0 for i,j in t)
+    add(K,C,z)
+    add(K,-C,t)
+    add(K,-C,trans(t))
+    K=simple(K)
+    assert trans(K)==K
+    l=len(G)
+    # d=(1,-s,0,0,...), c=(w,0,g_0,g_1,...)
+    aa=[w,[]]+G;bb=[[1],[0,-1]]+[[]]*l
+    # W0=L S0+S1, S0, H(x^i)=L S_i
+    terms=[[(0,1),(1,0)],[(0,0)]]+[[(i,1)] for i in range(l)]
+    def gram(i,j):
+        Z={}
+        for u,a in terms[i]:
+            for v,b in terms[j]:
+                tag=max(u,v),min(u,v)
+                for c in range(a+b+1):
+                    add(Z,(-1)**c*comb(a+b,c),s['G'][tag][c])
+        return r2t([Z.get(k,0) for k in range(max(Z)+1)])
+    W={}
+    for i,a in enumerate(aa):
+        for j,b in enumerate(aa):
+            P=gram(i,j) # Gram at radius 1-s
+            add(W,1,outer(mul(bb[i],P),bb[j]))
+            add(W,-1,outer(mul(bb[i],P),b))
+            add(W,-1,outer(a,mul(bb[j],P)))
+            add(W,P[0],outer(a,b))
+    W=simple(W)
+    assert all(j>0 for i,j in W)
+    # s>=t. K is used only when s+t<=1.
+    k=[K.get((i,0),0) for i in range(max(i for i,j in K)+1)]
+    hi={}
+    add(hi,C/n,W)
+    for j,v in enumerate(G):
+        h=radial(ZH[j])
+        assert h[0]==0 and v[0]==0
+        a=outer(h,v)
+        add(hi,C,a);add(hi,C,trans(a))
+    add(hi,-1,outer(k,w));add(hi,-1,outer(w,k));add(hi,k[0],outer(w,w))
+    for a in ranks:add(hi,-C/(n*height),outer(a,a))
+    lo=hi.copy();add(lo,1,K)
+    lo=simple(lo);hi=simple(hi)
+    assert all(j>0 for i,j in lo)
+    return hi,lo
+
+def hs(hi,lo,J,pow0):
+    # J majorizes reciprocal of the radial polynomial.
+    # Truncate Taylor on [0,1/2] with an upper tail coefficient.
+    d=40
+    p=[comb(j+pow0-1,pow0-1) for j in range(d)]
+    p+=[(2**pow0-value(p,F(1,2)))*(2**d)]
+    q=[1]*16+[2]
+    A=mul(J,p)
+    B=mul(r2t(J),q)
+    l0,d0=scaled(lo)
+    l1,d1=scaled(hi)
+    lx=sx(l1)
+    pieces=[]
+    for P,h,X,Y,i,j in [(l0,d0,A,A,1,1),(sx(l0),d0,B,A,pow0,1),
+       (trans(lx),d1,A,B,1,pow0),(sx(trans(lx)),d1,B,B,pow0,pow0)]:
+        z=triangle(P,h,X,Y,i,j)
+        print('HS piece',float(z),flush=True)
+        pieces.append(z)
+    return 2*sum(pieces)
+def check(s,E,inv,C,w,G,ranks,height,bound):
+    positive(subtract(mul(E,inv),[1]),'energy inverse')
+    hi,lo=kernels(s,C,w,G,ranks,height)
+    print('kernel terms',len(hi),len(lo),flush=True)
+    h=hs(hi,lo,inv,s['n']+1)
+    print('HS squared bound',float(h),flush=True)
+    assert h<=bound**2
+

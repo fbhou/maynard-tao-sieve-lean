@@ -1,10 +1,10 @@
-# Maynard–Tao Sieve Quartet — Publication & Lean 4 Formalization Archive (`2026`)
+# Maynard–Tao Sieve Quintet — Publication & Lean 4 Formalization Archive (`2026`)
 
 **Contributor:** Quanxi Ju  
-**Declared AI tools:** Gemini 4 Neon, GPT-6.2 Sol (Papers I–II), and GPT-6.3 Astra (Paper II extended smooth tuples; Papers III–IV) — primarily AI-generated mathematical derivations, proofs, Lean 4 formalizations, and independent certificate verifiers developed under human direction and iterative cross-model auditing. Statement-to-prose correspondence has not yet undergone a line-by-line human review.  
-**Date:** December 14, 2026
+**Declared AI tools:** Gemini 4 Neon, GPT-6.2 Sol (Papers I–II), and GPT-6.3 Astra (Paper II extended smooth tuples; Papers III–V) — primarily AI-generated mathematical derivations, proofs, Lean 4 formalizations, and independent certificate verifiers developed under human direction and iterative cross-model auditing. Statement-to-prose correspondence has not yet undergone a line-by-line human review.  
+**Date:** December 15, 2026
 
-This repository archives four standalone companion papers on the analytic, spectral, asymptotic, and combinatorial theory of the multidimensional Maynard–Tao sieve operator, together with their two-tier Lean 4 (`v4.36.0`) formalization (zero-dependency discrete/combinatorial library `WcntSmoothGaps` + Mathlib4 continuous-analysis library `MaynardTaoAnalytic`), independent Python cross-check scripts, and unified verification workflow. The [verification map](lean_analytic/PAPERS_III_IV.md) links the main statements of Papers III and IV to their exact Lean 4 declarations and formal hypotheses.
+This repository archives five standalone companion papers on the analytic, spectral, asymptotic, and combinatorial theory of the multidimensional Maynard–Tao sieve operator, together with their three-library Lean 4 (`v4.36.0`) formalization (zero-dependency discrete/combinatorial library `WcntSmoothGaps`, Mathlib4 continuous-analysis library `MaynardTaoAnalytic`, and Mathlib4 Paper V extension `XorOpenProblems`), independent Python/C++ exact rational certificate verifiers, and unified verification workflow. The [Papers III–IV verification map](lean_analytic/PAPERS_III_IV.md) and [Paper V extension README](lean_extension/README.md) link the main statements to their exact Lean 4 declarations and formal hypotheses.
 
 ---
 
@@ -12,10 +12,12 @@ This repository archives four standalone companion papers on the analytic, spect
 
 | Library | Local Proof Modules | Audited Declarations | Evidence |
 |---|---:|---:|---|
-| `MaynardTaoAnalytic` | 533 | 1,104 | [Lean source index](lean_analytic/README.md) · [Build and axiom audit](lean_analytic/BUILD_AND_AXIOM_AUDIT.log) |
-| `WcntSmoothGaps` | 6 | 88 | [Discrete library](lean/) · [Build and axiom audit](lean/BUILD_AND_AXIOM_AUDIT.log) |
+| `MaynardTaoAnalytic` (Papers I–IV) | 533 | 1,104 | [Lean source index](lean_analytic/README.md) · [Build and axiom audit](lean_analytic/BUILD_AND_AXIOM_AUDIT.log) |
+| `XorOpenProblems` (Paper V) | 341 | 293 | [Extension README](lean_extension/README.md) · [Build and axiom audit](lean_extension/Audit.log) |
+| `WcntSmoothGaps` (Papers I–II discrete) | 6 | 88 | [Discrete library](lean/) · [Build and axiom audit](lean/BUILD_AND_AXIOM_AUDIT.log) |
+| **Total** | **880** | **1,485** | Unified strict-whitelist check via [`verify_all.ps1`](verify_all.ps1) |
 
-Across both libraries, **1,192 headline declarations** are kernel-audited in Lean 4 (`v4.36.0`) strictly within `{propext, Classical.choice, Quot.sound}` with zero `sorry`, zero custom axioms, zero `native_decide`, and zero compiler warnings. The Lean 4 proofs of Papers III and IV discharge all finite certificates internally; [independent Python runs](lean_analytic/PAPERS_III_IV_CERTIFICATES.log) cross-check alternative numerical certificates archived for comparison.
+Across all three libraries, **1,485 headline declarations** are kernel-audited in Lean 4 (`v4.36.0`) strictly within `{propext, Classical.choice, Quot.sound}` with zero `sorry`, zero `admit`, zero custom axioms, zero `native_decide`, and zero compiler warnings.
 
 ---
 
@@ -43,37 +45,41 @@ Across both libraries, **1,192 headline declarations** are kernel-audited in Lea
    - **Lemmas 2.5 & 2.6 (General Operator Inequalities):** Coordinate block compression $M(b, v) \le M(M(b), v)$ via Hilbert-space dilation isometry; weighted deletion $m(b)(m(b) - m_0) \le b^2 m'(b)$, strengthened exponential harmonic-mean interpolation, and threshold interpolation against random $\{0,1\}$-weights.
    - **Theorem 1.1 & Theorem 1.3 (Full Resolution of Conjecture 1.4 of Paper II):** Uniform prefix comparison $M(1^r, u) \le M_{r+s}$ for all $r, s \ge 0$, every finite simple graph $\Gamma$ with $\omega(\Gamma) \le s$, and every $u \in P_\Gamma$; universal clique collapse $\mathcal{M}(\Gamma) = M_{\omega(\Gamma)}$ and universal stable-set membership; uniform stability with constant $10^{-6}$ and exact classification of all maximizing detectors as maximum-clique indicators.
    - **Theorem 1.4:** Strict increment bound $0 < M_n - M_{n-1} < 1/n$ for all $n \ge 2$, convergence of $\sum_{n \ge 2}(1/n - (M_n - M_{n-1}))$, existence of $c := \lim_{n \to \infty}(M_n - \log n) \in [-\gamma_{\mathrm{EM}}, 0]$, and the elementary $O(r^{-2})$ bound for $K_r + C_5$.
-   - **Lean 4 mapping:** Inline pointers and Table 1 mapping all main theorems to unconditional kernel-verified Lean 4 proofs discharging all finite witnesses internally (divided-monomial integer trials, all $560$ packing comparisons, real fiber sizes, and $72$-window Bernoulli tail bounds for $4 \le s \le 9{,}999$), alongside independent Python cross-checks (`verify_paper3_clique_collapse.py`).
 
 4. **Paper IV (High-Dimensional Asymptotics, Weighted Transitions & Upper Spectrum — 45 pages):**  
    *Sharp High-Dimensional Asymptotics, Weighted Transitions, and the Upper Spectrum of the Maynard–Tao Sieve Operator*  
    [PDF](paper4/paper4_asymptotics_and_upper_spectrum_2026.pdf) · [LaTeX](paper4/paper4_asymptotics_and_upper_spectrum_2026.tex) · [Verification map](lean_analytic/PAPERS_III_IV.md) (0 errors, 0 warnings, 0 overfull/underfull boxes).
    - **Theorem 1.1:** Strict negativity $-\gamma_{\mathrm{EM}} \le c < 0$, quantitative rates $M_n = \log n + c + O(\frac{\log\log n}{\log n})$ and $n(M_n - M_{n-1}) = 1 + O(\frac{\log\log n}{(\log n)^2})$, $\limsup n^2(\Delta_n^* - \Delta_{n+1}^*) \le 2$, empirical uniform-quantile concentration and mean single-coordinate projection for all unit trials of deficit $o(1)$, and exponential tail bounds for near-top eigenvectors.
-   - **Theorem 1.2:** Uniform implicit formula $\tau - O((\sum_i e^{-2\tau/u_i})^{1/2}) \le M(u) \le \tau + O(\frac{\log\tau}{\tau})$ ($\sum_i e^{-\tau/u_i} = e^{-c}$), uniform relative asymptotics $M(1^n, b) - M_n \sim e^c Q$ as $Q = \sum_i e^{-M_n/b_i} \to 0$ (under $1 \le h \le n^A$ or the backward-mass condition $\sum_i e^{-(M_n-1)/b_i} \le \mu Q + n^{-2}$, with the upper bound unrestricted in $h$), critical weight-class transitions, relative entropy, uniform fixed-order moments, mass concentration, and clique-join deficits for $\alpha(H) \le 2$.
-   - **Theorem 1.3 & Proposition 4.9:** Complete purely essential odd-sector spectrum $\sigma(A_k|_{\mathrm{odd}(ij)}) = \sigma_{\mathrm{ess}}(A_k|_{\mathrm{odd}(ij)}) = [0, M_{k-1}]$, full symmetry above $M_{k-1}$, exact upper spectra $\sigma(A_k) \cap (M_{k-1}, \infty) = \{M_k\}$ and $\gamma_k = M_k - M_{k-1}$ in dimensions $3$ and $4$ (the $4$D proof retaining the exact $3$D marginal and kernel-checked polynomial integrals, with $0.19896738 < \gamma_4 < 0.19896792$), $40$-decimal enclosure of $M_3$ via a degree-$56$ trial, strict rational gap bounds through dimension $12$ (Table 1), and high-dimensional lower bound $\gamma_n \ge \exp(-2\,112\,000\,000\,n(\log\log n/\log n)^2)$.
-   - **Lean 4 mapping:** Inline pointers, Table 2, and [PAPERS_III_IV.md](lean_analytic/PAPERS_III_IV.md) mapping all main theorems and embedded polynomial witnesses to kernel-verified Lean 4 proofs.
+   - **Theorem 1.2:** Uniform implicit formula $\tau - O((\sum_i e^{-2\tau/u_i})^{1/2}) \le M(u) \le \tau + O(\frac{\log\tau}{\tau})$ ($\sum_i e^{-\tau/u_i} = e^{-c}$), uniform relative asymptotics $M(1^n, b) - M_n \sim e^c Q$ as $Q = \sum_i e^{-M_n/b_i} \to 0$, critical weight-class transitions, relative entropy, uniform fixed-order moments, mass concentration, and clique-join deficits for $\alpha(H) \le 2$.
+   - **Theorem 1.3 & Proposition 4.9:** Complete purely essential odd-sector spectrum $\sigma(A_k|_{\mathrm{odd}(ij)}) = \sigma_{\mathrm{ess}}(A_k|_{\mathrm{odd}(ij)}) = [0, M_{k-1}]$, full symmetry above $M_{k-1}$, exact upper spectra $\sigma(A_k) \cap (M_{k-1}, \infty) = \{M_k\}$ and $\gamma_k = M_k - M_{k-1}$ in dimensions $3$ and $4$ ($0.19896738 < \gamma_4 < 0.19896792$), $40$-decimal enclosure of $M_3$ via a degree-$56$ trial, strict rational gap bounds through dimension $12$, and high-dimensional lower bound $\gamma_n \ge \exp(-2\,112\,000\,000\,n(\log\log n/\log n)^2)$.
+
+5. **Paper V (Exact Constant $c$, Inverse-Logarithmic Asymptotics & Upper Spectral Structure — 114 pages):**  
+   *The Exact Constant, Inverse-Logarithmic Asymptotics, and Upper Spectral Structure of the Maynard–Tao Sieve Operator*  
+   [PDF](paper5/paper5_exact_constant_and_upper_spectrum_2026.pdf) · [LaTeX](paper5/paper5_exact_constant_and_upper_spectrum_2026.tex) · [Extension Lean audit](lean_extension/README.md) (0 errors, 0 warnings, 0 overfull/underfull boxes).
+   - **Part I / Theorem 1.1 (Resolution of Paper IV, Open Problem 6.2):** Cutoff variational characterization $c = \inf_{a>0} c(a)$ with explicit error $c(a) - c \le \frac34(2\pi^2)^{1/3} a^{2/3}$ (improved to $O(a^{\sqrt3-1})$), cutoff-free Poisson and Laguerre representations, unconditional Lean-verified inverse-logarithmic expansion $M_n = \log n + c + \beta/\log n + o(1/\log n)$ with unique $\beta > 0$, pure-Lean two-decimal enclosure $-0.2648 < c \le -0.25501$ and $\beta > 0.2548$ ($160{,}801$ nodal checks in kernel), external exact rational refinement $-0.260869 < c \le -0.257650$ and $0.2602 < \beta < 4.84$, individual increment asymptotic $1 - n(M_n - M_{n-1}) \sim \beta/(\log n)^2$, and third-order lower limit $> 0.0707$.
+   - **Part II / Theorem 1.2:** Universal finiteness $N_+(A_u; B(u)) < \infty$ with multiplicities for every $n \ge 2$ and every $u \in (0,\infty)^n$ (Lean 4), Hilbert–Schmidt counting identity $N_+(A_u; B(u)) = 1 + N_+(\mathcal{T}; 1)$ (written proof), sharp unweighted rank-one criterion (Lean 4), and exact marked-weight threshold interval $(0, q_*(u)]$ (Lean 4).
+   - **Part III / Theorem 1.3:** Zero-face identity, adjacent spectral-gap recurrence and finite-window bounds, unconditional quadratic variation $\limsup \sum_{N \le d < 2N}((d+1)\gamma_{d+1} - d\gamma_d)^2 \le 2\log 2$, sharp critical-weight bridge $M_d(q_{d,2}^{-1} - 1) = \log(1/(d\gamma_d)) + o(1)$, and exact polynomial-gap equivalence ($\gamma_d \ge c_0 d^{-C}$ eventually $\iff$ $\exists q > 0$ isolating $M(1^d, q)$ eventually, with uniform $\gamma_d \ge e^{-9-1/q} M_d d^{-1-1/q}$) — all unconditionally kernel-verified in Lean 4.
+   - **Part IV / Theorem 1.4 (written proof):** High-dimensional scale-path bounds sharpening Paper IV to $\log(1/\gamma_n) = o(n/(\log n)^4)$ individually and $\frac{1}{N}\sum_{N \le n < 2N} \log(1/\gamma_n) = O(N^{11/19}(\log N)^5)$ on dyadic average.
+   - **Part V / Theorem 1.5 (Lean 4 abstract comparison + external rational certificates):** Exact upper spectrum $\sigma(A_k) \cap (M_{k-1}, \infty) = \{M_k\}$ and $\gamma_k = M_k - M_{k-1}$ for all $5 \le k \le 13$, using finite-rank normal lower bounds and Hilbert–Schmidt polynomial compression (`RankKernel.lean` + `scripts/paper5_certificates/five/`–`thirteen/`). Parts I–IV are completely independent of Part V.
 
 ---
 
-## Shared Formalization & Verification Contents (1,192 Kernel-Audited Lean 4 Declarations)
+## Shared Formalization & Verification Contents (1,485 Kernel-Audited Lean 4 Declarations)
 
 | Path | Description |
 | :--- | :--- |
-| `paper1/`, `paper2/`, `paper3/`, `paper4/` | LaTeX sources and compiled PDFs for Papers I, II, III, and IV. |
+| `paper1/`–`paper5/` | LaTeX sources and compiled PDFs for Papers I, II, III, IV, and V. |
 | `lean/` | Zero-dependency Lean 4 (`v4.36.0`) library `WcntSmoothGaps` (6 proof modules, 256 theorems/lemmas, 5,269 lines + `AuditAxioms.lean`, **88** kernel-audited declarations, 0 `sorry`, 0 custom axioms, 0 `native_decide`, 0 warnings) + verbatim `BUILD_AND_AXIOM_AUDIT.log`. |
-| `lean_analytic/` | Mathlib4 (`v4.36.0`) continuous-analysis library `MaynardTaoAnalytic` (533 proof modules, 90,064 module lines + `MaynardTaoAnalytic.lean` + `AuditAnalyticAxioms.lean`, **1,104** kernel-audited declarations strictly within `{propext, Classical.choice, Quot.sound}`, 0 `sorry`, 0 custom axioms, 0 `native_decide`, 0 warnings) + `BUILD_AND_AXIOM_AUDIT.log` + `PAPERS_III_IV.md`. |
-| `scripts/wcnt_96_12_37smooth.py` | Pure-stdlib Python verifier for Papers I & II finite instances (including extended tuples `T_48, T_45, T_37, T_36, T_35` and `T_37`'s unique non-31-smooth pair `(1500, 1944)`) and exact rational/interval certificates + `wcnt_96_12_37smooth_verified.json`. |
-| `scripts/verify_paper3_clique_collapse.py` | Zero-float integer/`Fraction` Python cross-check for alternative Paper III Certificates A–C ($n \in \{20, 32, 36\}$ Krylov pivots, $w \le 36$ packing, $4 \le s \le 9{,}999$ Poisson tails + stability) and alternative Paper IV Certificate D (rational spectral gaps in dimensions $4$–$10$). |
-| `scripts/verify_paper3_3d_poly.py` | Pure-integer Python cross-check computing a degree-$400$ triangular Bernstein approximation of the $3$D top marginal and derivative bounds through order four (independent of the degree-$56$ Lean enclosure in Proposition 4.9). |
-| `scripts/verify_paper3_dim4_gap.py` | Optional outward-rounded interval Python cross-check of an alternative $4$D Schur-complement argument ($128$ endpoint slabs and $1{,}016$ Cholesky slabs; independent of the kernel-verified proof of Theorem 4.8). |
-| `verify_all.ps1` | Unified 4-stage Windows PowerShell verifier: (1) Python cross-checks (fast default mode + optional `-IncludeDim4`), (2) clean zero-dependency Lean 4 build & exact 88/88 audit of `lean/`, (3) exact 1,104/1,104 strict-whitelist audit of `lean_analytic/` (with optional `-BuildAnalytic` live rebuild), and (4) spotless 3-pass `pdflatex` compilation of **all four papers** (`-CompilePdf`). |
+| `lean_analytic/` | Mathlib4 (`v4.36.0`) continuous-analysis library `MaynardTaoAnalytic` (533 proof modules, 90,064 module lines + `MaynardTaoAnalytic.lean` + `AuditAnalyticAxioms.lean`, **1,104** kernel-audited declarations strictly within `{propext, Classical.choice, Quot.sound}`, 0 `sorry`, 0 warnings) + `BUILD_AND_AXIOM_AUDIT.log` + `PAPERS_III_IV.md`. |
+| `lean_extension/` | Mathlib4 (`v4.36.0`) Paper V extension library `XorOpenProblems` (341 proof modules, 46,770 lines + `Audit.lean`, **293** kernel-audited declarations strictly within `{propext, Classical.choice, Quot.sound}`, 0 `sorry`, 0 warnings) + `Audit.log` + `Check.ps1` + `MeshCheck.ps1`. |
+| `scripts/` | Pure-stdlib / exact rational Python cross-check verifiers for Papers I–IV (`wcnt_96_12_37smooth.py`, `verify_paper3_clique_collapse.py`, `verify_paper3_3d_poly.py`, `verify_paper3_dim4_gap.py`) and Paper V exact rational/C++ certificates in `scripts/paper5_certificates/` (`verify_lower.py`, `audit_lower.py`, `verify_upper.cpp`, `integrals/`, `five/`–`thirteen/`). |
+| `verify_all.ps1` | Unified 5-stage Windows PowerShell verifier: (1) Python verifiers (including Paper V dual-contour lower-bound checks `verify_lower.py` & `audit_lower.py`, plus optional `-IncludeDim4`), (2) clean zero-dependency Lean 4 build & exact 88/88 audit of `lean/`, (3) exact 1,104/1,104 strict-whitelist audit of `lean_analytic/` (optional `-BuildAnalytic`), (4) exact 293/293 strict-whitelist audit of `lean_extension/` (optional `-BuildExtension`), and (5) spotless 3-pass `pdflatex` compilation of **all five papers** (`-CompilePdf`). |
 
 ## Reproducing the Archive Checks on Windows
-
-The default analytic stage audits the recorded log against `AuditAnalyticAxioms.lean`; pass `-BuildAnalytic` (after preparing pinned Mathlib `v4.36.0` dependencies via `lake exe cache get`) for a full live rebuild. Pass `-IncludeDim4` to also run the optional ~80-minute 1,144-slab 4D interval cross-check.
 
 ```powershell
 pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\verify_all.ps1 -CompilePdf
 # Add -BuildAnalytic (after `lake exe cache get` in lean_analytic/) for a full live Mathlib4 rebuild.
-# Add -IncludeDim4 to also run the optional 1,144-slab 4D interval cross-check.
+# Add -BuildExtension (after building lean_analytic/) for a full live Paper V extension rebuild.
+# Add -IncludeDim4 to also run the optional ~80-minute 1,144-slab 4D interval cross-check.
 ```

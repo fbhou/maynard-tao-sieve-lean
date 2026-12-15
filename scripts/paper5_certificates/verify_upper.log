@@ -1,0 +1,14 @@
+g++ -std=c++17 -O3 -ffp-contract=off -fopenmp-simd propose_upper.cpp -o BUILD_DIRECTORY\propose_upper.exe
+g++ -std=c++17 -O3 -fopenmp verify_upper.cpp -lgmpxx -lgmp -o BUILD_DIRECTORY\verify_upper.exe
+BUILD_DIRECTORY\propose_upper.exe 360 220 -0.25765 7 0.00002 1.09 10 BUILD_DIRECTORY\price_table.bin
+new table min 0.56051 at 2.6361 0.87273
+new table min 0.54676 at 2.6556 0.86364
+new table min 0.5467 at 2.6556 0.86364
+pass 2 d=-0.25765000 worst -1.62841439e-05 (s 3.26944,p 0.459091) [0] h=9.8236606 bc=9.8207589 9.8188137 row0=0  89.78s
+new table min 0.5467 at 2.6556 0.86364
+pass 3 d=-0.25765000 worst 1.99130275e-05 (s 2.97222,p 0.768182) [0] h=1.4296549 bc=1.4296549 1.4296222 row0=0  135.56s
+BUILD_DIRECTORY\verify_upper.exe 360 220 257650 BUILD_DIRECTORY\price_table.bin
+table 1801 by 1761, step (1/360,1/220), target -257650/1000000
+Checked price guards and both interpolation corrections.
+Least certified node slack 337304/2^34 at row 1791 column 1485
+PASS: c <= -257650/1000000, 3171561 nodal inequalities.

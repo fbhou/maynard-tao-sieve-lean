@@ -1,13 +1,15 @@
 # Lean / Lake build caches
 .lake/
 **/.lake/
+.build_tmp/
+**/.build_tmp/
 
 # Python caches
 __pycache__/
 **/__pycache__/
 *.pyc
 
-# LaTeX auxiliary artifacts (keep BUILD_AND_AXIOM_AUDIT.log explicitly!)
+# LaTeX auxiliary artifacts (keep Lean audit and certificate .log files explicitly!)
 *.aux
 *.out
 *.toc
@@ -16,7 +18,11 @@ __pycache__/
 *.synctex.gz
 paper1/*.log
 paper2/*.log
+paper3/*.log
+paper4/*.log
+paper5/*.log
 !**/BUILD_AND_AXIOM_AUDIT.log
+!lean_extension/Audit.log
 
 # OS junk
 .DS_Store
