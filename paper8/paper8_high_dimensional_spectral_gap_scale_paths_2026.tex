@@ -1,0 +1,1367 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,
+  pdftitle={High-Dimensional Spectral-Gap Lower Bounds and Scale-Path Flows for the Maynard-Tao Sieve Operator},
+  pdfauthor={Quanxi Ju}]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_\do\-\do\.}
+\raggedbottom
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+\numberwithin{equation}{section}
+
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\sD}{\mathcal{D}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\euler}{\gamma_{\mathrm{EM}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,d}
+\newcommand{\cn}{c_n}
+\newcommand{\sh}[1]{\widehat{#1}}
+\newcommand{\hw}{\widehat{W}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title[High-Dimensional Spectral-Gap Lower Bounds and Scale-Path Flows]{%
+High-Dimensional Spectral-Gap Lower Bounds and Scale-Path Flows\\
+for the Maynard--Tao Sieve Operator}
+
+\author{Quanxi Ju}
+\thanks{Primarily AI-generated research work produced under the author's direction using Gemini~4~Neon and GPT-6.3~Astra; see the Code Availability and AI Disclosure section at the end of the paper.}
+\date{December 15, 2026}
+
+\subjclass[2020]{Primary 47A10, 47B38, 11N36; Secondary 60F10, 41A60.}
+\keywords{Maynard--Tao sieve operator, high-dimensional spectral gap, subexponential lower bound, affine envelope, scale paths, divergence flow.}
+
+\begin{document}
+
+\begin{abstract}
+Let $A_n$ be the unweighted $n$-dimensional Maynard--Tao sieve operator on $L^2(\Delta_n)$ with top eigenvalue $M_n = \|A_n\|$ and spectral gap $\gamma_n := M_n - \lambda_2(A_n) \in (0, 1/n)$. We prove subexponential lower bounds for $\gamma_n$ in high dimensions.
+
+First, combining quantile-scale localization at $b = n M_n$ with complete-word coordinatewise decreasing approximations yields the explicit baseline bound $\gamma_n \ge \exp(-C' n(\log\log n / \log n)^2)$ for all sufficiently large $n$, establishing $\lim_{n\to\infty} n^{-1}\log \gamma_n = 0$. Second, using the inverse-logarithmic expansion $M_n = \log n + c + \beta/\log n + o(1/\log n)$ of~\cite{Ju2026V}, we approximate $M_n$ locally by affine envelopes in $\log n$, bound the mean-square slope fluctuations, and compare positive and negative parts of a near-top symmetric eigenvector along fixed-moment and radius-dependent divergence-controlled scale paths. This sharpens the lower bound to
+\[
+ \log\frac{1}{\gamma_n} \;=\; o\!\left(\frac{n}{(\log n)^4}\right)
+ \qquad\text{and}\qquad
+ \frac{1}{N}\sum_{N \le n < 2N}\log\frac{1}{\gamma_n} \;=\; O\!\left(N^{11/19}(\log N)^5\right).
+\]
+Companion code for the baseline bound is archived at \url{https://github.com/fbhou/maynard-tao-sieve-lean}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+For the unweighted $n$-dimensional Maynard--Tao sieve operator $A_n$ on $L^2(\Delta_n)$, Paper~I~\cite{Ju2026I} established $\sigma_{\mathrm{ess}}(A_n) = [0, M_{n-1}]$ and a positive spectral gap $\gamma_n := M_n - \lambda_2(A_n) > 0$, while Paper~III~\cite{Ju2026III} and Paper~VI~\cite{Ju2026VI} showed that every eigenvector above $M_{n-1}$ is fully symmetric and obeys the upper ceiling $\gamma_n \le M_n - M_{n-1} < 1/n$. Although exact upper spectra $\gamma_k = M_k - M_{k-1}$ are now known through dimension thirteen~\cite{Ju2026VII} and polynomial lower bounds $\gamma_n \gg n^{-C}$ are equivalent to a fixed-weight isolation criterion~\cite{Ju2026VI}, quantitative lower bounds valid in all high dimensions remain subtle because of the rapid concentration of simplex mass near coordinate faces.
+
+Here we establish two tiers of high-dimensional subexponential lower bounds for $\gamma_n$:
+\begin{theorem}[High-Dimensional Spectral-Gap Lower Bounds]\label{thm:intro-high-gap}
+For all sufficiently large $n$ and $N$,
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \textup{(Explicit baseline bound, Section~\ref{sec:baseline-gap}):} With $C' = 2\,112\,000\,000$,
+\[
+ \exp\!\left(-C'\frac{n(\log\log n)^2}{(\log n)^2}\right) \;\le\; \gamma_n \;<\; \frac{1}{n},
+ \qquad \lim_{n \to \infty}\frac{\log \gamma_n}{n} = 0.
+\]
+\item \textup{(Scale-path refinements, Sections~\ref{g:sec:part4-setup}--\ref{g:sec:freeflow}):} Combining the inverse-logarithmic expansion of~\cite{Ju2026V} with affine-envelope concentration and fixed-moment / radius-dependent scale paths gives
+\[
+ \log\frac{1}{\gamma_n} \;=\; o\!\left(\frac{n}{(\log n)^4}\right),
+ \qquad
+ \frac{1}{N}\sum_{N \le n < 2N}\log\frac{1}{\gamma_n} \;=\; O\!\left(N^{11/19}(\log N)^5\right).
+\]
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Organization}
+Section~\ref{sec:baseline-gap} proves Theorem~\ref{thm:intro-high-gap}(a) via quantile-scale localization and complete-word monotone overlap. Sections~\ref{g:sec:part4-setup}--\ref{g:sec:consequence} construct affine envelopes and fixed-moment scale paths yielding the individual $o(n/(\log n)^4)$ bound and an intermediate $O(N^{3/5}(\log N)^3)$ dyadic average. Sections~\ref{g:sec:new}--\ref{g:sec:freeflow} introduce finer localization and radius-dependent divergence flows to establish the $O(N^{11/19}(\log N)^5)$ average bound. Section~\ref{sec:code} gives code availability and AI disclosure.
+
+\section{Quantile-Scale Localization and Baseline Subexponential Bound}\label{sec:baseline-gap}
+
+We use positive and negative parts of a hypothetical second eigenvector. Near the top of the spectrum, both parts have typical quantile profiles. The part of a long operator power in which every coordinate occurs gives a decreasing approximation to each of them. We show that these approximations must be large on a common set.
+
+\begin{theorem}[Explicit High-Dimensional Lower Bound]\label{cor:explicit-gap}
+For all sufficiently large $n$, with $L=\log n$,
+\begin{equation}\label{eq:explicit-high}
+ \gamma_n\ge\exp\left(-2\,112\,000\,000\,n\left(\frac{\log L}{L}\right)^2\right).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $T=M_n$, $m=M_{n-1}$, $b=nT$ and put
+\[
+ \alpha=88000\frac{\log L}{L^2},\qquad a=10\alpha,\qquad P=na\log(1/a).
+\]
+We will use the following bounds, all valid for large $n$ by~\cite[Theorem~1.1(a)]{Ju2026IV}, the strict increment bound, and $L^{12}=o(n)$,
+\begin{align}
+ &1\le T\le 2L\le n,\quad 1-\alpha\le n(T-m),\quad (1-\alpha)T\le m,
+ \label{eq:gap-scales}\\
+ &0<\alpha\le10^{-4},\quad 96(T+1)\le n\alpha^5,\quad
+ 1\le L\le P\le 1760000\,n(\log L/L)^2\le n/1000 .\notag
+\end{align}
+Indeed $\alpha\ge L^{-2}$ and $1\le\log(1/a)\le2\log L$. Suppose $\gamma_n<e^{-1200P}$. Then $\gamma_n<n^{-4}$ and $\lambda=\lambda_2(A_n)>m$. This norm on the orthogonal complement of the positive top eigenvector is attained at a real eigenvector, by the approximate eigenvector criterion above the essential spectrum in Paper~I~\cite{Ju2026I}. It is symmetric by Paper~VI~\cite[Proposition~2.1]{Ju2026VI} and changes sign by orthogonality. Its positive and negative parts, normalized separately, give orthogonal, nonnegative, symmetric unit functions $f_1,f_2$. Each satisfies $A_n f_j\ge\lambda f_j$ by positivity.
+
+\emph{A test on one coordinate.}
+Set $u_i=bx_i/(1+bx_i)$. For a measurable $g:[0,1]\to[0,1]$ let
+$\bar g=n^{-1}\sum_i g(u_i)$, $\mu_g=\int_0^1g$ and $\mathcal D(v)=T\|v\|^2-\langle v,A_n v\rangle$. For every real trial $v$ we claim
+\begin{equation}\label{eq:gap-density}
+ (1-\alpha)^3\int \bar g\,v^2\le\mu_g\|v\|^2+\frac n\alpha\mathcal D(v).
+\end{equation}
+Fix $i$, write $B_i=T_i^*T_i$, $X=g(u_i)/(1+bx_i)$, $c_0=(1-\alpha)/n$, and
+$Y=\langle Xv,(T-A_n+B_i)v\rangle$. The operator $T-A_n+B_i$ is positive and commutes with $X$. Its slice lower bound is $T-m+mx_i\ge c_0(1+bx_i)$. Hence
+\[
+ Y\ge c_0\int g(u_i)v^2,\qquad
+ \mathcal D(Xv)\le Y.
+\]
+Expanding $\mathcal D(v-\alpha Xv)\ge0$ gives
+$(2-\alpha)Y\le2\langle Xv,B_iv\rangle+\mathcal D(v)/\alpha$.
+Young's inequality and extension of the fiber integral to $[0,\infty)$ give
+\[
+ 2c_0\langle Xv,B_i v\rangle
+ \le c_0^2\int g(u_i)v^2 +\frac{\mu_g}b J_i(v),
+\]
+since $du_i=b\,dx_i/(1+bx_i)^2$. Combining the bounds, summing over $i$ and using $\sum_i J_i(v)\le T\|v\|^2$ proves \eqref{eq:gap-density}.
+
+\emph{A typical point for each approximation.}
+Let $f$ be either $f_j$. If $0\le\chi\le1$ changes by at most $1/n$ on every coordinate line, then
+\begin{equation}\label{eq:gap-local}
+ \mathcal D(\chi f)\le \gamma_n\|\chi f\|^2+T/n^2.
+\end{equation}
+Indeed, for any bounded multiplier $h$ and bounded $h_i$ constant along fiber $i$, positivity of $A_n$ on $(h-h_i)f$ yields $\lambda\|hf\|^2 - \langle hf, A_n hf\rangle \le \sum_i \int (h - h_i)^2 f B_i f$; applying this with $A_n f \ge \lambda f$ and reference value $h_i$ obtained by setting $x_i = 0$ gives~\eqref{eq:gap-local}. The resulting error is at most $n^{-2}\sum_i J_i(f)$ by nonnegativity. In particular take $\chi_g=(\bar g-\mu_g-8\alpha)_+$. Since $(1-\alpha)^3(\mu_g+8\alpha)\ge\mu_g+\alpha$, applying \eqref{eq:gap-density} to $\chi_g f$ gives
+\[
+ \int(\chi_g/\alpha)^2 f^2\le (T+1)/(n\alpha^4).
+\]
+Use a grid on $[0,1]$ with spacing less than $\alpha$ and at most $3/\alpha$ points, including both endpoints. Sum $(\chi_g/\alpha)^2$ over the tests $\one_{[0,q]}$ and $\one_{(q,1]}$ at the grid points. The expectation under $f^2$ of this sum is at most $1/16$ by \eqref{eq:gap-scales}. Wherever the sum is below one, the empirical distribution $C_u(q)=n^{-1}\#\{i:u_i\le q\}$ satisfies $\sup_q|C_u(q)-q|\le a$.
+
+Put $e_a(t)=(\log a-\log t)_+$ on $t>0$ and define $g_0(t)=\min(1,e_a(t)/n)$, with $g_0(0)=1$. Both $g_0$ and $g_1(t)=g_0(1-t)$ have mean at most $a/n$. By \eqref{eq:gap-density} on $f$, the additional score
+\[
+ \frac{n}{128a}\big(\overline{g_0}+\overline{g_1}\big)
+\]
+has expectation at most $1/16$, using $\mathcal D(f)\le n^{-4}$ and $n\alpha\ge1$. If the combined score is below one, no truncation binds because $128a<1$. Call the following properties typical,
+\begin{equation}\label{eq:typical}
+ 0<u_i<1,\qquad \sup_q|C_u(q)-q|\le a,\qquad
+ \max\left(\sum_i e_a(u_i),\sum_i e_a(1-u_i)\right)\le128na.
+\end{equation}
+They hold outside a set of $f^2$-mass at most $1/8$.
+
+Write $\Phi(x)=\prod_i\sqrt b/(1+bx_i)$ on the positive orthant. If $F\ge0$ and $\|f-F\|\le1/4$, there exists a typical $x\in\Delta_n$ with $\Phi(x)^2\le4 F(x)^2$. Otherwise integration of $f^2\le2(f-F)^2+2F^2$ over the typical set would give mass at most $1/8+1/2$, since $\int\Phi^2=1$.
+
+\emph{Overlap of symmetric decreasing trials.}
+Suppose now that $F_j\ge0$ are symmetric, coordinatewise nonincreasing and $\|F_j-f_j\|\le1/4$. Use their zero extensions to the orthant. Take typical points $x^{(j)}$ as above, with quantile vectors $u$ and $v$. Choose a set $S$ of $\lceil8na\rceil$ indices containing every $i$ for which $u_i\le2a$ or $v_i\le2a$. At most $6na$ indices are prescribed by \eqref{eq:typical}. Set $r=|S|/n\in[8a,9a]$ and
+\[
+ d_i=\begin{cases}
+ a\exp(-e_a(u_i)-e_a(v_i))&i\in S,\\
+ 1-r&i\notin S.
+ \end{cases}
+\]
+In particular $d_i\le\min(a,u_i,v_i)$ on $S$. Since $\log(1-r)\ge-2r$,
+\[
+ \sum_i\log d_i\ge -9P-256na-18na\ge-283P .
+\]
+Sample $y$ with independent quantiles $z_i=by_i/(1+by_i)$ uniform on $[0,d_i]$. Its density is $\Phi(y)^2/\prod_i d_i$ on the corresponding box. The mean $C_*(q)$ of $C_z(q)$ equals $n^{-1}\sum_i\min(q,d_i)/d_i$. It satisfies $C_*(q)\le r+q$, with equality for $a\le q\le1-r$. The variance is at most $1/n$ by independence. Thus with probability at least $1/2$, $|C_z(q)-C_*(q)|<\alpha$ simultaneously on the grid, by $3/(n\alpha^3)\le1/2$.
+
+On this event $C_z(q)\ge\max(C_u(q),C_v(q))$ for every $q$. For $q\le2a$ use the prescribed indices. For $2a\le q\le1-r$ take the preceding grid point $l\ge a$ and use $C_z(q)\ge r+l-\alpha\ge q+a$. Above $1-r$ the conclusion is automatic. The next grid point gives $C_z(q)\le q+r+2\alpha$, so $\sup_q|C_z(q)-q|\le10a$. By the cdf order, $z$ lies coordinatewise below a permutation of each of $u,v$. Indeed the sets of eligible indices $\{i:z_i\le u_j\}$ are nested and satisfy Hall's condition by taking the largest threshold in each subfamily. Thus $y\in\Delta_n$ and $F_j(y)\ge F_j(x^{(j)})$.
+
+To compare densities put $W(w)=\sum_i-\log(1-w_i)$. If $\sup_q|C_w(q)-q|\le\delta$, then
+\[
+ \sum_i-\log\max(a,1-w_i)=
+ n\int_0^{1-a}\frac{1-C_w(q)}{1-q}\,dq
+ =n(1-a)+\theta n\delta\log(1/a),\qquad |\theta|\le1 .
+\]
+The endpoint estimate in \eqref{eq:typical} now gives $W(u),W(v)\le n+129P$, while $W(z)\ge n-11P$. As $\Phi(y)^2=b^n e^{-2W(z)}$, on the event just constructed we have
+\[
+ F_1(y)F_2(y)\ge\tfrac14 e^{-280P}\Phi(y)^2 .
+\]
+Integrating, including the box volume factor, yields
+\begin{equation}\label{eq:overlap}
+ \langle F_1,F_2\rangle\ge \tfrac18 e^{-563P}.
+\end{equation}
+
+\emph{Constructing the approximations.}
+Take $k=n^4$. By the complete-word expansion of Paper~I~\cite{Ju2026I}, $A_n^k=C_k+R_k$ where $C_k$ sums words containing every coordinate and $\|R_k\|\le nm^k$. Each complete word maps nonnegative data to a decreasing function. In its iterated integral the final argument has been entirely overwritten. Decreasing any initial coordinates can only enlarge the set of admissible intermediate paths. The same description holds for $L^2$ representatives, since the final coordinates are distinct integration variables. Average $T^{-k} C_k f_j$ over permutations to obtain pointwise symmetric, decreasing representatives $F_j$.
+
+The contraction $A_n/T$ satisfies $\|f_j-A_nf_j/T\|\le 2\sqrt{\gamma_n}$ by expanding the square and using $\langle f_j,A_nf_j\rangle\ge\lambda$. Telescoping and using symmetry of $f_j$ gives
+\[
+ \|f_j-F_j\|\le2k\sqrt{\gamma_n}+n(m/T)^k\le 3e^{-595P}.
+\]
+Indeed $m/T\le1-1/(2n^2)$, $(m/T)^k\le e^{-n}$ and $\log n\le P\le n/1000$. This error is below $1/4$. Orthogonality gives $\langle F_1,F_2\rangle\le9e^{-595P}$, contradicting \eqref{eq:overlap} since $P\ge1$. Thus $\gamma_n\ge e^{-1200P}$, proving \eqref{eq:explicit-high}.
+\end{proof}
+
+\begin{corollary}[Subexponential Spectral Gap]\label{thm:subexp-gap}
+In every dimension $n\ge2$ we have $0<\gamma_n\le M_n-M_{n-1}<1/n$. Moreover, $\lim_{n\to\infty} n^{-1}\log\gamma_n=0$.
+\end{corollary}
+\begin{proof}
+The upper bound is Paper~VI~\cite[Proposition~2.1]{Ju2026VI}. Apply \eqref{eq:explicit-high} and $\log L/L\to0$.
+\end{proof}
+
+\section{Scale-path setup and refined bounds}\label{g:sec:part4-setup}
+We adopt the notation $A_n(R)$, $M_n$, $C_a$, $\cF_a$ of Paper~V~\cite{Ju2026V}. In particular, $A_n(R)$ is the sum of the unnormalized coordinate integrals on $|x|=\sum x_i\le R$ with $x_i\ge0$. Its norm is $R M_n$. Let $\gamma_n=M_n-\lambda_2(A_n(1))$. For large $n$ write
+\[
+ L=\log n,\quad T=M_n,\quad \eps=n^{-1/5},\quad
+ a=\eps^3,\quad \eta=\eps^2,\quad e=\eps L .
+\]
+All constants below are independent of $n$. The result uses the expansion $T=L+c+\beta/L+o(1/L)$ from Paper~V~\cite{Ju2026V}. We give another way of recovering the individual increment asymptotic from this expansion.
+
+\begin{theorem}\label{g:thm:large}
+Under the stated inputs we have
+\begin{equation}\label{g:eq:large}
+ \log(1/\gamma_n)=o(n/L^4),\qquad
+ \frac1N\sum_{N\le n<2N}\log(1/\gamma_n)
+       =O\big(N^{3/5}(\log N)^3\big).
+\end{equation}
+\end{theorem}
+Theorem~\ref{g:thm:mean2} below strengthens the second estimate. We use the positive simple top eigenvector and essential threshold from Paper~I~\cite{Ju2026I}, the complete-word decomposition of Paper~I~\cite{Ju2026I}, and the odd-sector symmetry of Paper~VI~\cite{Ju2026VI}. Section~\ref{g:sec:consequence} gives the precise dependence on the slopes of the affine functions.
+
+A unit vector $f$ on $|x|\le T$ is called accurate here if it is nonnegative and symmetric and $\|C_0 f\|\ge T-n^{-4}$. In this condition removal is at the fixed radius $T$. Recall that $C_0$ is $\sqrt n$ times a marginal and $C_0^*C_0=A_n(T)$ on the symmetric subspace. For a variable number of coordinates at least $a$, the removal $C_a$ acts at a fixed radius $R$ by
+\[
+ (C_a U)_j(X)=\sqrt{j+1}\int_a^{R-|X|} U_{j+1}(X,x)\,dx
+\]
+with value zero for an empty interval. We take the orthogonal sum of the symmetric sector spaces with Lebesgue norms. We also use the free slack representation of Paper~V~\cite{Ju2026V}, writing $s=R-|X|\ge0$ and integrating in $R$. All estimates of the form $\log n=O(n^\delta)$ below are for fixed $\delta>0$.
+
+
+% --- Envelope.tex ---
+\section{An envelope in the logarithm of the dimension}\label{g:sec:envelope}
+
+\subsection{One comparison from below}
+Call the coordinates $\ge a$ large, the others small. For any $0\le R\le T+\eta$ let $U,V$ be nonnegative unit vectors in the large-coordinate sum at radius $R$. We use
+\[
+ m=\ip{C_a U}{V},\qquad \alpha=\ip{U}{V},\qquad
+ \theta=\alpha^2,\qquad
+ F_N=2m-R+\theta(1+\log(Na/\theta)).
+\]
+Use continuous extension of the last term at zero. All sectors have index at most $J=(T+\eta)/a$. We have $0\le m=O(L)$ by weighted Cauchy--Schwarz, since $\|C_a U\|^2\le R\log(R/a)$ when $R\ge a$.
+
+\begin{lemma}\label{g:lm:dressing}
+For $n^{9/10}\le N\le n^{11/10}$ integral, and $1/2\le d\le2$,
+\begin{equation}\label{g:eq:dressed}
+ 2dm-d^2R+\theta(1+\log(Nad^2/\theta))
+ \le M_N+C\left(\eta+\frac{a^2}{\eta^2}+\frac{L^2}{Na}\right).
+\end{equation}
+In particular $F_N\le M_N+O(e^2)$ for $n/2\le N\le2n$.
+\end{lemma}
+\begin{proof}
+Lift the two vectors by the same nonnegative factor $h_\eta(R'-R)$ in the total large radius $R'$, leaving each sector zero for $|X|>R$. Here
+\[
+ h_\eta(u)=\sqrt{2/\eta}\sin(\pi u/\eta)\ind_{[0,\eta]}(u).
+\]
+For $\theta>0$ set $b=\theta/(Nd^2)$, $\tau=a/(a+b)$ and use the unit orbital
+$\phi(x)=\sqrt{b/\tau}/(x+b)$ on $[0,a)$. Insert it in every small position, using $N$ positions for $U$ and $N-1$ for $V$. With $j$ large coordinates the normalization divides by $\binom Nj^{1/2}$ or $\binom{N-1}j^{1/2}$, respectively. Denote the resulting unit vectors by $u,v$. By the free slack inequality of Paper~V~\cite{Ju2026V} we have
+\[
+ 2d\ip{C_0 u}{v}-d^2\E_u R_{\rm total}\le M_N,
+\]
+where expectations use the squared vector. The large-coordinate coupling is exactly $m$. In the small-coordinate coupling the contribution from sector $j$ is
+\[
+ \sqrt{N-j}\ \ip{U_j}{V_j}
+ \int_0^a \phi(x) \left(\int h_\eta(y)h_\eta(y+x)\,dy\right)dx.
+\]
+The inner integral is at least $1-\pi^2 x^2/(2\eta^2)$ by the squared translation estimate for $h_\eta$. With $H=\log(1+a/b)$ this gives a small-coordinate contribution to $2d\ip{C_0 u}{v}$ of at least
+$2\theta H/\sqrt\tau-O(a^2/\eta^2+L^2/(Na))$.
+We used $J/N=O(L/(Na))$ and $\theta H=O(L)$. The radius term is bounded by
+$d^2(R+\eta/2)+\theta(H/\tau-1)$.
+Since $1-\tau\le 4/(Na)$ these estimates give \eqref{g:eq:dressed}. For $\theta=0$ let $b$ decrease to zero.
+\end{proof}
+
+\subsection{The corresponding upper estimate}
+The next argument proves that $F_n$ nearly attains $T$ and relates its slope to the coordinates of an arbitrary accurate vector. Write
+\[
+ y=nx,\qquad A=na=\eps^{-2},\qquad B=L/\eps,\qquad
+ P_\theta(y)=\frac{\theta}{(\theta+y)^2}\quad (y\ge0,\ \theta>0).
+\]
+Let $I_n$ consist of all slopes $\theta$ for which \emph{some} $R,U,V$ as above satisfy $F_n\ge T-C_0e^2$, with a sufficiently large absolute constant $C_0$ fixed below. Write $\Delta_n=\sup I_n-\inf I_n$ when this set is nonempty.
+
+\begin{lemma}\label{g:lm:empirical}
+For large $n$, $I_n$ is nonempty and contained in $[1/2,1]$. For any accurate $f$, on an event of $f^2$-probability at least $.9$ there exist a slope $\theta\in I_n$ and a function $q$ on the positive half-line such that
+\begin{align}
+ &\tfrac12 P_\theta\le q\le2P_\theta,\qquad q=P_\theta\quad(y>A),\nonumber\\
+ &\int_0^\infty(1+y)(q/P_\theta-1)^2P_\theta\,dy\le C e^2,\label{g:eq:histogram}\\
+ &\sup_{z\ge0}\left|\frac{\#\{i:nx_i\le z\}}{n}-\int_0^z q(y)\,dy\right|
+                       \le C e^2.\label{g:eq:empirical}
+\end{align}
+We may take $\theta$ from any fixed finite $1/n$-net of $I_n$ made up of points of $I_n$.
+\end{lemma}
+In particular $\int q=1+O(e^2)$, though we do not impose exact normalization here.
+The slope can depend on the sample. We prove the assertion by an integral representation of the small-coordinate part of the form.
+
+Let $g=C_0 f/\|C_0 f\|$. Lift $f,g$ from radius $T$ by $h_\eta$ as in Lemma~\ref{g:lm:dressing}, now using the full radius, and split large and small coordinates with the binomial normalization of Paper~V~\cite{Ju2026V}. Use variables $(R,X)$, with $R$ the slack plus the sum of large coordinates. Removal of a large coordinate leaves $R$ fixed. For the small coordinates use \emph{unshifted} removal $C_{\rm sm}$, at fixed $(R,X)$, including the factor which is the square root of their number. In the lifted pairing this multiplies the original integrand for each removed $x<a$ by $\int h_\eta(y)h_\eta(y+x)\,dy$. Indeed with slack unchanged the two lifted total radii differ by $x$ and both original functions are zero outside their fixed simplices. Large-coordinate removal uses the original pairing exactly. Positivity and the preceding translation estimate therefore give, with tildes for the lifts,
+\begin{equation}\label{g:eq:lifted}
+ T\le2\operatorname{Re}\ip{(C_a+C_{\rm sm})\widetilde f}{\widetilde g}
+ -\E_{\widetilde f}\!\left(R+\sum_{x_i<a}x_i\right)+O(e^2).
+\end{equation}
+Here the mean subtracted is $T+\eta/2$, and $Ta^2/\eta^2=O(e^2)$.
+
+Partition $[0,a)$ into $[0,n^{-3})$, geometric intervals of ratio $1+\eps^2$ from $n^{-3}$ to $B/n$, and geometric intervals of ratio $1+\eps$ from $B/n$ to $a$. Shorten the last interval in each progression if necessary. Their total number is $D=O(L/\eps^2)$. Write $d_i$ for their lengths, $\omega_i$ for their midpoints except for $\omega_1=0$. In each interval take the normalized constant function as the first basis vector, followed by an orthonormal basis of the mean-zero subspace. If $P$ projects onto the constant in an interval with $\omega_i>0$, then multiplication by $x$ satisfies
+\begin{equation}\label{g:eq:bin}
+ x\ge\omega_i\big(P+\tfrac12(I-P)-4\eps^2 I\big).
+\end{equation}
+Indeed the constant entry of $x-\omega_i$ vanishes and the norm of the difference is at most $\eps\omega_i$. Bound the off-diagonal terms by $4\eps^2\|P u\|^2+\frac14\|(I-P)u\|^2$ after division by $\omega_i$. On the first interval use just positivity.
+
+Use the orthonormal basis of symmetrized products of these functions. Occupations in the constant modes are denoted by $\nu_i$. Carry the remaining occupations along as a discrete label, writing $k_i$ for their total in each interval. On this basis $C_{\rm sm}$ is the sum of the lowerings of $\nu_i$ with coefficients $\sqrt{d_i\nu_i}$. This follows by integrating one position in the normalized symmetrization. Replace the constant-mode basis indexed by $\nu$ by the monomials $z^\nu/\sqrt{\nu!}$, where $z_i$ are independent complex Gaussian variables of law $\pi^{-1}e^{-|z|^2}\,d^2z$. Orthogonality and the norms follow by polar integration. In pairings the lowering in mode $i$ now acts by multiplication by $\overline z_i$ since raising acts by $z_i$. In squared integrals multiplication by $|z_i|^2$ represents the occupation plus one.
+
+At fixed $R$, remaining label and $z$, write the transformed vectors as $f_z,g_z$. These are vectors in the large-coordinate sum. Denote their respective norms by $r,v$ and set $U=|f_z|/r$, $V=|g_z|/v$, with arbitrary nonnegative unit choices when a norm vanishes. Integrate in all the labels, including $R$ and $z$, with notation $\int$ or $\int\cdot\,d\lambda$. Thus $\int r^2=\int v^2=1$. Use the pointwise $m,\alpha,\theta,F_n$ from the start of the section and set
+\[
+ A_z=\sum_i\sqrt{d_i}|z_i|,\qquad Y=\sum_i\omega_i |z_i|^2,\qquad Z=\sum_i\omega_i k_i .
+\]
+The coupling is bounded above by $\int rv(m+\alpha A_z)$ by absolute values. Applying \eqref{g:eq:bin} in each small position costs $O(\eps^2 L)$ since on the original support the sum of the midpoints is at most $(1+2\eps)(T+\eta)$. The Gaussian trace error is $\sum_i\omega_i=O(B/(n\eps^2)+a/\eps)=O(L\eps^2)$. We get
+\begin{equation}\label{g:eq:zupper}
+ T\le\int\big[2rv(m+\alpha A_z)-r^2(R+Y+\tfrac12 Z)\big]d\lambda+O(e^2).
+\end{equation}
+
+
+
+
+% --- Counts.tex ---
+\subsection{Concentration of the Gaussian variables}
+For events depending only on $R$, the discrete label and the magnitudes $|z_i|$, integration of the phases eliminates all cross terms between different $\nu$. Under the measure $r^2d\lambda$ one may thus sample the sector and occupations with their original squared coefficient weights, then take the $|z_i|^2$ independently with gamma densities $e^{-x}x^{\nu_i}/\nu_i!$ on the positive half-line. The same holds under $v^2d\lambda$. The counts $\nu_i+k_i$ in this sampling have exactly the original distribution of the numbers of small coordinates in the bins. This is because the basis change preserves each fixed bin-count subspace, and the lift integrates out to one.
+
+For each occupied component, $R+\sum_i\omega_i(\nu_i+k_i)$ differs from $T$ by $O(e)$, using the support of the lifts, the bin widths and $n n^{-3}$ for the first interval. In particular $Z\le1.1T$ on the combined support. The conditional variance of $Y$ is at most $C a L$ and its mean exceeds $\sum_i\omega_i\nu_i$ by the trace error. In addition, $\sum_i\nu_i\le n$. It follows under either probability measure that
+\begin{align}
+ \E(R+Y+Z-T)^2&=O(e^2),\label{g:eq:noise}\\
+ \E\big[(\textstyle\sum_i|z_i|^2/n-1)_+^2\big]
+ &=O(1/n+D^2/n^2),\nonumber\\
+ \E\big|\textstyle\sum_i(|z_i|^2-\nu_i)\big|/n&=O(n^{-1/2}+D/n),\label{g:eq:occup}\\
+ \E\sum_i(\omega_i+1/n)(|z_i|-\sqrt{\nu_i})^2
+       &=O\left(\sum_i\omega_i+D/n\right)=O(e^2).\label{g:eq:gamma}
+\end{align}
+For the last two estimates use the joint sampling after phase integration. Conditional on $\nu_i>0$ the mean squared difference of $|z_i|$ and $\sqrt{\nu_i}$ is at most $(\nu_i+2)/\nu_i\le3$, by using the difference of the squares. When $\nu_i=0$ the mean square is one.
+Set $b=\theta/n$ and
+\[
+ \mathcal D=\sum_i(\omega_i+b)
+      \left(|z_i|-\frac{\alpha\sqrt{d_i}}{\omega_i+b}\right)^2 .
+\]
+At $\alpha=0$ take $\mathcal D=Y$. If $\alpha>0$ then
+\[
+ 2\alpha A_z-Y=\theta\sum_i\frac{d_i}{\omega_i+b}
+             +\frac\theta n\sum_i|z_i|^2-\mathcal D.
+\]
+By convexity, the sum with prefactor $\theta$ is at most $\theta\log(1+a/b)+n^{-2}$. This includes the exceptional first interval. Let $C_1$ be large enough that $\delta=T+C_1 e^2-F_n\ge0$ identically, by Lemma~\ref{g:lm:dressing}. Uniformly, including at $\theta=0$,
+\[
+ 2m+2\alpha A_z-R-Y
+ \le T+O(e^2)-\delta-\mathcal D+
+       \theta\big(\textstyle\sum_i |z_i|^2/n-1\big).
+\]
+Insert this in \eqref{g:eq:zupper}, using the identity
+\begin{align*}
+ 2rv(m+\alpha A_z)-r^2(R+Y+\tfrac12 Z)
+  ={}&rv(2m+2\alpha A_z-R-Y)+r(v-r)(R+Y+Z)\\
+    &+\tfrac12 ((r-v)^2-v^2)Z.
+\end{align*}
+The coefficient of $T$ after replacing $R+Y+Z$ by $T$ integrates to $1-\int(r-v)^2$. The last line costs at most $.55 T\int(r-v)^2$. Bound the remaining radius error by $.2 T\int(r-v)^2+O(e^2/T)$ by \eqref{g:eq:noise}. By Cauchy--Schwarz the positive part of the Gaussian norm error costs $O(n^{-1/2}+D/n)=O(e^2)$. Retain its negative part and the term in $v^2 Z$. We have proved
+\begin{equation}\label{g:eq:massdef}
+ \int\big[T(r-v)^2+v^2 Z+rv(\delta+\mathcal D+
+        \theta(1-\textstyle\sum_i |z_i|^2/n)_+)\big]d\lambda=O(e^2).
+\end{equation}
+
+\begin{proof}[Completion of Lemma~\ref{g:lm:empirical}]
+Choose $C_0$ sufficiently large. Outside a set of $r^2d\lambda$-measure at most $.01$ we have $v\ge r/2$ and
+\[
+ Z+\delta+\mathcal D+\theta(1-\textstyle\sum_i|z_i|^2/n)_+\le C_0 e^2
+\]
+by \eqref{g:eq:massdef}. In particular $I_n$ is nonempty, using the positive top vector if necessary. Every slope in it is at least $1/2$ for large $n$, by applying \eqref{g:eq:dressed} at $N=\lfloor n/2\rfloor$, $d=1$, and using $M_n-M_{\lfloor n/2\rfloor}\to\log 2$.
+
+Write $m_i(\theta)$ for the integral of $P_\theta$ over bin $i$ in $y$ units. For each good point we have
+\begin{equation}\label{g:eq:mag}
+ \sum_i (\omega_i+1/n)
+       \big(|z_i|-\sqrt{n m_i(\theta)}\big)^2\le C e^2 .
+\end{equation}
+Indeed $\omega_i+1/n\le 2(\omega_i+b)$ and the ratio between
+$\sqrt{n m_i(\theta)}$ and $\alpha\sqrt{d_i}/(\omega_i+b)$ is $1+O(\eps)$ by direct integration, also in the first bin. The squared norm of the first vector of comparison values with weights $\omega_i+1/n$ is $O(L)$, since $\int_0^A(1+y)P_\theta(y)\,dy=O(L)$. The right side of \eqref{g:eq:mag} is unchanged up to an absolute constant if we move to a point of the stated net, as the logarithmic derivative of $P_\theta$ in $\theta$ is bounded uniformly.
+
+The existence of such a net point, together with $Z\le C e^2$ and $\sum_i |z_i|^2/n\ge1-C e^2$, is a measurable condition on the magnitudes and labels alone. Thus we can transfer it to the joint sampling of \eqref{g:eq:occup}--\eqref{g:eq:gamma}. With probability at least $.95$, \eqref{g:eq:mag} holds with $\sqrt{\nu_i}$ for $|z_i|$, and $\sum_i\nu_i\ge n(1-Ce^2)$. This uses Markov's inequality, increasing $C$ by an absolute factor. Now $\sum_i k_i\le n-\sum_i\nu_i$ and $\sum_i\omega_i k_i=Z$. Consequently the true counts $c_i=\nu_i+k_i$ satisfy, with at least this probability,
+\begin{equation}\label{g:eq:counts}
+ \sum_i (1+n\omega_i)\big(\sqrt{c_i/n}-\sqrt{m_i(\theta)}\big)^2\le C e^2,
+ \qquad n-\sum_i c_i\le Cne^2 .
+\end{equation}
+We used $(\sqrt{u+v}-\sqrt u)^2\le v$ for $u,v\ge0$. The counts have the original distribution, and the resulting existence statement depends only on them.
+
+To obtain $q$ use $P_\theta$ multiplied on bin $i$ by
+$c_i/(n m_i(\theta))$ clipped to $[1/2,2]$. For $v\ge0$, the squared difference of its clipped value from one, and the absolute change due to clipping, are each at most $C(\sqrt v-1)^2$. This proves \eqref{g:eq:histogram} and bounds the sum of the absolute changes in bin masses by $Ce^2$. Each $m_i(\theta)$ is $O(\eps^2)$, by the mesh before $B$ and the bound $O(\eps/B)$ after $B$. Thus $c_i/n=O(e^2)$ as well. These estimates give \eqref{g:eq:empirical} inside each bin, and the remaining tail above $A$ costs $O(e^2)$ by \eqref{g:eq:counts} and $1/A=\eps^2$. The statements follow.
+\end{proof}
+
+\subsection{What the slopes imply}
+For every $\theta\in I_n$ and $n/2\le N\le2n$,
+\begin{equation}\label{g:eq:line}
+ M_N\ge M_n+\theta\log(N/n)-C e^2.
+\end{equation}
+On the wider range in Lemma~\ref{g:lm:dressing} we can replace $Ce^2$ by $O(n^{-3/10}L^2)$. Taking $N=\lfloor n^{1\pm h}\rfloor$ for fixed $0<h<1/10$, using the inverse-logarithmic expansion of Paper~V~\cite{Ju2026V} and then letting $h\downarrow0$, gives
+\begin{equation}\label{g:eq:slope}
+ 1-\theta=\frac{\beta+o(1)}{L^2}\quad\text{uniformly on }I_n,\qquad
+ \Delta_n=o(L^{-2}).
+\end{equation}
+Indeed the bounds on $(1-\theta)L^2$ for fixed $h$ are $\beta/(1+h)+o(1)$ and $\beta/(1-h)+o(1)$.
+
+This also proves the increment asymptotic of Paper~V~\cite{Ju2026V} with only the one-sided second-difference input $d_j-d_{j+1}\le3/j^2$ from Paper~IV~\cite{Ju2026IV}, where $d_j=M_j-M_{j-1}$. Apply \eqref{g:eq:line} with the base and target interchanged to the two intervals of length $\lfloor ne\rfloor$ ending and starting at $n$. By \eqref{g:eq:slope}, the averages of the $d_j$ on both intervals, multiplied by $n$, are $1-(\beta+o(1))/L^2$. The one-sided bound puts $nd_n$ between the backward average minus $O(e)$ and the forward average plus $O(e)$ in this normalization.
+
+We need the following mean-square estimate. The reason for using a convex function here is to avoid charging the error in \eqref{g:eq:line} separately at each length scale.
+\begin{lemma}\label{g:lm:convex}
+For $E=N^{-1/5}\log N$,
+\begin{equation}\label{g:eq:avg}
+ \frac1N\sum_{N\le n\le2N}\Delta_n^2=O(E^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On $J=[\log N,\log(2N+1)]$ take the convex function
+\[
+ G(x)=\sup_{\substack{N\le n\le2N\\ \theta\in I_n}}
+               \big(M_n+\theta(x-\log n)\big).
+\]
+It is $1$-Lipschitz and satisfies $M_n\le G(\log n)\le M_n+CE^2$ by \eqref{g:eq:line}. For $x\in[\log n,\log(n+1)]$ and $\delta=C'E^2$ with $C'$ sufficiently large, the interval from $\inf I_n$ to $\sup I_n$ belongs to
+\[
+ S_x=\{p\in[0,1]:G(y)\ge G(x)+p(y-x)-\delta\text{ for all }y\in J\}.
+\]
+Indeed the lines at $n$ have error $O(E^2+1/n)$ at $x$ and $S_x$ is closed and convex. Hence for almost every such $x$,
+\[
+ \Delta_n^2\le4\int_{S_x}|p-G'(x)|\,dp .
+\]
+Use the minimum absolute moment of an interval about a point. For fixed $p$, the condition $p\in S_x$ says $G(x)-px$ lies within $\delta$ of its minimum on $J$. This sublevel set is an interval, and the integral of $|G'(x)-p|$ there is at most $2\delta$ by convexity. Fubini now bounds the sum of $\Delta_n^2\log(1+1/n)$ by $8\delta$. This proves the lemma.
+\end{proof}
+
+
+
+
+% --- Motion.tex ---
+\section{A path with a fixed first moment}\label{g:sec:motion}
+
+Pick one witness $R,U,V$ for any $\theta_0\in I_n$. Use its $m$ and $\alpha=\sqrt{\theta_0}$. In Lemma~\ref{g:lm:dressing} with $N=n$ vary $d$ about one. The value at one is at least $T-C_0e^2$ and the second derivative is $O(L)$ on $[1/2,2]$. Taking $d=1\pm e/\sqrt L$ bounds the first derivative. Thus
+\begin{align}
+ |m-R+\theta_0|&=O(e\sqrt L),\nonumber\\
+ R+\theta_0\big(\log(na/\theta_0)-1\big)&=T+O(e\sqrt L),\label{g:eq:mean}\\
+ m+\theta_0\log(na/\theta_0)&=T+O(e\sqrt L).\nonumber
+\end{align}
+
+\subsection{Construction on a common domain}
+Replace the large-coordinate tests $U,V$ by nonnegative symmetric piecewise constant tests $U',V'$ at radius $R'=R+O(Jn^{-5})$, preserving norm one and satisfying
+\begin{equation}\label{g:eq:coarse}
+ \ip{U'}{V'}\ge\alpha-O(\exp(-n/2)),\qquad
+ \ip{C_a U'}{V'}\ge m-O(\exp(-n/2)).
+\end{equation}
+Here and below an increase of the radius does not rescale the tests. To obtain these estimates extend by zero, partition the half-line from $a$ into intervals of length $n^{-5}$, and in each sector replace a function by its root mean square on each product cell. The cells meeting the original simplex fit in the enlarged simplex. Cauchy--Schwarz on the cell proves both estimates with zero error before discarding small entries. For the second estimate extend the second function constantly in the integrated position on each cell. There are at most $\exp(O((1+J)L))$ relevant cells, each of volume at most one. Discard values below $\exp(-n)$ and normalize. The discarded norms are at most $\exp(-3n/4)$, and the removal norm is $O(L)$ by weighted Cauchy--Schwarz. All positive values are now in $[\exp(-n),\exp(C(1+J)L)]$.
+
+Use the domain $\Omega^0$ of all $n$-tuples with the sum of the large positions at most $R'$ and no further bound on the small positions. Write $\mathcal B^0$ for the sum of full fiber integrals there. Deletion keeps a configuration in the corresponding domain on $n-1$ positions. As for the simplex, the squared norm of the marginal with factor $\sqrt n$ gives the quadratic form on symmetric vectors. In this section the terms large and small refer to positions before any dilation.
+
+Let
+\[
+ p_j(y)=P_{\theta_j}(y)/\tau_j,\qquad
+ \tau_j=A/(A+\theta_j),\qquad 0\le y\le A
+\]
+for $j=0$ and subsequently for the two slopes $\theta_1,\theta_2$ used at the endpoints. For a probability density $p$ on $[0,A]$ let $u[p]$ be the unit vector on $\Omega^0$ made by inserting $\sqrt{n p(nx)}$ in the small positions of $U'$, with the binomial normalization as before. Write $H=\log(1+A/\theta_0)$. The pairing of the marginal for $p_0$ against the analogous vector formed from $V'$ gives
+\begin{equation}\label{g:eq:unscaled}
+ \ip{u[p_0]}{\mathcal B^0 u[p_0]}^{1/2}\ge
+                         m+\theta_0 H-O(e^2).
+\end{equation}
+Indeed the small terms have factors $\sqrt{n-j}$ in sector $j$ and $\alpha\int_0^A\sqrt{p_0}=\theta_0 H/\sqrt{\tau_0}$. Use \eqref{g:eq:coarse} and $(J/n)L=O(e^2)$.
+
+\subsection{Localizing only the longer small positions}
+The moving interval will be $0\le y\le B$, leaving $B<y<A$ fixed. Let
+\[
+ S(X)=\sum_{B<nx_i<A} x_i,\quad
+ \mu_{\rm fix}=\int_B^A y p_0(y)\,dy,\qquad
+ \mu_{\rm mov}=\int_0^B y p_0(y)\,dy .
+\]
+Their moment sum is $\theta_0(H/\tau_0-1)$. On the fixed interval the fluctuations of $S$ could make direct truncation to the simplex expensive. We average over a family of cutoffs on $S$ instead. In the averaging below take
+\[
+ h(x)=h_\eta(x)+\exp(-n)\ind_{[0,\eta]}(x)
+\]
+renormalized in $L^2$. This gives a positive lower bound on the closed support, and for $|b|\le a$ the overlap of $h$ with a translate by $b$ is at least $1-C(a/\eta)^2-O(\exp(-n))$. For $z\in[-\eta,na]$ define
+\[
+ G_z[p](X)=h(S(X)-z)u[p](X),\quad
+ N_z=\|G_z[p_0]\|^2,\qquad E_z=\ip{G_z[p_0]}{\mathcal B^0 G_z[p_0]} .
+\]
+On any allowed one-position move the change in $S$ is at most $a$. Thus
+\[
+ \int N_z\,dz=1,\qquad
+ \int E_z\,dz\ge (m+\theta_0 H)^2-O(L e^2)
+\]
+by \eqref{g:eq:unscaled}, positivity and $(a/\eta)^2L^2\le L e^2$.
+
+For a fixed, sufficiently large constant $K$ use
+\[
+ b_*=K\eps^2 L,\qquad
+ \rho_z=\frac{T}{R'+z+\eta+\mu_{\rm mov}+b_*}.
+\]
+Since $\int z N_z\,dz\le\E_{u[p_0]} S\le\mu_{\rm fix}$,
+\[
+ \int \rho_z^{-1}N_z\,dz\le
+ \frac{R+\theta_0(H-1)+O(e^2)}{T}.
+\]
+The defining lower bound on $F_n$ gives $2(m+\theta_0 H)-R-\theta_0(H-1)\ge T-O(e^2)$. Using $v^2\ge2Tv-T^2$ at $v=m+\theta_0H$ therefore gives
+\[
+ \int\big(E_z-(T^2-CLe^2)\rho_z^{-1}N_z\big)dz\ge L e^2
+\]
+for $C$ sufficiently large. Here $\rho_z^{-1}$ is bounded below by a positive constant since $\mu_{\rm mov}\asymp L$.
+
+Under the base squared density before applying $h$, condition on the large positions. The remaining variables are independent. The conditional mean of $S$ differs from $\mu_{\rm fix}$ by at most $J\mu_{\rm fix}/n$, and the variance is $O(a)$ by the estimate $\int_0^A y^2p_0(y)\,dy=O(A)$. By Bernstein's inequality for sums of independent variables bounded by $a$, except on a set of $N_z\,dz$-measure $O(n^{-80})$,
+\[
+ |z-\mu_{\rm fix}|\le C'\sqrt{a L}+\eta+J\mu_{\rm fix}/n.
+\]
+Also $N_z<n^{-10}$ has $N_z\,dz$-measure $O(n^{-9})$. Since $\|\mathcal B^0\|\le C nT$, the discarded portions have negligible positive contribution to the last averaged inequality. Fix $z$ outside both exceptional sets with
+\begin{equation}\label{g:eq:zchoice}
+ \rho_z E_z/N_z\ge T^2-CLe^2,\qquad
+ \rho=\rho_z=1+O(e/\sqrt L).
+\end{equation}
+The estimate for $\rho$ follows from \eqref{g:eq:mean}. We keep this dilation fixed, including if it is greater than one.
+
+\subsection{Changing the orbital on the moving interval}
+Suppose $p$ is comparable to $p_0$, equals $p_0$ on $(B,A)$ and satisfies
+\[
+ \int_0^B (p-p_0)=\int_0^B y(p-p_0)=0 .
+\]
+Let $\Omega$ be $\Omega^0$ dilated by $\rho$, with sum of fiber integrals $\mathcal B$. Let $u$ be the unitary dilation of $G_z[p]/\sqrt{N_z}$. Its squared norm is one since the cutoff is constant in all moving positions and their total probability is unchanged. The set $\Omega_+$ where $u>0$ is independent of $p$ and on it $|\log u|\le C n L$. We have
+\begin{align}
+ T^2-\ip{u}{\mathcal B u}&\le CL\left(e^2+
+          \int_0^B \frac{\xi(y)^2}{1+y}\,dy\right),\qquad \xi=p/p_0-1,\label{g:eq:pathpoint}\\
+ \int_{\Omega\setminus\{|X|\le T\}} u^2&\le n^{-60} .\label{g:eq:badS}
+\end{align}
+To see the first estimate, the energy before dilation is a quadratic polynomial with nonnegative coefficients in $D(p)=\int_0^B\sqrt p$. Indeed take the last marginal at any fixed remaining configuration and factor out the orbitals of all remaining moving positions. Integrating the last variable in the moving interval contributes a nonnegative coefficient times $D(p)$, and all other contributions are independent of $p$. The coefficients depend only on the fixed and large coordinates and the number of moving positions. Squaring and integrating over the moving positions uses only their unchanged mass. Now $D(p_0)\asymp L$ and
+\[
+ \int_0^B\sqrt{p_0}\,\xi=\sqrt{\tau_0/\theta_0}\int_0^B(y+\theta_0)(p-p_0)=0 .
+\]
+By Taylor's formula the loss in $D$ is at most $C\int_0^B\xi^2/(1+y)\,dy$. The energy is at least its base value times $\min(1,D(p)/D(p_0))^2$. Apply \eqref{g:eq:zchoice}.
+
+For the second estimate, before applying $h$ and before dilation the sum of the moving positions, conditional on the large positions, has mean at most $\mu_{\rm mov}$, variance $O(B/n)=O(\eps^4 L)$ and summands bounded by $B/n$. Bernstein's inequality bounds the probability of exceeding $\mu_{\rm mov}+b_*$ by $n^{-90}$ for $K$ sufficiently large. Multiplying by $\|h\|_\infty^2/N_z\le C n^{10}/\eta$ still leaves a bound below $n^{-60}$. On the support of $h$ the fixed sum is at most $z+\eta$, so the choice of $\rho$ proves \eqref{g:eq:badS}.
+
+
+% --- HistogramPath.tex ---
+\subsection{Matching a histogram at each end of the path}
+Choose a slope $\theta_j\in I_n$ and a function $q_j$ as in Lemma~\ref{g:lm:empirical} for each $j=1,2$. Put $\Delta=\Delta_n$. The following construction gives a common path via $p_0$, with simultaneous corrections for scale and shape on either side. Use a parameter $v$ going from $1$ at the center to $0$ at each outer endpoint. Derivatives in $v$ are required only almost everywhere. In addition to the conditions on $p$ just before \eqref{g:eq:pathpoint} we claim
+\begin{align}
+ &|\partial_v\xi|/(1+y)\le C,\label{g:eq:supxi}\\
+ &\int_0^1\int_0^B
+  \left(\frac{\xi^2}{1+y}+\frac{|\partial_v\xi|^2}{(1+y)^3}\right)dy\,dv
+             \le C(e^2 L+\Delta^2)\label{g:eq:costxi}
+\end{align}
+on each half. At the endpoint for $j$ put $\pi_j(y)=\rho^{-1}p(y/\rho)$ for $0\le y\le\rho A$ and zero beyond. The endpoint estimates we need are
+\begin{align}
+ \int_0^\infty|\pi_j-q_j|\,dy&\le C(e^2+\Delta L/B),\label{g:eq:endpts}\\
+ \int_0^\infty \pi_j\log(\pi_j/P_{\theta_j})\,dy&\le C(e^2+\Delta^2).
+ \label{g:eq:endpointKL}
+\end{align}
+Also $\pi_j/P_{\theta_j}$ is bounded above and away from zero on the support of $\pi_j$. The matching in \eqref{g:eq:endpts} is in physical coordinates after the common dilation.
+
+For an integrable perturbation $D$ supported on $[0,B/4]$, correct it by adding
+\[
+ a_D\ind_{[0,1]}+b_D y^{-2}\ind_{[B/2,B]}
+\]
+so the mass and first moment both vanish. Call the resulting perturbation $\mathcal C D$. The two columns of the moment equations are $(1,1/2)$ and $(1/B,\log 2)$. Thus for $d_0=\int D$, $d_1=\int yD$,
+\begin{equation}\label{g:eq:correction}
+ |b_D|\le C(|d_1|+|d_0|),\qquad
+ |a_D|\le C(|d_0|+|d_1|/B).
+\end{equation}
+
+\paragraph{Changing the scale.}
+Fix $j$. Use
+\[
+ D_v(y)=(p_j-p_0)(y)\ind_{\{y\le B/4\}}(1-(1+y)v)_+^2,\qquad
+ p=p_0+\mathcal C D_v ,
+\]
+going from $v=1$ to $v=0$. Since $|p_j-p_0|\le C\Delta p_0$, with $H_v=\min(B,1/v)$ we have
+\begin{align*}
+ |a_{D_v}|&\le C\Delta,\qquad
+ |b_{D_v}|\le C\Delta(1+\log H_v),\\
+ |\partial_v a_{D_v}|&\le C\Delta(1+\log H_v),\qquad
+ |\partial_v b_{D_v}|\le C\Delta H_v .
+\end{align*}
+These follow by integrating the bounds $C\Delta p_0$ and $C\Delta(1+y)p_0$ on $y\le H_v$ and applying \eqref{g:eq:correction}. At $v=0$ we have $|a_{D_0}|\le C\Delta L/B$ because $p_j-p_0$ has zero mass on $[0,A]$ and the tail above $B/4$ costs $O(\Delta/B)$. The ratio of $p$ to $p_0$ is $1+O(\Delta L)$, uniformly close to one by \eqref{g:eq:slope}. For \eqref{g:eq:supxi}--\eqref{g:eq:costxi} use that $D_v(y)$ is supported on a $v$-interval of length at most $(1+y)^{-1}$. For the corrections use
+\[
+ \int_0^1(1+\log H_v)^2dv=O(1),\qquad
+ \int_0^1 H_v^2dv=O(B).
+\]
+On the upper band the integrals of $(1+y)^{-1}$ and $(1+y)^{-3}$ cost $O(1)$ and $O(B^{-2})$, respectively. The scale change therefore costs $O(\Delta^2)$ in \eqref{g:eq:costxi}.
+
+\paragraph{Changing the shape.}
+Put $q^*(y)=\rho q_j(\rho y)$. We have
+\begin{equation}\label{g:eq:dilated}
+ \int_0^A(1+y)\left(q^*/p_j-1\right)^2 p_j\,dy\le C e^2 .
+\end{equation}
+Indeed use \eqref{g:eq:histogram} after dilation, then $\rho P_{\theta_j}(\rho y)/p_j(y)=1+O(e/\sqrt L+1/A)$ and $\int_0^A (1+y)p_j=O(L)$. For $D=(q^*-p_j)\ind_{\{y\le B/4\}}$, this gives
+\[
+ \left|\int_0^B D\right|\le C e^2,\qquad
+ \left|\int_0^B yD\right|\le Ce\sqrt L .
+\]
+In the first inequality use $\int_0^\infty q^*=1+O(e^2)$, the tail mass $O(1/A)$ beyond $A$ and Cauchy--Schwarz with \eqref{g:eq:dilated} to bound $\int_{B/4}^A|q^*-p_j|$ by $Ce/B$. In the second use $\int_0^A y^2p_j/(1+y)=O(L)$. Hence
+\[
+ |a_D|\le Ce^2,\qquad |b_D|\le Ce\sqrt L .
+\]
+Use both changes at the same time. The full path on this half is
+\[
+ p=p_0+\mathcal C D_v+(1-v)\mathcal C D,\qquad 0\le v\le1 .
+\]
+On $[0,B/4]$ this is $vp_j+(1-v)q^*$ up to $o(1)$ relative to $p_0$, since $|p_j-p_0|\le C\Delta p_0$. Both $p_j$ and $q^*$ are comparable to $p_0$, and both moment corrections are uniformly $o(1)$ relative to $p_0$. Thus $p$ is comparable to $p_0$ everywhere. The shape term and its $v$-derivative are bounded relative to $p_0$ and contribute $O(e^2 L)$ in \eqref{g:eq:costxi}, by \eqref{g:eq:dilated} and the correction bounds. Together with the integrated estimates for the scale change this proves \eqref{g:eq:supxi}--\eqref{g:eq:costxi}.
+
+At the final endpoint, on $[0,B/4]$ we have $q^*$ plus the two lower corrections. On $[B/4,A]$ the difference from $q^*$ has integral in absolute value bounded by
+\[
+ C\left(e/B+\Delta/B+(\Delta L+e\sqrt L)/B\right)
+\]
+using \eqref{g:eq:dilated} and the upper corrections. The remaining tail is $O(1/A)$. This proves \eqref{g:eq:endpts}. Further,
+\[
+ \int_0^\infty \left(\frac{\pi_j}{P_{\theta_j}}-1\right)^2 P_{\theta_j}\,dy
+       \le C(e^2+\Delta^2).
+\]
+To see this compare before dilation to $p_j$, use \eqref{g:eq:dilated} and $|p_j-p_0|\le C\Delta p_0$, and note that the upper correction has squared cost $O((\Delta^2 L^2+e^2 L)/B)$ without the extra weight $1+y$. Use \eqref{g:eq:zchoice} for the dilation and $O(1/A)$ for the exterior. Since both densities are normalized, $\log v\le v-1$ proves \eqref{g:eq:endpointKL}.
+
+\subsection{Time and integrated energy}
+Run the path from endpoint one to the center and then to endpoint two. Take physical time $0\le t\le t_*=K_1 n/L$ with $v$ linear from zero to one and back on the two halves. We will take $K_1$ a sufficiently large fixed constant. For the resulting vectors $u_t$, equations \eqref{g:eq:pathpoint} and \eqref{g:eq:costxi} give
+\begin{equation}\label{g:eq:pathE}
+ \int_0^{t_*}(T^2-\ip{u_t}{\mathcal B u_t})\,dt
+          \le Cn(e^2 L+\Delta^2).
+\end{equation}
+
+
+
+
+
+
+
+% --- Crossing.tex ---
+\section{Comparison of the two signs}\label{g:sec:consequence}
+We now prove the more precise estimate
+\begin{equation}\label{g:eq:precise}
+ \log(1/\gamma_n)\le Cn\big(e^2L+\Delta_n^2\big).
+\end{equation}
+Equations \eqref{g:eq:slope} and \eqref{g:eq:avg} then give Theorem~\ref{g:thm:large}.
+
+\subsection{Endpoints for the comparison}
+Work on the simplex of radius $T$ and put $A=A_n(T)$, $P=A/T^2$. We may assume $\gamma_n\le n^{-10}$. By the threshold and symmetry statements of Papers~I and~IV~\cite{Ju2026I,Ju2026IV}, the second level is an eigenvalue above the essential spectrum and has a real symmetric eigenvector. It must change sign by positivity of the simple top vector. Normalize its positive and negative parts separately, obtaining disjoint nonnegative unit vectors $f_1,f_2$. They satisfy $P f_j\ge(1-\gamma_n/T)f_j$ pointwise almost everywhere. In particular they are accurate and
+\[
+ \|P^l f_j-f_j\|\le\sqrt{l\gamma_n/T}\qquad(l\ge1)
+\]
+by $0\le P\le I$ in spectral order. Each unnormalized section has norm at most $C\sqrt n$. In fact the line term in the displayed pointwise inequality before division by $T^2$ has section norm at most $T/\sqrt n$ by symmetry. The other terms on a section at $x$ have norm at most $(T-x)M_{n-1}$. Subtract this from $T^2-T\gamma_n$ and use $M_n-M_{n-1}\sim1/n$. This also shows that under $f_j^2$ the minimum coordinate is at least $n^{-5}$ except with probability $O(n^{-3})$.
+
+Take $k=n^4$. Use the complete words of $P^k$ applied to $f_j$ as in Paper~IV~\cite{Ju2026IV}, averaging over permutations, and call their sum $G_j$. We recall the properties used here. An incomplete word misses a coordinate, so the norm of the incomplete positive sum is at most
+$n(M_{n-1}/T)^k\le\exp(-n^2)$ by domination by the sum of the powers omitting one coordinate. A complete word overwrites every position. In its integral decreasing initial coordinates enlarges the set of admissible paths and preserves the final argument. Hence $G_j$ has a nonnegative symmetric decreasing representative, and
+\[
+ 0\le G_j\le P^k f_j,\qquad
+ \|G_j-f_j\|\le\sqrt{k\gamma_n/T}+\exp(-n^2).
+\]
+Here decreasing means nonincreasing in each position.
+
+Define the product on the full orthant
+\[
+ \Phi_\theta(X)=\prod_{i=1}^n\frac{\sqrt{n\theta}}{\theta+nx_i},\qquad \|\Phi_\theta\|=1 .
+\]
+For each $j$ choose a point $X^{(j)}$ in the simplex and $\theta_j\in I_n,q_j$ satisfying \eqref{g:eq:histogram}--\eqref{g:eq:empirical}, with minimum coordinate at least $n^{-5}$ and
+\begin{equation}\label{g:eq:score}
+ G_j(X^{(j)})\ge n^{-2}\Phi_{\theta_j}(X^{(j)}).
+\end{equation}
+To see this use a $1/n$-net in the empirical lemma of size $O(n)$. The event $G_j<f_j/2$ has negligible $f_j^2$-probability, and the event $f_j<2n^{-2}\Phi_\theta$ costs at most $4n^{-4}$ for each slope.
+
+Use the path with those two endpoints and put $h_*=e^2+\Delta_n L/B$. Denote by $u^{(j)}$ the endpoint vector for sign $j$. In the following all vectors on the simplex or on $\Omega$ are extended by zero off their domains.
+
+\begin{lemma}\label{g:lm:endpoint}
+For a common integer $l=O(nh_*)$ and $H_j=P^l G_j$, there are subsets $E_j\subset\Omega_+\cap\{|X|\le T\}$ of $(u^{(j)})^2$-probability at least $1-n^{-50}$ on which
+\[
+ H_j\ge \exp\big(-Cn(e^2 L+\Delta_n^2)\big)\,u^{(j)} .
+\]
+\end{lemma}
+\begin{proof}
+First work under the endpoint probability measure before the cutoff on the fixed sum, keeping the dilation. Conditional on the large positions, the small positions are independent with density $\pi_j$ in $y=nx$. The large positions omitted from such a sample number at most $J=O(L/a)=O(ne^2)$. By the concentration inequality for Bernoulli sums, the empirical distribution function of the small sample is uniformly within $Ce^2$ of its own law except with probability $O(n\exp(-cne^4))$. For this, take quantiles of $\pi_j$ spaced by $1/n$ in probability and use monotonicity between the quantiles. By \eqref{g:eq:endpts} and \eqref{g:eq:empirical} the full counting function after dividing by $n$ is then uniformly within $Ch_*$ of that of $X^{(j)}$.
+
+The sum over the small positions of $\log(\pi_j/P_{\theta_j})$ is bounded above by $Cn(e^2+\Delta_n^2)$ except with probability $O(\exp(-cne^4))$, by the bounded ratios on the support, \eqref{g:eq:endpointKL} and concentration for independent bounded variables. Also the minimum physical coordinate is at least $n^{-80}$ except with probability $O(n^{-78})$ by the density bound $Cn$ on each small position. These conclusions hold simultaneously except with probability less than $n^{-50}$ after the cutoff, by the polynomial bound $\|h\|_\infty^2/N_z\le Cn^{10}/\eta$ and \eqref{g:eq:badS}. Here $ne^4=n^{1/5}L^4$. Restrict to these good sets in the simplex to define $E_j$.
+
+On $E_j$ the score bound just proved implies
+\[
+ \log u^{(j)}(X)\le\log\Phi_{\theta_j}(X)+Cn(e^2 L+\Delta_n^2).
+\]
+Indeed the log ratio from the small positions is half the stated log sum. The large-coordinate logarithm costs $O((1+J)L)$ including the omitted product factors, by the construction of $U'$ and the bound $X_i\le T$. The cutoff and normalization add $O(L)$ from above. Further,
+\[
+ |\log\Phi_{\theta_j}(X)-\log\Phi_{\theta_j}(X^{(j)})|\le Cnh_*L .
+\]
+Use the uniform empirical bound and the variation $O(L)$ of $\log(\theta_j+nx)$ on $[0,T]$. We have $h_* L=e^2L+\Delta_n e\le C(e^2 L+\Delta_n^2)$.
+
+Choose $l=\lceil C'nh_*\rceil$ so that the difference of the two empirical counting functions is everywhere at most $l$. Reset the $l$ largest coordinates of $X$ in any fixed order, once each, to arbitrary values in $[0,n^{-81}]$. Every path stays in the simplex, and the sorted final coordinates are bounded by the sorted coordinates of $X^{(j)}$. Indeed the first $l$ are below its minimum and the $i$th smallest retained value is bounded by its $(i+l)$th order statistic by the counting inequality. The single word making these replacements contributes at least
+$(n^{-81}/T^2)^l G_j(X^{(j)})$ to $H_j(X)$ by monotonicity and symmetry. Combine this with \eqref{g:eq:score} and the two logarithmic comparisons. The inequalities can be taken almost everywhere, using the finite family of possible choices of the word.
+\end{proof}
+
+\subsection{A logarithmic comparison along the path}
+Write $D=\Omega_+\cap\{|X|\le T\}$. Regard $\mathcal B$ as a symmetric kernel of measures, integrating over a single coordinate at a time. For each time put
+\[
+ d\Pi(X,Y)=u_t(X)\,\mathcal B(X,dY)\,u_t(Y)\,dX.
+\]
+There is an antisymmetric function $j_t(X,Y)$, zero unless the changed position lies in the dilated moving interval at both ends, with
+\begin{align}
+ 2\int j_t(X,Y)\,d\Pi(X,Y)&=\partial_t(u_t(X)^2)\,dX
+               &&\text{as measures in }X,\label{g:eq:flow}\\
+ |j_t|&\le1/2,\qquad
+ \int_0^{t_*}\iint j_t^2\,d\Pi\,dt\le C n(e^2 L+\Delta_n^2) .\label{g:eq:flowcost}
+\end{align}
+For \eqref{g:eq:flow} the integration on the left is in $Y$. Indeed on $[0,\rho B/n]$ let $\varphi(x)=(n/\rho)^{1/2}\sqrt{p(nx/\rho)}$ be the physical orbital, $p_*=\varphi^2$, $S_*=\int\varphi$ on this interval and $\nu=\varphi/S_*$. Here $p$ varies along the path. On a change between two moving positions $x,y$ take
+\[
+ j_t(X,Y)=\frac{\dot p_*(x)\nu(y)-\dot p_*(y)\nu(x)}
+                      {2\varphi(x)\varphi(y)} .
+\]
+The dot denotes a time derivative. The cutoff is unchanged in this move, and the moving mass is fixed so $\int\dot p_*=0$. Thus the product rule gives \eqref{g:eq:flow} after summing over positions. Since $S_*\asymp L/\sqrt n$, $\varphi(x)\asymp\sqrt n/(1+nx/\rho)$ and $|\dot v|=2L/(K_1 n)$, \eqref{g:eq:supxi} bounds $|j_t|$ by $C/K_1$, at most $1/2$ by our choice of $K_1$. Integrating the two squares separately gives
+\[
+ \iint j_t^2\,d\Pi\le\frac{C n}{S_*}
+      \int_0^{\rho B/n}\frac{\dot p_*^2}{\varphi}\,dx
+ \le C L\int_0^B\frac{|\partial_v\xi(y)|^2}{(1+y)^3}\,dy .
+\]
+For the first inequality the remaining factors integrate to the probability that the varied position is moving divided by the fixed moving mass, which is bounded below away from zero. Now \eqref{g:eq:costxi} gives \eqref{g:eq:flowcost}.
+
+On the simplex solve the bounded linear evolution
+\[
+ v(t)=\exp(t(A-T^2 I))v(0),\qquad
+ v(0)=\min\{H_1,\exp(n^2)\}+\exp(-n^3)\ind_{\{|X|\le T\}}.
+\]
+It preserves positivity. Put $w=\log(v/u_t)$ on $D$. There $|w|\le Cn^3$ since $\|A\|_{\infty\to\infty}\le nT$, $v(t)\ge\exp(-T^2t-n^3)$, and the positive values of $u_t$ have the stated logarithmic bounds. This clipping and regularization make differentiation under the integral legitimate on each half of the path. For fixed $n$ the positive lower bounds and all the upper bounds on the functions and their time derivatives may depend on $n$.
+Set $\mathcal H(t)=\int_D u_t^2 w$. Direct differentiation gives
+\[
+ \mathcal H'(t)\ge
+ \int_D \partial_t(u_t^2)w-\int_D u_t\dot u_t-T^2
+   +\iint_{D\times D}\exp(w(Y)-w(X))\,d\Pi .
+\]
+Here we have restricted the positive kernel of $A$ to $D\times D$, where it agrees with the corresponding restriction of $\mathcal B$. Use
+\[
+ \exp(b)\ge1+(1+j)b-2j^2\qquad(|j|\le1/2)
+\]
+from the tangent at $\log(1+j)$. Symmetry kills the term linear in $b=w(Y)-w(X)$ without $j$. On the full domain the term with $j$ cancels the first term of the derivative by \eqref{g:eq:flow}, extending $w$ by zero. The error of restricting the cancellation to $D$ is at most $Cn^3$ times the $\Pi$-measure of pairs with an endpoint outside $D$, which is at most $2n^{-30}\|\mathcal B\|$ by \eqref{g:eq:badS}. This bound on the omitted measure also controls the constant term. The full integral of $u_t\dot u_t$ is zero by normalization, and the omitted part is negligible by \eqref{g:eq:badS} and $\|\partial_t\log u_t\|_\infty\le Cn^2$ on its positive support, using \eqref{g:eq:supxi}. Thus
+\[
+ \mathcal H'(t)\ge\ip{u_t}{\mathcal B u_t}-T^2
+                    -2\iint j_t^2\,d\Pi-O(n^{-20}).
+\]
+Lemma~\ref{g:lm:endpoint} gives $\mathcal H(0)\ge-Cn(e^2 L+\Delta_n^2)$, since clipping does not affect the lower bound there and the exceptional probability is negligible. Integrating and using \eqref{g:eq:pathE} and \eqref{g:eq:flowcost} yields
+\[
+ \mathcal H(t_*)\ge-Cn(e^2 L+\Delta_n^2).
+\]
+Restrict to $E_2$ with negligible loss and apply Jensen's inequality to the logarithm under the normalized measure $(u^{(2)})^2\,dX$ on $E_2$. It follows that $\int_{E_2} u^{(2)} v(t_*)\ge\exp(-Cn(e^2 L+\Delta_n^2))$. Use the other endpoint inequality for $H_2$. The regularizing term in $v(0)$ has norm at most $\exp(-n^3)T^{n/2}$, the evolution is contractive in $L^2$ and preserves order, and $H_1$ dominates the clipped part. Consequently
+\begin{equation}\label{g:eq:overlap}
+ \ip{H_2}{\exp(t_*(A-T^2 I))H_1}
+   \ge\exp(-Cn(e^2 L+\Delta_n^2)).
+\end{equation}
+
+
+\begin{proof}[Conclusion of Theorem~\ref{g:thm:large}]
+By the bounds on the complete words, $\|H_j\|\le1$ and
+$\|H_j-f_j\|\le\sqrt{(k+l)\gamma_n/T}+\exp(-n^2)$.
+The spectral theorem similarly gives
+$\|(\exp(t_*(A-T^2 I))-I)f_1\|\le\sqrt{t_*T\gamma_n}$.
+Since $\ip{f_1}{f_2}=0$, the left side of \eqref{g:eq:overlap} is bounded above by $Cn^2\sqrt{\gamma_n}+2\exp(-n^2)$. This proves \eqref{g:eq:precise} and hence the stated bounds.
+\end{proof}
+
+
+
+
+% --- Sharpen.tex ---
+\section{A smaller average exponent}\label{g:sec:new}
+We can improve the mean bound in Theorem~\ref{g:thm:large}. There are two restrictions on the earlier choice of scales. The width of the packet in the total radius costs its first power, even when all individual removals are much shorter. Also the sum on the moving interval needs to be controlled throughout the path. We will use some of the existing positions to change the total radius. We then let the path depend on that radius and estimate the error of the flow instead of requiring \eqref{g:eq:flow} exactly.
+
+\begin{theorem}\label{g:thm:mean2}
+With the same assumptions as in Theorem~\ref{g:thm:large},
+\[
+ \frac1N\sum_{N\le n<2N}\log(1/\gamma_n)
+       =O\big(N^{11/19}(\log N)^5\big).
+\]
+\end{theorem}
+
+In this and the remaining sections replace the earlier parameters by
+\begin{equation}\label{g:eq:parameters2}
+ \begin{gathered}
+ u=n^{1/19},\quad A=u^8,\quad B=u^4,\quad a=A/n=u^{-11},
+ \qquad e=u^{-4} L^2,\\
+ b=u^{-3},\quad c_0=3b,\qquad
+ \sigma=u^{-1},\quad \delta=u^{-1}L^2,\quad \eta=u^{-7}.
+ \end{gathered}
+\end{equation}
+Only in the estimates of the new scales does $u$ denote the power of $n$. As before $T=M_n$, $L=\log n$. In the definition of $F_N$ allow a variable cutoff $c'$, denoting the result by
+\[
+ F_{N,c'}=2m-R+\Phi_{N,c'}(\alpha),\qquad
+ \Phi_{N,c'}(x)=x^2(1+\log(Nc'/x^2)).
+\]
+Here $m=\ip{C_{c'}U}V$, $\alpha=\ip U V$, for a nonnegative pair of unit vectors at radius $R$. For $c'\in\{a,c_0\}$, $0\le R\le T+2$, the proof of Lemma~\ref{g:lm:dressing} with packet width $(c')^{2/3}$ gives
+\begin{equation}\label{g:eq:rough2}
+ F_{N,c'}\le M_N+O\big(L^2((c')^{2/3}+1/(Nc'))\big)
+ \qquad(n^{9/10}\le N\le n^{11/10}).
+\end{equation}
+The extra bounded length in the radius restriction changes only the bound on the number of positions. In particular the error is $o(\delta^2)$. At either cutoff, for $n/2\le N\le2n$, if $F_{N,c'}\ge M_N-o(1)$ then $\theta=\alpha^2\ge1/2$ for large $n$. Apply \eqref{g:eq:rough2} with $\lfloor N/2\rfloor$.
+
+We need the following refinements.
+\begin{proposition}\label{g:pr:enew}
+For $n/2\le N\le2n$ and $R\le T+1$,
+\begin{equation}\label{g:eq:sharpdress}
+ F_{N,a}\le M_N+O(e^2).
+\end{equation}
+Define $I_n,\Delta_n$ as in Lemma~\ref{g:lm:empirical}, using $F_{n,a}$, the range $R\le T+1$ and the new $e$. Then the conclusions of that lemma hold for any unit nonnegative symmetric coordinatewise decreasing $f$ at radius $T$ with $\|C_0 f\|\ge T-n^{-45}$.
+\end{proposition}
+The proof will also provide pairs with good overlap under short translations, needed to construct the path.
+
+\subsection{Two comparisons on the intermediate interval}
+Use the function $\varphi$ of Paper~V~\cite{Ju2026V} (improved cutoff rate), nonnegative and smooth with compact support in $(1,2)$ and $\int\varphi(t)\,dt/t^2=1$. Define
+\[
+ \omega(x)=b\varphi(x/b),\quad P(X)=\sum_i\omega(x_i),\qquad
+ J(X)=\#\{i:x_i<1/n\}.
+\]
+Write $Q(X)$ for $1/(J/n)-1$ clipped to $[1/4,1]$, with value one at $J=0$. This is a Lipschitz function of $J/n$. We will compare two types of pairs $(f,g)$ on a single radius. The two components are always normalized separately unless stated otherwise.
+\begin{enumerate}
+\item On $n$ and $n-1$ positions at $T$ use $D=C_0$, $H=T$, and $Q$ as above.
+\item For a witness $F_{N,a}\ge M_N-C_0e^2$ at $R\le T+1$, fix its $\alpha,\theta$ and set
+\[
+ \kappa=\alpha\log(Na/\theta),\qquad c_*=\theta(1-\log(Na/\theta)).
+\]
+On the two copies of the variable sector space with cutoff $a$ at $R$, use $D=C_a+\kappa I$, $H=\|D\|$ and the constant $Q=\theta$.
+\end{enumerate}
+Here $C_0$ is any fixed positive constant, equal to one if only the upper bound in \eqref{g:eq:sharpdress} is needed. In case 2 the tangent $2\kappa x+c_*$ to $\Phi_{N,a}$ at $\alpha$ is a minorant. In fact $\Phi_{N,a}''(x)=2\log(Na/x^2)-4\ge cL$ on $(0,1]$ for an absolute $c>0$. In particular
+\begin{equation}\label{g:eq:tangent2}
+ M_N-C_0e^2\le 2H-R+c_*\le M_N+o(\delta^2)
+\end{equation}
+by testing first on the witness, then using positivity and \eqref{g:eq:rough2} on pairs approaching the norm. In both cases $H\asymp L$.
+
+\begin{lemma}\label{g:lm:outside}
+There is a fixed $K$ such that if both unit components are supported on $P-Q>K\delta$, or both on $P-Q<-K\delta$, then
+\[
+ \operatorname{Re}\ip{Df}g\le H-\delta^2 .
+\]
+\end{lemma}
+\begin{proof}
+We may take both components nonnegative. Suppose the pairing is larger. Use a common lift by the packet $h_\xi$ of Lemma~\ref{g:lm:dressing}, $\xi=c_0^{2/3}$. Separate the positions below $c_0$, using unshifted removal on these positions, and $C_{c_0}$ at the remaining radius $R'$ on the other positions. As in \eqref{g:eq:lifted}, unshifting costs $O(L c_0^2/\xi^2)=o(\delta^2)$ in the pairing. The identity term is unchanged. Subtract the \emph{average} of the two mean total radii rather than just the first one. Both increase by $\xi/2$.
+
+On $[0,c_0)$ in case 1 use the exceptional bin $[0,n^{-3})$ and then geometric intervals of ratio $1+\sigma$, split additionally at $1/n$. In case 2 use the same geometric ratio starting at $a$, with no exceptional bin. End the partitions at $c_0$. There are $D_0=O(L/\sigma)$ bins. Use their lengths $d_i$ and midpoints $\omega_i$ as in \eqref{g:eq:bin}, taking midpoint zero for the exceptional bin. In both cases the cost of \eqref{g:eq:bin} with $\sigma$ in place of $\eps$ plus the trace cost is
+\[
+ O(\sigma^2 L+\textstyle\sum_i\omega_i)=O(\sigma^2 L+c_0/\sigma)=o(\delta^2).
+\]
+Use the monomials and notation $r,v,U_z,V_z,A_z,Y,Z$ of Section~\ref{g:sec:envelope}. Put $m_z=\ip{C_{c_0}U_z}{V_z}$, $\alpha_z=\ip{U_z}{V_z}$ and $\theta_z=\alpha_z^2$. In case 1 take $\kappa=0$. The lifted pairing times two less the average radius is bounded above, up to $o(\delta^2)$, by
+\begin{align*}
+ &\int\left[2rv(m_z+\alpha_z A_z+\kappa\alpha_z)
+      -\tfrac12(r^2+v^2)(R'+Y+Z/2)\right]d\lambda\\
+ &\hspace{10mm}\le\int rv\left[2m_z+2\alpha_z A_z+2\kappa\alpha_z
+                                  -R'-Y-Z/2\right]d\lambda .
+\end{align*}
+The second inequality uses only nonnegativity of the cost.
+
+In case 1 complete the square with $h_z=\theta_z/n$ as in \eqref{g:eq:massdef}, writing
+\[
+ \mathcal D_z=\sum_i(\omega_i+h_z)
+       \left(|z_i|-\alpha_z\sqrt{d_i}/(\omega_i+h_z)\right)^2
+\]
+with the earlier convention at zero. In case 2 take $h_z=0$. In the latter case the scalar sum is at most $\theta_z\log(c_0/a)$ by the midpoint inequality. Thus
+\[
+ 2m_z-R'+\theta_z\log(c_0/a)+2\kappa\alpha_z+c_*
+ \le F_{N,c_0}(R',U_z,V_z)-cL|\alpha_z-\alpha|^2 .
+\]
+In case 1 the upper bound uses $F_{n,c_0}$ and the extra term $\theta_z(\sum_i|z_i|^2/n-1)$. The integrated positive part costs $O(n^{-1/2}+D_0/n)$ by \eqref{g:eq:occup} and $2rv\le r^2+v^2$. Take a uniform error $e_0=o(\delta^2)$ in \eqref{g:eq:rough2} at $c_0$ and write $D_z'=M_N+e_0-F_{N,c_0}\ge0$, with $N=n$ in case 1. In case 2 the constant $c_*$ was inserted inside the bracket, so the coefficient of $\int rv$ before estimating the losses is $M_N+e_0-c_*\asymp L$. Using \eqref{g:eq:tangent2} or $2H-T=T$ as appropriate yields
+\begin{equation}\label{g:eq:both}
+ L\int(r-v)^2d\lambda+
+ \int rv\big(D_z'+\mathcal D_z+Z+W_z\big)d\lambda\le C\delta^2 ,
+\end{equation}
+where $W_z=\theta_z(1-\sum_i|z_i|^2/n)_+$ in case 1 and $W_z=L|\alpha_z-\alpha|^2$ in case 2.
+
+
+
+
+% --- Locate.tex ---
+To pass to positions, first work on the part of $r^2d\lambda$ on which $v\ge r/2$ and all four losses in \eqref{g:eq:both} are at most $C'\delta^2$. It has probability at least $.99$ for $C'$ sufficiently large. In particular $\theta_z\ge1/2$ by \eqref{g:eq:rough2}. For the bins meeting $[b,2b]$ set
+\[
+ d_i^*=\theta_z d_i/(\omega_i+h_z)^2 .
+\]
+The sum of $\omega_i d_i^*$ there is $O(1)$. The bound on $\mathcal D_z$ gives
+$\sum \omega_i\big||z_i|^2-d_i^*\big|=O(\delta)$ there by Cauchy--Schwarz. Thus
+\[
+ \sum_i\omega(\omega_i)|z_i|^2=\theta_z+O(\delta)
+\]
+by the normalization of $\varphi$ and the relative mesh bound, with error $O(\sigma+1/(nb))$ for the integral comparison. In case 1 the same argument on the bins below $1/n$ with weight $1/n$ gives
+\[
+ \frac1n\sum_{\omega_i<1/n}|z_i|^2
+   =\int_0^1\frac{\theta_z}{(\theta_z+y)^2}\,dy+O(\delta)
+   =\frac1{1+\theta_z}+O(\delta).
+\]
+There $\sum_i|z_i|^2/n\ge1-C\delta^2$ for the sum over \emph{all} bins.
+
+Keep just the existence of such a $\theta_z$ in $[1/2,1]$ satisfying these magnitude bounds and, in case 2, $|\theta_z-\theta|\le C\delta$. Also keep $Z\le C\delta^2$. This is a measurable condition on magnitudes and labels, by compactness of the parameter interval. Use the phase sampling of \eqref{g:eq:gamma}. On the middle bins the expected sum of $\omega_i(|z_i|-\sqrt{\nu_i})^2$ is $O(\sum\omega_i)=o(\delta^2)$. In case 1 use also the bounds with weight $1/n$ and \eqref{g:eq:occup}, so $\sum\nu_i\ge n(1-C\delta^2)$ outside a further event of small probability. Therefore, with probability at least $.9$, we may replace $|z_i|^2$ by the true counts $\nu_i+k_i$ in both estimates with changed absolute constants. Indeed $Z$ controls the extra counts on the middle bins, and $n-\sum\nu_i$ controls their total in case 1. The use of the midpoint in $\omega$ changes the actual sum by $O(\sigma)$ on these events, since the sum of midpoint masses on the middle bins is bounded. Hence we have $|P-Q|\le C\delta$ with positive probability for the original $f$. This contradicts the support hypothesis for sufficiently large $K$.
+\end{proof}
+
+\subsection{Cutting down to a narrow band}
+For the pair of case 1 in Proposition~\ref{g:pr:enew} take $g=C_0 f/\|C_0 f\|$. In case 2 take a separately normalized nonnegative monotone pair with $\ip{Df}g\ge H-n^{-45}$. To justify this choice use powers of the positive kernel $D^*D$ on the constant vector. The fixed radius permits only finitely many sectors of finite volume, bounded vectors are dense, and the same domination argument as in the cutoff-rate transport of Paper~V~\cite{Ju2026V}, shows the spectral support reaches the norm. Both $D$ and $D^*$ preserve coordinatewise decrease on their sectors, using zero extension on the smaller simplex. Choose $g=Df/\|Df\|$. This construction works also when only the vacuum sector has positive measure.
+
+Write $Z_0=(f,g)/\sqrt2$ and let $\mathcal A$ be the self-adjoint block operator with lower left corner $D$, upper right $D^*$ and zero diagonal. Then
+\[
+ \| (H-\mathcal A)Z_0\|\le(2Hn^{-45})^{1/2}\le n^{-21}.
+\]
+Lemma~\ref{g:lm:outside} bounds the form of $\mathcal A$ by $H-\delta^2$ on either indicated support, also for components of unequal norms by $2xy\le x^2+y^2$. On a removal edge the change in $P-Q$ is $O(b+1/n)$. Use a cutoff rising from zero to one between distances $(K+i)\delta$ and $(K+i+1)\delta$ on one side. As in the cutoff-rate transport of Paper~V~\cite{Ju2026V}, for the sets $G_i=\{\pm(P-Q)\ge(K+i)\delta\}$ we have
+\[
+ \delta^2\|\ind_{G_{i+1}} Z_0\|^2
+ \le n^{-21}+C L b^2\delta^{-2}\|\ind_{G_{i-1}}Z_0\|^2,\qquad i\ge1 .
+\]
+Indeed the localized form differs from the form with both cutoff factors on the same side by half the integral of the squared difference on each edge, against the nonnegative kernel with factors $Z_0$. Identity edges have no change. As $L b^2/\delta^4=O(u^{-2})$, a fixed number of iterations gives a constant $K_1$ with
+\begin{equation}\label{g:eq:band}
+ \left\|\ind_{\{|P-Q|\ge K_1\delta\}} Z_0\right\|^2\le n^{-16}.
+\end{equation}
+
+For case 1 take a nonnegative square partition of unity $\sum_j\chi_j(Q)^2=1$ on $[1/4,1]$, with $O(1/\delta)$ centers $\theta'_j$, supports $|Q-\theta'_j|\le2\delta$ and Lipschitz constant $C/\delta$ into Euclidean space. Neighboring sine and cosine arcs on a uniform mesh suffice. Since the change in $Q$ on any edge is $O(1/n)$,
+\[
+ \sum_j\ip{\chi_j Z_0}{(H-\mathcal A)\chi_j Z_0}
+ \le n^{-45}+C L/(n\delta)^2 .
+\]
+In case 2 use just one term, with center $\theta'=\theta$. Discard the terms of squared norm below $n^{-2}$, those with form loss after normalization above $n^{-1}$, and those for which the normalized squared mass off the band in \eqref{g:eq:band} exceeds $n^{-10}$. Their combined original squared norm is $o(1)$. In every retained term each component has norm comparable to the norm of the pair, since $\|\mathcal A\|=H$ and the normalized Rayleigh quotient is at least $H-1/n$. Normalizing each component separately thus gives a pairing at least $H-1/n$. In case 2 the term is retained and the loss before any further cutoff is at most $n^{-45}$.
+
+Multiply both normalized components of a retained term by the same cutoff, one at $|P-\theta'|\le(K_1+2)\delta$, zero at $|P-\theta'|\ge(K_1+3)\delta$ and linear in between. Renormalize separately. The norm changes are $O(n^{-5})$ and the resulting pair $f',g'$ satisfies
+\[
+ \ip{Df'}{g'}\ge H-O(n^{-1}),\qquad |P-\theta'|\le(K_1+3)\delta
+ \quad\text{on both supports}.
+\]
+Before this last cutoff, the components are still decreasing in each position on $[b,2b]$ since the earlier partition is unchanged there. All these statements apply to functions extended by zero at their fixed radius.
+
+
+
+
+% --- Sharplift.tex ---
+\subsection{Lifting the two components}
+Use an even nonnegative smooth $L^2$-unit packet $k_\eta(t)=\eta^{-1/2} k(t/\eta)$ supported inside $(-\eta,\eta)$. For a retained term at radius $R$ (equal to $T$ in case 1), take
+\[
+ \tau_t(x)=x+t\omega(x),\qquad
+ R_t=R+\theta't+\zeta,\qquad \zeta=(K_1+3)\eta\delta.
+\]
+These increasing maps are the identity off $[b,2b]$. Denote the unitary push-forward on all positions by $D_t$, including the inverse square root of the Jacobian at the image. At radius $R_t$ put
+\[
+ W(R_t,\cdot)=\frac{k_\eta(t)}{\sqrt{\theta'}}D_t f',\qquad
+ V(R_t,\cdot)=\frac{k_\eta(t)}{\sqrt{\theta'}}D_t g' ,
+\]
+and use zero at other radii. The new slack is $s+\zeta+t(\theta'-P)$, nonnegative on the supports. These are unit vectors of mean radius $R+\zeta$.
+
+For removal of a position $x\ge a$ at the same total radius, the change of variables leaves just the extra factor $\sqrt{1+t\omega'(x)}$ in the pairing. The factors in all common positions cancel. The average loses $O(L\eta^2)$ by evenness, boundedness of $\omega'$ and the bound on the total pairing. The same-radius overlap of the two vectors in case 2 is preserved exactly.
+
+There are two uses of a comparison between packets translated by $x\le a$. In case 1 we replace actual removal of such a position by unshifted removal in free slack coordinates. In case 2 we need a lower bound for $\ip{P_x W}V$, where $P_x$ is right translation in the slack with zero extension. In either change the two total radii at the endpoints differ by $x$, so pair parameters $t,t'$ with $|t'-t|=x/\theta'\le4x$. Their scalar correlation is at least $1-C(x/\eta)^2$ by the $L^2$ translation estimate.
+
+Here is a direct lower bound on the spatial integral. Use $\tau_{\min(t,t')}$ to change variables on all common positions. On the side with the larger parameter the argument becomes
+$\tau_{\max(t,t')}^{-1}\tau_{\min(t,t')}(X)$, coordinatewise no larger than $X$. As in the cutoff-rate transport of Paper~V~\cite{Ju2026V}, each modified position changes by $O(x b)$ and the log Jacobian by $O(x)$. Where the original pairing is nonzero, the number of modified positions is at most $C L/b$ by the radius bound. The factor from the Jacobian is therefore at least $1-Cx L/b$. Monotonicity before the final cutoff gives a lower bound by the original integrand with only the cutoff changed. Its change costs $O(x L/\delta)$ times the original integrand with the two final cutoffs omitted, because $\omega$ is Lipschitz and both normalization factors are bounded. This argument may be restricted to the support of the original integrand by nonnegativity. The small position itself is unchanged. The two new sets of positions on the retained support are valid for their respective radii, by the slack estimate. If a new cutoff vanishes, the error bound already covers that contribution.
+
+In case 1 the integral of the uncut majorant over the small removal edges is $O(L)$, by the norm bound at radius $T$. Thus, writing $C_{\rm sm}$ for unshifted removal below $a$,
+\begin{equation}\label{g:eq:smallnew}
+ \ip{(C_a+C_{\rm sm})W}V\ge T-O(e^2).
+\end{equation}
+In case 2 write $m'=\ip{C_a f'}{g'}$ and $\alpha'=\ip{f'}{g'}$. The corresponding conclusions are
+\begin{align}
+ \ip{C_a W}V&\ge m'-O(L\eta^2),\qquad
+ \ip{P_x W}V\ge\alpha'-O(u^{-8}L)\quad(0\le x\le a),\label{g:eq:translated}\\
+ 2m'-R+2\kappa\alpha'+c_*&\ge F_{N,a}-O(n^{-1}) .\label{g:eq:tvalue}
+\end{align}
+Indeed $a/b=(a/\eta)^2=u^{-8}$, $\zeta=O(u^{-8}L^2)$ and $a/\delta\le u^{-8}$. The shifts in case 1 leave all counts of positions below $a$ unchanged under either squared density.
+
+\begin{proof}[Proof of \eqref{g:eq:sharpdress}]
+If $F_{N,a}<M_N-e^2$ there is nothing to prove. Otherwise apply case 2 and insert the orbital of Lemma~\ref{g:lm:dressing} with $d=1$ and parameter $\theta$ of the \emph{original} witness. Use $W,V$ directly in the slack representation. There are at most $C L/a$ large positions. Their coupling is unchanged and the small one is at least
+\[
+ \alpha\alpha'\log(Na/\theta)-O(e^2)
+\]
+by \eqref{g:eq:translated}, the factors $\sqrt{N-j}$ and $L^2/(Na)=O(e^2)$. The mean total radius of the first trial is
+\[
+ R+\theta(\log(Na/\theta)-1)+O(e^2),
+\]
+by the same first moment integral as in Lemma~\ref{g:lm:dressing}. Subtract this mean from twice the pairing and apply \eqref{g:eq:tvalue}. The result is at least $F_{N,a}-O(e^2)$ and at most $M_N$ by the free slack inequality. This proves the claim. For witnesses within $C_0 e^2$ the construction and \eqref{g:eq:translated}--\eqref{g:eq:tvalue} still apply.
+\end{proof}
+
+\subsection{Narrower bins at the lower end}
+We finish the proof of Proposition~\ref{g:pr:enew}. In \eqref{g:eq:smallnew} subtract again the average radius from twice the pairing, with resulting lower bound $T-O(e^2)$. Partition $[0,a)$ with the same exceptional bin. In $y=nx$ units start at $y=n^{-2}$ and use relative width
+\[
+ r_i=\max(1,y)/A
+\]
+at a left endpoint $y$, shortening the last bin to end at $A$. For each nonexceptional bin $I_i$ use
+\[
+ \omega_i=\left(\frac1{d_i}\int_{I_i}\frac{dx}{x}\right)^{-1}.
+\]
+We now have $x\ge\omega_i P_i$ on each bin in quadratic forms by Cauchy--Schwarz, with $P_i$ the normalized constant projection. Use positivity on the first bin. There are $D_0=O(AL)$ bins and $\sum_i\omega_i=O(AL/n)$, by summing by dyadic intervals in $y$. Both this trace and $D_0/n+n^{-1/2}$ are $o(e^2)$.
+
+For $h=\theta/n$, $0<\theta\le1$, the new scalar sum satisfies
+\begin{equation}\label{g:eq:harmonic}
+ \theta\sum_i\frac{d_i}{\omega_i+h}
+       \le \theta\log(1+A/\theta)+O(1/A) .
+\end{equation}
+Indeed on a bin of relative width at most $r_i\le1$ and left endpoint $x_0>0$, Taylor's formula for $s/(1+hs)$ at the mean of $s=1/x$ bounds the excess over the average of $1/(x+h)$ by
+$C r_i^2 h/(x_0+h)^2$. Thus the total excess is at most
+\[
+ n^{-2}+ C\int_0^A \frac{\theta^2\max(1,y)^2}{A^2(y+\theta)^2}\,dy=O(1/A).
+\]
+The first term covers the exceptional interval. Also $\theta\log(1+\theta/A)\le1/A$.
+
+Apply the same calculation as for \eqref{g:eq:both}, in case 1 only, with $c_0$ replaced by $a$. The remaining radius is below $T+1$, so \eqref{g:eq:sharpdress} applies. There is no loss term $Z$ in this calculation. By \eqref{g:eq:harmonic} we have
+\[
+ L\int(r-v)^2+\int rv\big(D_z'+\mathcal D_z+
+             \theta_z(1-\textstyle\sum_i|z_i|^2/n)_+\big)\le C e^2 ,
+\]
+where $D_z'=T+C'e^2-F_{n,a}\ge0$. As after \eqref{g:eq:massdef}, choose $C_0$ sufficiently large. With probability at least $.95$ in the joint sampling, for some $\theta\in I_n$ we obtain
+\begin{equation}\label{g:eq:nucounts}
+ \sum_i\nu_i\ge n(1-Ce^2),\qquad
+ \sum_i(1+n\omega_i)
+   \left(\sqrt{\nu_i/n}-\sqrt{m_i^0}\right)^2\le C e^2,\quad
+ m_i^0=\frac{\theta d_i}{n(\omega_i+\theta/n)^2}.
+\end{equation}
+Here $\theta\ge1/2$, and passing to a $1/n$-net before phase sampling is legitimate since the logarithmic derivatives of $m_i^0$ are bounded and $\sum_i(1+n\omega_i)m_i^0=O(L)$. The probability includes the Gaussian errors in \eqref{g:eq:occup} and \eqref{g:eq:gamma}.
+
+Let $m_i$ denote the actual integral of $P_\theta$ on bin $i$ in $y$ units. Then $m_i^0\asymp m_i$, $\max m_i=O(1/A)$ and $\sum_i|m_i-m_i^0|=O(1/A)$. For the last bound, the harmonic and arithmetic means differ by $O(r_i^2 x_0)$ on a nonexceptional bin. Taylor expansion about the arithmetic mean gives relative error $O(r_i^2)$, and integration against $P_\theta$ gives the claim. The first bin costs $O(n^{-2})$.
+
+Multiply $P_\theta$ on each bin by $(\nu_i/n)/m_i^0$ clipped to $[1/2,2]$, leaving it unchanged above $A$. As in Lemma~\ref{g:lm:empirical}, \eqref{g:eq:nucounts} gives \eqref{g:eq:histogram}. The sum of the absolute differences from the masses $\nu_i/n$ is $O(e^2)$, using the clipping estimate and then the bound for $m_i-m_i^0$. All positions missed by $\nu_i$, including all nonconstant occupations, have total fraction $O(e^2)$, so \eqref{g:eq:empirical} holds. Although the $\nu_i$ are auxiliary, this proves existence of a suitable $q$ for the actual counts on the stated event. Finally the counts under the lifted first component are those of $f'$ below $a$. The last cutoff changed each normalized term in norm by $O(n^{-5})$. Recombining the square partition of unity and restoring the discarded terms loses $o(1)$ in probability. This proves the proposition.
+
+In particular the proof of \eqref{g:eq:slope} applies using \eqref{g:eq:rough2} on the wider range, and Lemma~\ref{g:lm:convex} gives
+\begin{equation}\label{g:eq:slopesnew}
+ \Delta_n=o(L^{-2}),\qquad
+ \frac1N\sum_{N\le n\le2N}\Delta_n^2
+          =O\big(N^{-8/19}(\log N)^4\big).
+\end{equation}
+
+
+
+
+% --- FreePath.tex ---
+\section{A path depending on the total radius}\label{g:sec:freepath}
+Write $\Delta=\Delta_n$ and $\mathcal E=e^2L+\Delta^2$. We will prove
+\begin{equation}\label{g:eq:goal2}
+ \log(1/\gamma_n)\le C n\mathcal E.
+\end{equation}
+Use $r$ for the full radius, $s$ for slack and $R_h$ for the radius formed from the large positions and the slack only. Except when doing estimates by extension, take
+\[
+ \mathcal X=\{(s,X):s\ge0,\ T/2\le r=s+|X|\le2T\}
+\]
+with Lebesgue measure. The same notation is used for either number of positions, $n$ or $n-1$. We continue to use $C_0$ for removal at fixed total radius. Thus
+$\|C_0 v\|^2\le T\int r v^2$ for symmetric $n$-position vectors on this domain.
+
+\subsection{Initial large-position vectors}
+Choose $\theta_0\in I_n$ with a witness at radius $R$. Use case 2 of Proposition~\ref{g:pr:enew} with $N=n$, so $\alpha=\sqrt{\theta_0}$. Use the resulting $W,V$ of \eqref{g:eq:translated}. They have at most $J_*=O(L/a)$ large positions, $R_h=R+O(\eta)$, and mean $R+\zeta$ for $R_h$. Insert the orbital $\sqrt{n p_0(nx)}$ in the remaining positions, with
+\[
+ p_j(y)=P_{\theta_j}(y)/\tau_j,\qquad
+ \tau_j=A/(A+\theta_j),\qquad 0\le y\le A .
+\]
+Here $j=0$ for now. Use the binomial normalization, so for $l$ large positions in the first vector the large-position factor is $W_l(s,X_{\rm large})/\sqrt{\binom nl}$, and likewise for $V$ with $n-1$ in place of $n$. First work at unrestricted nonnegative slack. Denote the unit trials by $U_0,V_0$, and write $\bar r=\int r U_0^2$. The proof of \eqref{g:eq:sharpdress} gives
+\[
+ 2\ip{C_0 U_0}{V_0}-\bar r\ge T-O(e^2),\qquad
+ \bar r=R+\theta_0(\log(A/\theta_0)-1)+O(e^2).
+\]
+The free slack bound implies $(\sqrt{\bar r}-\sqrt T)^2=O(e^2)$ and hence
+\begin{equation}\label{g:eq:meannew}
+ R+\theta_0(\log(A/\theta_0)-1)=T+O(e\sqrt L).
+\end{equation}
+
+We make two changes to $W,V$ before proceeding. First at each $R_h$ take root mean squares on product cells in the large positions as in \eqref{g:eq:coarse}, with mesh $n^{-6}$. Translate $R_h$ up by $J_*n^{-6}$ to allow for the cells. This preserves norms and does not decrease the lower bounds for the couplings, including $\ip{P_x W}V$. For the latter use the same cells at two radii differing by $x$. At each point of a cell the squared integral in slack of either resulting function is at most $n^{6J_*}$ by the unit norm.
+
+Second, smooth in slack using the length
+\[
+ h=u^{-8}+n^{-1/4}\Delta .
+\]
+Replace $W$ by $(\int k_h(z)^2 W(s-z,X)^2\,dz)^{1/2}$ and likewise for $V$, with zero extension of the old vectors. Here the kernel is the positive $L^2$-unit multiple of
+\[
+ \exp\left(-\sqrt{1+(z/h-L^2)^2}\right).
+\]
+For this smoothing temporarily use the full real slack line. Cauchy--Schwarz in $z$ shows that both couplings have the same lower bounds after smoothing. In this statement all slack translations, including the ones in removal, act on the full line. Mean radius increases by $L^2 h=O(e^2+\Delta^2)$, which is also $o(e)$. On each occupied cell the new function is everywhere positive. The functions satisfy
+\begin{equation}\label{g:eq:sder}
+ 0\le W,V\le\exp(C J_* L),\qquad
+ |\partial_s^i W|\le C_i h^{-i} W\qquad (1\le i\le3)
+\end{equation}
+and the same bounds for $V$. These follow from the integral bound on a cell, $\|k_h\|_\infty^2\le C/h$, and the derivative bounds for $k_h^2$ relative to itself, followed by the square root rule. We keep the notation $W,V$ for the changed vectors.
+
+Under either squared large vector, the mass where $s<B/n$ or $|R_h-R|>C(\eta+L^2 h)$ is smaller than every inverse power of $n$. Indeed the slack before this last convolution was nonnegative, $B/n=o(h)$, and the translation has exponential tails at scale $h$. This assertion remains true with weight $1+|R_h|$. Under the base orbital $p_0$ on $k$ small positions ($n-J_*-1\le k\le n$), their sum in physical units has variance $O(A/n)$ and summands bounded by $A/n$. Its mean differs from $\theta_0(\log(A/\theta_0)-1)$ by $O(L/A+LJ_*/n)=O(e^2)$. Bernstein's inequality and \eqref{g:eq:meannew} give
+\begin{equation}\label{g:eq:typical}
+ s\ge B/n,\qquad |r-T|\le C e\sqrt L
+\end{equation}
+outside mass smaller than every inverse power, also with weight $1+|r|$. Thus restricting the two base trials to $\mathcal X$ loses negligible norms and pairing. One direct justification for the pairing is that on the extended supports all positions are in $[0,2T]$. Even with unrestricted slack, removal there has norm at most $\sqrt{2nT}$ by Cauchy--Schwarz and translation.
+
+\subsection{The densities along the path}
+At each radius $r$ in $\mathcal X$ let $\rho(r)$ be $T/r$ clipped to
+$[1-C_2e/\sqrt L,1+C_2e/\sqrt L]$, with $C_2$ large enough for the clipping to be inactive on \eqref{g:eq:typical}. Fix the two endpoint data $(\theta_j,q_j)$, $j=1,2$, from Proposition~\ref{g:pr:enew}, to be selected below. At each $r$ take the path on $0\le y\le A$ from Section~\ref{g:sec:motion}, using this $\rho(r)$ in $q^*$ and using the new $B$. Write the resulting density as $p=p_{r,v}$, where $v=0$ at each endpoint and $v=1$ at the center. It equals $p_0$ for $y>B$, has the same mass and mean as $p_0$, and is comparable to $p_0$. Put $\xi=p/p_0-1$ and $g=\partial_v\log p$.
+
+Here are the bounds we will use, uniformly on either half:
+\begin{align}
+ &|g(y)|\le C(1+y),\qquad
+ \int_0^1\sup_r\|g\|_{L^2(p)}\,dv\le C(e+\Delta),\label{g:eq:gcost}\\
+ &\int_0^1\sup_r\int_0^B
+  \left(\frac{\xi^2}{1+y}+\frac{|\partial_v\xi|^2}{(1+y)^3}\right)dy\,dv
+                    \le C\mathcal E,\label{g:eq:pcost}\\
+ &\sup_{r,v}\int_0^A y^2|p-p_0|\,dy\le M_2=C B(\Delta L+e\sqrt L).\label{g:eq:psecond}
+\end{align}
+Here and below a supremum in an integral can be replaced by the explicit majorants in the proof. The endpoint bounds \eqref{g:eq:endpts} and \eqref{g:eq:endpointKL} apply to $\pi_j(y)=\rho(r)^{-1}p_{r,0}(y/\rho(r))$ with the new parameters.
+
+To check this, the proof for the fixed path uses $1/A=O(e^2)$, $e\sqrt L/B=O(e^2)$, $\log B\asymp L$ and $|\rho-1|=O(e/\sqrt L)$, all valid here. The estimates for the shape term in \eqref{g:eq:dilated} and its two moment corrections are independent of $v$ and uniform in $r$. The scale term is independent of $r$. This gives \eqref{g:eq:pcost} and the endpoint bounds. For \eqref{g:eq:gcost} the shape term gives $O(e)$ in $L^2(p)$, including its corrections. With $H_v=\min(B,1/v)$ the scale term gives at most
+\[
+ C\Delta\big(\sqrt{H_v}+1+\log H_v+H_v/\sqrt B\big),
+\]
+integrable at cost $O(\Delta)$ by the formulas after \eqref{g:eq:correction}. The same formulas give $\sup_{r,v}\int |g|p\le C(1+\Delta L+e)\le C$. For \eqref{g:eq:psecond}, on the scale term use the relative bound $O(\Delta L)$ and $\int_0^B y^2p_0=O(B)$. On the shape term use Cauchy--Schwarz with \eqref{g:eq:dilated} and the bounds on the correction coefficients. No derivative in $r$ is required.
+
+
+
+
+% --- FreeDensity.tex ---
+\subsection{Sums of independent positions}
+At total radius $r$, insert the orbitals $\sqrt{n p_{r,v}(nx)}$ in the small positions of $W,V$ with the usual binomial factors. Denote the resulting two trials on $\mathcal X$ by $U_v,V_v$. The dependence on $r$ means that their squared densities no longer give products conditional on the large positions and slack. We give the needed uniform estimates.
+
+\begin{lemma}\label{g:lm:sum}
+For $n-J_*-3\le k\le n$, let $f_k^p$ denote the density of the sum of $k$ independent variables with a single fixed density $p$ as above, in $y$ units. There is an integrable majorant of $|f_k^p-f_k^{p_0}|$, common to all the $p$ at a given $k$, of integral at most
+\[
+ d_*=C\sqrt L\,M_2/A+n^{-100},\qquad L d_*=O(\mathcal E).
+\]
+The error $n^{-100}$ can be replaced by any fixed inverse power, increasing the constant.
+\end{lemma}
+\begin{proof}
+Write $\phi_p$ for the characteristic function. Uniformly on the real line
+\[
+ |\phi_p(t)|\le\exp\big(-c\min(A t^2,1/A)\big),\qquad
+ \int|\phi_p|^2\le C .
+\]
+For the first, in the expectation of $1-\cos(t(y-y'))$ with two independent samples, take a component of mass $c/A$ uniform on $[A/2,A]$ in the first sample. The expectation over it is at least $1-|\sin(tA/4)/(tA/4)|$. Use Plancherel for the second inequality and the common density bound. By the equal mass and mean, $|\phi_p(t)-\phi_{p_0}(t)|\le t^2M_2/2$. Thus Fourier inversion and a telescoping sum for $|t|\le1/A$, followed by the bounds on the remaining frequencies, give
+\[
+ \sup_w |f_k^p(w)-f_k^{p_0}(w)|
+ \le C k M_2\int t^2 e^{-c(k-1)At^2}dt+C e^{-ck/A}
+ \le \frac{C M_2}{A\sqrt{kA}}+C e^{-ck/A}.
+\]
+Use this bound on the interval of width $C'\sqrt{n A L}$ about the common mean of the sum. Off this interval each density can be bounded by $n^{-110}$ by taking $C'$ large. Indeed estimate the last density by a constant, use the support $[0,A]$ for that variable and apply Bernstein's inequality to the remaining sum, of variance $O(nA)$. Both densities vanish off $[0,nA]$. This gives the majorant. Finally
+$Ld_*\le C(\Delta L^{5/2}+e L^2)/B+O(n^{-99})=O(\mathcal E)$
+since $e=L^2/B$.
+\end{proof}
+
+For fixed $s$ and large positions, the sum $w$ in the lemma determines $r=R_h+w/n$. The integral of the product of the small densities over the hyperplane of sum $w$, eliminating the last position, is therefore $f_k^{p_{r,v}}(w)$. This identity uses no derivative of $p$ in $r$. The same assertion holds if one more position is held fixed, adding its contribution to $r$. In particular
+\begin{align}
+ &\|U_v\|^2,\ \|V_v\|^2=1+O(d_*),\qquad
+ \int r U_v^2=\int r U_{\rm base}^2+O(Ld_*), \label{g:eq:massnew}
+\end{align}
+where $U_{\rm base},V_{\rm base}$ are the smoothed trials on $\mathcal X$ with orbital $p_0$. The tails in \eqref{g:eq:typical} stay smaller than every fixed inverse power. This follows directly by the common pointwise tail estimate for the sum, allowing an arbitrary constant in its window, and the bounds on $R_h$. The window measured in physical coordinates has width $O(\sqrt{A L/n})=o(e\sqrt L)$.
+
+We will also use the following two consequences.
+\begin{enumerate}
+\item For a nonnegative test $D(r,y)$ of the radius and one distinguished small coordinate, the small-position integral is bounded by
+\[
+ C\sup_r\int D(r,y)p_{r,v}(y)\,dy .
+\]
+Indeed use the sum $w$ of all $k$ variables to determine $r$ and bound the density $f_{k-1}^{p_{r,v}}(w-y)$ by a single function of $w$ of bounded integral, uniform in $0\le y\le A$. For this last step the proof of the lemma applies with the window increased by $2A$. Inside the window the additional error of translating $f_{k-1}^{p_0}$ by at most $A$ is at most
+\[
+ C A\int |t|e^{-c n A t^2}dt+C e^{-cn/A}=O(1/n)
+\]
+by Fourier inversion, using the translation difference only on $|t|\le 1/A$. The window has length $o(n)$ and outside it the same pointwise tail bound holds. Thus we may take the supremum over the radius \emph{after} integrating the marked position.
+\item For concentration at fixed $r$, eliminate the last variable using $r$ instead of $w$. Its density is bounded by a constant, and the Jacobian is $n$. Conditional on the large positions and $s$, the remaining integral at this $r$ is bounded by $Cn$ times that for $k-1$ independent variables of density $p_{r,v}$. Integrating in $r$ costs $O(L)$. For instance, a uniform exceptional probability $n^{-90}$ for the independent sample costs $O(n^{-89}L)$ in the squared trial, provided the omitted variable can be arbitrary in its range. For an event on a particular position we omit a different one.
+\end{enumerate}
+
+\subsection{Energy of the path}
+We show
+\begin{equation}\label{g:eq:enew}
+ \int_0^1\left(T\int r U_v^2-\|C_0 U_v\|^2\right)dv
+                   \le C L\mathcal E
+\end{equation}
+on each half. The expression being integrated is nonnegative. We use
+\[
+ \|C_0 U_v\|^2\ge 2T\ip{C_0 U_v}{V_v}-T^2\|V_v\|^2.
+\]
+For the base orbital before restricting to $\mathcal X$ the lower bound on twice the pairing minus the mean radius is $T-O(e^2+L^2h)$ by the construction of $W,V$. The restriction costs less than $n^{-90}$. By \eqref{g:eq:massnew} it suffices to show that the loss in the pairing from changing $p_0$ to $p_{r,v}$ is $O(\mathcal E)$ after integration in $v$.
+
+In a large removal, the $k$ small positions have identical density factors on both sides since the total radius is fixed. Replacing their sum density by that for $p_0$ gives an error bounded by $C L d_*$. Indeed the absolute integral of the large removal pairing, without any sum restriction, is $O(L)$ by weighted Cauchy--Schwarz on $[a,2T]$ and the bound on the large-position sum. In a small removal write $s$ for arrival slack, $X$ for the large positions and $w$ for the sum in $y$ units of the remaining $k-1$ small positions. Thus
+\[
+ r=s+|X|+w/n,\qquad
+ \sqrt{k/n}\ W_l(s-y/n,X) V_l(s,X)
+                 \sqrt{p_{r,v}(y)}\, f_{k-1}^{p_{r,v}}(w)
+\]
+is the integrand in $ds\,dX\,dy\,dw$, with $l=n-k$ and restrictions $s\ge y/n$, $T/2\le r\le2T$. The coefficient follows by the binomial normalization and the substitution $y=nx$. We can drop $s\ge y/n$ here at negligible cost when working on the full slack line. Indeed $p\le C p_0$, the sum density admits the common integrable bound, and $W_l$ has negligible negative-slack norm. After integrating $w$ use Cauchy--Schwarz in $s,X,l$ and $\int_0^A\sqrt{p_0}\le CL$. This also proves that replacing just $\sqrt p$ by $\sqrt{p_0}$ leaves only $O(Ld_*)$ error relative to the base pairing, by Lemma~\ref{g:lm:sum}.
+
+It remains to estimate the term containing $\sqrt p-\sqrt{p_0}$, supported on $y\le B$. Here the remaining factors except $W_l$ are independent of the removed $y$. Replace $W_l(s-y/n,X)$ by $W_l(s,X)$ with relative error $O(B/(nh))$ by \eqref{g:eq:sder}. Uniformly in $r$, with $D_v=\sup_r\int_0^B \xi^2/(1+y)$,
+\[
+ \left|\int_0^B(\sqrt p-\sqrt{p_0})\,dy\right|\le C D_v,\qquad
+ \int_0^B|\sqrt p-\sqrt{p_0}|\,dy\le C\sqrt{L D_v}.
+\]
+For the first apply Taylor's formula and use $\int\sqrt{p_0}\xi=0$ by the two moment equations. For the second use Cauchy--Schwarz. All other factors are bounded after integration by the common sum estimate and the norms of $W,V$. Since $B/(nh)\le u^{-7}$ and $\int D_v\,dv\le C\mathcal E$, the claim follows and proves \eqref{g:eq:enew}.
+
+
+
+
+% --- FreeFlow.tex ---
+\section{Flow with a small divergence error}\label{g:sec:freeflow}
+Use the time interval $[0,t_*]$ of length $t_*=K_3 n/L$ and traverse the two halves with $v$ linear from zero to one and back. Write $U_t$ for the first trial at that parameter and $A$ for the direct integral of $A_n(r)$ on $\mathcal X$. In this section the cutoff in $y$ units is still $u^8$ when the letter $A$ denotes the operator. By \eqref{g:eq:enew},
+\[
+ \int_0^{t_*}\ip{U_t}{(Tr-A)U_t}\,dt\le C n\mathcal E .
+\]
+Here $Tr$ denotes multiplication by $T$ times the total radius. On every edge of $A$, the value of $r$ stays fixed.
+
+\subsection{Transport in the small positions}
+Use $d\Pi=U_t(X)A(X,dY)U_t(Y)\,dX$, where now $X,Y$ include slack. Use the antisymmetric $j_t$ from Section~\ref{g:sec:consequence} on changes with both $y,z\in[0,B]$ in the rescaled units, and zero elsewhere. In the present coordinates it reads
+\begin{equation}\label{g:eq:fluxnew}
+ j_t=\frac{n\dot v}{2S}\left(\sqrt{p(y)}\,g(y)-\sqrt{p(z)}\,g(z)\right),
+ \qquad S=\int_0^B\sqrt p,\qquad \nu=\sqrt p\,\ind_{[0,B]}/S .
+\end{equation}
+Here $p=p_{r,v}$ and $g=\partial_v\log p$. Since $S\asymp L$, the bound on $g$ gives $|j_t|\le1/2$ for fixed $K_3$ sufficiently large. These changes retain the large positions and change slack from $s$ to $s+(y-z)/n$. By \eqref{g:eq:sder} the ratio of the two large factors is bounded by two on occupied cells. Therefore
+\begin{equation}\label{g:eq:jcostnew}
+ \iint j_t^2\,d\Pi
+ \le C L\sup_r\int_0^B \frac{|\partial_v\xi|^2}{(1+y)^3}\,dy,
+ \qquad
+ \int_0^{t_*}\iint j_t^2\,d\Pi\,dt\le Cn\mathcal E.
+\end{equation}
+Indeed, by symmetry of $\Pi$ we can use twice the square estimate for the first term of \eqref{g:eq:fluxnew}. Integrating the new variable $z$ contributes at most $2S/(n\sqrt{p(y)})$ relative to $U_t^2$. For the old variable apply the one-position bound after Lemma~\ref{g:lm:sum}. Summing over at most $n$ choices gives $C n^2\dot v^2/L$ times the supremum over $r$ of $\int_0^B p^{3/2}g^2$, proving the bound by comparability and \eqref{g:eq:pcost}.
+
+Define the residual $D_t$ on the positive support by
+\[
+ U_t(X)^2 D_t(X)\,dX=\partial_t(U_t(X)^2)\,dX-2\int j_t(X,Y)\,d\Pi(X,Y).
+\]
+It is zero elsewhere. We claim there is a nonnegative integrable function $d(t)$ with
+\begin{equation}\label{g:eq:residual}
+ \int_0^{t_*} d(t)dt=o(1),\quad
+ \int_{\{|D_t|>d(t)\}}U_t^2\le n^{-60},\qquad
+ \|D_t\|_\infty\le C n^3 .
+\end{equation}
+All statements concerning differentiation in time may ignore sets of times of measure zero.
+
+To check the claim, except on the negligible set $s<B/n$ there is no slack restriction on a moving edge. Dividing twice the outgoing flux by $\dot v U_t^2$ gives the sum over moving positions $y$ of
+\[
+ \int_0^B K(y,z)\frac{W_l(s+(y-z)/n,X_{\rm large})}{W_l(s,X_{\rm large})}\,dz,\qquad
+ K(y,z)=g(y)\nu(z)-\frac{\nu(y)}{p(y)}\,\partial_v p(z) .
+\]
+With the ratio replaced by one this integral equals $g(y)$ by conservation of mass. The sum then gives exactly $\partial_t\log(U_t^2)/\dot v$. Taylor expand the ratio to second order in the displacement. For $i=1,2$ put
+\[
+ D_i(y)=\ind_{\{y\le B\}}\int_0^B K(y,z)(y-z)^i\,dz .
+\]
+Both are centered under $p$. For $i=1$ this uses the vanishing mass and first moment of $\partial_v p$, and for $i=2$ it follows from the antisymmetry of $p(y)K(y,z)$. Moreover,
+\begin{equation}\label{g:eq:Di}
+ \|D_i\|_\infty\le C B^{i+1},\qquad
+ \|D_i\|_{L^2(p)}\le C B^i\|g\|_{L^2(p)}.
+\end{equation}
+For the uniform estimate use $\int |\partial_v p|\le C$. For the second estimate the first term is immediate. In the second the integral against $\partial_v p(z)$ vanishes for $i=1$. For $i=2$ only $\int z^2\partial_v p$ remains, bounded by $C B^{3/2}\|g\|_{L^2(p)}$ by Cauchy--Schwarz. Use also $\|\nu/p\|_{L^2(p)}=\sqrt B/S$.
+
+By Bernstein's inequality and the omitted-variable argument after Lemma~\ref{g:lm:sum}, outside $U_t^2$-mass less than $n^{-61}$ the sums over small positions satisfy
+\[
+ \left|\sum D_i(y)\right|\le
+ C\big(B^i\|g\|_{L^2(p)}\sqrt{nL}+B^{i+1}L\big),\qquad
+ \sum\big(|g(y)|+\nu(y)/p(y)\big)\le Cn.
+\]
+For the second sum each variable has bounded first absolute moment and is at most $CB$; the missing term is harmless in both estimates. The bounds on all the derivatives in \eqref{g:eq:sder} are relative and the displacement is at most $B/n=o(h)$. The Taylor coefficients are common to all moving positions on a configuration. Thus the following is a choice for $d(t)$:
+\[
+ C|\dot v|\left\{
+ \sum_{i=1}^2
+ \frac{B^i\sup_r\|g\|_{L^2(p)}\sqrt{nL}+B^{i+1}L}{(nh)^i}
+                 +n\left(\frac B{nh}\right)^3\right\}.
+\]
+For its integral, the first term with $i=1$ is bounded by
+\[
+ C\sqrt L\,\frac{B(e+\Delta)}{\sqrt n\,h}=o(1)
+\]
+since $h\ge u^{-8}$ for the $e$ part and $h\ge n^{-1/4}\Delta$ for the other. Also $B^2L/(nh)\le u^{-3}L$, $B/(nh)\le u^{-7}$ and $n u^{-21}=u^{-2}$. This proves the first two assertions of \eqref{g:eq:residual}. For the last, on all valid edges use the bound two on the ratio and $\int|K(y,z)|dz\le CB$, even when the integration interval is shortened.
+
+
+
+
+% --- FreeEnd.tex ---
+\subsection{Matching both signs}
+Suppose $\gamma_n\le n^{-110}$, since otherwise \eqref{g:eq:goal2} is immediate. Use $f_j,G_j$ of Section~\ref{g:sec:consequence}, $j=1,2$, with the same complete-word length $k=n^4$. The estimate there gives $\|G_j-f_j\|\le 2n^{-53}$. Thus the normalized $G_j$ meet the hypothesis of Proposition~\ref{g:pr:enew}, by the bound $T$ on removal and the Rayleigh quotient of $f_j$. In particular $I_n$ is nonempty. More generally one may take a normalized decreasing top vector, whose monotonicity follows by the complete-word argument or positive powers on the constant. Select $X^{(j)},\theta_j,q_j$ as in \eqref{g:eq:score} with the new parameters. The high probability of the histogram statement transfers to $f_j^2$ by norm closeness. These are the data used for the path.
+
+Write $\mathcal P=A_n(T)/T^2$ on the original simplex. For a common integer $l$ chosen below set $H_j=\mathcal P^l G_j$. Lift a function $H$ on the simplex of radius $T$ to
+\[
+ (\mathcal U H)(s,X)=(T/r)^{n/2} H(TX/r)\qquad ((s,X)\in\mathcal X).
+\]
+Its squared norm per unit radius is $\|H\|^2$ by $ds\,dX=dr\,dX$. For the two endpoint trials $U^{(j)}$ the claim is
+\begin{equation}\label{g:eq:endnew}
+ \mathcal U H_j\ge \exp(-Cn\mathcal E)\,U^{(j)}
+ \quad\text{except on a set of $(U^{(j)})^2$-mass at most $n^{-50}$}.
+\end{equation}
+
+To prove this consider the positions $TX/r$ at either endpoint. On the typical set \eqref{g:eq:typical} these are $\rho(r)X$. Conditional on the radius for purposes of the omitted-variable bound, use the independent sample of all but one small position. Its dilated density in $y$ units is $\pi_j$ from Section~\ref{g:sec:freepath}. The fixed-radius probability estimates in Lemma~\ref{g:lm:endpoint} apply uniformly. In more detail, the uniform distribution-function error from the independent sample is at most $C e^2$, and the sum of $\log(\pi_j/P_{\theta_j})$ on that sample is at most $Cn(e^2+\Delta^2)$, except with probability $O(n\exp(-cne^4))$. Use the same quantiles and bounded log ratios. As $ne^4=u^3 L^8$, multiplication by the factor $O(nL)$ and inclusion of one arbitrary variable still give the claims with negligible exceptions. For the minimum, use the density bound on each small variable, omitting a different position. After the union bound, every physical position is at least $n^{-100}$ except on mass below $n^{-80}$. Large positions already exceed this bound even after dilation.
+
+Use $h_*=e^2+\Delta L/B$, so that $h_* L\le C\mathcal E$. Since $J_*/n=O(e^2)$, the full counting function on $TX/r$ divided by $n$ differs uniformly by at most $C h_*$ from the one at $X^{(j)}$, by \eqref{g:eq:empirical} and \eqref{g:eq:endpts}. Also
+\[
+ \log U^{(j)}(s,X)\le \tfrac n2\log(T/r)+
+          \log\Phi_{\theta_j}(TX/r)+Cn\mathcal E
+\]
+on the good set where $U^{(j)}>0$. Indeed in each small coordinate $\sqrt{p(y)}=\sqrt{\rho(r)\pi_j(\rho(r)y)}$. The cost of the large positions, including their omitted product and dilation factors, is at most $C J_* L$ by \eqref{g:eq:sder}. The binomial divisor does not increase the trial. Use again the variation $O(L)$ of the log of the one-position factor. Resetting the $l=\lceil C'nh_*\rceil$ largest positions of $TX/r$ to values in $[0,n^{-101}]$ as in Lemma~\ref{g:lm:endpoint} proves \eqref{g:eq:endnew}.
+
+\subsection{Integration of the logarithmic estimate}
+Run the evolution on $\mathcal X$ from
+\[
+ Z(t)=\exp(t(A-Tr))Z(0),\qquad
+ Z(0)=\min(\mathcal U H_1,\exp(n^2))+\exp(-n^3)\ind_{\mathcal X}.
+\]
+This is positive, and $\|Z(t)\|\le C\sqrt L$ by contractivity. Write $w=\log(Z(t)/U_t)$ on the fixed positive support and
+\[
+ \mathcal H(t)=\int U_t^2 w,\qquad
+ \mathcal J(t)=\mathcal H(t)+\tfrac12\|U_t\|^2 .
+\]
+All integrals are over $\mathcal X$ unless restricted. The support is independent of $t$ since all small densities are comparable and the large factors are fixed. For fixed $n$ the smoothed positive large factors on the contributing cells have positive minima over bounded slack, since there are finitely many cells. All densities are uniformly Lipschitz in the time parameter on either half, with constants allowed to depend on $n$. Thus differentiation of these integrals is justified. We have
+\[
+ \|U_t w\|_2\le C n^3,\qquad
+ \int U_t^2 |w|\le C\sqrt L-\mathcal H(t).
+\]
+For the first use $|\log Z(t)|\le C n^3$ from the initial bounds and the $L^\infty$ row bound $2nT$. Also $U_t\le\exp(Cn L)$, and where $U_t\le\exp(-n^2)$ use the smallness of $U_t\log U_t$ and the volume upper bound $(2T)^{n+1}$. For the second use $\log^+ v\le v$ and Cauchy--Schwarz.
+
+Apply the same exponential tangent inequality as in Section~\ref{g:sec:consequence}. The term from differentiating $-\log U_t$ is canceled by the added mass derivative. The term from the divergence is now exact up to $\int U_t^2 D_t w$, by antisymmetry. The exceptional set in \eqref{g:eq:residual} costs at most $Cn^{-24}$ by Cauchy--Schwarz. Thus
+\[
+ \mathcal J'(t)\ge -\ip{U_t}{(Tr-A)U_t}
+     -2\iint j_t^2\,d\Pi
+     -d(t)\big(C\sqrt L-\mathcal J(t)\big)-O(n^{-24})
+\]
+with an enlarged constant, using \eqref{g:eq:massnew}. By \eqref{g:eq:endnew} and $\|U_t w\|_2\le Cn^3$, $\mathcal J(0)\ge-Cn\mathcal E$. Clipping the initial value causes no problem since $\|U_t\|_\infty\le\exp(Cn L)$. Integrate with factor $\exp(-\int_0^t d)$ and use \eqref{g:eq:enew}, \eqref{g:eq:jcostnew} and \eqref{g:eq:residual}. This gives $\mathcal H(t_*)\ge-Cn\mathcal E$.
+
+On the terminal good set the squared mass is $1+o(1)$ by \eqref{g:eq:massnew}. Restricting to that set costs $o(1)$ in the entropy by the same square-integral bound. Jensen's inequality there and \eqref{g:eq:endnew} give
+\[
+ \ip{\mathcal U H_2}{\exp(t_*(A-Tr))\mathcal U H_1}
+               \ge \exp(-Cn\mathcal E),
+\]
+using positivity to undo the clipping and contractivity to discard the small regularization. On the other hand this is the integral over $T/2\le r\le2T$ of
+\[
+ \ip{H_2}{\exp\left(\tfrac rT t_*(A_n(T)-T^2)\right) H_1},
+\]
+by dilation. The last estimate of Section~\ref{g:sec:consequence} bounds each integrand by $Cn^2\sqrt{\gamma_n}+2\exp(-n^2)$ uniformly, since the time increases by at most a factor of two. This proves \eqref{g:eq:goal2}. Averaging and using \eqref{g:eq:slopesnew} proves Theorem~\ref{g:thm:mean2}.
+
+\section{Code Availability and AI Disclosure}\label{sec:code}
+
+Companion Lean~4 code for the baseline bound of Section~\ref{sec:baseline-gap} is archived at \url{https://github.com/fbhou/maynard-tao-sieve-lean}. The scale-path refinements in Sections~\ref{g:sec:part4-setup}--\ref{g:sec:freeflow} are traditional written analytic proofs.
+
+\subsection*{AI Disclosure and Attribution}
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Contributor:} Quanxi Ju (problem formulation, research direction, multi-model research and review coordination, and repository submission responsibility).
+\item \emph{Declared AI tools:} Gemini~4~Neon and GPT-6.3~Astra (primary mathematical derivations, exact certificate design, LaTeX drafting, and companion code).
+\item \emph{Text origin:} Primarily AI-generated text and proofs developed under human direction and iterative cross-model auditing. Correspondence between the LaTeX prose and the companion code has not yet been verified line by line by a human mathematician.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Ju2026I}
+Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.2~Sol),
+\emph{Real-analytic maximizers, exact essential spectrum, and convex geometry of the Maynard--Tao sieve operator},
+companion preprint (2026), \texttt{hexagon:2612.00877}.
+
+\bibitem{Ju2026III}
+Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.3~Astra),
+\emph{Weighted deletion, block compression, and universal clique collapse in the Maynard--Tao sieve},
+companion preprint (2026).
+
+\bibitem{Ju2026IV}
+Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.3~Astra),
+\emph{Empirical product structure, weighted transitions, and the universal implicit formula for the Maynard--Tao sieve operator},
+companion preprint (2026).
+
+\bibitem{Ju2026V}
+Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.3~Astra),
+\emph{The exact asymptotic constant and inverse-logarithmic expansion of the Maynard--Tao sieve norm},
+companion preprint (2026).
+
+\bibitem{Ju2026VI}
+Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.3~Astra),
+\emph{Upper spectral structure, finiteness of isolated eigenvalues, and critical-weight transitions for the Maynard--Tao sieve operator},
+companion preprint (2026).
+
+\bibitem{Ju2026VII}
+Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.3~Astra),
+\emph{Exact upper spectrum of the Maynard--Tao sieve operator in dimensions three through thirteen},
+companion preprint (2026).
+
+\end{thebibliography}
+
+\end{document}

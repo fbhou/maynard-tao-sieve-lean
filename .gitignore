@@ -21,6 +21,9 @@ paper2/*.log
 paper3/*.log
 paper4/*.log
 paper5/*.log
+paper6/*.log
+paper7/*.log
+paper8/*.log
 !**/BUILD_AND_AXIOM_AUDIT.log
 !lean_extension/Audit.log
 

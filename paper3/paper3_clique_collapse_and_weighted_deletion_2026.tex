@@ -35,19 +35,17 @@
 \newcommand{\cM}{\mathcal{M}}
 \newcommand{\one}{\mathbf{1}}
 \newcommand{\STAB}{\mathrm{STAB}}
-\newcommand{\leanref}[1]{{\par\vspace{-3pt}\noindent\raggedright\footnotesize\emph{Lean~4:} #1\par}\medskip}
-\newcommand{\certref}[1]{{\par\vspace{-3pt}\noindent\raggedright\footnotesize\emph{Certificate:} #1\par}\medskip}
 
 \title[Weighted Deletion, Block Compression, and Universal Clique Collapse]{%
 Weighted Deletion, Block Compression, and Universal Clique Collapse\\
 in the Maynard--Tao Sieve}
 
 \author{Quanxi Ju}
-\thanks{Primarily AI-generated research work produced under the author's direction using Gemini~4~Neon and GPT-6.3~Astra; see the AI Disclosure and Attribution statement in Section~\ref{sec:formalization}.}
-\date{December 14, 2026}
+\thanks{Primarily AI-generated research work produced under the author's direction using Gemini~4~Neon and GPT-6.3~Astra; see Section~\ref{sec:code}.}
+\date{December 15, 2026}
 
-\subjclass[2020]{Primary 47B38, 11N36, 05C69; Secondary 52B12, 05D10, 68V20.}
-\keywords{Maynard--Tao sieve, clique collapse, detector polytope, stable-set polytope, weighted deletion, harmonic-mean interpolation, block compression, Ramsey bounds, Lean 4.}
+\subjclass[2020]{Primary 47B38, 11N36, 05C69; Secondary 52B12, 05D10.}
+\keywords{Maynard--Tao sieve, clique collapse, detector polytope, stable-set polytope, weighted deletion, harmonic-mean interpolation, block compression, Ramsey bounds.}
 
 \begin{document}
 
@@ -56,16 +54,16 @@ We introduce two operator-theoretic inequalities for the multidimensional Maynar
 
 First, we establish \emph{coordinate block compression} ($M(b, v) \le M(M(b), v)$ for arbitrary nonnegative weight blocks $b, v$, proved via a mesh-approximated Hilbert-space dilation isometry preserving outside marginals and simplex support) and a \emph{weighted deletion inequality} $m(b)(m(b) - m_0) \le b^2 m'(b)$ for $m(b) := M(a, b)$ and $m_0 := M(a)$. Integrating this differential inequality yields both a strengthened \emph{exponential harmonic-mean interpolation} $m(b) \le \bigl(\frac{1-q}{m_0} + \frac{q}{m(1)}\bigr)^{-1}$ ($q = e^{-m_0(1/b - 1)}$, $0 < b \le 1$, strictly strengthening the arithmetic bound $(1-q)m_0 + q m(1)$) and an immediate resolution of the classical constant-term limit: $0 < M_n - M_{n-1} < 1/n$ strictly for every $n \ge 2$, convergence of $\sum_{n \ge 2}(1/n - (M_n - M_{n-1}))$, and existence of the finite limit $c := \lim_{n \to \infty}(M_n - \log n) \in [-\gamma_{\mathrm{EM}}, 0]$.
 
-Second, combining block compression, weighted deletion, threshold rounding against random $\{0,1\}$-weights, Shearer--Ramsey tier bounds, exact pure-rational certificates for clique numbers $w \le 36$ and residual clique numbers $4 \le s \le 9{,}999$, and an unconditional analytic bound for all $s \ge 10{,}000$, we prove the \emph{uniform prefix comparison} $M(1^r, u) \le M_{r+s}$ for all integers $r, s \ge 0$, every finite simple graph $\Gamma$ with $\omega(\Gamma) \le s$, and every feasible detector $u \in P_\Gamma$. Setting $r = 0$ establishes universal clique collapse $\cM(\Gamma) = M_{\omega(\Gamma)}$ and universal stable-set membership $(J_1(F), \dots, J_k(F))/(M_{\omega(\Gamma)} I_k(F)) \in \STAB(\Gamma)$ for every nonzero $F \in L^2(\Delta_k)$. Refining every regime to a uniform margin gives the quantitative stability estimate $M_w - M(1^r, u) \ge 10^{-6}\,(M_w - M_{w-1})(1 - u_{(s)})$ and proves that the maximizing detectors in $P_\Gamma$ are precisely the indicators of maximum cliques. The companion Lean~4 (\texttt{v4.36.0}, Mathlib4) library proves all main theorems unconditionally without external numerical hypotheses, discharging all finite witnesses inside the Lean kernel (integer polynomial trials, real fiber-size constructions, and direct Bernoulli-tail exponential estimates); an independent zero-float rational Python verifier cross-checks the alternative certificates presented in the text.
+Second, combining block compression, weighted deletion, threshold rounding against random $\{0,1\}$-weights, Shearer--Ramsey tier bounds, exact rational certificates for clique numbers $w \le 36$ and residual clique numbers $4 \le s \le 9{,}999$, and an unconditional analytic bound for all $s \ge 10{,}000$, we prove the \emph{uniform prefix comparison} $M(1^r, u) \le M_{r+s}$ for all integers $r, s \ge 0$, every finite simple graph $\Gamma$ with $\omega(\Gamma) \le s$, and every feasible detector $u \in P_\Gamma$. Setting $r = 0$ establishes universal clique collapse $\cM(\Gamma) = M_{\omega(\Gamma)}$ and universal stable-set membership $(J_1(F), \dots, J_k(F))/(M_{\omega(\Gamma)} I_k(F)) \in \STAB(\Gamma)$ for every nonzero $F \in L^2(\Delta_k)$. Refining every regime to a uniform margin gives the quantitative stability estimate $M_w - M(1^r, u) \ge 10^{-6}\,(M_w - M_{w-1})(1 - u_{(s)})$ and proves that the maximizing detectors in $P_\Gamma$ are precisely the indicators of maximum cliques. Companion Lean~4 formalizations and exact rational verification scripts are available at \url{https://github.com/fbhou/maynard-tao-sieve-lean}.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction and Main Results}\label{sec:intro}
 
-This paper is the third installment in a four-part series investigating the analytic, spectral, and combinatorial structure of the multidimensional Maynard--Tao sieve operator~\cite{Maynard2015,Polymath8b}. In Paper~I~\cite{Ju2026I}, we established existence, uniqueness, closed-simplex strict positivity, $C^\omega(\Delta_k)$ real analyticity, exact essential spectrum $\sigma_{\mathrm{ess}}(A_u) = [0, \max_j M(u_{\setminus j})]$, exact Hessian nullspace $\ker \nabla^2 M(u) = \RR u$, and the complete two-dimensional spectrum $\sigma(A_{(a,b)}) = [0, \max(a,b)] \cup \{M(a,b)\}$. In Paper~II~\cite{Ju2026II}, we introduced the graph variational constant $\cM(\Gamma) := \sup_{u \in P_\Gamma} M(u)$ over the independent-set detector polytope $P_\Gamma$, proved clique collapse $\cM(\Gamma) = M_{\omega(\Gamma)}$ for $h$-perfect graphs, odd anticycles, and $W_5$, and posed the universal \textbf{Clique-Collapse Conjecture} (Conjecture~1.4 of~\cite{Ju2026II}) asserting that $\cM(\Gamma) = M_{\omega(\Gamma)}$ for every finite simple graph $\Gamma$.
+This paper is the third installment in a series investigating the analytic, spectral, asymptotic, and combinatorial structure of the multidimensional Maynard--Tao sieve operator~\cite{Maynard2015,Polymath8b}. In Paper~I~\cite{Ju2026I}, we established existence, uniqueness, closed-simplex strict positivity, $C^\omega(\Delta_k)$ real analyticity, exact essential spectrum $\sigma_{\mathrm{ess}}(A_u) = [0, \max_j M(u_{\setminus j})]$, exact Hessian nullspace $\ker \nabla^2 M(u) = \RR u$, and the complete two-dimensional spectrum $\sigma(A_{(a,b)}) = [0, \max(a,b)] \cup \{M(a,b)\}$. In Paper~II~\cite{Ju2026II}, we introduced the graph variational constant $\cM(\Gamma) := \sup_{u \in P_\Gamma} M(u)$ over the independent-set detector polytope $P_\Gamma$, proved clique collapse $\cM(\Gamma) = M_{\omega(\Gamma)}$ for $h$-perfect graphs, odd anticycles, and $W_5$, and posed the universal \textbf{Clique-Collapse Conjecture} (Conjecture~1.4 of~\cite{Ju2026II}) asserting that $\cM(\Gamma) = M_{\omega(\Gamma)}$ for every finite simple graph $\Gamma$.
 
-Here we resolve the Clique-Collapse Conjecture completely—together with a uniform unit-prefix generalization, quantitative stability, and an exact classification of all maximizing detectors—by developing two general structural inequalities for the weighted Maynard--Tao functional $M(u)$: \emph{weighted deletion} (yielding exponential harmonic-mean and threshold interpolation, as well as the existence of $c = \lim_{n \to \infty}(M_n - \log n)$) and \emph{coordinate block compression}. The companion fourth paper~\cite{Ju2026IV} builds on these two inequalities to establish sharp high-dimensional asymptotics for $M_n$ and general positive weight vectors, empirical uniform-quantile concentration, exact upper spectra in dimensions three and four, and quantitative high-dimensional spectral-gap lower bounds.
+Here we resolve the Clique-Collapse Conjecture completely---together with a uniform unit-prefix generalization, quantitative stability, and an exact classification of all maximizing detectors---by developing two general structural inequalities for the weighted Maynard--Tao functional $M(u)$: \emph{weighted deletion} (yielding exponential harmonic-mean and threshold interpolation, as well as the existence of $c = \lim_{n \to \infty}(M_n - \log n)$) and \emph{coordinate block compression}. Subsequent papers in the series build on these inequalities to establish empirical product structure and a uniform implicit formula for general positive weight vectors~\cite{Ju2026IV}, the exact asymptotic constant $c$ and inverse-logarithmic expansion~\cite{Ju2026V}, and the upper spectral theory of $A_u$~\cite{Ju2026VI}.
 
 \subsection*{Notation and Variational Setup}
 We work with real-valued measurable functions and Lebesgue measure, with the convention that the zero-dimensional simplex $\Delta_0$ has mass $1$. For $k \ge 1$ and $x \in \Delta_k := \{x \in \RR_{\ge 0}^k : \sum_{i=1}^k x_i \le 1\}$, write $s(x) := 1 - \sum_{i=1}^k x_i$ for the slack coordinate, and extend functions on $\Delta_k$ by zero to the positive orthant $\RR_{\ge 0}^k$. Define the coordinate marginal operators $(T_i F)(x_{\widehat i}) := \int_0^{1 - \sum_{j \ne i} x_j} F(x)\,dx_i$, where $x_{\widehat i}$ omits $x_i$, and set
@@ -80,7 +78,7 @@ Each $T_i$ is a contraction by Cauchy--Schwarz, so $A_u$ is bounded, positive, a
 P_\Gamma := \Bigl\{u \in \RR_{\ge 0}^V : \sum_{i \in I} u_i \le 1 \text{ for all } I \in \cI(\Gamma)\Bigr\}, \qquad
 \cM(\Gamma) := \sup_{u \in P_\Gamma} M(u),
 \]
-and the stable-set polytope is $\STAB(\Gamma) := \operatorname{conv}\{\one_I : I \in \cI(\Gamma)\}$. Throughout this paper, Lean~4 declaration references are given relative to the namespace \nolinkurl{MaynardTaoAnalytic} (see Section~\ref{sec:formalization}).
+and the stable-set polytope is $\STAB(\Gamma) := \operatorname{conv}\{\one_I : I \in \cI(\Gamma)\}$.
 
 \subsection{Main Results}
 
@@ -114,8 +112,6 @@ and equivalently, for every nonzero $F \in L^2(\Delta_k)$,
 \frac{\bigl(J_1^{(k)}(F), \dots, J_k^{(k)}(F)\bigr)}{M_{\omega(\Gamma)}\, I_k(F)} \;\in\; \STAB(\Gamma).
 \end{equation}
 \end{theorem}
-\leanref{\nolinkurl{uniform_prefix_comparison}, \nolinkurl{universal_clique_collapse}, \nolinkurl{universal_stab_membership}.}
-\certref{Independent pure-integer/rational cross-check of all $560$ pairs $(w, s)$ with $5 \le w \le 36$ and all $9{,}996$ residual cases $4 \le s \le 9{,}999$ in \nolinkurl{scripts/verify_paper3_clique_collapse.py}.}
 
 \begin{remark}[Scope of the linear-detector ceiling]\label{rem:nonlinear-necessity}
 Theorem~\ref{thm:clique-collapse} gives the exact ceiling $M_{\omega(\Gamma)}$ for fixed linear prime-edge detectors in the standard-simplex comparison model of~\cite{Ju2026II}. Any improvement over this ceiling on a non-complete target difference graph must change at least one hypothesis of that comparison framework. Subtracting forbidden prime pairs---as in the block-separation sieve of Banks--Freiberg--Maynard~\cite[Theorem~4.3]{BFM2016}, Kapila~\cite{Kapila2026}, and Allahyar--Yianni~\cite[Theorem~1.1]{AllahyarYianni2026} (which reaches $H_1 \le 180$ on a diameter-$182$ admissible $39$-tuple conditionally on analytic assumptions A1--A4 and numerical conditions N1--N14 in version~2)---is one possible modification; asymmetric prime-versus-composite weight comparisons (such as the signed-$H$, nonnegative-cost $D \ge \max(H, 0)$ identity $rH - D \le (r - 1)D$ used in the conditional prime-gap bound $H_1 \le 158$~\cite{AstraPG158}) provide another. Theorem~\ref{thm:clique-collapse} does not establish that quadratic pair penalties are uniquely necessary.
@@ -134,7 +130,6 @@ In particular, when $\omega(\Gamma) = s$, writing $\cC_s$ for the family of maxi
 \end{equation}
 and the maximizing detectors attaining $\cM(\Gamma) = M_s$ (or $M(1^r, u) = M_{r+s}$) are precisely the indicator vectors $\one_C$ ($C \in \cC_s$) of maximum cliques.
 \end{theorem}
-\leanref{\nolinkurl{uniform_stability}, \nolinkurl{prefix_max_clique_distance}, \nolinkurl{maximizing_prefix_detectors}, \nolinkurl{maximizing_detectors}.}
 
 Weighted deletion also immediately resolves the classical question of whether the $O(1)$ remainder in Polymath~8b's asymptotic $M_n = \log n + O(1)$~\cite{Polymath8b} converges to a definite limit, and yields an elementary $O(r^{-2})$ bound for the five-half-weight join $K_r + C_5$.
 
@@ -154,12 +149,11 @@ Moreover, for every integer $r \ge 1$, the non-clique extreme point $u = (1^r, (
 M\bigl(1^r, (\tfrac{1}{2})^5\bigr) \;<\; M_{r+2}.
 \end{equation}
 \end{theorem}
-\leanref{\nolinkurl{Mk_increment_lt_inv}, \nolinkurl{summable_inv_sub_Mk_increment}, \nolinkurl{exists_Mk_sub_log_limit_bounds}, \nolinkurl{five_halves_join_bounds}.}
 
-In the companion paper~\cite{Ju2026IV}, we strengthen~\eqref{eq:Mn-inc-intro}--\eqref{eq:five-half-elementary} to $n(M_n - M_{n-1}) = 1 + O(\frac{\log\log n}{(\log n)^2})$, $M_n = \log n + c + O(\frac{\log\log n}{\log n})$, strict negativity $c < 0$, the exact asymptotic $M(1^r, (\frac{1}{2})^5) - M_r \sim 5 e^{-c} r^{-2}$, $M_{r+2} - M(1^r, (\frac{1}{2})^5) \sim 2/r$, a uniform implicit formula for general positive weight vectors, and upper spectral-gap theorems for $A_k$.
+In the companion paper~\cite{Ju2026IV}, we strengthen~\eqref{eq:Mn-inc-intro}--\eqref{eq:five-half-elementary} to $n(M_n - M_{n-1}) = 1 + O(\frac{\log\log n}{(\log n)^2})$, $M_n = \log n + c + O(\frac{\log\log n}{\log n})$, strict negativity $c < 0$, the exact asymptotic $M(1^r, (\frac{1}{2})^5) - M_r \sim 5 e^{-c} r^{-2}$, $M_{r+2} - M(1^r, (\frac{1}{2})^5) \sim 2/r$, empirical product structure, and a uniform implicit formula for general positive weight vectors.
 
 \subsection*{Organization}
-Section~\ref{sec:tools} establishes the shared analytic tools: basic variational operations, radius integration, fiber block norms, unconditional increment lower bounds, weighted deletion (with harmonic-mean, arithmetic-mean, and threshold interpolation), and coordinate block compression. Section~\ref{sec:collapse} proves Theorems~\ref{thm:clique-collapse} and~\ref{thm:stability} across all clique numbers: $\omega \le 4$ unconditionally, $w \le 36$ via exact rational Krylov and fiber-packing certificates, $4 \le s \le 9{,}999$ via pure-integer Bernoulli/Poisson threshold rounding, and $s \ge 10{,}000$ unconditionally via Shearer--Ramsey and Chernoff estimates. Section~\ref{sec:formalization} documents the Lean~4 formalization, independent pure-rational Python certificate verifier, proof entry points, and AI disclosure.
+Section~\ref{sec:tools} establishes the shared analytic tools: basic variational operations, radius integration, fiber block norms, unconditional increment lower bounds, weighted deletion (with harmonic-mean, arithmetic-mean, and threshold interpolation), and coordinate block compression. Section~\ref{sec:collapse} proves Theorems~\ref{thm:clique-collapse} and~\ref{thm:stability} across all clique numbers: $\omega \le 4$ unconditionally, $w \le 36$ via exact rational Krylov and fiber-packing certificates, $4 \le s \le 9{,}999$ via pure-integer Bernoulli/Poisson threshold rounding, and $s \ge 10{,}000$ unconditionally via Shearer--Ramsey and Chernoff estimates. Section~\ref{sec:code} gives code availability and AI disclosure.
 
 % ============================================================================
 \section{Variational Preliminaries, Weighted Deletion, and Block Compression}\label{sec:tools}
@@ -178,7 +172,6 @@ For $n \ge 1$ put $a := 1/n$ and $E(a) := \int_0^\infty \frac{e^{-x}}{a+x}\,dx$.
 M_n \;\ge\; E(1/n) \;\ge\; \log(n+1) - 1.
 \]
 \end{lemma}
-\leanref{\nolinkurl{Mk_ge_double_integral_div_radiusE}, \nolinkurl{Mk_ge_radius_E}, \nolinkurl{Mk_ge_log_sub_one}.}
 \begin{proof}
 On each simplex $R\Delta_n$ take the restriction of $F(x) = \prod_{i=1}^n g(x_i)$ with $g(x) := 1/(a+x)$. Multiply $\sum_{i=1}^n J_i^{(n,R)}(F) \le R M_n I_n^{(R)}(F)$ by $e^{-R}$ and integrate over $R \in [0, \infty)$ (all integrands are nonnegative). Setting $B := \int_0^\infty e^{-x} g(x)^2\,dx$ and $C := \int_0^\infty x e^{-x} g(x)^2\,dx$, the integrated left-hand side equals
 \[
@@ -194,7 +187,6 @@ u_i \frac{\log(1/s_i)}{1 - s_i} \;\le\; L \qquad (\forall\, i \text{ with } u_i 
 \]
 Then $M(u) \le L$. In particular, $M_k \le \frac{k}{k-1}\log k$ for all $k \ge 2$, $M_k \ge \frac{2k}{k+1}$ for all $k \ge 1$, and $M_4 \ge \frac{384}{217} > \frac{7}{4}$.
 \end{lemma}
-\leanref{\nolinkurl{fiber_weighted_cs_bound}, \nolinkurl{fiber_block_norm_le}, \nolinkurl{Mk_le_k_log_k_div}, \nolinkurl{Mk_ge_two_k_div}, \nolinkurl{M4_ge_384_div_217}, \nolinkurl{M4_gt_seven_fourths}.}
 \begin{proof}
 Write $S := 1 - \sum_{j=1}^k x_j$, $\ell_i := S + x_i$, and $a_i := 1/s_i - 1 > 0$. Applying Cauchy--Schwarz along the $i$-th fiber with weight $\ell_i + a_i t$ and using $\int_0^{\ell_i} \frac{dt}{\ell_i + a_i t} = \frac{\log(1+a_i)}{a_i} = \frac{s_i\log(1/s_i)}{1-s_i}$ gives
 \[
@@ -210,7 +202,6 @@ Let $H_n := \sum_{j=1}^n 1/j$. For all $n \ge 1$,
 \end{equation}
 In particular, there exist absolute constants $c_0, C_0 > 0$ such that $c_0 \frac{\log n}{n^2} \le M_{n+1} - M_n \le C_0 \frac{\log n}{n}$ for all sufficiently large $n$.
 \end{lemma}
-\leanref{\nolinkurl{Mk_increment_lower_bound}, \nolinkurl{cor51_unweighted_Mk_decay}.}
 \begin{proof}
 By~\cite{Ju2026I}, the normalized top eigenfunction $f$ of $A_n$ is nonnegative and strictly decreasing in every coordinate (alternatively, successive coordinatewise decreasing rearrangements on $\Delta_n$ preserve $I_n$ and cannot decrease any $J_j^{(n)}$ by layer cake). Let $T := M_n$. For $x \in [0, 1)$, set $v_x(t) := (1-x)^{-n/2} f(t/(1-x))$ (extended by zero). Each $v_x$ is a unit vector in $L^2(\Delta_n)$, and for $x \ge y$, coordinate monotonicity gives
 \[
@@ -247,7 +238,6 @@ M(a, b) \;\le\; \left(\frac{1 - q}{m_0} + \frac{q}{M(a, 1)}\right)^{-1} \;\le\; 
 strictly, the series $\sum_{n=2}^\infty (1/n - (M_n - M_{n-1}))$ converges, and $c := \lim_{n \to \infty}(M_n - \log n)$ exists and lies in $[-\gamma_{\mathrm{EM}}, 0]$.
 \end{enumerate}
 \end{lemma}
-\leanref{\nolinkurl{weighted_deletion_liminf}, \nolinkurl{weighted_deletion_strict_pos}, \nolinkurl{weighted_harmonic_interpolation_le}, \nolinkurl{threshold_interpolation_le}, \nolinkurl{weighted_unit_addition_le}, \nolinkurl{Mk_increment_lt_inv}.}
 \begin{proof}
 For $k = 0$, parts~(a)--(b) follow from $M(b) = b$. Suppose $k \ge 1$. If $m = m_0$, \eqref{eq:weighted-del} is trivial; assume $\delta := m - m_0 > 0$. In $\cH := L^2(\Delta_k)$, let $P_s$ denote restriction to $s\Delta_k$ extended by zero ($s \in [0, 1]$), and set $B_s := P_s A_a P_s$ on $P_s\cH$, which has norm $s m_0$ by scaling. For $\lambda > s m_0$, let $R_s(\lambda) := (\lambda I - B_s)^{-1} P_s$ (extended by zero on $(P_s\cH)^\perp$), measurable in $s$ via its norm-convergent Neumann series.
 
@@ -306,7 +296,6 @@ M(b, v) \;\le\; M\bigl(M(b),\, v\bigr).
 \end{equation}
 More generally, fix $c \ge 0$ and suppose $H \subseteq L^2(\Delta_d)$ is a closed subspace invariant under multiplication by every cutoff $\one_{\sum_{i=1}^d x_i \le L}$ ($0 \le L \le 1$). Define $V : H \to K := \bigoplus_{i=1}^d L^2([0,1]^{d-1})$ by $(Vf)_i := \sqrt{b_i}\int f\,dx_i$ (zero-extended to $[0,1]^d$). If $\|Vf\|^2 \le c L \|f\|^2$ for every $f \in H$ supported on $L\Delta_d$ ($0 \le L \le 1$), then the Rayleigh quotient of $A_{(b,v)}$ on $\Delta_{d+m}$ restricted to functions whose $x$-sections belong to $H$ is at most $M(c, v)$.
 \end{lemma}
-\leanref{\nolinkurl{exists_symm_sqrt_one_sub}, \nolinkurl{exists_grid_compression_isometry}, \nolinkurl{block_compression_step_le}, \nolinkurl{block_compression_le}, \nolinkurl{block_compression_any}.}
 \begin{proof}
 Assume first $c > 0$ and put $W := V/\sqrt{c} : H \to K$. Fix $n \ge 1$, set $\delta := 1/n$, and let $E_j$ be the orthogonal projection in $H$ onto $\{\sum_{i=1}^d x_i \le j\delta\}$. We construct inductively on $j = 0, \dots, n$ an isometry $U : H \to L^2([0,1]; K')$, where $K' := K \oplus H^{\oplus n}$, such that $U(E_j H)$ is supported on $[0, j\delta]$ and $P_K \int_0^1 (Uf)(t)\,dt = W f$ for all $f \in H$ (with $P_K$ orthogonal projection onto $K$).
 
@@ -343,7 +332,6 @@ Write $R(s, t)$ for the classical Ramsey number (least $N$ such that every $N$-v
 \begin{proposition}[Unit-Norm Partitions for $\omega(\Gamma) \le 3$]\label{prop:unit-norm-le3}
 If $\Gamma$ is a finite simple graph with $\omega(\Gamma) = w \in \{1, 2, 3\}$ and $u \in P_\Gamma$, then $\operatorname{supp}(u)$ admits a partition into at most $w$ blocks on each of which the restricted weight vector has $M$-norm at most $1$. In particular, $M(v, u) \le M(v, 1^w)$ for every additional weight vector $v \in \RR_{\ge 0}^r$.
 \end{proposition}
-\leanref{\nolinkurl{ramsey_binomial_bound}, \nolinkurl{ramsey_R34_le_8}, \nolinkurl{ramsey_R3_sharp}, \nolinkurl{ramsey_omega3_bound}, \nolinkurl{unit_norm_partition_le_three}, \nolinkurl{uniform_comparison_clique_le_three}.}
 \begin{proof}
 The final inequality follows from the partition by successive applications of Lemma~\ref{lem:block-compression}, monotonicity, and zero padding. Discard zero entries. For $w = 1$, $\operatorname{supp}(u)$ is independent, so $\sum_i u_i \le 1$ and $M(u) \le 1$ by Lemma~\ref{lem:fiber-block}.
 
@@ -360,7 +348,6 @@ By Lemma~\ref{lem:fiber-block}, every bin has norm $\le 1$, closing the inductio
 \begin{corollary}[Clique Collapse for $\omega(\Gamma) = 4$]\label{cor:omega4}
 Every finite simple graph $\Gamma$ with $\omega(\Gamma) \le 4$ satisfies $\cM(\Gamma) = M_{\omega(\Gamma)}$.
 \end{corollary}
-\leanref{\nolinkurl{clique_collapse_omega_le_four}.}
 \begin{proof}
 Induct on $|V(\Gamma)|$ (cases $\omega \le 3$ are covered by Proposition~\ref{prop:unit-norm-le3}). Discard zeros and let $a = \max_i u_i$ at $v$. If $a \ge 3/5$, convexity reduces $M(a, (1-a)M_4) \le 1$ to $a = 3/5$, where $M_4 \le \frac{4}{3}\log 4$ and fiber sizes $(\frac{1}{3}, \frac{2}{3})$ give coefficients $\le \frac{9}{10}\log 3 < 1$ and $\frac{8}{5}\log 4\log(3/2) < 1$; compressing $\{v\} \cup B$ and partitioning $N(v)$ via Proposition~\ref{prop:unit-norm-le3} gives $M(u) \le M_4$. If $a \le 3/5$, set $q_i := \lfloor 1/u_i \rfloor \ge 1$ with $b_1 := 2/25$ and $b_q := 5^{-q}$ ($q \ge 2$). Each fiber coefficient is $< 7/4$, and $N_q \le \binom{q+4}{4} - 1$ gives $\sum_i b_{q_i} \le \frac{8}{25} + \frac{10}{25} + \sum_{q \ge 3}\binom{q+3}{3} 5^{-q} = \frac{18}{25} + (\frac{5}{4})^4 - 1 - \frac{4}{5} - \frac{10}{25} < 1$, whence $M(u) \le \frac{7}{4} < \frac{384}{217} \le M_4$ by Lemma~\ref{lem:fiber-block}.
 \end{proof}
@@ -370,8 +357,6 @@ Induct on $|V(\Gamma)|$ (cases $\omega \le 3$ are covered by Proposition~\ref{pr
 \begin{lemma}[Three Rational Lower Bounds on $M_n$]\label{lem:three-krylov}
 We have $M_{20} > L_{20} := \frac{3120}{1000}$, $M_{32} > L_{32} := \frac{3504}{1000}$, and $M_{36} > L_{36} := \frac{3593}{1000}$ (and in fact $M_n > L_n + 10^{-4}$ for each $n \in \{20, 32, 36\}$).
 \end{lemma}
-\leanref{\nolinkurl{Krylov.operator_moment}, \nolinkurl{Krylov.lower_of_gain}, \nolinkurl{krylov_strict_lower} (the explicit integer trial coefficients in \nolinkurl{KrylovBounds.lean} establish the strengthened lower bounds directly inside the Lean kernel).}
-\certref{Independent exact rational divided-monomial moments and $12 \times 12$ LDL$^T$ pivots in \nolinkurl{scripts/verify_paper3_clique_collapse.py} (Certificate~A).}
 \begin{proof}
 Write $x_0 := 1 - \sum_{i=1}^n x_i$ and work in the divided-monomial basis $x^\alpha / \alpha!$ ($\alpha \in \ZZ_{\ge 0}^{n+1}$). Integrating along the $i$-th fiber of length $h = x_0 + x_i$ maps $\frac{x_0^a x_i^b}{a! b!}$ to $\frac{h^{a+b+1}}{(a+b+1)!} = \sum_{y=0}^{a+b+1} \frac{x_0^{a+b+1-y} x_i^y}{(a+b+1-y)! y!}$, and a degree-$d$ divided monomial integrates over $\Delta_n$ to $1/(n+d)!$. Grouping terms by $(a, J)$ (where $J$ is the sorted tuple of positive non-slack exponents) computes the exact rational moments $m_d := n!\langle 1, A_n^d 1 \rangle$ for $0 \le d \le 23$. Performing exact rational Gaussian elimination on the $12 \times 12$ matrix $Q_{i,j} := L_n m_{i+j} - m_{i+j+1}$ ($0 \le i, j \le 11$) produces $11$ strictly positive pivots followed by a strictly negative final pivot $Q_{11,11}$ lying in $(-10, -9)/1000$ ($n=20$), $(-5, -4)/1000$ ($n=32$), and $(-6, -5)/1000$ ($n=36$). Thus $Q$ is not positive semidefinite, supplying a Krylov trial $F = \sum_{i=0}^{11} c_i A_n^i 1$ with $\langle F, (L_n I - A_n) F \rangle < 0$. Replacing $L_n$ by $L_n + 10^{-4}$ preserves positivity of the first $11$ pivots and gives final pivots in $(-9, -8)/1000$, $(-4, -3)/1000$, and $(-5, -4)/1000$, respectively.
 \end{proof}
@@ -379,8 +364,6 @@ Write $x_0 := 1 - \sum_{i=1}^n x_i$ and work in the divided-monomial basis $x^\a
 \begin{theorem}[Clique Collapse Through Clique Number $36$]\label{thm:collapse-36}
 For all integers $r, s \ge 0$ with $1 \le r + s \le 36$, every finite simple graph $\Gamma$ with $\omega(\Gamma) \le s$, and every $u \in P_\Gamma$, we have $M(1^r, u) \le M_{r+s}$.
 \end{theorem}
-\leanref{\nolinkurl{Packing.valid_all}, \nolinkurl{subcap_packing}, \nolinkurl{residual_stability_through_36}.}
-\certref{Independent exact rational verification of all $33$ caps ($4 \le s \le 36$) and all $560$ pairs $(w, s)$ ($5 \le w \le 36$, $4 \le s \le w$) in \nolinkurl{scripts/verify_paper3_clique_collapse.py} (Certificate~B).}
 \begin{proof}
 Induct on $|V(\Gamma)|$ simultaneously over $1 \le w := r + s \le 36$. Cases $s \le 3$ and $w = s = 4$ follow from Proposition~\ref{prop:unit-norm-le3} and Corollary~\ref{cor:omega4}. Suppose $5 \le w \le 36$ and $4 \le s \le w$. By Lemma~\ref{lem:weighted-deletion}(c) and Lemma~\ref{lem:three-krylov},
 \[
@@ -417,7 +400,6 @@ Then $M_n \ge B(n)$ for every integer $n \ge 36$, $\frac{dB(n)}{d\log n} \ge \fr
 g_w \;:=\; (w + 1)(M_w - M_{w-1}) \;\ge\; \frac{3}{2w}.
 \]
 \end{lemma}
-\leanref{\nolinkurl{Mk_ge_roundingB}, \nolinkurl{g_w_ge_three_halves_div_w}.}
 \begin{proof}
 Retaining three terms in $e^{-\max(x,y)} \ge e^{-x-y}(1 + \min(x,y) + \frac{1}{2}\min(x,y)^2)$ in the double integral of Lemma~\ref{lem:radius-lower} (integrating over $0 \le y \le x$ and doubling, using $\frac{y}{a+y} = 1 - \frac{a}{a+y}$ and $\frac{y^2}{a+y} \ge y - a$) gives $E^2 + 2(E - E_2) - a E^2 + (1 - a)(E - E_2) - \frac{1}{2} + a E_2$. Since $E'(a) = E(a) - 1/a$, we have $E - E_2 = \log 2 - \int_a^{2a} E(t)\,dt \in [\log 2 - a E, \log 2]$, so the quadratic contribution exceeds $\log 2 - \frac{1}{2} - 2a\log 2 > 0.14$ for $n \ge 36$; dividing by $E$ gives $M_n \ge B(n)$. Writing $E(a) = e^a(\log(1/a) + c_* + \int_0^a \frac{1-e^{-t}}{t}\,dt)$ with $c_* = -\gamma_{\mathrm{EM}} \in (-0.578, -0.577)$ (certified rationally via $\log 16 + \sum_{j=1}^{100} \frac{(-16)^j}{j\cdot j!}$) yields
 \begin{equation}\label{eq:E-E2-bounds}
@@ -437,7 +419,6 @@ Set $f(x) := \int_0^1 \frac{1 - u}{1 + (x - 1)u}\,du$, which equals $\frac{x\log
 N(t, j) \;\le\; A_j(t) \;:=\; \binom{t + j - 2}{j - 2} - 1 + b \binom{t + j - 2}{j - 1} \;\le\; t C_j, \qquad C_j := \frac{A_j(s)}{s}.
 \end{equation}
 \end{lemma}
-\leanref{\nolinkurl{shearer_triangle_free_indep}, \nolinkurl{ramsey_indep_two_shearer}, \nolinkurl{linear_ramsey_bound}.}
 \begin{proof}
 This is Shearer's triangle-free bound~\cite{Shearer1983,Shearer1995}: $f$ is decreasing, convex, and solves $(x+1)f(x) + (x^2 - x)f'(x) = 1$ for $x > 0$. Inducting on $|V(G)|$, averaging $1 + \sum_{i \in G_v} f(d_i(G_v)) - \sum_{i \in G} f(d_i)$ over $v \in V(G)$ (where $G_v := G - N[v]$) and applying convexity plus triangle-freeness (each lost neighbor of a survivor $i$ corresponds to a $2$-edge path from $i$ to $v$) gives a nonnegative sum, ensuring some $v$ realizes the induction step. Taking complements for $j = 2$ gives $N(t, 2) f(s) \le t$, and $1/f(s) \le s/(L-1)$ gives $N(t, 2) \le b t = A_2(t)$. For $j \ge 3$, $N(t, j) \le \sum_{v=1}^t (1 + N(v, j-1))$ telescopes the binomial polynomials to $A_j(t)$, and nonnegativity of the coefficients of $A_j(t)$ with $A_j(0) = 0$ makes $A_j(t)/t$ nondecreasing.
 \end{proof}
@@ -457,7 +438,6 @@ It also suffices to replace $1/g_w$ by $2w/3$ and $Z$ by a Poisson random variab
 and in the second maximum it suffices to test $t = d$ and all reciprocal integers $1/j \in [d, 1/2]$.
 \end{enumerate}
 \end{lemma}
-\leanref{\nolinkurl{bernoulli_expectation_threshold_bound}, \nolinkurl{threshold_rounding_bernoulli_bound}, \nolinkurl{bernoulli_chernoff_tail_bound}, \nolinkurl{mixed_weight_mean_bound}.}
 \begin{proof}
 For~(a), iterating~\eqref{eq:thresh-interp} at $T = M_{w-1}$ across all coordinates of $u$ and using zero padding gives $(M(1^r, u) - T)_+ \le \EE(M_{r+Z} - T)_+$. For $Z < s$ the integrand vanishes, while for $Z \ge s$, \eqref{eq:Mn-inc-upper} bounds $M_{r+Z} - T \le (M_w - T) + (Z - s)/(w + 1)$, yielding~\eqref{eq:thresh-suff} upon dividing by $M_w - T = g_w/(w+1)$. By Lemma~\ref{lem:rounding-lower}, $1/g_w \le 2w/3$, making the integrand a nondecreasing convex function of the integer $Z$; replacing each Bernoulli variable by a Poisson variable of equal mean can only increase the expectation of any convex function on $\ZZ_{\ge 0}$, and Poisson sums remain Poisson with added means.
 
@@ -477,7 +457,6 @@ For every integer $4 \le s \le 9{,}999$, there exists a cap $1 - d_s \in (1/2, 1
 \item for every $r \ge 0$ with $w = r + s \ge 37$, every $\Gamma$ with $\omega(\Gamma) \le s$, and every $u \in P_\Gamma$ with $\max_i u_i \le 1 - d_s$, we have $M(1^r, u) < M_w$ (with Poisson expectation in~\eqref{eq:thresh-suff} strictly below $0.666$).
 \end{enumerate}
 \end{proposition}
-\certref{Independent pure-integer/rational verification of all $9{,}996$ values $4 \le s \le 9{,}999$ (including the stability margin check) in \nolinkurl{scripts/verify_paper3_clique_collapse.py} (Certificate~C); see Remark~\ref{rem:direct-bernoulli} for the direct kernel-verified Bernoulli estimate in Lean~4.}
 \begin{proof}
 Define recursively $A_2(t) := \min\{\binom{t+2}{2} - 1,\, t/f(t)\}$ ($A_2(1) = 2$) and $A_j(t) := \sum_{v=1}^t (1 + A_{j-1}(v))$ ($j \ge 3$). By Lemma~\ref{lem:linear-ramsey}, $N(t, j) \le A_j(t)$ and $A_j(t)/t$ is nondecreasing, so Lemma~\ref{lem:thresh-rounding}(b) applies with $C_j := A_j(s)/s$. Set $U_s := \frac{s}{s-1}\log s$, choose the least integer $m \in [8, 160)$ with $4 U_s \log(m/6) < m - 6$, and set $d_s := 4/m$. At $a = 1 - d_s$, fiber sizes $(1 - \frac{3}{2}d_s, \frac{3}{2}d_s)$ give first coefficient $\le 1$ (since $-\log(1-y) \le y/(1 - 2y/3)$ on $[0, 3/4]$; moreover, integrating $\frac{d}{dy}[y/(1-2y/3) + \log(1-y)] \ge y/6$ on $[0, y/2]$ gives margin $\le 1 - d_s/64$) and second coefficient $< 1$ (and $< 1 - 10^{-6} d_s$ by the tightened integer check in \nolinkurl{verify_paper3_clique_collapse.py}), proving~(i) by convexity.
 
@@ -497,7 +476,6 @@ For $K = \max_{0 \le j \le 4}(1 + 2 W j / 3) v^j$ we have $(1 + 2 W j / 3) v^j \
 \end{align*}
 Indeed $1 - e^{-\delta} \le \delta$ and $s\delta(1 - v) \ge r_0$. Both this tail bound and the mean upper bounds are proved by rational inequalities over $72$ windows covering the entire range $4 \le s \le 9{,}999$.
 \end{remark}
-\leanref{\nolinkurl{Tail.RateTest.weighted_tail}, \nolinkurl{Tail.window_cover}, \nolinkurl{subcap_tail}.}
 
 \begin{proposition}[Unconditional Large-Residual Bound for $s \ge 10{,}000$]\label{prop:res-ge-10000}
 Let $r \ge 0$, $s \ge 10{,}000$, $w := r + s$, and set
@@ -510,7 +488,6 @@ Then:
 \item For every finite simple graph $\Gamma$ with $\omega(\Gamma) \le s$ and every $u \in P_\Gamma$ with $\max_i u_i \le 1 - p$, we have $M(1^r, u) < M_w$ (with expectation in~\eqref{eq:thresh-suff} strictly below $1/2$).
 \end{enumerate}
 \end{proposition}
-\leanref{\nolinkurl{Mk_ge_log_sub_seven_tenths}, \nolinkurl{g_w_ge_one_div_w}, \nolinkurl{residual_cap_ge_10000}.}
 \begin{proof}
 Set $T := M_{w-1}$ and $z := e^{-T}$. Truncating $e^{-x} \ge 1 - x + x^2/2 - x^3/6$ on $[h, 1]$ ($h = 1/(w-1)$) and $1/x \ge 1/2$ on $[1, 2]$ in Lemma~\ref{lem:radius-lower} yields $T \ge \log w - 7/10$, while Lemma~\ref{lem:uncond-inc-lower} gives $g_w \ge 1/w$. Using Lemma~\ref{lem:linear-ramsey} with $C_j = A_j(s)/s$ and $y := 2.014/s$, we have $z \le e^{0.7}/w < (s/w) y$, so every integral tail $\sum_{j \ge m} C_j z^{j-1}$ ($m \in \{2, 4, 6\}$) is bounded by $(s/w)^p B_m$ where $B_m := \sum_{j \ge m} C_j y^{j-1}$. By the negative binomial series,
 \[
@@ -554,51 +531,16 @@ Independent of the proof above, degree-$11$ Krylov evaluations (using the divide
 \end{remark}
 
 % ============================================================================
-\section{Lean~4 Formalization, Exact Certificates, and AI Disclosure}\label{sec:formalization}
+\section{Code Availability and AI Disclosure}\label{sec:code}
 % ============================================================================
 
-The companion repository \url{https://github.com/fbhou/maynard-tao-sieve-lean} archives the Lean~4 (\texttt{v4.36.0}, Mathlib4) library \nolinkurl{MaynardTaoAnalytic}, which supplies unconditional kernel-verified proofs of all main theorems of this paper without external numerical premises. Modular intermediate reductions taking explicit certificate hypotheses are also retained in the library and are discharged internally by kernel-verified finite witnesses. The complete list of audited declarations in the shared analytic library across the four-paper series ($1{,}104$ declarations across $533$ modules) appears in \nolinkurl{lean_analytic/AuditAnalyticAxioms.lean} (alongside $88$ audited zero-dependency discrete declarations in \nolinkurl{lean/AuditAxioms.lean}), with the analytic build and \texttt{\#print axioms} report recorded in \nolinkurl{lean_analytic/BUILD_AND_AXIOM_AUDIT.log} (using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, and zero compiler warnings). Table~\ref{tab:paper3-audit} lists the principal entry points for Paper~III relative to \nolinkurl{MaynardTaoAnalytic}.
-
-\begin{table}[htbp]
-\centering
-\caption{Principal kernel-verified Lean~4 entry points for Paper~III in the companion library.}
-\label{tab:paper3-audit}
-\small
-\renewcommand{\arraystretch}{1.13}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.60\linewidth}@{}}
-\toprule
-Mathematical Step & Audited Lean~4 Declarations\\
-\midrule
-Theorem~\ref{thm:clique-collapse} &
-\nolinkurl{uniform_prefix_comparison}, \nolinkurl{universal_clique_collapse}, \nolinkurl{universal_stab_membership}\\
-Theorem~\ref{thm:stability} &
-\nolinkurl{uniform_stability}, \nolinkurl{prefix_max_clique_distance}, \nolinkurl{maximizing_prefix_detectors}, \nolinkurl{maximizing_detectors}\\
-Theorem~\ref{thm:limit-existence} &
-\nolinkurl{Mk_increment_lt_inv}, \nolinkurl{summable_inv_sub_Mk_increment}, \nolinkurl{exists_Mk_sub_log_limit_bounds}, \nolinkurl{five_halves_join_bounds}\\
-Deletion and interpolation &
-\nolinkurl{weighted_deletion_liminf}, \nolinkurl{weighted_deletion_strict_pos}, \nolinkurl{weighted_harmonic_interpolation_le}, \nolinkurl{threshold_interpolation_le}\\
-Compression and small cases &
-\nolinkurl{block_compression_any}, \nolinkurl{uniform_comparison_clique_le_three}, \nolinkurl{clique_collapse_omega_le_four}\\
-Moments and packing through $36$ &
-\nolinkurl{Krylov.operator_moment}, \nolinkurl{krylov_strict_lower}, \nolinkurl{subcap_packing}, \nolinkurl{residual_stability_through_36}\\
-Threshold and tail estimates &
-\nolinkurl{Mk_ge_roundingB}, \nolinkurl{g_w_ge_three_halves_div_w}, \nolinkurl{Tail.window_cover}, \nolinkurl{subcap_tail}, \nolinkurl{residual_cap_ge_10000}\\
-Combination of all regimes &
-\nolinkurl{residual_stability_all}, \nolinkurl{detectorRank_spec}\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Inside the Lean~4 kernel, the Krylov lower bounds use explicit integer polynomial trials evaluated via fiber integration and an exponent-histogram recurrence (with a proved no-carry bound for the packed integer arithmetic); the packing bounds verify all $560$ comparisons and construct explicit real fiber sizes; and the residual bounds for $4 \le s \le 9{,}999$ use the $72$-window direct Bernoulli estimate of Remark~\ref{rem:direct-bernoulli}.
-
-For independent cross-validation, the zero-float Python script \nolinkurl{scripts/verify_paper3_clique_collapse.py} (pure integer and \texttt{Fraction} arithmetic with an active \texttt{\_\_debug\_\_} assertion guard) separately checks the rational pivots in Certificate~A, the $33$ caps and $560$ pairs in Certificate~B, and the Poisson bounds for all $9{,}996$ residual indices in Certificate~C. None of the Lean~4 theorems depend on this external script. Further module-level entry points and hypotheses are catalogued in \nolinkurl{PAPERS_III_IV.md}.
+Companion Lean~4 formalizations covering all main theorems and finite witnesses of this paper, together with the standalone exact rational Python cross-check script \nolinkurl{scripts/verify_paper3_clique_collapse.py}, are archived at \url{https://github.com/fbhou/maynard-tao-sieve-lean}.
 
 \subsection*{AI Disclosure and Attribution}
 \begin{itemize}[leftmargin=1.8em]
 \item \emph{Contributor:} Quanxi Ju (problem formulation, research direction, multi-model research and review coordination, and repository submission responsibility).
-\item \emph{Declared AI tools:} Gemini~4~Neon and GPT-6.3~Astra (primary mathematical derivations, exact certificate design, LaTeX drafting, Mathlib4 Lean~4 formalization, and independent Python certificate verification).
-\item \emph{Text origin and verification scope:} Primarily AI-generated text and proofs developed under human direction and iterative cross-model auditing. All main theorems and finite witnesses of this paper are kernel-verified in Lean~4 (\texttt{v4.36.0}, Mathlib4) with zero \texttt{sorry}, zero custom axioms, and zero compiler warnings, and the alternative rational/integer certificates in the text are independently cross-checked by \nolinkurl{scripts/verify_paper3_clique_collapse.py}. As with all formalizations, correspondence between the LaTeX prose, the formal Lean statements, and the optional external computational checks has not yet been verified line by line by a human mathematician.
+\item \emph{Declared AI tools:} Gemini~4~Neon and GPT-6.3~Astra (primary mathematical derivations, exact certificate design, LaTeX drafting, and companion code).
+\item \emph{Text origin:} Primarily AI-generated text and proofs developed under human direction and iterative cross-model auditing. Correspondence between the LaTeX prose and the companion formalization has not yet been verified line by line by a human mathematician.
 \end{itemize}
 
 \begin{thebibliography}{99}
@@ -641,7 +583,17 @@ companion preprint (2026), \texttt{hexagon:2612.00999}.
 
 \bibitem{Ju2026IV}
 Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.3~Astra),
-\emph{Sharp high-dimensional asymptotics, weighted transitions, and the upper spectrum of the Maynard--Tao sieve operator},
+\emph{Empirical product structure, weighted transitions, and the universal implicit formula for the Maynard--Tao sieve operator},
+companion preprint (2026).
+
+\bibitem{Ju2026V}
+Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.3~Astra),
+\emph{The exact asymptotic constant and inverse-logarithmic expansion of the Maynard--Tao sieve norm},
+companion preprint (2026).
+
+\bibitem{Ju2026VI}
+Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.3~Astra),
+\emph{Upper spectral structure, finiteness of isolated eigenvalues, and critical-weight transitions for the Maynard--Tao sieve operator},
 companion preprint (2026).
 
 \bibitem{Kapila2026}

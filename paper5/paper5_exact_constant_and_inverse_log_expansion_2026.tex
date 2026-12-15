@@ -1,0 +1,2166 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,
+  pdftitle={The Exact Asymptotic Constant and Inverse-Logarithmic Expansion of the Maynard-Tao Sieve Norm},
+  pdfauthor={Quanxi Ju}]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_\do\-\do\.}
+\raggedbottom
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+\numberwithin{equation}{section}
+
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\sD}{\mathcal{D}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\euler}{\gamma_{\mathrm{EM}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,d}
+\newcommand{\cn}{c_n}
+\newcommand{\sh}[1]{\widehat{#1}}
+\newcommand{\hw}{\widehat{W}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title[Asymptotic Constant and Inverse-Logarithmic Expansion]{%
+The Exact Asymptotic Constant and Inverse-Logarithmic Expansion\\
+of the Maynard--Tao Sieve Norm}
+
+\author{Quanxi Ju}
+\thanks{Primarily AI-generated research work produced under the author's direction using Gemini~4~Neon and GPT-6.3~Astra; see the Code Availability and AI Disclosure section at the end of the paper.}
+\date{December 15, 2026}
+
+\subjclass[2020]{Primary 47B38, 41A60, 11N36; Secondary 60G55, 49R05.}
+\keywords{Maynard--Tao sieve operator, asymptotic constant, inverse-logarithmic expansion, cutoff variational problem, Poisson point process, Laguerre matrix, certified rational bounds.}
+
+\begin{document}
+
+\begin{abstract}
+Let $M_n = \|A_n\|$ be the norm of the unweighted $n$-dimensional Maynard--Tao sieve operator on $L^2(\Delta_n)$, and let $c := \lim_{n \to \infty}(M_n - \log n)$ be the constant-term limit established in~\cite{Ju2026III,Ju2026IV}. We characterize $c$ intrinsically through a cutoff variational problem $c = \inf_{a > 0} c(a)$ on a variable-coordinate space with explicit error $0 \le c(a) - c \le \frac{3}{4}(2\pi^2)^{1/3} a^{2/3}$ (improved asymptotically to $O(a^{\sqrt{3}-1})$), together with cutoff-free Poisson point-process and Laguerre matrix representations of $c + \euler$.
+
+We establish the inverse-logarithmic expansion
+\[
+ M_n \;=\; \log n + c + \frac{\beta}{\log n} + o\!\left(\frac{1}{\log n}\right)
+\]
+for a unique constant $\beta > 0$, sharpen the individual increment asymptotic to $1 - n(M_n - M_{n-1}) \sim \beta/(\log n)^2$, give a variational characterization of $\beta$ yielding $0.2602 < \beta < 4.84$, and prove the third-order lower limit $\liminf_{n \to \infty} (\log n)^2(M_n - \log n - c - \beta/\log n) \ge -c\beta + \beta^2/18 > 0.0707$. Exact rational certificates enclose $c$ within $-0.260869 < c \le -0.257650$. The appendices present alternative finite-comparison proofs and real/integer mesh certificates adapted for formalization that independently establish the expansion and fix $-0.2648 < c \le -0.25501$ and $\beta > 0.2548$. Companion code is archived at \url{https://github.com/fbhou/maynard-tao-sieve-lean}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In~\cite{Ju2026III} we proved that the unweighted Maynard--Tao sieve norms $M_n$ obey $0 < M_n - M_{n-1} < 1/n$ and admit a finite limit $c := \lim_{n \to \infty}(M_n - \log n) \in [-\euler, 0]$, and in~\cite{Ju2026IV} we obtained $M_n = \log n + c + O(\frac{\log\log n}{\log n})$ with $c < 0$ together with uniform moment bounds for top eigenfunctions. Here we characterize $c$ intrinsically, determine its numerical value rigorously, and establish the sharp next-order inverse-logarithmic term $\beta/\log n$ together with third-order lower bounds.
+
+To keep the mathematical exposition streamlined, Sections~\ref{c:sec:part1-inputs}--\ref{c:sec:next} present the primary analytic theory (the cutoff variational problem, the $\beta/\log n$ expansion, individual increments, finite-matrix and exact rational bounds, Poisson and Laguerre representations, the variational formula for $\beta$, the $O(a^{\sqrt{3}-1})$ cutoff rate, and the $(\log n)^{-2}$ lower correction). Appendices~\ref{c:sec:tilt}--\ref{c:sec:mesh} collect the alternative finite-comparison and real/integer mesh arguments used in the companion Lean~4 library.
+
+\section{Setup, inputs, and cutoff formulation}\label{c:sec:part1-inputs}
+For $n\ge1$ the simplex of radius $r>0$ is the set of $x\in[0,\infty)^n$ with $|x|=\sum_i x_i\le r$.
+On this simplex let $A_n(r)$ be the sum of the $n$ operators integrating one coordinate over its full fiber, with constant value along that fiber. Its norm is $rM_n$, where $M_n=\|A_n(1)\|$. Put $M_0=0$.
+Use the notation
+\[
+ L=\log n,\qquad T=M_n,\qquad c_n=T-L.
+\]
+We take the following results of Papers~I, III, and~IV~\cite{Ju2026I,Ju2026III,Ju2026IV} as inputs.
+\begin{enumerate}
+\item A nonnegative symmetric top vector exists for each $n$. The norms $M_n$ increase.
+\item $c_n\to c\in[-\euler,0]$ and $c_n\ge c$. In fact $0<M_n-M_{n-1}<1/n$ for $n\ge2$ implies monotonicity of $c_n$.
+\item For a normalized nonnegative symmetric top vector on the simplex of radius $T$, with $s=T-|x|$ and expectation taken under the squared vector, we have
+\begin{equation}\label{c:eq:inputs}
+ \E\big[s^j+(\textstyle\sum_i x_i^2)^{j/2}\big]\le C_j
+ \qquad(j=2,4,6).
+\end{equation}
+This is the equal-weight case of Paper~IV~\cite[Theorem~3.10(b)]{Ju2026IV}, after scaling. The original quantitative estimate on $c_n-c$ is not needed here.
+\end{enumerate}
+
+\begin{theorem}\label{c:thm:main}
+With $c(a)$ defined in \eqref{c:eq:defc} below and $K_0=\tfrac34(2\pi^2)^{1/3}$,
+\[
+ c(a)-K_0 a^{2/3}\le c\le c(a)\quad(0<a\le1),\qquad
+ c=\inf_{a>0}c(a).
+\]
+There exists a real number $\beta>0$ such that
+\begin{equation}\label{c:eq:exp}
+ M_n=\log n+c+\frac{\beta}{\log n}+o\big((\log n)^{-1}\big).
+\end{equation}
+The estimates in Sections~\ref{c:sec:lower} and~\ref{c:sec:upper} give
+\[
+ -0.260869<c\le -0.257650.
+\]
+\end{theorem}
+In particular the error after subtracting $\log n+c$ has exact order $1/\log n$. Section~\ref{c:sec:beta} gives a variational characterization of $\beta$ and the bounds $.26<\beta<4.84$. Appendix~\ref{c:sec:directbeta} gives an alternative finite-comparison proof of~\eqref{c:eq:exp} together with the strengthened lower bound $\beta > 0.2602$ using the lower bound on $c$; Appendices~\ref{c:sec:tilt}, \ref{c:sec:laplace}, and~\ref{c:sec:mesh} present self-contained real-variable and finite-mesh certificates adapted for formalization that independently fix the rounding $c \approx -0.26$. The proof of convergence to $\beta$ compares two different dimensions. It does not require uniqueness of an optimizer in the limiting problem.
+
+\section{A variational problem with a cutoff}\label{c:sec:cutoff}
+\subsection{Two representations}
+We work over the reals. Write $\F_a$ for the orthogonal sum over $j\ge0$ of the spaces of functions $U_j(s,X)$, with $s\ge0$ and $X\in[a,\infty)^j$, symmetric in $X$. Use Lebesgue measure $ds\,dX$ without a factorial. The zeroth sector consists of functions of the slack $s$ alone. We work with vectors supported where $R=s+|X|$ is bounded and containing only finitely many sectors. We allow auxiliary labels with a common Hilbert space, which operators leave untouched. Every quadratic upper bound persists in the presence of such labels by expansion in an orthonormal basis.
+
+When $x\ge a$ let
+\[
+ \begin{aligned}
+ (a_x U)_j(s,X)&=\sqrt{j+1}\,U_{j+1}(s,X,x),\\
+ (b_x U)_j(s,X)&=\ind_{s\ge x}(a_x U)_j(s-x,X),\qquad
+ C_I U=\int_I b_x U\,dx .
+ \end{aligned}
+\]
+These are almost-everywhere definitions. All the $x$ integrals applied to finite vectors of bounded radius are justified by Cauchy--Schwarz. Write $C_a=C_{[a,\infty)}$ when the subscript is a single number. Right translation in $s$ is isometric, hence
+\begin{equation}\label{c:eq:isometry}
+ \int_I w(x)\|b_x U\|^2\,dx
+ =\int_I w(x)\|a_x U\|^2\,dx
+ =\E_U\sum_{i:X_i\in I}w(X_i).
+\end{equation}
+Here $\E_U$ denotes integration with squared density, and need not have unit mass when $U$ is unnormalized.
+
+The change of variables $R=s+|X|$ has Jacobian one. In the representation at fixed $R$, vectors are functions on $|X|\le R$ with slack understood. We write $b_x$ also for the map inserting $x$ in the input and returning zero if $|X|+x>R$. It preserves $R$. The operator $a_x$, on the other hand, lowers the radius to $R-x$. On the full $n$-coordinate sector with cutoff zero and fixed radius $R$ we have
+\begin{equation}\label{c:eq:singular}
+ C_0^* C_0=A_n(R)\quad\text{on symmetric vectors}.
+\end{equation}
+Indeed $C_0$ is $\sqrt n$ times the last marginal, and $C_0^*$ on the preceding sector sums all $n$ possible omissions with factor $1/\sqrt n$. Consequently, on a single $n$-coordinate sector with free slack,
+\begin{equation}\label{c:eq:direct}
+ \|C_0 f\|^2\le M_n\,\E_f R .
+\end{equation}
+
+\subsection{The constant}
+For a unit vector $U$ set
+\begin{equation}\label{c:eq:defc}
+ \mathcal L_a(U)=1+\log a+2\ip{C_a U}{U}-\E_U R,\qquad
+ c(a)=\sup_{U\in\F_a,\ \|U\|=1}\mathcal L_a(U).
+\end{equation}
+The support convention above is in force. Nonnegative scalar vectors suffice by absolute values. Disintegration also makes $c(a)$ the essential supremum over $R$ of the fixed-radius values. In applying this observation one can simply restrict any given vector to measurable sets of radii and normalize.
+
+If $a<d$, split the coordinates according to $[a,d)$ and $[d,\infty)$. The isometric splitting at $k$ small and $j$ large coordinates uses the factor $\binom{k+j}j^{1/2}$. Expansion on either side shows that $b_x$ acts only in the corresponding coordinate group and on $s$. For instance
+$\binom{k+j}j(j+k+1)=\binom{k+j+1}{j+1}(j+1)$.
+Regard the small coordinates as auxiliary labels for $\mathcal L_d$. Completing a square using \eqref{c:eq:isometry} gives the exact identity
+\begin{equation}\label{c:eq:cutoffloss}
+ \mathcal L_d(U)-\mathcal L_a(U)=
+ \int_a^d\|x b_x U-U\|^2\,\frac{dx}{x}.
+\end{equation}
+In particular $c(a)\le c(d)$. For later use, at a fixed radius $R\ge1$ we have
+\begin{equation}\label{c:eq:roughR}
+ 2\ip{C_a U}{U}\le 2\sqrt{R\log(R/a)} \qquad (R\ge a)
+\end{equation}
+for a unit vector. This follows by Cauchy--Schwarz with weight $x$ and \eqref{c:eq:isometry}. Alternatively, completing the square with the left shift of $U$ gives
+\begin{equation}\label{c:eq:slackpotential}
+ \mathcal L_a(U)=\E_U\big[1-s+\log\max(s,a)\big]
+ -\int_a^\infty\|x a_x U-U(s+x,\cdot)\|^2\,\frac{dx}{x}.
+\end{equation}
+In particular $c(1)\le1$, and $c(a)\le0$ if $a\le e^{-1}$.
+
+\section{Inserting the small coordinates}\label{c:sec:dressing}
+Let $P_z$ denote right translation by $z\ge0$ in slack, with zero extension. Use
+\[
+ h_\eta(z)=\sqrt{2/\eta}\sin(\pi z/\eta)\ind_{[0,\eta]}(z),
+ \qquad
+ U^\eta(s,X)=\left(\int h_\eta(z)^2\,|U(s-z,X)|^2\,dz\right)^{1/2}.
+\]
+All functions of slack are zero on negative arguments. Auxiliary labels can be retained. The map preserves the norm, adds $\eta/2$ to the mean radius of a unit vector, and for real $U,V$ it satisfies
+\begin{equation}\label{c:eq:root}
+ \ip{U^\eta}{V^\eta}\ge\ip{U}{V},\qquad
+ \ip{C_a U^\eta}{V^\eta}\ge\ip{C_a U}{V},\qquad
+ \|P_z U^\eta-U^\eta\|\le\pi z\|U\|/\eta .
+\end{equation}
+The first two inequalities follow by Cauchy--Schwarz in the common translation, which commutes with $b_x$. For the third, use the reverse triangle inequality for the norm in the translation variable, applied with kernels $h_\eta(\cdot-z)$ and $h_\eta$. After integration the squared bound is $\|U\|^2\|P_z h_\eta-h_\eta\|^2$, and $\|h_\eta'\|=\pi/\eta$ for the zero extension.
+
+Set $b=1/n$, $L_a=\log(1+na)$ and $\tau=a/(a+b)$. The function
+\[
+ \phi(x)=\sqrt{b/\tau}\,\ind_{[0,a)}(x)/(x+b)
+\]
+has squared norm one and mean coordinate under $\phi^2$ equal to $b(L_a/\tau-1)$. Given $U\in\F_a$ supported in sectors $0\le j\le n-1$, let $J_n U$ be the symmetric function in $n$ variables obtained, when exactly $j$ coordinates are at least $a$, by evaluating $U_j$ on those coordinates and the slack, multiplying by $\phi$ on the others, and dividing by $\binom nj^{1/2}$. This is an isometry, also with auxiliary labels. If $N$ denotes the sector index, then
+\begin{equation}\label{c:eq:Jradius}
+ \E_{J_n U} R=\E_U R+\big(1-\E_U N/n\big)(L_a/\tau-1)
+\end{equation}
+for $\|U\|=1$. The formula for the mixed term with a unit vector $V$ in the same sector range is
+\begin{align}
+ \ip{C_0 J_n U}{J_{n-1}V}
+ &=\ip{C_a U}{V}
+ +\sum_j\sqrt{1-j/n}\ \tau^{-1/2}
+       \int_0^a \ip{P_x U_j}{V_j}\,\frac{dx}{x+b} .\label{c:eq:Jpair}
+\end{align}
+Indeed for a removed coordinate in $[0,a)$ the factors from the two binomial coefficients yield $\sqrt{n-j}$ before multiplication by $\phi$. For a coordinate in $[a,\infty)$ they give $\sqrt{j+1}$ as in the definition of $C_a$. The same $\phi$ is used on both sides.
+
+\begin{lemma}\label{c:lm:dress}
+For $0<a\le1$ we have $c\ge c(a)-K_0a^{2/3}$.
+\end{lemma}
+\begin{proof}
+Fix a unit test $U$ with bounded radius and finitely many sectors. In \eqref{c:eq:Jpair} use $U^\eta$ on both sides. Sum the correlations over $j$ and use \eqref{c:eq:root} to bound their sum below by $1-\pi^2 x^2/(2\eta^2)$. Since $U$ is fixed, the $\sqrt{1-j/n}$ factors cost $O(L_a/n)$ with a constant depending on the test. Thus the mixed term is at least
+\[
+ L_a+\ip{C_a U}{U}-\pi^2a^2/(4\eta^2)-o(1)
+\]
+as $n\to\infty$. Its square is bounded by $M_n \E_{J_n U^\eta} R$ by \eqref{c:eq:direct}. The mean radius is $L+\log a-1+\E_U R+\eta/2+o(1)$. Divide and subtract $L$, then pass to the limit. This gives
+\[
+ c\ge\mathcal L_a(U)-\eta/2-\pi^2a^2/(2\eta^2).
+\]
+Take $\eta=(2\pi^2 a^2)^{1/3}$ and take the supremum.
+\end{proof}
+
+We need the asymmetric version at a cutoff depending on $n$. Put
+\[
+ a=L^{-8},\quad \ell=\log(1/a),\quad D=C_a-\ell I,\quad r=R-1-\ell.
+\]
+Here $r$ is a centered radius, and can have either sign.
+
+\begin{lemma}\label{c:lm:lower-quant}
+Suppose $U$ is a nonnegative unit vector supported in $j\le n/2$, with $\E_U N^2=O(a^{-2})$, $\E_U R=O(1+\ell)$ and $\|D U\|=O(1)$. Uniformly for fixed constants in these bounds, including arbitrary auxiliary labels,
+\begin{equation}\label{c:eq:lower-quant}
+ c_n\ge l+\frac{\|(D-l)U\|^2}{L+\E_U r}-O(L^{-4}),\qquad
+ l=\mathcal L_a(U).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $V=((L-\ell)U+C_a U)/\|(L-\ell)U+C_a U\|$. This is nonnegative and has no additional sectors. Apply \eqref{c:eq:Jpair} with $U^\eta,V^\eta$ for $\eta=L^{-4}$. The factors $\sqrt{1-j/n}$ cost at most
+$\tau^{-1/2}L_a(\E_U N^2)^{1/2}/n$ by Cauchy--Schwarz. The right shifts cost at most $\pi a/(\sqrt\tau\,\eta)$. Use $\tau^{-1/2}\ge1$, $L_a\ge L-\ell$ and \eqref{c:eq:root}. The resulting mixed term is at least $\|(L+D)U\|-O(L^{-4})$. The mean in \eqref{c:eq:Jradius} is at most $L+\E_U r+O(L^{-4})$. Apply \eqref{c:eq:direct}. Since $l=2\ip{DU}{U}-\E_U r$, the exact division
+\[
+ \frac{\|(L+D)U\|^2}{L+\E_U r}
+ = L+l+\frac{\|(D-l)U\|^2}{L+\E_U r}
+\]
+proves the estimate.
+\end{proof}
+
+
+
+\section{Removing the small coordinates}\label{c:sec:hardreduction}
+\subsection{A moment bound for specified coordinates}
+Take a nonnegative symmetric unit top vector $f$ on the simplex of radius $T=M_n$. At this fixed radius let $g=C_0 f/T$. By \eqref{c:eq:singular},
+\begin{equation}\label{c:eq:sing}
+ \|g\|=1,\qquad C_0 f=Tg,\qquad C_0^*g=T f.
+\end{equation}
+We first record the uniform bound responsible for controlling the number of large coordinates.
+
+\begin{lemma}\label{c:lm:pull}
+If $I$ is a list of $j$ specified positive coordinates $x_1,\ldots,x_j$, write $a_I f$ for the section, multiplied by $\sqrt{n!/(n-j)!}$ and taken at radius $T-\sum_I x_i$. Use the same convention in the $(n-1)$-particle sector for $g$, with value zero for $j=n$. Then, almost everywhere for $j\le n$,
+\begin{equation}\label{c:eq:factor}
+ \|a_I g\|\le\|a_I f\|\le\prod_{i=1}^j x_i^{-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+It suffices to work with $\sum_I x_i<T$. In this proof let $C$ denote removal at the radius and particle number of its input, with zero map at particle number zero. For the restriction operator $L_i$ from radius $T-\sum_{h\ne i}x_h$ to radius $T-\sum_I x_h$ we have
+\[
+ T a_I g=C a_I f,\qquad
+ T a_I f=C^*a_I g+\sum_{i\in I} L_i a_{I\setminus i}g .
+\]
+The first equality integrates one of the unspecified variables. In the second, each of the $n$ summands in the adjoint formula either omits a specified coordinate or an unspecified coordinate. The factorials give coefficient one for each specified omission. The restricted inputs are functions of the same remaining coordinates. Formula \eqref{c:eq:singular} and monotonicity give
+\[
+ \|C\|^2=(T-\textstyle\sum_I x_i) M_{n-j}\le T(T-\textstyle\sum_I x_i).
+\]
+This proves the first inequality of \eqref{c:eq:factor}. Elimination of $a_I g$ in the second equation and $\|L_i\|\le1$ now give
+\[
+ \left(\textstyle\sum_I x_i\right)\|a_I f\|\le
+ \sum_{i\in I}\|a_{I\setminus i}g\|.
+\]
+Use induction on $j$, starting at $\|f\|=1$.
+\end{proof}
+
+In particular, the density of the $j$th factorial moment measure of the coordinates under $f^2$ is bounded by $\prod_i x_i^{-2}$, since summation over ordered distinct indices gives precisely the squared section norm. The statements apply to all fixed $j$ and include the case $j>n$ with density zero. No probabilistic independence is assumed.
+
+\subsection{An exact square}
+For $0<q\le1$ let $R_q=s+\sum_{x_i\ge q}x_i$, $N_q=\#\{i:x_i\ge q\}$ and
+\[
+ W_q=\sum_{x_i<q}(x_i+b)=T+1-R_q-bN_q,\qquad b=1/n.
+\]
+Set
+\begin{equation}\label{c:eq:dq}
+ \D_q=\int_0^q\|(x+b)b_x f-g\|^2\,\frac{dx}{x+b},
+ \qquad L_q=\log(1+nq).
+\end{equation}
+Use fixed-radius norms in this formula. Expansion and \eqref{c:eq:sing} yield
+\begin{equation}\label{c:eq:finite-exact}
+ c_n+\D_q=1+\log(q+b)+2\ip{C_q f}{g}-\E_f R_q-b\E_f N_q.
+\end{equation}
+Indeed the three terms in the expansion are $\E_f W_q$, $L_q$ and $-2(T-\ip{C_q f}{g})$.
+
+We now lift the fixed-radius vectors to free slack by
+\[
+ \widetilde f(s,X)=h_\eta(s+|X|-T)f(X),\quad
+ \widetilde g(s,X)=h_\eta(s+|X|-T)g(X)
+\]
+with the simplex functions extended by zero. This is an isometry and intertwines $b_x$ because $b_x$ preserves total radius. Split at $q$, and take the $L^2$ norm in all coordinates below $q$ separately for each $(s,X)$ of the large coordinates. Denote the resulting large-coordinate unit vectors by $U,V$ respectively. Thus for $|X|$ the sum of $j$ coordinates $\ge q$,
+\[
+ U_j(s,X)=\binom nj^{1/2}
+ \left(\int_{[0,q)^{n-j}}\widetilde f(s,X,Z)^2\,dZ\right)^{1/2}.
+\]
+Use $n-1$ for $V$, and zero in missing sectors. All statistics of the large coordinates are unchanged, while $\E_U R=\E_f R_q+\eta/2$. Cauchy--Schwarz, the binomial identity and the reverse triangle inequality give
+\begin{align}
+ \ip{C_q f}{g}&\le\ip{C_q U}{V},\label{c:eq:agg1}\\
+ \|(x+b)b_x U-V\|&\le\|(x+b)b_x f-g\|\quad(x\ge q)\label{c:eq:agg2}
+\end{align}
+for almost every $x$. We have used $C_q f$ as shorthand for removal restricted to $[q,\infty)$ even if there are other coordinates below $q$.
+
+\begin{lemma}\label{c:lm:distance}
+For $q\ge b$ and $d_q=\|U-V\|$,
+\begin{equation}\label{c:eq:distance}
+ d_q\le\frac{\sqrt{\D_q}+2\pi q/\eta}{\sqrt{L_q}}
+      +\frac{\|W_q-L_q\|_{L^2(f^2)}}{L_q}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The expression in \eqref{c:eq:dq} is unchanged by the lift. For $x<q$, replace $b_x\widetilde f$ by $a_x\widetilde f$ in that expression. The cost in the square root is at most
+\[
+ \frac{\pi}{\eta}\left(\int_0^q (x+b)x^2\|a_x f\|^2\,dx\right)^{1/2}
+ \le 2\pi q/\eta
+\]
+by the translation bound on $h_\eta$ and Lemma~\ref{c:lm:pull}. The translation acts only on $h_\eta$ because the original section has no free slack.
+
+Take norms in $x$ with measure $dx/(x+b)$ and in all remaining small coordinates, leaving $s,X$ fixed. On the $\widetilde g$ side the result is $\sqrt{L_q} V_j$. On the other side the result is
+\[
+ \binom nj^{1/2}
+ \left(\int_{[0,q)^{n-j}} W_q(X,Z)\widetilde f(s,X,Z)^2\,dZ\right)^{1/2}.
+\]
+Indeed $n\binom{n-1}j=(n-j)\binom nj$ and averaging the singled-out coordinate over the $n-j$ choices produces $W_q$. This includes $j=n$ with value zero. To replace the latter norm by $\sqrt{L_q}U_j$, the additional cost in $L^2$ is at most
+$\|\sqrt{W_q}-\sqrt{L_q}\|_{L^2(f^2)}\le\|W_q-L_q\|_{L^2(f^2)}/\sqrt{L_q}$. Division by $\sqrt{L_q}$ finishes the proof.
+\end{proof}
+
+
+
+\section{Uniform bounds and the first improvement}\label{c:sec:bootstrap}
+In the remainder of the comparison fix $a=L^{-8}$, and consider $a\le q\le1$. For each such $q$ take $\eta=\sqrt q$, and put $\ell_q=\log(1/q)$. In particular $L_q\sim L$ uniformly. We retain the convention that $U,V$ are the pair constructed at the indicated cutoff.
+
+For $q\le u<v\le1$ put $X_{u,v}=\sum_{u\le x_i<v}x_i$ and $m=\log(v/u)$. The factorial estimates imply
+\begin{equation}\label{c:eq:varx}
+ \E_f X_{u,v}\le m,\quad
+ \E_f X_{u,v}^2\le m^2+v,\quad
+ \E_f X_{u,v}^3\le m^3+3mv+v^2 .
+\end{equation}
+These follow by expanding ordered sums and grouping coincident indices. For $x_i\ge1$ use $\sum x_i\ind_{x_i\ge1}\le\sum x_i^2$ and \eqref{c:eq:inputs}. It follows that
+\begin{equation}\label{c:eq:rough}
+ \|W_q-L_q\|_{L^2(f^2)}=O(1+\ell_q),\qquad
+ \E_U R^3=O((1+\ell_q)^3).
+\end{equation}
+For the first estimate use $0\le bN_q\le1$. We also have
+\begin{equation}\label{c:eq:largeC}
+ \|C_1 U\|\le \left(\E_f\sum_{x_i\ge1}x_i^2\right)^{1/2}\le C,
+ \qquad \|C_q U\|\le \ell_q+C .
+\end{equation}
+Use Cauchy--Schwarz with $\int_1^\infty x^{-2}\,dx=1$, then $\|b_x U\|=\|a_x f\|\le1/x$ on $[q,1]$.
+
+Combining \eqref{c:eq:finite-exact}, \eqref{c:eq:agg1} with \eqref{c:eq:distance} gives
+\begin{align}
+ c_n+\D_q
+ &\le\mathcal L_q(U)+\tfrac12\eta+b/q+2\ip{V-U}{C_q U}\label{c:eq:comparison}\\
+ &\le c(q)+\tfrac12\eta+b/q+\tfrac12\D_q+O\left(\sqrt q+(1+\ell_q)^2/L\right).\notag
+\end{align}
+For a fixed $q$ we may also take any fixed $\eta>0$ in the first line. In that case the contribution of the last term is at most $\D_q/2+o(1)$ by \eqref{c:eq:distance}. Passing to the limit and then letting $\eta\downarrow0$ proves $c\le c(q)$. Together with \eqref{c:eq:cutoffloss} and Lemma~\ref{c:lm:dress} this proves the variational part of Theorem~\ref{c:thm:main}.
+
+Since $c_n\ge c$, we get the uniform estimate
+\begin{equation}\label{c:eq:cost-initial}
+ \D_q=O\left(\sqrt q+(1+\ell_q)^2/L\right).
+\end{equation}
+We next remove the logarithmic losses from both norms involved in the error term. In the following lemma $U,V$ are taken at $q=a$ and $\ell=\log(1/a)$.
+
+\begin{lemma}\label{c:lm:improve}
+We have $\|C_a U-\ell V\|=O(1)$ and $\|W_a-L_a\|_{L^2(f^2)}=O(1)$.
+\end{lemma}
+\begin{proof}
+Partition $[a,1]$ into intervals $[u,v]$ with $v=2^{-j}$ and $u=\max(a,v/2)<v$, ignoring endpoints. For a single interval write $m=\log(v/u)\le\log 2$. By \eqref{c:eq:agg2} and \eqref{c:eq:dq},
+\begin{align}
+ \left(\int_u^v\|x b_x U-V\|^2\,\frac{dx}{x}\right)^{1/2}
+ &\le\sqrt{2\D_v}+C b/u=:e_v .\label{c:eq:shell}
+\end{align}
+Here $dx/x\le2\,dx/(x+b)$ and $b\|b_x U\|\le b/x$. Importantly, $\D_v$ uses the original $f,g$ and does not depend on the width used for lifting. We have
+\[
+ \|C_{[u,v]}U-mV\|\le\sqrt m\,e_v,\qquad
+ 0\le m-\E_f X_{u,v}
+ =\int_u^v(1-x^2\|b_x U\|^2)\,\frac{dx}x\le2\sqrt m\,e_v .
+\]
+The second inequality uses $\|V\|=1$ and $x\|b_x U\|\le1$. Hence \eqref{c:eq:varx} gives
+\[
+ \E_f(X_{u,v}-m)^2\le v+4m^{3/2}e_v.
+\]
+By \eqref{c:eq:cost-initial}, summing $\sqrt{e_v}$ over this partition costs at most
+\[
+ C\sum_{j\ge0}2^{-j/8}
+ +O\left((1+\ell)^{3/2}/L^{1/4}+\sqrt{b/a}\right)=O(1).
+\]
+The sum of $e_v$ is bounded as well. Summing by the triangle inequality, using \eqref{c:eq:largeC} and \eqref{c:eq:inputs} for the terms above one and the slack, proves the claims.
+\end{proof}
+
+Write $d=d_a$. By \eqref{c:eq:distance}, $d=O(\sqrt{\D_a/L}+1/L)$. Since $\ip{V-U}{V}=d^2/2$, \eqref{c:eq:comparison} now gives
+\[
+ 0\le c_n-c+\D_a\le O(L^{-4})+O(d)+\ell d^2.
+\]
+Absorbing $\D_a/2$ on the left gives
+\begin{equation}\label{c:eq:bootstrap}
+ c_n-c=O(L^{-1}),\qquad \D_a=O(L^{-1}),\qquad d=O(L^{-1}).
+\end{equation}
+Substitution back into \eqref{c:eq:comparison} and use of Lemma~\ref{c:lm:improve} yield
+\begin{equation}\label{c:eq:nearmax}
+ \mathcal L_a(U)\ge c-O(L^{-1}),\qquad \|(C_a-\ell I)U\|=O(1).
+\end{equation}
+
+
+
+\section{The coefficient of the inverse logarithm}\label{c:sec:coefficient}
+\subsection{Localization of the remaining radius}
+Keep the cutoff $a=L^{-8}$ and the vectors of \eqref{c:eq:nearmax}. Write $D=C_a-\ell I$ and $r=R-1-\ell$ as in Lemma~\ref{c:lm:lower-quant}.
+
+\begin{lemma}\label{c:lm:radius}
+We have $\|(r-c)U\|=o(1)$ and $\|W_a-L_a\|_{L^2(f^2)}=o(1)$.
+\end{lemma}
+\begin{proof}
+Disintegrate $U$ in $R$. Write $m_R$ for the expected value of $C_a$ on the normalized fiber and put
+\[
+ \delta_R=c+K_1 a^{2/3}-(1-\ell+2m_R-R)
+\]
+with $K_1=4^{2/3}K_0$. For $1/2\le t\le2$, dilation of the slack and all coordinates by $t^2$ changes the cutoff to $t^2 a$, multiplies the radius by $t^2$ and multiplies the expected value of $C_a$ by $t$. This follows by changing variables in each sector with the unitary Jacobian factor. Apply the upper bound for $c(t^2a)$ to portions of $U$ restricted to arbitrary measurable sets of radii before dilating. For rational $t$ and then by continuity for every such $t$, we get almost surely
+\[
+ 2\log t+2(t-1)m_R-(t^2-1)R\le\delta_R .
+\]
+In particular $\delta_R\ge0$ and $\E_U\delta_R=O(1/L)$. Using $\log(1+z)\ge z-2z^2$ for $|z|\le1/2$ and testing both signs gives
+\[
+ |1+m_R-R|\le C\big(\sqrt{(1+R)\delta_R}+\delta_R\big)
+\]
+by choosing $|z|=\min(1/2,\sqrt{\delta_R/(1+R)})$ and using a limit for $\delta_R=0$. Now $1-\ell+2m_R-R=r+2(1+m_R-R)$, and nonnegativity gives $\delta_R\le C(1+R+\ell)$. Thus
+\[
+ \E_U(r-c)^2\le C a^{4/3}+ C\E_U[(1+R+\ell)\delta_R]
+ \le C a^{4/3}+O\big((1+\ell)^{3/2}/\sqrt{L}\big)=o(1)
+\]
+by Cauchy--Schwarz and \eqref{c:eq:rough}. Finally $R$ under $U^2$ has the law of $R_a$ under $f^2$ plus an independent displacement in $[0,\eta]$. We have $\E_f N_a^2\le a^{-1}+a^{-2}$ by Lemma~\ref{c:lm:pull}. Since $W_a-L_a=c_n-(R_a-1-\ell)-b N_a-\log(1+b/a)$, the second assertion follows.
+\end{proof}
+
+Define $U_n=U$ at this cutoff and put
+\begin{equation}\label{c:eq:bn}
+ B_n=\|(D-c)U_n\|^2 .
+\end{equation}
+This sequence is bounded. Lemma~\ref{c:lm:radius} and \eqref{c:eq:distance} give $\sqrt{L_a}d\le\sqrt{\D_a}+o(L^{-1/2})$. Hence $\D_a\ge L d^2-o(1/L)$ by \eqref{c:eq:bootstrap}. Also $2\ip{V-U}{U}=-d^2$. In \eqref{c:eq:comparison} subtract $(\ell+c)U$ from $C_a U$ in the last pairing, dropping a nonpositive contribution. The result is
+\[
+ c_n-c\le 2d\sqrt{B_n}-Ld^2+o(L^{-1})\le B_n/L+o(L^{-1}).
+\]
+It follows that
+\begin{equation}\label{c:eq:upperbeta}
+ \limsup_n L(c_n-c)\le\limsup_n B_n .
+\end{equation}
+
+\subsection{Transfer from a larger dimension}
+The reverse estimate uses $U_m$ for $m$ arbitrarily large relative to $n$. For clarity put $a_m=(\log m)^{-8}$, $\ell_m=\log(1/a_m)$ and take $m\ge n$. Regard coordinates in $[a_m,a)$ as auxiliary labels. Denote the resulting vector on $[a,\infty)$ by $Z$ and still write $R$ for the slack plus the sum of coordinates at least $a$. In the following estimates all constants are uniform for large $n$ and $m\ge n$.
+
+By \eqref{c:eq:cutoffloss} and \eqref{c:eq:nearmax},
+\[
+ c-O(1/\log m)\le\mathcal L_a(Z)\le c+K_0a^{2/3}.
+\]
+For $a_m\le v\le a$ we moreover have
+\[
+ \int_{a_m}^v\|x b_x U_m-U_m\|^2\,\frac{dx}{x}
+ \le K_0v^{2/3}+O(1/\log m).
+\]
+On dyadic intervals with upper endpoints $a2^{-j}$, apply Cauchy--Schwarz as in \eqref{c:eq:shell} and sum, to obtain
+\[
+ \big\| C_{[a_m,a)} U_m-(\ell_m-\ell)U_m\big\|
+ \le C\left(a^{1/3}+\frac{1+\ell_m}{\sqrt{\log m}}\right).
+\]
+We use the isometric splitting after performing the small-coordinate removal. Subtraction gives
+\begin{equation}\label{c:eq:transport}
+ \left|\|(D-c)Z\|-\sqrt{B_m}\right|
+ \le C\left(a^{1/3}+\frac{1+\ell_m}{\sqrt{\log m}}\right).
+\end{equation}
+
+We detail the truncation needed for Lemma~\ref{c:lm:lower-quant}. Under $Z^2$, $\E N^2\le a^{-1}+a^{-2}$ and $\E R^3=O((1+\ell)^3)$ by the same moment estimates as in \eqref{c:eq:rough}. Discard sectors $N>n/2$ and renormalize, obtaining $Z'$. The squared mass $p$ discarded is $O(n^{-2}a^{-2})$ and the omitted mean radius is $O((1+\ell)\sqrt p)$. If $Y$ is the discarded part then
+\[
+ \|C_aY\|^2\le a^{-1}\E_Y\sum x_i^2
+ \le C a^{-1}\sqrt p
+\]
+by Cauchy--Schwarz and \eqref{c:eq:inputs}. Thus replacing $Z$ by $Z'$ costs $O(L^{-10})$ in both $\mathcal L_a$ and $\|(D-c)\cdot\|$. All the hypotheses of Lemma~\ref{c:lm:lower-quant} hold.
+
+For fixed large $n$, apply that lemma to $Z'$ and let $m\to\infty$ on a subsequence on which $B_m\to B^*:=\limsup_m B_m$. In the numerator of \eqref{c:eq:lower-quant} replace $l$ by $c$ with a cost $O(a^{2/3}+1/\log m+L^{-10})$. Use \eqref{c:eq:transport} and $\E_{Z'}r=O(1+\ell)$. We obtain
+\[
+ c_n-c\ge\frac{B^*-O(a^{1/3}+L^{-10})}{L+O(1+\ell)}-O(L^{-4}).
+\]
+Together with \eqref{c:eq:upperbeta} this proves convergence of both $L(c_n-c)$ and $B_n$ to the common value $\beta=B^*$. In particular the lower estimate is $\beta/L-O((1+\log L)/L^2)$.
+
+\subsection{Strict positivity}
+Let $h(s)=s/(1+s)$ and regard it as a multiplier. Write $U=U_n$. First variation of \eqref{c:eq:defc} gives
+\begin{equation}\label{c:eq:var}
+ \ip{hU}{(C_a+C_a^*-R+1-\ell-c)U}=o(1).
+\end{equation}
+Indeed the quadratic form $c(a)-1+\ell+R-C_a-C_a^*$ is nonnegative, with value $O(1/L)$ on $U$ and $O(1+\ell)$ on $hU$, since $hU\ge0$. Apply Cauchy--Schwarz for this form, then use $c(a)-c\to0$.
+
+By Lemma~\ref{c:lm:radius} and \eqref{c:eq:var},
+\begin{align*}
+ 2\ip{hU}{(D-c)U}
+ &=\ip{hU}{(C_a-C_a^*)U}+o(1)\\
+ &=\int_a^\infty\ip{(h(s)-h(s-x))U}{b_x U}\,dx+o(1).
+\end{align*}
+The integrand is nonnegative because $b_x U$ is supported on $s\ge x$. Choose $A$ so large that $s\le A$ has $U^2$-mass at least $3/4$ uniformly, using \eqref{c:eq:inputs}. There $h(s)-h(s-x)\ge x/(1+A)^2$ when $x\le s$. For fixed small $t>0$ and $a<t/2$, the integral is at least
+\[
+ \frac{1}{(1+A)^2}\left[
+ \frac{3t}{8}
+ -\left(\int_{t/2}^t x\,dx\right)^{1/2}
+   \left(\int_{t/2}^t\|x b_x U-U\|^2\frac{dx}x\right)^{1/2}
+ \right].
+\]
+The last integral is at most $c(t)-\mathcal L_a(U)\le K_0 t^{2/3}+O(1/L)$ by \eqref{c:eq:cutoffloss}. Fixing $t$ sufficiently small makes the displayed bound positive uniformly for all large $n$. As $\|hU\|\le1$, this proves $\liminf B_n>0$ and completes Theorem~\ref{c:thm:main}.
+
+
+
+\section{An asymptotic for the individual increments}\label{c:sec:individual}
+The error in \eqref{c:eq:exp} is too large to difference. There is nevertheless a local interpretation of $\beta$.
+\begin{theorem}\label{c:thm:increment}
+Writing $d_n=M_n-M_{n-1}$, we have
+\[
+ 1-nd_n=\frac{\beta+o(1)}{(\log n)^2}.
+\]
+\end{theorem}
+For this section we use two further results of Paper~IV~\cite{Ju2026IV} and the monotonicity of a positive top vector from Paper~I~\cite{Ju2026I}. With $L=\log n$ and $\alpha=\log L/L^2$ the two estimates are
+\begin{equation}\label{c:eq:oldrate}
+ d_j-d_{j+1}\le3/j^2,\qquad 0\le 1-jd_j\le C\alpha
+ \qquad(n/2\le j\le2n)
+\end{equation}
+for sufficiently large $n$. We also use the finite comparison by cells in the proof of Theorem 2.7 of Paper~IV~\cite{Ju2026IV}, recalling its details below.
+
+\subsection{An angle estimate for very accurate trials}
+A unit symmetric nonnegative trial $f$ at radius $T=M_n$ will be called accurate in this section if
+\[
+ T^2-\|C_0 f\|^2\le L^{-30}.
+\]
+Set $H=\|C_0 f\|$, $g=C_0f/H$, $a=L^{-8}$, $\eta=\sqrt a$, and construct $U,V$ as in Section~\ref{c:sec:hardreduction} at cutoff $a$ and lift width $\eta$.
+\begin{lemma}\label{c:lm:allangles}
+Uniformly over accurate trials,
+\begin{equation}\label{c:eq:angles}
+ L\D_a\longrightarrow\beta,\qquad L^2\|U-V\|^2\longrightarrow\beta.
+\end{equation}
+For $0<\delta\le a$ with $\log(1/\delta)=O(\log L)$ this implies
+\begin{equation}\label{c:eq:cos}
+ \frac{\ip{C_{[0,\delta)} f}{g}}{\|C_{[0,\delta)} f\|}
+ \ \ge\ 1-\frac{\beta+o(1)}{2L^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Here and below uniform assertions can equivalently be verified along every sequence of the indicated trials. We explain the estimates that replace the use of exact eigenvectors in the earlier proof.
+
+First, $R_a=T-\sum_{x_i<a}x_i$ satisfies $\E_f R_a^3=O((1+\ell)^3)$ with $\ell=\log(1/a)$. Indeed for any symmetric unit vector $u$ with $y=\E_u R_a$, Cauchy--Schwarz separately on the two ranges gives
+\[
+ \|C_0 u\|\le\sqrt{L_a(T+1-y)}+\sqrt{y\log(T/a)}.
+\]
+For $y\ge B=100(1+\log(T/a))$, this is at most $T-y/4$ for large $n$, by the arithmetic-geometric mean inequality and $L_a\le T+2$. Apply this with the normalized localization of $f$ by $\chi=(R_a-B)_+$. On any coordinate line the oscillation of $\chi$ is at most $a$. Expansion of the difference of the quadratic forms, using $f\ge0$, gives
+\begin{align*}
+ T^2\|\chi f\|^2-\|C_0(\chi f)\|^2
+ &\le\ip{\chi^2 f}{(T^2-A_n(T))f}+\tfrac12 a^2 T^2\\
+ &\le T^3 L^{-15}+\tfrac12 a^2 T^2 .
+\end{align*}
+The second bound follows since $0\le A_n(T)\le T^2$. The left side is at least $(TB/4)\|\chi f\|^2$. Use $R_a\le T$ on $R_a>2B$ to obtain the claimed moment estimate.
+
+Identity \eqref{c:eq:finite-exact} now has an additional $2(T-H)$ on the right. The error $2\pi a/\eta$ in \eqref{c:eq:distance} can be replaced by $\pi a\sqrt{T+1}/\eta$ by using $W_a\le T+1$ in place of Lemma~\ref{c:lm:pull}. We have $\|C_a U\|\le\sqrt{\log((T+\eta)/a)\E_U R}=O(1+\ell)$. The proof of \eqref{c:eq:cost-initial} thus gives
+\[
+ \D_a=O((1+\ell)^2/L),\qquad
+ c-\mathcal L_a(U)\le O((1+\ell)^2/L).
+\]
+The proof of Lemma~\ref{c:lm:radius} still gives $\|(r-c)U\|=o(1)$, since the extra factor $1+\ell$ in its last estimate is harmless. We now use $N_a\le T/a$ for the original vector. With $d=\|U-V\|$ we obtain
+\begin{equation}\label{c:eq:relift}
+ \sqrt{L_a}\,d\le\sqrt{\D_a}+o(L^{-1/2}).
+\end{equation}
+
+We claim that $\|(D-c)U\|^2\le\beta+o(1)$. To see this, insert the large-coordinate vector into a smaller dimension $n'=\lfloor\exp(\sqrt L)\rfloor$, using the same $a$. Here $D=C_a-\ell I$ as before. Put $L'=\log n'$. The proof of Lemma~\ref{c:lm:lower-quant} applies verbatim to the quotient, with error $O(L^{-4})$ since $a=L^{-8}$, $N_a\le T/a$ and $\|D U\|=O(1+\ell)=o(L')$. In particular for $l=\mathcal L_a(U)$ it gives
+\[
+ \|(D-l)U\|^2\le(L'+\E_U r)\big(c_{n'}-l+O(L^{-4})\big)
+ \le\beta+o(1).
+\]
+We used $L'|c-l|=o(1)$, $\E_U r=O(1)$ and \eqref{c:eq:exp}. This proves the claim.
+
+Return to \eqref{c:eq:comparison} with the additional $2(T-H)$. As in \eqref{c:eq:upperbeta}, subtract $(\ell+c)U$ in the pairing. Combining with \eqref{c:eq:relift} gives
+\[
+ \beta+L\D_a\le 2 L d\,(\sqrt{\beta}+o(1))+o(1),\qquad
+ L d\le(1+o(1))\sqrt{L\D_a}+o(1).
+\]
+These inequalities first give boundedness and then force both limits in \eqref{c:eq:angles}. Finally Cauchy--Schwarz gives
+\[
+ \|C_{[0,\delta)} f-L_\delta g\|^2\le L_\delta\D_\delta\le\beta+o(1).
+\]
+As $L_\delta\sim L$, the sine of the angle is bounded by $(\sqrt\beta+o(1))/L$, with positive cosine. This proves \eqref{c:eq:cos}.
+\end{proof}
+
+\subsection{Lower bound on the increment}
+Let $k=\lceil n/L^4\rceil$, $q=k/n$, $m_0=n-k$, $W=\lceil L^2\rceil$, $T_0=M_{m_0}$. On unit simplices form a chain of $W$ truncated deletions starting at the positive top vector in dimension $m_0$. Use truncation length $\delta_0=L^{-40}$. More precisely, at each step let $f_{j-1}$ be the normalization of the integral of $f_j$ in its last variable over $[0,\delta_0]$ with zero extension. Write $Q_j=\ip{f_j}{A_j f_j}$ and $h_j$ for the full last marginal.
+The induction for truncated deletions in Paper~IV~\cite{Ju2026IV} gives
+\begin{equation}\label{c:eq:incrementchain}
+ Q_j\ge T_0-2W\delta_0,\qquad
+ \ip{h_j}{f_{j-1}}\ge
+   \left(1-\frac{\beta+o(1)}{2L^2}\right)\sqrt{Q_j/j}.
+\end{equation}
+Here is why it works at the new precision. At step $i=m_0-j$, the inequality $T_0 f_j\le A_j f_j+E_j$ with $\|E_j\|\le2i\delta_0$ implies accuracy after dilation to radius $M_j$, since $M_j\le T_0$. Formula \eqref{c:eq:cos} with $\delta=M_j\delta_0$ gives the second assertion. The bound immediately preceding \eqref{c:eq:cos} also gives a truncated marginal norm at least $\|h_j\|/2$. To continue, extend the inequality with unrestricted line integrals to the orthant. Integrating over the short last interval commutes with the other line integrals. The omitted direction contributes $\delta_0 h_j$. By induction the short integral of $E_j$ is at most $i\delta_0 h_j$, initially zero. Hence one can take $E_{j-1}=(i+1)\delta_0 h_j$ divided by the truncated norm. Its norm and its next short integral obey the same bounds, the latter by Fubini.
+
+Use the disjoint cells with $j$ coordinates above $t=q/(nT_0)$ and the remaining $n-j$ below $t$, reserving radius $R=1-nt$. On the large coordinates subtract $t$, rescale by $R$, and use $f_j$. The sum over subsets of size $j$ is normalized by the square root of $\binom nj R^j t^{n-j}$. Its diagonal energy is at least $RQ_j$, and its cross entry with the preceding sector is $\sqrt{j(n-j+1)tR}\,\ip{h_j}{f_{j-1}}$. This follows by integrating the single coordinate which changes category. All other entries are nonnegative. Weight the sectors by $i(W-i)$, $0\le i\le W$, for which the normalized adjacent product sum is $1-5/(W^2+1)$. With $Q_*=T_0-2W\delta_0$ we obtain
+\[
+ M_n\ge RQ_*+2\sqrt{ktR Q_*}
+ \left(1-\frac{\beta+o(1)}{2L^2}\right)
+ \left(1-\frac{5}{W^2+1}\right)
+ =T_0+q\left(1-\frac{\beta+o(1)}{L^2}\right).
+\]
+By \eqref{c:eq:oldrate}, $d_i\le d_n+O(k/n^2)$ for $n-k<i\le n$. Summing and using $q=o(1/L^2)$ proves
+$nd_n\ge1-(\beta+o(1))/L^2$.
+
+
+
+\subsection{The distribution of a very short coordinate count}
+For this subsection $f$ is the positive symmetric top vector on the simplex of radius $T=M_n$. Let $q=L^{-4}$, $t=q/n$, $J=\#\{i:x_i<t\}$ and $P=J/(nq)$. We need
+\begin{equation}\label{c:eq:count}
+ \E_f(P-1)^2=o(L^{-2}).
+\end{equation}
+
+First, $\E_f P\ge1-O(q)$. To prove this write $G(x)=\ip{b_x f}{g}$ with $g=C_0f/T$. In fact $G(0)=n$. To see this let $f_0$ denote the unnormalized section and $h$ the full marginal. On the unit simplex, composing the continuous unit extremizer $F$ of $A_n$ with $D_t x := (1-t)x + t e_n$ ($0<t<1$) gives $M_n (F \circ D_t)(x) = (1-t) A_n(F \circ D_t)(x) + \int_0^t F((1-t)Y, u)\,du$; pairing with $F$, cancelling via self-adjointness, and letting $t \downarrow 0$ yields the zero-face identity $\ip{f_0}{h} = M_n$ (see also~\cite{Ju2026VI}). This pairing is invariant under unitary dilation of the function, since the section contributes $T^{-n/2}$, the marginal contributes $T^{1-n/2}$, and the other positions contribute $T^{n-1}$. At radius $T=M_n$ we have $g=\sqrt n\,h/T$ and $b_0 f=\sqrt n\, f_0$, which gives the asserted equality.
+
+On a section one has
+\[
+ f_x=(T^2-A_{n-1}(T-x))^{-1} h
+\]
+with restriction of $h$ understood. Dilate to radius $T$ using $r=1-x/T$. The function $h(rY)$ is at least $h(Y)$ by monotonicity. The resolvent preserves nonnegativity by its convergent series. The spectral theorem and the bound $A_{n-1}(T)\le T M_{n-1}$ give
+\[
+ G(x)\ge r^{n-1}\frac{T d_n}{T d_n+xM_{n-1}} G(0)\ge n(1-O(q))\qquad(0\le x\le t).
+\]
+Here the first factor comes from the section volume. Integrating $\|b_xf\|^2\ge G(x)^2$ proves the asserted mean bound.
+
+There is also an upper tail estimate. For $j\le n/2$, \eqref{c:eq:oldrate} gives $T-M_{n-j}\ge(1-C\alpha)j/n$. The proof of Lemma~\ref{c:lm:pull} now gives
+\[
+ \|a_I f\|\le (n/(1-C\alpha))^j,\qquad
+ \E_f (J)_j\le(nq)^j(1-C\alpha)^{-2j}
+\]
+where $(J)_j$ is the falling factorial. Indeed the lower bound on $T^2-C^*C$ used there is at least $T(T-M_{n-j})$, and each of the $j$ terms in the recursion is bounded using the preceding step. Integrate over $[0,t]^j$. Taking $j=\lfloor\alpha nq\rfloor$ and $K$ a sufficiently large constant gives
+\begin{equation}\label{c:eq:tail-count}
+ \Pr_f(P\ge1+K\alpha)\le\exp(-c_0\alpha^2 n q)
+\end{equation}
+for some $c_0>0$, since on that event $(J)_j\ge(nq)^j(1+(K-1)\alpha)^j$. Consequently $\E_f(P-1)_+=O(\alpha)$, and the mean bound gives $\E_f(1-P)_+=O(\alpha)$.
+
+For the lower tail, any symmetric unit vector $u$ supported on $P\le1-H\sqrt\alpha$ satisfies, with $p=\E_u P$,
+\[
+ \|C_0 u\|\le
+ \sqrt{(T-q+q^2)(T-(1-C\alpha)q p)}+q\sqrt p .
+\]
+For removal of a coordinate at least $t$, fix the $J$ short coordinates. The remaining simplex has radius at most $T-(n-J)t$ after translation. Apply the norm in dimension $n-J$ and integrate back. The factor for the remaining number of coordinates is exact by the binomial identity in Section~\ref{c:sec:cutoff}. For removal below $t$ use $\|C_{[0,t)}u\|\le\sqrt{t\,\E_u J}$. By the arithmetic-geometric mean inequality,
+\[
+ 2(T-\|C_0 u\|)\ge q\big((1-\sqrt p)^2-C\alpha-q\big)\ge q\alpha
+\]
+for a fixed sufficiently large $H$. Localize $f$ by $\chi=(1-H\sqrt\alpha-P)_+$. Its oscillation along a line is at most $1/(nq)$, so as in the proof of Lemma~\ref{c:lm:allangles},
+\[
+ \tfrac12 Tq\alpha\|\chi f\|^2\le T^2/(2n^2q^2).
+\]
+Thus $\Pr_f(P\le1-2H\sqrt\alpha)\le T/(H^2 n^2 q^3\alpha^2)$. Outside this event the negative deviation squared is at most $2H\sqrt\alpha(1-P)_+$. Use \eqref{c:eq:tail-count} for the other side and $P\le1/q$. The result is \eqref{c:eq:count} since $\alpha^{3/2}=o(L^{-2})$.
+
+\subsection{Upper bound on the increment}
+Use the same parameters, and let $p=\E_f P=1+o(1/L)$. In the lift used for \eqref{c:eq:angles}, form $U^J$ by collapsing the small coordinates of $\widetilde f\sqrt{J/(nq p)}$ at the cutoff $a=L^{-8}$. Then
+\[
+ \|U^J-U\|\le\|\sqrt{P/p}-1\|_{L^2(f^2)}=o(1/L)
+\]
+by \eqref{c:eq:count}. As $t<a$ for all large $n$, in the pairing with $g$ we may use the same grouping for removal over $[0,t]$. Replacing $b_x\widetilde f$ by $a_x\widetilde f$ costs at most $\pi t\sqrt{t\,\E_f J}/\eta$ after integration in $x$. Cauchy--Schwarz in the short coordinate and all the other coordinates below $a$, leaving $s$ and the large coordinates fixed, yields
+\begin{align}
+ \ip{C_{[0,t)} f}{g}
+ &\le\sqrt{t\,\E_f J}\left(\ip{U^J}{V}+\pi t/\eta\right)\nonumber\\
+ &\le q\sqrt p\left(1-\frac{\beta+o(1)}{2L^2}\right).\label{c:eq:gain-upper}
+\end{align}
+In the first line the sum over the choice of short coordinate is precisely $J$. The last line follows from \eqref{c:eq:angles} and the unit norms, since $\|U^J-V\|=\|U-V\|+o(1/L)$.
+
+To bound the increment at a given index $m$, take $n=m+\lceil4m/(\log m)^4\rceil$, keeping the definitions above in dimension $n$. For $0\le j\le2nq$, \eqref{c:eq:oldrate} gives
+\[
+ M_{n-j}\le T-j(d_m-O(q/n)).
+\]
+The second factorial estimate and \eqref{c:eq:tail-count} give $\E_f J^2=O((nq)^2)$ and a negligible contribution from $J>2nq$. Hence, by fixing the short coordinates as before,
+\begin{align*}
+ \|C_{[t,\infty)}f\|^2
+ &\le \E_f[(T-q+Jt)M_{n-J}]\\
+ &\le T^2-Tq-Td_m\,nq p+O(Tq^2).
+\end{align*}
+But $C_{[t,\infty)}f=Tg-C_{[0,t)}f$. Comparing with \eqref{c:eq:gain-upper} gives
+\[
+ 1+nd_m p\le2\sqrt p\left(1-\frac{\beta+o(1)}{2L^2}\right)+O(q).
+\]
+Use $2z\sqrt p-1\le z^2 p$ and $p\to1$. This yields
+$md_m\le1-(\beta+o(1))/(\log m)^2$, finishing Theorem~\ref{c:thm:increment}.
+
+
+
+\section{Effective finite matrices}\label{c:sec:grid}
+The variational formula yields a computable real with an explicit, if expensive, error bound. Define $B=100(1+\log(1/a))$ for $0<a\le1$. In computing $c(a)$ we may discard radii $R>B$. Indeed $\log(R/a)\le R/16$ there, and \eqref{c:eq:roughR} gives $2\ip{C_a U}{U}-R\le-R/2$ at a fixed radius. A zeroth-sector test at arbitrarily small radius gives a supremum at least zero for this part.
+
+Choose an integer $m\ge1$, $\delta=a/m$. For $0\le N\le\lfloor B/\delta\rfloor$, index a matrix $H_{m,N}$ by occupation lists $(\nu_j)_{j\ge m}$ with $\nu_j$ nonnegative integers and $\sum j\nu_j\le N$. Its only entries are the symmetric pairs
+\[
+ H_{m,N}(\nu,\nu+e_j)=H_{m,N}(\nu+e_j,\nu)=\sqrt{\nu_j+1}
+\]
+whenever both indices occur. Write $\lambda_{m,N}$ for the largest eigenvalue. Define
+\[
+ P(a,m)=1+\log a+\max_{0\le N\le B/\delta}
+ \big(\sqrt\delta\,\lambda_{m,N}-N\delta\big).
+\]
+\begin{proposition}\label{c:prop:grid}
+We have
+\begin{equation}\label{c:eq:grid}
+ P(a,m)-B/m-K_0a^{2/3}\le c\le P(a,m).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Partition coordinates into the intervals $[j\delta,(j+1)\delta)$. At radius $R$ a configuration has $\sum j\nu_j\le\lfloor R/\delta\rfloor=:N$. Denote by $v_\nu$ the norm on each occupation cell, including all its permutations, with zero extension outside the simplex. For insertion into a bin $j$, Cauchy--Schwarz in that bin costs $\sqrt\delta$. On two adjacent cells the symmetry factors, including the square root in $b_x$, give $\sqrt{\nu_j+1}$. More explicitly if the cell before insertion has $d$ coordinates and multiplicity $p=d!/\prod_i\nu_i!$, the new multiplicity is $p(d+1)/(\nu_j+1)$. Thus the coefficient is $\sqrt{d+1}\,p/\sqrt{p^2(d+1)/(\nu_j+1)}$. This gives the upper bound by $\sqrt\delta\,v^t H_{m,N}v-N\delta$ for $2\ip{C_a U}{U}-R$.
+
+Conversely the full cells are inside the simplex of radius $N\delta(1+1/m)$ since $\sum\nu_j\le N/m$. On these cells take the normalized constant functions with amplitudes prescribed by the cell norms of a nonnegative top eigenvector. All cross integrals above then attain equality. The same construction works throughout a radius interval of arbitrarily small width to the right of this radius, using the intersected cells only for the indicated indices and zero elsewhere. The cost in mean radius can thus be made at most $B/m$ plus an arbitrarily small error. Apply Lemma~\ref{c:lm:dress}.
+\end{proof}
+One can replace $B$ by any larger rational bound. For example one may use $a=2^{-3j}$, $B'=100(1+3j)$, $m=\lceil B' 4^j\rceil$. The error width before arithmetic rounding is at most $(1+K_0)4^{-j}$. These are explicitly specified finite matrices involving only square roots of positive integers. One way to compute their top eigenvalues with rational intervals is bisection using exact positive definiteness tests for a rational shift of each matrix over the real algebraic numbers. The logarithm has the usual convergent series with geometric tail after range reduction.
+
+
+
+\section{A numerical lower bound from polynomial trials}
+\label{c:sec:lower}
+The matrices of Proposition~\ref{c:prop:grid} converge with an error bound, but their dimensions can be large. We now give two independent methods to bound $c$ at lower cost. They both use the continuous variational problem.
+
+\subsection{An explicit family of tests}
+For $x_i\ge a$, let $P_k=\sum_i x_i^k$ for $k\ge2$. A list $p$ of indices denotes the monomial $P_p=\prod_{k\in p}P_k$. Use a trial polynomial
+\[
+ u(s,X)=\sum_{i,p} v_{i,p}\,s^{i/2}P_p(X),\qquad i\in\N_0 .
+\]
+Write $\ell=\log(1/a)$, let $\rho=R-\ell-1+\euler$, and set $r_0=\rho+1-\euler$. For any continuous compactly supported real $\chi$ on $\R$ our test in $\F_a$ is
+\[
+ U_j(s,X)=\chi(\rho)u(s,X)
+         \frac{e^{-1/(2a)}}{\sqrt{j!}\prod_{i=1}^j x_i}.
+\]
+This has bounded radius support for each $a$. The squared factor after $u$ is the density of a Poisson point process of intensity $\ind_{x\ge a}\,dx/x^2$. All facts used about this process follow by integrating the displayed density and summing the exponential series. In particular, the factor cancels the square root in $b_x$ and the ratio for the extra coordinate contributes $1/x$. The squared norm and the unnormalized numerator in \eqref{c:eq:defc} therefore equal the integrals against $\chi(\rho)^2$ of the mass and the expression
+\begin{equation}\label{c:eq:poly-form}
+ (1-r_0)u^2+2u\left[\int_a^s u(s-x,X\cup\{x\})\frac{dx}{x}-\ell u\right].
+\end{equation}
+Here integration is over the point process and $ds$ with $\rho=s+|X|-\ell-1+\euler$, and the inner integral is zero if $s<a$.
+
+As $a\downarrow0$ the action in brackets on $s^\alpha P_p$ can be replaced by
+\begin{equation}\label{c:eq:poly-action}
+ s^\alpha P_p(\log s-H_\alpha)
+ +\sum_{\varnothing\ne J\subseteq p}
+ \mathrm B(d,1+\alpha)\,s^{\alpha+d}P_{p\setminus J},
+ \qquad d=\sum_{k\in J}k ,
+\end{equation}
+where $H_\alpha=\int_0^1(1-t^\alpha)/(1-t)\,dt$ and sublists are chosen using labelled positions. To see this, expand the product on inserting $x$ and put $x=st$. For $s\ge a$, the omitted part of the term with $J=\varnothing$ after compensation is bounded by $C_\alpha s^\alpha a/s$ if $\alpha>0$, and is zero for $\alpha=0$. The corresponding error for a nonempty $J$ is bounded by $s^\alpha a^d/d$. For $0<s<a$ the logarithmic discrepancy is bounded by $|\log(s/a)|+H_\alpha$. These bounds go to zero in the integrated expressions by the exponential moment estimates below.
+
+\subsection{Evaluation by one-dimensional transforms}
+Let $Y_a=\sum x_i-\ell-1+\euler$. For $\Re z>0$,
+\[
+ \E e^{-zY_a}=\exp\left(z(\ell+1-\euler)+
+       \int_a^\infty(e^{-zx}-1)\frac{dx}{x^2}\right)
+ \longrightarrow e^{z\log z}
+\]
+with the principal logarithm. Integration by parts gives the limit using
+$\int_a^\infty e^{-zx}\,dx/x=-\log a-\log z-\euler+o(1)$.
+For real $z>0$ this last constant follows by differentiating the gamma integral at one and integrating by parts. Analytic continuation, or differentiation in $z$ in the right half-plane, gives the general case.
+
+Expand $P_p$ by partitions $\mathcal P$ of its labelled positions into the indices of equal particles. For each block $B$ write $k_B=\sum_{k\in B}k$ and set
+\[
+ D_{\mathcal P}=\sum_B(k_B-1),\qquad
+ w_{\mathcal P}=\prod_B(k_B-2)! .
+\]
+Summing the exponential series with the distinct particles distinguished gives
+\begin{equation}\label{c:eq:ppp}
+ \E[e^{-zY_a}P_p]=\E e^{-zY_a}
+ \sum_{\mathcal P}\prod_{B\in\mathcal P}
+    \int_a^\infty e^{-zx}x^{k_B-2}\,dx
+ \longrightarrow e^{z\log z}\sum_{\mathcal P} w_{\mathcal P} z^{-D_{\mathcal P}} .
+\end{equation}
+The empty partition is included for the empty list. In particular all the tilted positive moments in use are bounded uniformly in $a$. On the support of $\chi$ we can dominate the weight $\chi(\rho)^2$ by $C e^{-s-Y_a}$, also after multiplication by $1+|\rho|$. This justifies the error estimates of \eqref{c:eq:poly-action}.
+
+For $w\ge0$ put
+\begin{equation}\label{c:eq:mu}
+ \mu_w(\rho)=\frac1{2\pi}\int_{\R}
+ \frac{\exp(z(\log z+\rho))}{z^{1+w}}\,dt,\qquad z=2+it.
+\end{equation}
+These functions are continuous. The limiting density in $\rho$ of the integrated monomial $s^\alpha P_p$ is
+\begin{equation}\label{c:eq:mono}
+ I(\alpha,p)=\Gamma(1+\alpha)\sum_{\mathcal P} w_{\mathcal P}\,\mu_{\alpha+D_{\mathcal P}}(\rho).
+\end{equation}
+Indeed the Laplace integral in $s$ contributes $\Gamma(1+\alpha)z^{-1-\alpha}$. One may use a smooth $\chi$ in all these comparisons. After exponential tilting, Fourier inversion against the smooth compactly supported test and dominated convergence apply directly to \eqref{c:eq:ppp}, since the absolute transforms are bounded by the real tilted moments. This proves the limiting density identity without requiring pointwise convergence of a sequence of densities. Equivalently the tilted laws of $Y_a$ converge weakly by their transforms. The untilted laws also have a limit $Y$, by coupling the process on $(0,\infty)$ and using the $L^2$ Cauchy criterion for the centered sum on $(0,1)$. Thus
+$\mu_w(\rho)=\E[(\rho-Y)_+^w]/\Gamma(1+w)$, using the indicator for $w=0$. The tilted characteristic function is integrable, so the endpoint has zero mass.
+
+For an additional factor $\log s$, differentiation in $\alpha$ multiplies the Laplace integrand by $H_\alpha-\euler-\log z$. Integration by parts along $\Re z=2$ uses
+\[
+ \frac{d}{dz}\left(e^{z(\log z+\rho)}z^{-1-w}\right)
+ =e^{z(\log z+\rho)}z^{-1-w}
+   \left(\log z+1+\rho-(w+1)/z\right).
+\]
+In \eqref{c:eq:mono} one must therefore replace each $\mu_w$ by
+$(H_\alpha+r_0)\mu_w-(w+1)\mu_{w+1}$. All integrals converge absolutely on the line. The formula for $H_\alpha$ also follows from the beta integral, giving $H_0=0$, $H_{1/2}=2-2\log2$, $H_{\alpha+1}=H_\alpha+1/(1+\alpha)$.
+
+\subsection{The certificate}
+For indices $(i,p),(j,q)$ let $\alpha=i/2$, $\alpha'=j/2$, $d_0=\alpha+\alpha'$ and concatenate the two lists to $p q$. Set $G_{ij}=I(d_0,p q)$, suppressing the list indices. Write $W_{ij}$ for the same expression with $\mu_w$ replaced by $(w+1)\mu_{w+1}$. Define
+\[
+ X(i,p;j,q)=\sum_{\varnothing\ne J\subseteq p}
+  \mathrm B(d,1+\alpha) I(d_0+d,(p\setminus J)q).
+\]
+Substitution in \eqref{c:eq:poly-form} and symmetrization give the matrix
+\[
+ Q_{ij}=(1+r_0+2H_{d_0}-H_\alpha-H_{\alpha'})G_{ij}
+     -2W_{ij}+X(i,p;j,q)+X(j,q;i,p).
+\]
+For any $\rho$ with $v^t G v>0$ this proves $c\ge v^t Q v/(v^t G v)$ by testing against $\chi^2$ of successively smaller support about $\rho$ and using continuity. In this argument one first passes to the limit in $a$ and only then shrinks the support.
+
+The file \nolinkurl{trial.json} gives the integer vector $v$ of length $1151$ at $\rho=3163/10000$. Its index set is $i+2\sum_{j\in p}j\le30$, $\sum_{j\in p}j\le14$ with unordered lists. The vector was selected using generalized inverse iteration at high precision. Only the displayed integer coefficients enter the test. The scripts \nolinkurl{verify_lower.py} and \nolinkurl{moment_enclosures.py} use integer intervals and exact rational combinatorics. The resulting interval for the quotient is contained in
+\[
+ [-0.260868632535,-0.260868632484].
+\]
+In particular $c>-0.260869$. This is a one-sided certificate.
+
+Here are details of the arithmetic error bounds. Apply periodization with period $P=256$ to $e^{-2\rho}\mu_w(\rho)$, then multiply back by $e^{2\rho}$. The Fourier series terms are the integrand of \eqref{c:eq:mu} at $t=2\pi j/P$, divided by $P$. Both series converge absolutely. For the omitted translates use
+$\mu_w(y)\le \sigma^{-w} \exp(\sigma y+\sigma\log\sigma)$ for $\sigma>0$.
+This follows from the nonnegative convolution representation for the exponential transform, or from $z^w/\Gamma(1+w)\le e^z$ for the nonnegative integer and half-integer orders used here. For the latter inequality, the minimum of $\Gamma(1+w)(e/w)^w$ is bounded below by one by induction in unit steps using $\log(1+1/w)\le1/w$ and the two base cases. Use $\sigma=1$ on positive translates and $3$ on negative translates. For $0\le\rho\le1/2$ the sum of the omitted translates is bounded by
+\[
+ \frac{e^\rho+27 e^{3\rho}}{e^{256}-1}
+ \le \frac{128}{e^{256}-1}.
+\]
+This includes $w=0$, where the negative translates receive no saving from the factor $3^{-w}$. For $|j|>8192$, use
+\[
+ |\exp(z(\log z+\rho))|\le (4+t^2)e^{2\rho+2-\pi|t|/2}.
+\]
+As $|t|>192$, $4+t^2\le e^{|t|/8}$, so the geometric tails cost less than $10^{-100}$. The script allows $10^{-83}$ for the two errors combined. At each retained node the elementary functions are enclosed by series with rational remainders. It uses the arctangent addition formula for $\pi$, the inverse hyperbolic tangent for logarithms, integer square roots and the exponential series after scaling by $2^{-14}$. Finally $\euler$ enters only through the scalar $1+r_0$ after division. With $N=10^5$ use
+\[
+ \frac{1}{2(N+1)}\le H_N-\log N-\euler\le\frac1{2N},
+\]
+by summing the bounds for $\int_0^1(1-t)/((k+t)(k+1))\,dt$ from $k=N$.
+
+\paragraph{A second sampling check.}
+The script \nolinkurl{audit_lower.py} recomputes all $63$ moment intervals on $\Re z=3$ at frequencies $t=2\pi(j+1/2)/256$, retaining $j=0,\ldots,8191$ and their conjugate partners. Periodize $e^{-3y}\mu_w(y)e^{-\pi i y/256}$, then undo the modulation and tilt. The translated terms acquire signs $(-1)^k$ at shifts $256k$. Their absolute sum off the central term is at most
+\[
+ \frac{4e^{2\rho}+256e^{4\rho}}{e^{256}-1}
+ \le \frac{2048}{e^{256}-1}
+\]
+by using $\sigma=2,4$. For the omitted frequencies $|t|>192$, use
+\[
+ |\exp(z(\log z+\rho))|
+ \le (9+t^2)^{3/2}e^{3\rho+3-\pi|t|/2},
+ \qquad (9+t^2)^{3/2}\le e^{|t|/8}.
+\]
+The positive-frequency majorant starts below $e^{-259}$ with ratio at most $e^{-33/1024}$, so the paired tail after division by the period costs less than $10^{-100}$. The two sets of intervals overlap at every order and give the same displayed enclosure for the quotient. They share the interval primitives and the combinatorial evaluation. The Lean files \nolinkurl{PeriodBounds} and \nolinkurl{PeriodShift} check the real majorants, including their numerical sizes. Fourier inversion, periodization and the finite interval sums are separate steps.
+
+
+
+\section{An upper certificate with two real arguments}\label{c:sec:upper}
+For this estimate keep the cutoff variational form, without any discretization of particle configurations. For a configuration $X$ put
+\[
+ p=p(X)=\sum_{x\in X}x^{3/2}.
+\]
+We use a bounded real function $h(s,p)$ and weights $w(s,X,x)=x+x^{3/2}h(s,p)$ for each $x$ in $X$. The function is allowed to have either sign. We will maintain
+\begin{equation}\label{c:eq:guard}
+ |h|\le10,\qquad p^{1/3}h\ge-7/8,\qquad p h\ge-.56 .
+\end{equation}
+In particular $w\ge x/8$. The exponent $3/2$ allows the sum of the corrections to depend on just one statistic besides the slack.
+
+\begin{lemma}\label{c:lm:two}
+Suppose \eqref{c:eq:guard} holds, $ph$ is bounded above on $s<1$, and for all $s>0$ and $p\ge0$, up to endpoints of cells of measure zero in $s$,
+\begin{equation}\label{c:eq:two}
+ p h(s,p)\le d+s-1-\log s+
+ 2\int_0^{\sqrt s}\frac{h(s-t^2,p+t^3)}
+                 {1+t h(s-t^2,p+t^3)}\,dt .
+\end{equation}
+Then $c\le d$.
+\end{lemma}
+\begin{proof}
+For the coupling with the extra coordinate $x$ use twice the product bounded by the sum of weighted squares with weight $w$ on the state containing $x$ and reciprocal weight on the other state. In the first square symmetry gives the coefficient $\sum_{x\in X}w(s,X,x)$. The second contributes
+\[
+ \int_a^s\frac{dx}{x+x^{3/2}h(s-x,p+x^{3/2})},
+\]
+taken as zero if $s<a$. Thus for $s\ge a$ the resulting upper bound on the coefficient of $|U|^2$ in $\mathcal L_a$ is
+\[
+ 1+\log s-s+p h(s,p)
+ -2\int_{\sqrt a}^{\sqrt s}\frac{h(s-t^2,p+t^3)}
+                      {1+t h(s-t^2,p+t^3)}\,dt .
+\]
+Use \eqref{c:eq:two}. By \eqref{c:eq:guard} the missed integral costs at most $160\sqrt a$. For $s<a$ the coefficient is $1+\log a-s+ph(s,p)$, whose supremum on this range tends to $-\infty$. Passing to $a\downarrow0$ proves the claim.
+\end{proof}
+
+\subsection{A continuous test and the two tails}
+Take $d=-.257650$, $n'=360$, $m'=220$, $S=5n'$ and $P=8m'$. Below, $s_i=i/n'$ and $p_j=j/m'$. Write
+\[
+ F(t,z)=\frac{z}{1+tz},\qquad f(s)=d+s-1-\log s .
+\]
+On $[0,5]\times[0,8]$ use bilinear interpolation of a rectangular array $H_{ij}$. All entries are integer multiples of $1/25\,000\,000$. The table is generated and verified by the procedure at the end of the section. It is zero at $s=5$, nonnegative when $s=0$ or when $s\ge4,\ p\le2$, and satisfies \eqref{c:eq:guard}. For the last condition at a negative node use $p_{\min(j+1,P)}$ in both lower bounds containing $p$ and check the inequalities by integer powers. This ensures the bounds on both adjacent cells.
+
+Use $h=0$ for $s\ge5$. For $p\ge8$ specify the following values with linear interpolation in $s$:
+\[
+ h(0,p)=\min(.05,1/p),\qquad
+ h(s_i,p)=\begin{cases}
+  -.55/p&1\le i\le3n',\\
+  0&i>3n'.
+ \end{cases}
+\]
+They match the table at $p=8$, and obey \eqref{c:eq:guard}. For $p\ge8$ the negative part of the integral in \eqref{c:eq:two} has magnitude at most
+\[
+ \frac{1.1\sqrt{3.01}}{7.8}<.245 ,
+\]
+including the factor two. Indeed $p+t^3-.55t\ge7.8$, and the portion with $0\le s-t^2\le3+1/n'$ has length at most $\sqrt{3.01}$. This proves \eqref{c:eq:two} for $1/n'\le s\le3$. For $s<1/n'$ use $ph\le1$, and for $s\ge3$ use $ph\le0$ and the increase of $f$.
+
+When $s\ge5$, a negative term with $t\le1$ requires $p+t^3\ge2$. Its total cost is at most $1.12/(2-.56)$. The negative contribution from $t\ge1$ is bounded in magnitude by
+\[
+ \int_1^\infty\frac{1.12\,dt}{t^3-.56t}=-\log(1-.56)<.83 .
+\]
+Their sum is below $f(5)$. For the rest of the proof $s\le5$, $p\le8$. In the integral $p+t^3\le8+5^{3/2}<20$, so clamping the price array at its last column gives a lower bound, by the explicit tail and monotonicity of $F(t,\cdot)$.
+
+\subsection{Interpolation under translation}
+Write $\Lambda(x)=(1-|x|)_+$. The following elementary inequality avoids taking a worst-case price on each cell. If $v$ is a linearly interpolated sequence, lower each interior node by
+\begin{equation}\label{c:eq:lowernodes}
+ v_j-\bar v_j=\tfrac12(v_{j-1}+v_{j+1}-2v_j)_+ .
+\end{equation}
+Then for any fixed translation $a$, the linear interpolant in $x$ of the node values $\bar v(j+a)$ is bounded by $v(x+a)$, wherever the relevant consecutive nodes are defined. Additional decreases in $\bar v$ are allowed. Indeed, writing $\theta,\delta$ for the fractional parts of $x,a$, the weights on three consecutive nodes from the two interpolations are
+\[
+ (1-\theta)(1-\delta),\quad \theta(1-\delta)+(1-\theta)\delta,\quad\theta\delta .
+\]
+Before lowering, the excess over direct interpolation equals the smaller of the two outside weights times the second difference at the middle. The middle weight is at least twice that smaller weight by the arithmetic-geometric mean inequality.
+
+Form $B$ from $H$ by \eqref{c:eq:lowernodes} along $p$, leaving column zero unchanged and using constant extension from column $P$. Extend $B$ constantly past $P$ as well. Lower row zero further by taking successive running minima in increasing $p$. It remains nonnegative by the check. Cap row one at row zero. Next form $C$ from $B$ by \eqref{c:eq:lowernodes} along $s$, leaving the two end rows unchanged. For row zero use the constant extension into negative $s$, so its second difference is nonpositive. Denote bilinear interpolants by the same letters.
+
+Let $I_H$ denote the integral including the factor two in \eqref{c:eq:two} for the clamped array. Monotonicity and concavity of $F(t,\cdot)$ give
+\begin{equation}\label{c:eq:interpP}
+ I_H(s,p)\ \ge \sum_{j=0}^P \Lambda(m'p-j)\,I_B(s,p_j).
+\end{equation}
+Indeed apply the translation inequality along $p$ for each $s-t^2$ using translation $m't^3$ in node units. For interpolation in $s$, extend the integral in $I_B$ first to $0\le t\le\sqrt5$ using the constant extension below row zero. The correction term
+\[
+ -2\int_{\sqrt s}^{\sqrt5} F(t,B(0,p_j+t^3))\,dt
+\]
+is concave in $s$, because its derivative $F(\sqrt s,B(0,p_j+s^{3/2}))/\sqrt s$ is nonincreasing. On the extended integral apply the translation inequality in $s$ with translation $-n't^2$, followed by concavity of $F$. At each node the tails cancel since $B$ and $C$ have the same extension below zero. Consequently
+\begin{equation}\label{c:eq:interpS}
+ I_B(s,p_j)\ \ge \sum_{i=0}^S \Lambda(n's-i)\,I_C(s_i,p_j).
+\end{equation}
+The positive denominators required in these arguments follow from the bounds below on $C$ and the fact that $B\ge C$. On a negative-$s$ extension both use the nonnegative initial row.
+
+For the left side of \eqref{c:eq:two} use the bilinear upper interpolant with nodal values $p_jH_{ij}+D_{ij}$, where
+\[
+ D_{ij}=\frac1{4m'}\max\{0,H_{i,j-1}-H_{ij},H_{ij}-H_{i,j+1}\}
+\]
+with missing neighbors omitted. This follows by expanding the product on each interval and using $\theta(1-\theta)\le1/4$. For a lower interpolant of $f$ take
+\[
+ f_0=d+\log n'+.35,\qquad
+ f_i=f(s_i)-
+ \begin{cases}
+ .08 & i=1,2,\\
+ 1/(8(i-1)^2)&i\ge3 .
+ \end{cases}
+\]
+On the first interval the minimum difference between $f$ and this interpolant is $\log(1.43)-.35>0$. On the second the largest chord error of $-\log s$ is $-\log\log2-1+\log2<.08$. On subsequent intervals use the second derivative bound. By \eqref{c:eq:interpP} and \eqref{c:eq:interpS}, it now suffices to check
+\begin{equation}\label{c:eq:nodes}
+ p_j H_{ij}+D_{ij}\le f_i+I_C(s_i,p_j).
+\end{equation}
+
+\subsection{Weights and finite verification}
+For node $(i,j)$ and shifts $0\le k\le i$, $l\ge0$, put
+\[
+ w(t)=2\Lambda(n't^2-k)\Lambda(m't^3-l)\ind_{[0,\sqrt{s_i}]}(t),\qquad
+ z=C_{i-k,\min(j+l,P)} .
+\]
+Use concavity once more to bound $I_C(s_i,p_j)$ below by the sum over shifts of $\int w(t)F(t,z)\,dt$. The weight for $k<i$ uses the entire support of the tent product, while at $k=i$ it uses the left half in the first argument. The case $i=0$ is an empty integral. In the check we have
+\[
+ -.8\le C_{ij}\le10,\qquad p_j C_{ij}\ge-1.2 .
+\]
+Thus $z\ge-1/E$ for $E=\max(1.25,\min(l/m',8)/1.2)$. The calculation encloses the support in $[a,b]$ with $b<E$. This ensures positive denominators also in the interpolations above. Equivalently, for every used column the lower bound follows from its index, since a column at an argument at least $t^3$ has index at least $\min(P,\lfloor m't^3\rfloor)$.
+
+Let $W=\int w$ and let $T'$ be an upper bound in $[a,b]$ for the mean of $t$ under this weight, when $W>0$. For $z\ge0$ use convexity in $t$ and monotonicity to bound the contribution below by $W F(T',z)$. For $z<0$ use the chord lower bound for the concave function $F(\cdot,z)$, giving at least
+\begin{equation}\label{c:eq:chord}
+ W F\left(T'+\frac{(b-T')(T'-a)}{E-b-a+T'},z\right).
+\end{equation}
+Indeed at the exact mean and with $E=-1/z$ this equals the integrated chord. The argument of $F$ increases with $T'$ and decreases with $E$. The formula extends to zero-length intervals by continuity.
+
+The independent checker \nolinkurl{verify_upper.cpp} integrates these polynomial weights and their first moments using GMP rationals. It cuts the support at the square and cube roots of the mesh points. Enclose each cut by multiples of $2^{-82}$ at distance at most $2^{-82}$. Use the inner interval for both lower integrals. At each intersection of two pieces the possible missing weight is at most $4\cdot 2^{-82}$, since $w\le2$. For the missing first moment use three times this bound. Divide the upper moment by the lower mass and cap at $b$, taking $b$ if the lower mass vanishes. A zero true weight simply contributes zero.
+
+For the sums, round the mass down for $z\ge0$ and up for $z<0$ to multiples of $2^{-34}$, and the argument of $F$ up to a multiple of $2^{-30}$. The corrected prices $z$ are multiples of $10^{-8}$. Round the denominator $1+tz$ at that scale upwards for nonnegative $z$ and downwards otherwise. Each contribution is rounded down on the $2^{-34}$ scale. The logarithm bound uses range reduction by powers of two and the expansion $2\operatorname{arctanh}((x-1)/(x+1))$ on $[1,2]$ through power $41$, with error below $10^{-18}$ before range reconstruction. The program checks the denominators, support bounds and all $3\,171\,561$ instances of \eqref{c:eq:nodes}.
+
+To reproduce the check run \nolinkurl{python -B verify_upper.py BUILD_DIRECTORY}. The auxiliary program \nolinkurl{propose_upper.cpp} generates the candidate table with floating-point arithmetic. The checker selects integers by rounding these suggestions and verifies the entire set of conditions anew. The minimum positive certified nodal margin is greater than $10^{-5}$ in the recorded run.
+
+
+
+\subsection{A direct test on each finite simplex}\label{c:sec:finiteprice}
+There is a second way to use the same certificate. It avoids any passage through the variable-particle space. In this subsection write
+\[
+ G(s,p)=1-s+p h(s,p),\qquad u(x)=x^{3/2}.
+\]
+Assume $h$ is continuous on the closed quadrant and satisfies \eqref{c:eq:guard}, $p h\le80$, \eqref{c:eq:two} everywhere for $s>0$, and
+\begin{equation}\label{c:eq:motion}
+ G(s-x,p+u(x))-G(s,p)\le Cx
+ \qquad(0\le x\le s,\ p\ge0)
+\end{equation}
+for some $C\ge0$. The table above has these properties. In particular $p h$ is Lipschitz on the rectangle by the finitely many polynomial pieces. Beyond $p=8$ its rows are constants or $\min(.05p,1)$, with bounded slopes in either variable after interpolation. It vanishes for $s\ge5$. Splitting line segments at the seams thus gives a global Lipschitz constant $K$ in the sum metric. Take $C=82+2K$ by separating $x\le1$ from $x>1$. For the Lean statement extend $h$ to the whole plane by taking the positive parts of both arguments.
+
+\begin{proposition}\label{c:prop:directprice}
+Under these hypotheses, if $d\ge-1$, $L=\log n\ge500$, $m=L+d$ and $b=1/n$, then
+\[
+ M_n\le m+6642\sqrt b+\frac{648C+16C^2}{m}.
+\]
+In particular $c\le d$.
+\end{proposition}
+\begin{proof}
+At $y$ in the unit simplex put $X_i=my_i$, $s=m-\sum_i X_i$ and $p=\sum_i u(X_i)$. Assign to coordinate $i$ the weight
+\[
+ W_i(y)=\frac{b+X_i+u(X_i)h(s,p)}{m+G(s,p)}.
+\]
+The weights sum to one and are positive by \eqref{c:eq:guard}. A common upper bound for $\int W_i^{-1}\,dy_i$ over all fibers is an upper bound for $M_n$. Indeed, Cauchy--Schwarz on the fiber then bounds the square of the marginal by this bound times the integral of $W_i f^2$. Integrate in the other coordinates and sum in $i$.
+
+Now $s,p$ denote the two statistics \emph{before} inserting the coordinate. Write $h_x=h(s-x,p+u(x))$, $w_x=b+x(1+\sqrt x h_x)$. We have
+\begin{equation}\label{c:eq:normalized}
+ \int W_i^{-1}\,dy_i
+ =\frac1m\int_0^s\frac{m+G(s-x,p+u(x))}{w_x}\,dx
+ \le \frac{m+G(s,p)}m\int_0^s\frac{dx}{w_x}+\frac{8Cs}{m}
+\end{equation}
+by \eqref{c:eq:motion} and $w_x\ge b+x/8$. With $x=t^2$, $z=h_x$, $D=1+tz$,
+\[
+ \frac{2t}{b+t^2D}+\frac{2z}{D}-\frac{2t}{b+t^2}
+ =\frac{2bz(b+t^2D+t^2)}{D(b+t^2D)(b+t^2)}
+ \le\frac{40b}{b+t^2}\le\frac{80b}{(\sqrt b+t)^2}.
+\]
+For $z\ge0$ use $D\ge1$ and $z\le10$, and for $z<0$ the difference is nonpositive. Thus
+\[
+ \int_0^s\frac{dx}{w_x}\le
+ L+\log(s+b)-2\int_0^{\sqrt s}F(t,h_{t^2})\,dt+80\sqrt b
+ \le m-G(s,p)+81\sqrt b .
+\]
+The last inequality uses \eqref{c:eq:two} and $\log(s+b)\le\log s+\sqrt b$ if $s\ge\sqrt b$. For $0\le s<\sqrt b$, use $\log(s+b)\le\log2-L/2$, $G\le81$, $F\ge-80$ and $L\ge500$. Substitution in \eqref{c:eq:normalized} now gives the claim because
+\[
+ 0<1+G/m\le82,\qquad -G^2+8Cs\le-G^2+8C(81-G)\le648C+16C^2 .
+\]
+\end{proof}
+The modules \nolinkurl{PriceFiber} through \nolinkurl{PriceLimit} prove this implication for the original norm and its limit. The inputs in Lean are \nolinkurl{Regular}, $d\ge-1$ and \nolinkurl{Bellman}. The table construction and verification of the integral inequality for that particular table remain separate from this result.
+
+
+
+\section{A formula without a cutoff}\label{c:sec:poisson}
+Here is another characterization of the constant. It uses only rational operations on finite lists, apart from one additive Euler constant. It is useful for lower bounds and for describing the limiting operator. For certified error bars we still have the two-sided approximation of Theorem~\ref{c:thm:main} and the finite matrices of Section~\ref{c:sec:grid}.
+
+Let $s$ have probability density $e^{-s}$ on $s>0$. Independently let $N$ be a Poisson point process of intensity
+\[
+ \lambda(dx)=e^{-x}\frac{dx}{x^2},\qquad x>0 .
+\]
+We use $\mathbb E$ in this section for their joint law. One may construct $N$ by taking independent processes on a countable partition into intervals of finite intensity, using the finite Poisson density on each. All moment formulas below also follow by passing to the limit from these finite measures. Put
+\[
+ p_k(N)=\sum_{x\in N}x^k\quad(k\ge2),\qquad
+ \mathcal P=\mathbb Q[s,p_2,p_3,\ldots] .
+\]
+These sums have moments of all orders. The two differences of a function $f=f(s,N)$ we use are
+\[
+ D_x f=f(s,N+\delta_x)-f(s,N),\qquad
+ \partial_x^+ f=f(s+x,N)-f(s,N).
+\]
+An integral over $x$ with $N+\delta_x$ is understood up to null sets. Define
+\begin{align}
+ \mathcal Q(f)={}&
+ \mathbb E\big[(1-s+\log s+\euler)f^2\big]
+   -\int_0^\infty\mathbb E\big[(D_x f-\partial_x^+ f)^2\big]x\,\lambda(dx).
+ \label{c:eq:chaosform}
+\end{align}
+
+\begin{theorem}\label{c:thm:free}
+We have the equality
+\begin{equation}\label{c:eq:nocut}
+ c+\euler=\sup_{0\ne f\in\mathcal P}
+             \frac{\mathcal Q(f)}{\mathbb E f^2}.
+\end{equation}
+Both forms in this quotient are rational on $\mathcal P$. In particular if we restrict to weighted degree at most $d$, with weights $1$ for $s$ and $k$ for $p_k$, the largest generalized eigenvalues of the resulting rational matrices increase to $c+\euler$ as $d\to\infty$.
+\end{theorem}
+
+Here are explicit rules for those matrices. For nonnegative integers $r$, let $H_r=\sum_{i=1}^r 1/i$. We have
+\begin{align}
+ &\mathbb E s^r=r!,\quad \mathbb E[s^r(\log s+\euler)]=r!\,H_r,\nonumber\\
+ &\mathbb E\prod_{j=1}^l p_{k_j}
+   =\sum_{\mathcal D}\ \prod_{B\in\mathcal D}
+                         \left(\sum_{j\in B}k_j-2\right)! .
+ \label{c:eq:rationalM}
+\end{align}
+The sum runs over partitions of the labelled positions. For the first line use the gamma integral and its derivative, or integration by parts starting with the logarithmic integral for $\euler$. For the second, expand the product by coincidences of points. A block with total exponent $k$ contributes $\int x^k\lambda(dx)=(k-2)!$. The Poisson factorial integral for distinct points follows directly from the series for the finite Poisson law, then monotone convergence. In $D_x$ replace $p_k$ by $p_k+x^k$. The difference in the square in \eqref{c:eq:chaosform} is divisible by $x$, so only moments $\int x^k x\,\lambda(dx)=(k-1)!$, $k>0$, are needed after expansion. The Gram form is positive definite. Indeed for any list $p_2,\ldots,p_b$, condition on the points outside $(1,2)$ and take exactly $b-1$ points inside. Their joint density is positive, and the Jacobian of these power sums has full rank at distinct points by the Vandermonde formula. Include the independent slack. A polynomial vanishing almost surely therefore vanishes on an open set.
+
+\subsection{Conjugating the cutoff problem}
+For $a>0$ denote by $\Lambda_a$ the mass of $\lambda$ on $[a,\infty)$ and by $N_a$ the restriction of $N$ to that set. For a real function $f$ of $s,N_a$ write
+\[
+ U_j(s,X)=\frac{\exp(-(s+|X|+\Lambda_a)/2)}
+                      {\sqrt{j!}\prod_{i=1}^j x_i}\,f(s,X).
+\]
+This preserves the squared norm. Formula \eqref{c:eq:slackpotential}, extended homogeneously to all norms, becomes
+\begin{equation}\label{c:eq:poissoncut}
+ \mathbb E[(1-s+\log\max(s,a))f^2]
+ -\int_a^\infty\mathbb E[(D_x f-\partial_x^+ f)^2]x\,\lambda(dx).
+\end{equation}
+Indeed the two terms inside the square in \eqref{c:eq:slackpotential} have the same common factor, including an extra $e^{-x/2}$ from either the inserted point or the shifted slack.
+
+Use $f(s,N_a)$ obtained by taking the truncated power sums of any polynomial. For fixed $a$ this is an admissible test in the limit of truncating $s+|X|$ at an increasing bound. Both entries in the difference have the same total radius $s+|X|+x$, so this truncation commutes with taking the difference in the required sense. The integrals converge by the moment bounds, including absolute integrability of the potential. As $a\downarrow0$, the polynomial moments converge by \eqref{c:eq:rationalM} with the integrals restricted at $a$. The loss from changing the logarithm on $0<s<a$ goes to zero by $\int_0^a\log(a/s)\,ds=a$. The difference term converges by the same polynomial expansion as above. Taking the limit in the bound by $c(a)$ proves $\mathcal Q(f)\le(c+\euler)\mathbb E f^2$.
+
+\subsection{Removing the loss in the other direction}
+Take a unit nonnegative vector within $a$ of $c(a)$ for $\mathcal L_a$. We can take bounded components supported at bounded radius by truncation, as $C_a$ is bounded on such a range by \eqref{c:eq:roughR} and its Cauchy--Schwarz proof. Smooth the slack, writing $U$ for the initial vector and putting
+\[
+ \widetilde U_j(s,X)=\left(\int_0^\infty h_\eta(s-t)^2 U_j(t,X)^2\,dt\right)^{1/2},
+ \quad
+ h_\eta(u)=\sqrt{2/\eta}\sin(\pi u/\eta)\ind_{[0,\eta]}(u),
+ \quad \eta=a^{2/3}.
+\]
+The norm remains one. The increase in the mean radius is $\eta/2$, and the mixed pairing $\ip{C_a U}U$ cannot decrease by Cauchy--Schwarz on the common translations. Regarding the square root as a Hilbert norm gives
+\[
+ \|\partial_s\widetilde U\|\le\|h_\eta'\|_2=\pi/\eta .
+\]
+Indeed the derivative in norm is bounded by the norm of the derivative of the vector inside it. One can equivalently apply the reverse triangle inequality to difference quotients and use the fundamental theorem for the piecewise smooth function $h_\eta$.
+
+Let $f_a$ be the inverse image of $\widetilde U$ under the displayed conjugation, ignoring points below $a$. For each fixed $a$ it is bounded, uniformly Lipschitz in $s$, and supported in a bounded interval of $s$. This follows from the bounded original components, the bounded finite-radius support and the translation estimate on $h_\eta$. Moreover
+\[
+ \|\partial_s f_a\|_{L^2(\mathbb P)}\le\tfrac12+\pi/\eta,
+ \qquad
+ \mathbb E[\log(a/s)_+ f_a^2]\le C a^3/\eta^3 .
+\]
+Here $\mathbb P$ denotes the joint probability law and the positive part applies to the logarithm. For the second bound return to $\widetilde U^2$, use $h_\eta(u)^2\le 2\pi^2 a^2/\eta^3$ when $0\le u\le a$, and integrate the logarithm over $0<s<a$. For $0<x<a\le1$ we have $D_x f_a=0$ and
+\[
+ \mathbb E|\partial_x^+ f_a|^2
+       \le e^x x^2\mathbb E|\partial_s f_a|^2
+\]
+by integrating the derivative and shifting the exponential density. Thus passing from \eqref{c:eq:poissoncut} to $\mathcal Q(f_a)-\euler$ costs at most $C(a^3/\eta^3+a^2/\eta^2)$. We conclude
+\begin{equation}\label{c:eq:neardense}
+ \mathcal Q(f_a)\ge c+\euler-Ca^{2/3},\qquad \mathbb E f_a^2=1 .
+\end{equation}
+
+\subsection{Why polynomials suffice}
+We give a density argument because ordinary convergence in squared norm alone is insufficient for \eqref{c:eq:chaosform}. Use the stronger squared norm
+\begin{equation}\label{c:eq:dense}
+ \mathbb E\big[(1+s+|\log s|)|f|^2+|\partial_s f|^2\big]
+       +\int_0^\infty\mathbb E|D_x f|^2 x\,\lambda(dx)
+\end{equation}
+on functions locally absolutely continuous in $s$. It controls the form and its polarized version. For $x<1$ this follows from the preceding translation bound. For $x\ge1$ use
+\[
+ \int_1^\infty\mathbb E |f(s+x,N)|^2 e^{-x}\frac{dx}{x}
+        =\mathbb E[|f(s,N)|^2\log^+ s]
+\]
+by Fubini.
+
+For fixed $a$ interpolate $f_a$ piecewise linearly in $s$ on a bounded interval containing its support in its interior relative to the half-line. The derivatives of these interpolants are interval averages of the derivative, converging in $L^2$ on that interval. This follows first for continuous derivatives and then by density and contractivity of averaging. The other terms converge by bounded convergence, since $D_x$ vanishes for $x<a$ and $x\,\lambda(dx)$ has finite mass above $a$. Thus it suffices to approximate products $\psi(s)g(N_a)$ with $\psi$ continuous piecewise linear of compact support and $g$ bounded.
+
+We use polynomial density for a finite measure on a positive orthant having a finite exponential moment of the sum of the variables. In fact, for a function orthogonal to the polynomials the signed measure given by multiplication by this function has a Laplace transform analytic in a neighborhood of zero, by Cauchy--Schwarz. All derivatives there vanish at zero. The transform vanishes on the positive orthant by continuation along rays. In particular all moments after the change of variables $x_i\mapsto e^{-x_i}$ vanish. Polynomial approximation on a compact cube gives the assertion. For $\psi$ approximate $\psi'$ in $L^2(e^{-s/2}ds)$ by polynomials and integrate from zero, using the same value at zero. The pointwise error is bounded by $C e^{s/4}$ times the derivative error in this norm, proving convergence for both slack terms in \eqref{c:eq:dense}.
+
+We supply the details for $g$. For a symmetric kernel $b$ in $q$ variables let $S_q(b)$ be the sum of $b$ over ordered $q$-tuples of distinct points of $N$, with $S_0$ the constant. Use the differences $D_x$ on functions of configurations alone. Then
+\[
+ g(N_a)=\sum_{q\ge0}\frac1{q!}S_q\!\left(
+   \ind_{\{\min x_i\ge a\}}D_{x_1}\cdots D_{x_q}g(\varnothing)\right)
+\]
+with the indicator one for $q=0$. This is inclusion-exclusion on a finite configuration. The partial sums are bounded by $3^{\#N_a}\|g\|_\infty$, as each iterated difference costs at most $2^q\|g\|_\infty$. The bound with one extra point controls the insertion difference on $x\ge a$. Thus truncation of this series converges in both configuration terms by the exponential moments of the Poisson count.
+
+Set $w(x)=1+x+x^{-2}$ and $v=w\lambda$. For $q\ge1$ we claim
+\begin{equation}\label{c:eq:factorialcore}
+ \mathbb E|S_q(b)|^2+\int\mathbb E|D_x S_q(b)|^2\,x\,\lambda(dx)
+                   \le C_q\|b\|_{L^2(v^{\otimes q})}^2 .
+\end{equation}
+For the first term, expand by the number $j$ of shared points of two ordered tuples. The resulting integrals have the form
+\[
+ \int\left|\int b(X,Y)\,d\lambda^{\otimes(q-j)}(Y)\right|^2
+                 d\lambda^{\otimes j}(X)
+\]
+times finite combinatorial factors. Bound the inner integral by weighted Cauchy--Schwarz, using $\int w^{-1}d\lambda<\infty$ and $w\ge1$. This reasoning applies to $|b|$ by monotone approximation and also justifies absolute convergence. For the second term use $D_x S_q(b)=q S_{q-1}(b(x,\cdot))$ and $x\,\lambda\le v$.
+
+Each of the kernels in the inclusion-exclusion expansion is bounded and supported on $[a,\infty)^q$, so belongs to $L^2(v^{\otimes q})$. There approximate it by symmetric polynomials times $\prod x_i^2$. Indeed $x^4 v(dx)$ is finite with an exponential moment, so divide the kernel by $\prod x_i^2$ and use the polynomial density just proved, followed by symmetrization. The resulting $S_q$ are polynomials in the $p_k$, $k\ge2$, by subtracting coincidences from unrestricted sums. Equation \eqref{c:eq:factorialcore} proves the required convergence. Combining the two approximations of the product and then approximating the finitely many real coefficients by rationals proves the density assertion for $f_a$. Together with \eqref{c:eq:neardense} this completes the proof of Theorem~\ref{c:thm:free}.
+
+
+
+\section{A Laguerre matrix for the same constant}\label{c:sec:laguerre}
+The preceding quotient also admits a matrix in which the number of off-diagonal interactions with the point variables is small. This avoids enumerating set partitions. A vector $u$ has real components $u_{k,\nu}$ where $k\ge0$ and $\nu=(\nu_0,\nu_1,\ldots)$ is a list of nonnegative integers with finite sum. Take $u$ finitely supported. On the counting-measure space of these indices set
+\[
+ (S u)_{k,\nu}=u_{k+1,\nu},\qquad
+ (a_j u)_{k,\nu}=\sqrt{\nu_j+1}\,u_{k,\nu+e_j}.
+\]
+Use the symmetric matrix $B$ acting on the first index only,
+\[
+ B_{kk}=-2k,\qquad B_{k,k+1}=k,\qquad
+ B_{k,k+r}=-1/r\quad (r\ge2).
+\]
+Every sum in the following quadratic form is finite on a finitely supported input.
+
+\begin{corollary}\label{c:cor:matrix}
+We have
+\begin{align}
+ c+\euler=\sup_{u\ne0}\frac{1}{\|u\|^2}\bigg(
+  \ip u{B u}
+  &-\sum_{r\ge1}r\|(a_{r-1}-a_r)u\|^2 \nonumber\\
+  &+2\sum_{r\ge1}\ip{(a_r-a_{r-1})u}{S^r u}\bigg).\label{c:eq:laguerre}
+\end{align}
+One can restrict to $u_{k,\nu}=\sqrt{\nu!}\,v_{k,\nu}$ with rational $v$, where $\nu!=\prod_j\nu_j!$. In these coordinates both forms are rational, since $a_j$ acts on the $v$ entries by multiplication of the entry at $\nu+e_j$ by $\nu_j+1$.
+\end{corollary}
+
+\begin{proof}
+Use the ordinary Laguerre polynomials $L_k$, with generating function
+\[
+ G(z,s)=\sum_{k\ge0}L_k(s)z^k=\frac1{1-z}\exp\left(-\frac{s z}{1-z}\right).
+\]
+Integration in the slack gives
+\begin{align}
+ \mathbb E G(z,s)G(w,s)&=\frac1{1-zw},\nonumber\\
+ \mathbb E s G(z,s)G(w,s)&=\frac{(1-z)(1-w)}{(1-zw)^2},\label{c:eq:laggram}\\
+ \mathbb E(\log s+\euler) G(z,s)G(w,s)&=
+   \frac{\log(1-z)+\log(1-w)-\log(1-zw)}{1-zw}.\nonumber
+\end{align}
+These follow from the exponential integral and its logarithmic moment, and are valid near the origin. Thus the $L_k$ are orthonormal, and multiplication by $s$ has diagonal $2k+1$ and upper off-diagonal $-(k+1)$, with its symmetric counterpart.
+
+For the point variables set $\phi_j(x)=x L_j(x)$. They are orthonormal in $L^2(\lambda)$. Write $N(h)=\sum_{x\in N}h(x)$ when absolutely convergent and
+$\widehat N(h)=\lim_{a\downarrow0}\{N_a(h)-\int_a^\infty h\,d\lambda\}$ for the centered sum, used here for polynomials vanishing at zero. The latter limit exists in every finite $L^p$. Indeed in a centered product moment only set partitions with block size at least two contribute, by expanding the subtractions. Apply this formula to even moments on an interval with endpoints tending to zero. Each block integral tends to zero by square integrability at zero and the order of vanishing. We now use formal power series in finitely many variables $\mathbf z=(z_j)$, writing $h=\sum z_j\phi_j$:
+\begin{equation}\label{c:eq:expvec}
+ \sum_\nu H_\nu(N)\frac{\mathbf z^\nu}{\sqrt{\nu!}}
+ =\exp\left(\widehat N(h)+\sum_{p\ge2}
+                       \frac{(-1)^{p+1}}{p} N(h^p)\right).
+\end{equation}
+Each coefficient involves only finitely many operations. With the cutoff $a$ the right side is the formal expansion of $\exp(-\int_a^\infty h\,d\lambda)\prod_{x\in N_a}(1+h(x))$. Multiplying two such expressions for $h,g$ and taking expectation gives $\exp(\int_a^\infty h g\,d\lambda)$ by the Poisson series. Pass to the limit coefficient by coefficient. Comparison with $\exp(\sum z_j w_j)$ shows that $\mathbb E H_\nu H_\mu=\ind_{\nu=\mu}$. Inserting a point multiplies the series by $1+h(x)$, so
+\[
+ D_x H_\nu=\sum_{j:\nu_j>0}\phi_j(x)\sqrt{\nu_j}\,H_{\nu-e_j}.
+\]
+
+We justify the use of this family in the supremum. The finite span of $H_\nu$ is the real polynomial algebra in the variables $\widehat N(\phi_j)$. In fact the terms $N(h^p)$ for $p\ge2$ are affine linear in those variables coefficient by coefficient, since the $\phi_j$ span the polynomials vanishing at zero. The leading term of $H_\nu$ in the number of centered factors is $\prod_j\widehat N(\phi_j)^{\nu_j}/\sqrt{\nu!}$. This proves the span assertion by induction and includes all polynomials in $p_k$, $k\ge2$. Conversely truncate all the sums at $a$ in any coefficient of \eqref{c:eq:expvec}. These truncated coefficients converge in the two configuration terms of \eqref{c:eq:dense} by moment convergence and the insertion formula with the extra indicator $x\ge a$. A truncated coefficient can first be clipped at increasing heights, giving convergence also of its differences by the Lipschitz bound one of clipping. It is then a bounded cylinder of the type approximated in Section~\ref{c:sec:poisson}. We can therefore use all finite linear combinations of $L_k(s)H_\nu(N)$ in place of the real polynomials in Theorem~\ref{c:thm:free}.
+
+For the remaining calculation write $b_r(x)=L_r(x)-L_{r-1}(x)$ for $r\ge1$. The translation formula from $G$ is
+\[
+ L_k(s+x)-L_k(s)=\sum_{r=1}^k b_r(x)L_{k-r}(s).
+\]
+We have
+\[
+ \int \phi_j b_r\,x\,d\lambda=\ind_{j=r}-\ind_{j=r-1},
+ \qquad
+ \int b_r b_l\,x\,d\lambda=\frac{\ind_{r=l}}{r}.
+\]
+The first identity is ordinary Laguerre orthogonality. For the second multiply the two generating functions
+$\exp(-x z/(1-z))-1$ and $\exp(-x w/(1-w))-1$ and integrate against $e^{-x}dx/x$. The result is $-\log(1-zw)$, by the identity
+$\int_0^\infty (e^{-a x}-e^{-b x})\,dx/x=\log(b/a)$ for $a,b>0$, which follows by integration over the rate between $a$ and $b$.
+
+Finally take $f=\sum u_{k,\nu}L_k H_\nu$. The squared norm of the slack difference, integrated with $x\,d\lambda$, is $\sum_{r\ge1}\|S^r u\|^2/r$. This subtracts $H_k=\sum_{r=1}^k 1/r$ from the diagonal of the slack potential, cancelling the harmonic number from the logarithm in \eqref{c:eq:laggram}. Together with the $1-s$ term the resulting slack matrix is exactly $B$. The Gram matrix of the $\phi_j$ under $x\,d\lambda$ is the multiplication matrix for $s$ above. Its form on a finite list $(v_j)_{j\ge0}$ is $\sum_{r\ge1}r|v_{r-1}-v_r|^2$. This gives the negative sum in \eqref{c:eq:laguerre}. The mixed integral of the two differences gives the last sum. The rational restriction follows by continuity in each finite-dimensional space.
+\end{proof}
+
+
+
+\section{A variational formula for the next coefficient}\label{c:sec:beta}
+The proof above obtains $\beta$ from finite-dimensional maximizers. We can also describe it entirely by the cutoff operators of Section~\ref{c:sec:cutoff}. In this section $a$ tends to zero, $\ell=\log(1/a)$, and $D=C_a-\ell I$. Let
+\begin{align*}
+ \mathcal J(a)=\sup_U\ \big\{\mathcal L_a(U)+
+                        \sqrt a\,\|(D-c(a))U\|^2\big\},
+\end{align*}
+where $U$ has norm one and is supported on $R\le 2\ell$. The supremum is for ordinary scalar sectors. For small $a$ we may take $U\ge0$. Indeed the coefficient of $2\ip{C_a U}U$ after expansion is $1-\sqrt a(\ell+c(a))>0$, and the term with $\|C_aU\|^2$ can only increase under absolute values. Allowing auxiliary labels makes no change, by integration over labels.
+
+\begin{theorem}\label{c:thm:beta}
+With the notation of Theorem~\ref{c:thm:main},
+\begin{equation}\label{c:eq:betaquot}
+ \beta=\lim_{a\downarrow0}\frac{\mathcal J(a)-c(a)}{\sqrt a},
+ \qquad .26<\beta<4.84 .
+\end{equation}
+\end{theorem}
+The numerical bounds here are deliberately coarse. The characterization uses positive quadratic forms for the perturbation, with no input from $M_n$ in the two suprema being computed. We first establish the limit, then bound the coefficient using the slack variable. We write $V\ll W$ to mean $|V|\le C W$ for a constant independent of the small parameter.
+
+\subsection{The limit of the variational quotients}
+At radius $R$ we have $\|C_a\|^2\le R\log(R/a)$ for $R\ge a$ and $C_a=0$ for $R<a$. If $R\ge2\ell$ and $a$ is sufficiently small, then
+\begin{equation}\label{c:eq:farbeta}
+ 1-\ell+2\sqrt{R(\ell+\log R)}-R\le -c_* R
+\end{equation}
+for an absolute $c_*>0$. Indeed after division by $R$, putting $x=\ell/R\le1/2$ gives $-(1-\sqrt x)^2+o(1)$ uniformly. This proves that restricting to $R\le2\ell$ does not change $c(a)$, and in particular $\mathcal J(a)\ge c(a)$.
+
+Choose $U$ within $a$ of the supremum for $\mathcal J(a)$, nonnegative, and put $l=\mathcal L_a(U)$. The norm bound gives
+\begin{equation}\label{c:eq:betaacc}
+ c(a)-l=O(\sqrt a\,\ell^2),\qquad \|D U\|=O(\ell).
+\end{equation}
+Use the argument of Lemma~\ref{c:lm:lower-quant} at $n=\lfloor\exp(a^{-1/8})\rfloor$ with $L=\log n$ and smoothing width $\sqrt a$. Here we have $a\sim L^{-8}$, $N\le2\ell/a$ on the support and $|\E_U r|=O(\ell)$ for $r=R-1-\ell$. For precision, the mixed term in that proof is at least
+$\|(L+D)U\|-O(\sqrt a+L\ell/(na))$, the mean radius is at most $L+\E_U r+O(\sqrt a+L/(na))$, and $\|(L+D)U\|=L+O(\ell)$. Thus the same division gives
+\[
+ c_n\ge l+\frac{\|(D-l)U\|^2}{L+\E_U r}-O(\sqrt a).
+\]
+Since $L|l-c|=o(1)$, \eqref{c:eq:exp} implies $\limsup\|(D-c(a))U\|^2\le\beta$. This proves the desired upper bound for the limit in \eqref{c:eq:betaquot}.
+
+For the other direction take $m=\lceil\exp(1/a)\rceil$ in the transfer argument of Section~\ref{c:sec:coefficient}. Its estimates \eqref{c:eq:cutoffloss} and \eqref{c:eq:transport} use only $a_m\le a$, so they apply to this arbitrary cutoff. The vector $Z$ with labels satisfies
+\[
+ \mathcal L_a(Z)\ge c-O(a),\qquad
+ \|(D-c)Z\|^2=\beta+o(1),\qquad
+ \E_Z R^3=O((1+\ell)^3).
+\]
+These moment bounds use the same cutoff moment estimates as before. The squared mass on $R>2\ell$ is $O(a^{2/3}/\ell)$ by \eqref{c:eq:farbeta} and the upper bound on $c(a)$. Removing this part and normalizing cannot lower the first quotient and changes the second by $o(1)$. In fact at these radii the squared operator norm of $D-c$ is $O(R^2)$, so the discarded contribution tends to zero by H\"older and the third moment bound. Since $a^{2/3}=o(\sqrt a)$, substituting in $\mathcal J(a)$ proves the limit. In particular the vectors chosen in \eqref{c:eq:betaacc} satisfy
+\begin{equation}\label{c:eq:betaground}
+ W=(D-c)U,\qquad \|W\|^2\longrightarrow\beta .
+\end{equation}
+
+\subsection{Approximate stationarity and the slack}
+On $R\le2\ell$ define the positive operator
+\[
+ \mathcal P=c(a)-1+\ell+R-C_a-C_a^* .
+\]
+It has norm $O(\ell)$. In this section $\E$ uses the probability density $U^2$. From \eqref{c:eq:betaacc} we get $\|\mathcal P U\|=O(a^{1/4}\ell^{3/2})$. The proof of Lemma~\ref{c:lm:radius}, using $\E\delta_R=O(\sqrt a\,\ell^2)$ and the support restriction, also gives
+$\|(r-c)U\|=O(a^{1/4}\ell^{3/2})$. In particular
+\begin{equation}\label{c:eq:skew}
+ 2 W=(C_a-C_a^*)U+O_{L^2}(a^{1/4}\ell^{3/2}) .
+\end{equation}
+
+For an inserted coordinate $x\ge a$ use the following functions and abbreviated integral notation, summed over sectors of the remaining configuration:
+\[
+ L_x=x a_x U,\qquad H_x=U(s+x,\cdot),\qquad e_x=L_x-H_x,\qquad
+ \int d\nu=\sum_j\int_a^\infty\int\frac{ds\,dX_j\,dx}{x}.
+\]
+A subscript $x$ on these functions is sometimes omitted inside an integral. With $Y=\max(s,a)$, $V(Y)=Y-1-\log Y$, put
+\[
+ p=\int e_x^2\,d\nu,\qquad q=\E V(Y),\qquad m_1=\E s,\qquad m_2=\E s^2.
+\]
+These symbols denote limiting values, after passage to a subsequence, whenever limits have been taken. Formula \eqref{c:eq:slackpotential} gives
+\begin{equation}\label{c:eq:slackcost}
+ p+q=-c+o(1),\qquad
+ m_1-1-\log m_1\le q+o(1) .
+\end{equation}
+Indeed Jensen applies first to $Y$, with $0\le Y-s\le a$. This also bounds $m_1$ away from zero and gives $m_1<2$ for small $a$, since $-c<.260869$. We may take limits of $p,q,m_1$ on a subsequence.
+
+For every real multiplier $h=h(s)$ of size $O(1+\ell)$ on the support let $\Delta h=h(s+x)-h(s)$. From \eqref{c:eq:skew},
+\begin{equation}\label{c:eq:current}
+ 2\ip{hU}W=\int \Delta h\,L_x H_x\,d\nu+o(1).
+\end{equation}
+Also polarization of \eqref{c:eq:slackpotential} in the form of $\mathcal P$ gives
+\begin{align}
+ \int h(s)e_x^2\,d\nu
+   &=\E[(-c-V(Y))h(s)]+\int\Delta h\,e_x H_x\,d\nu+o(1),\label{c:eq:point1}\\
+ \int h(s+x)e_x^2\,d\nu
+   &=\E[(-c-V(Y))h(s)]+\int\Delta h\,e_x L_x\,d\nu+o(1).\label{c:eq:point2}
+\end{align}
+Indeed the polarized square pairs $e_x$ with $h(s)L_x-h(s+x)H_x$. Replacing $c(a)$ by $c$ and $s$ by $Y$ in the potential costs $o(1)$ even for these multipliers. All expressions here have finite support in the radius for fixed $a$.
+
+
+
+\subsection{First bounds on the moments}
+Set $m_*= \ell+c$. With $h=1$ in \eqref{c:eq:current} we have $\ip{C_a U}U=m_*+o(1)$. The following bounds hold on the limiting subsequence:
+\begin{equation}\label{c:eq:costsplit}
+ m_1\ge1,\qquad
+ \limsup\int x L_x^2\,d\nu\le m_1,\qquad
+ \limsup\int x e_x L_x\,d\nu\le0,\qquad
+ \limsup\int x e_x H_x\,d\nu\le0 .
+\end{equation}
+To verify these estimates, commute $a_x$ past $C_a$ and $C_a^*$. Directly from the sums on sectors, $a_x C_a=C_a a_x$ and
+$a_x C_a^* U=C_a^*a_xU+H_x$. The radius decreases by $x$ under $a_x$, hence
+\[
+ (\mathcal P+x)a_x U=H_x+a_x\mathcal P U .
+\]
+On $x\ge t$ for fixed $t>0$, $\int_t^\infty\|a_x\mathcal P U\|^2dx\le(2\ell/t)\|\mathcal P U\|^2$. The right side goes to zero even after multiplication by any fixed power of $\ell$. Since $\|x(\mathcal P+x)^{-1}\|\le1$, on this range $\|L_x\|\le\|H_x\|+\|a_x\mathcal P U\|$. Moreover $\ip{e_x}{L_x}\le\ip{a_x\mathcal P U}{L_x}$ by positivity, where these products integrate in $s$ and the remaining variables only. This proves on the range $x\ge t$
+\[
+ \int x L_x^2\,d\nu\le m_1+o(1),\quad
+ \int e_x L_x\,d\nu\le o(1),\quad
+ \int x e_x L_x\,d\nu\le o(1),\quad
+ \int x e_x H_x\,d\nu\le o(1).
+\]
+We used $\int x H_x^2\,d\nu\le m_1$ and $e_x H_x=e_xL_x-e_x^2$.
+
+On $a\le x<t\le1$ use
+\begin{equation}\label{c:eq:smalledge}
+ \int_{x<t} e_x^2\,d\nu\le
+ \int_a^t\|x b_x U-U\|^2\,\frac{dx}x
+ \le K_0 t^{2/3}+\eta,\qquad \eta=O(\sqrt a\,\ell^2),\quad \eta\ge0 .
+\end{equation}
+These are the translation identity and \eqref{c:eq:cutoffloss}, using \eqref{c:eq:betaacc}. Also $\int_{x<t} x L_x^2\,d\nu\le 2t(1+p)$. For the unweighted cross term,
+$\int_{x<t}|e_x H_x|\,d\nu=O(t^{1/3}+(1+\ell)\sqrt\eta)$ by summing over dyadic intervals from $t$ down to $a$ and using $\|H_x\|\le1$. The weighted cross terms over this short range are $o(1)$ in the successive limits $a\to0$, $t\to0$, by Cauchy--Schwarz with weight $x$ and the short-range bounds on $L_x,H_x$. For the unweighted combination use
+\[
+ \int e_x L_x\,d\nu
+ =\E(R-s)-\ip{C_a U}U=1-m_1+o(1).
+\]
+Indeed the first term is $\int L_x^2\,d\nu$ and $\|(r-c)U\|=o(1)$ with $r=R-1-\ell$. Equivalently the left side is $p+\ip{C_a U}U-\E\log(Y/a)$, where $\E\log Y=m_1-1-q+o(1)$ and $p+q=-c+o(1)$. The terms involving $p$ cancel. Hence $m_1\ge1$ as claimed.
+
+Now use \eqref{c:eq:point1} and \eqref{c:eq:point2} with $h(s)=s$. The two weighted cross terms just estimated give
+\begin{equation}\label{c:eq:weightedmoment}
+ \E[s V(Y)]\le -c m_1+o(1),\qquad
+ \int(s+x)e_x^2\,d\nu\le -c m_1+o(1).
+\end{equation}
+In particular
+\begin{equation}\label{c:eq:m2new}
+ \tfrac12 m_2\le(\log2-c)m_1+o(1)\le .955 m_1+o(1).
+\end{equation}
+To see this, $s\log s\le s^2/2+(\log2-1)s$ by the tangent inequality for $\log$ at two. Replacing $s$ by $Y$ inside the logarithm costs $O(a)$ after multiplication by $s$, and $Y\ge s$. This proves boundedness of $m_2$ before taking a subsequential limit. We use no bound on $p$ stronger than $0\le p\le-c<.261$.
+
+\subsection{A numerical lower bound}
+Use $h(s)=\sqrt s$ in \eqref{c:eq:current}, writing $L_x=H_x+e_x$. Put
+\[
+ h_*=\int_0^1\frac{1-\sqrt{1-v}}{v}\,dv=2-2\log2,\qquad
+ k_*=\int_0^1\frac{(1-\sqrt{1-v})^2}{v}\,dv=2h_*-1 .
+\]
+After substituting $s'=s+x$, $v=x/s'$, the integral with $H_x^2$ is $h_*\E\sqrt s+O(\sqrt a)$, since the interval $0<x<\min(s',a)$ costs at most $2\sqrt a$. The error from $e_x H_x$ is at most $\sqrt{p k_* m_1}$ by Cauchy--Schwarz. On the left we may center $\sqrt s$ by \eqref{c:eq:current} for $h=1$. Pass to the limit, taking a subsequence for $z=(\E \sqrt s)^2/m_1$. Jensen gives
+\[
+ z\ge \exp(m_1-1-q)/m_1\ge e^{-q}
+\]
+using $\sqrt Y-\sqrt s\le\sqrt a$. Thus
+\begin{equation}\label{c:eq:betasqrt}
+ 2\sqrt{\beta(1-e^{-q})}\ \ge\ h_*e^{-q/2}-\sqrt{p k_*}.
+\end{equation}
+For the last comparison we give explicit rational supporting lines, also checked in Lean. Suppose $\beta\le .26$. By $p+q\le.26095$, $k_*<.227412$ and $h_*>.613705$, \eqref{c:eq:betasqrt} implies
+\[
+ \sqrt{.227412 p}+\sqrt{1.04(1-e^{-q})}\ \ge\ .613705e^{-q/2}.
+\]
+In each square root use $\sqrt x\le(x+t^2)/(2t)$, taking $t=.09533,.45411$ in that order. Use
+\[
+ e^{-q/2}\ge.895386(1+.1105-q/2),\qquad
+ e^{-q}\ge.801716(1+.221-q).
+\]
+These follow from $e^z\ge1+z$ and the exponential series at $-.1105$ and $-.221$. The linear factors are positive throughout the range. Replace $p$ by $.26095-q$ in the upper bound. The resulting affine upper bound on the left minus the right is below $-.00007$ at both $q=0$ and $q=.26095$. This contradiction proves $\beta>.26$.
+
+
+
+\subsection{A numerical upper bound}
+At the arrival slack $s'=s+x$ write $W=(\log Y-c)U+Z$, where
+\[
+ Z(s',X)=\int_a^{s'} e_x(s'-x,X)\,\frac{dx}x .
+\]
+This follows by substituting $L_x=H_x+e_x$ in $C_a U$. Empty intervals contribute zero. The estimate below uses an affine function of $s'$ so that the error can be integrated by \eqref{c:eq:weightedmoment}.
+
+Put
+\[
+ d=\tfrac{17}2,\quad B=\tfrac{17}{14},\quad A=d-B=\tfrac{51}7,
+ \quad b=\exp(-11/2),\quad w(x)=\max(1,(b/x)^{1/3}).
+\]
+For all $s'>0$,
+\begin{equation}\label{c:eq:affineweight}
+ \int_0^{s'}\frac{dx}{x(A+B s'+d(w(x)-1))}\le1 .
+\end{equation}
+For $s'<b$ use the denominator bound $A w(x)$ inside the parentheses and $3/A<1$. For $s'\ge b$ let $z=A+B s'$. For each $u\ge1$,
+\[
+ \frac{z}{z+d(u-1)}\le \frac1u+\frac{(u-1)(z-d)}{d u^2}.
+\]
+This is the tangent inequality at $z=d$, with nonnegative difference $(u-1)(z-d)^2/(d u^2(z+d(u-1)))$. Multiply the integral in \eqref{c:eq:affineweight} by $z$. On $x\le b$ use the tangent with $u=(b/x)^{1/3}$ and integrate $u^{-1},u^{-2}$ against $dx/x$ to obtain $3,3/2$, respectively. The portion $x>b$ contributes $\log(s'/b)$. Therefore the product is bounded by
+\[
+ 3+\frac{3(z-d)}{2d}+\log(s'/b)
+ \le d+\left(1+\frac{3B}{2d}\right)(s'-1)=z .
+\]
+This proves \eqref{c:eq:affineweight}.
+
+Cauchy--Schwarz on each arrival configuration and \eqref{c:eq:weightedmoment} give
+\[
+ \|Z\|^2\le A p+B(-c)m_1+d\int(w-1)e_x^2\,d\nu+o(1).
+\]
+Writing $w-1$ as an integral of $-w'$ and applying \eqref{c:eq:smalledge} yields
+\[
+ \int(w-1)e_x^2\,d\nu\le K_0 b^{2/3}+\eta w(a)<.052+o(1).
+\]
+Here $K_0<2.03$, $2.03\exp(-11/3)<.052$, and $\eta w(a)=O(a^{1/6}\ell^2)$. In particular
+\begin{equation}\label{c:eq:upperz}
+ \limsup\|Z\|^2\le A p+.261 B m_1+.052d.
+\end{equation}
+
+Finally,
+\[
+ \|W\|^2=\|Z\|^2+2\ip{(\log Y-c)U}W-\|(\log Y-c)U\|^2 .
+\]
+The last squared norm is at least $(m_1-1+p)^2+o(1)$ by its component along $U$. Apply \eqref{c:eq:current} with $h=\log Y-c$. In the integral there we may increase $\Delta h$ to $B_0(s,x)=\log((s+x)/s)$ since $L_x H_x\ge0$. We have
+\begin{align*}
+ \int B_0 H_x^2\,d\nu&\le\sum_{i\ge1}i^{-2}<1.645,\qquad
+ \int B_0^2 H_x^2\,d\nu\le2\sum_{i\ge1}i^{-3}<2.405,\\
+ \int xB_0 H_x^2\,d\nu&=m_1+O(a),\qquad
+ \int x^2 H_x^2\,d\nu\le m_2/2 .
+\end{align*}
+Fix $s'=s+x$ and integrate in $v=x/s'$ against $dv/v$. The first line follows by expanding $1/(1-u)$ after $u=1-v$. For the numerical comparisons use $\pi^2/6$ and the first twenty terms with the integral tail bound, or finite sums and tails for both. For the second line use $\int_0^1-\log(1-v)\,dv=1$. Its mean on an initial subinterval is at most one, so the omitted part with $x<a$ costs at most $a$ after multiplication by $s'$.
+
+Use $L_x=H_x+e_x$, the last inequality of \eqref{c:eq:costsplit}, and
+$(B_0-x)e_xH_x\le e_x^2+(B_0-x)^2H_x^2/4$. By \eqref{c:eq:m2new},
+\[
+ \int B_0 L_x H_x\,d\nu
+ \le 1.645+p+\tfrac14(2.405-1.045m_1)+o(1).
+\]
+It follows that
+\begin{align*}
+ \beta\le{}&A p+.261 B m_1+.052d+1.645+p
+       +\tfrac14(2.405-1.045m_1)-(m_1-1+p)^2\\
+ <{}&4.84 .
+\end{align*}
+Indeed on $0\le p\le.261$, $1\le m_1\le2$ the right side of the first line is increasing in $p$. At $p=.261$ it decreases in $m_1$. The corner value at $m_1=1$ is less than $4.839$. This proves the upper bound and finishes Theorem~\ref{c:thm:beta}.
+
+
+
+\section{A faster asymptotic cutoff estimate}\label{c:sec:faster}
+The explicit estimate of Theorem~\ref{c:thm:main} is useful for specifying a numerical error tolerance. For small cutoffs its exponent can be improved, at the expense of an unspecified constant. The idea is to store a change of radius in many existing coordinates of intermediate size. The resulting shift of the slack has to cover only a fluctuation in their weighted count.
+
+\begin{theorem}\label{c:thm:faster}
+With $\rho=\sqrt3-1$,
+\[
+ 0\le c(a)-c=O(a^\rho)\qquad(a\downarrow0).
+\]
+\end{theorem}
+Here $\rho$ denotes the exponent only in this section. Write $\ell=\log(1/a)$ and set
+\[
+ b=a^{1-\rho},\qquad \eta=a^{1-\rho/2},\qquad
+ \delta^2=b^\rho+c(2b)-c .
+\]
+We take $a$ so small that $2b<1$. Thus $\delta\to0$ by Theorem~\ref{c:thm:main}.
+
+\subsection{A decreasing trial and localization}
+Choose a nonnegative unit trial $U$ supported on $R\le2\ell$, with
+$c(a)-\mathcal L_a(U)\le a^{40}$. We may take $U_j$ at fixed $R$ to be nonincreasing in each position on $[a,\infty)^j$, with zero extension. To justify this, \eqref{c:eq:farbeta} permits the support restriction. On that space put
+\[
+ A=1-\ell+C_a+C_a^*-R,\qquad \mathcal P=c(a)-A .
+\]
+The operator $A$ has norm $O(\ell)$. Adding a multiple $kI$ with $k=O(\ell)$ sufficiently large gives a positive semidefinite operator preserving nonnegativity and this monotonicity. In fact, at fixed $R$ removal shortens the integration interval as a retained position increases, and the adjoint sums omissions and restricts to the allowed simplex. Start with the constant one on every allowed sector of the restricted space. This is a finite-norm vector and dominates a positive multiple of every bounded nonnegative vector there. By positivity preservation its spectral support for $A+kI$ reaches the norm. Indeed the norms of its powers dominate, up to a fixed factor for each bounded test, the norms of the powers on that test, and bounded tests are dense. By the spectral theorem normalizing the successive powers gives Rayleigh quotients tending to the norm. This proves the choice of $U$, with
+\[
+ \|\mathcal P U\|\le C\sqrt\ell\,a^{20}.
+\]
+
+Fix a nonnegative $C^2$ function $\varphi$ supported inside $(1,2)$ with
+$\int_1^2\varphi(x)\,dx/x^2=1$. Set $\omega(x)=b\varphi(x/b)$ and
+$P=\sum_i\omega(x_i)$. For any unit vector $W$ in the restricted space, \eqref{c:eq:cutoffloss} and the reverse triangle inequality give
+\begin{equation}\label{c:eq:localcount}
+ \left(\sqrt{\E_W P}-1\right)^2
+ \le \int_b^{2b}\omega(x)\|x b_x W-W\|^2\frac{dx}{x^2}
+ \le C\big(\delta^2+\ip{W}{\mathcal P W}\big).
+\end{equation}
+We used \eqref{c:eq:isometry}, $\int\omega(x)\,dx/x^2=1$ and $\omega(x)\le Cx$. It follows that the form of $\mathcal P$ is at least $\delta^2$ times the squared norm on vectors supported on either $P\ge1+C_0\delta$ or $P\le1-C_0\delta$ separately, for a sufficiently large fixed $C_0$. Indeed if the form were smaller, \eqref{c:eq:localcount} would bound $|\E_W P-1|$ by a fixed multiple of $\delta$.
+
+For completeness, there is a fixed $K$ such that
+\begin{equation}\label{c:eq:highprob}
+ \Pr_U(|P-1|\ge K\delta)=O(a^{12}).
+\end{equation}
+To see this choose one sign and write $G_i=\{\pm(P-1)\ge(C_0+i)\delta\}$. For $i\ge1$ take $\chi$ to be zero outside $G_i$, one on $G_{i+1}$ and linear between. On removing any coordinate, $P$ changes by at most $C b<\delta$. If the cutoff changes, both configurations are in $G_{i-1}$ and the removed position is in $[b,2b]$. Expansion gives
+\begin{align*}
+ \delta^2\Pr_U(G_{i+1})
+ &\le\ip{\chi U}{\mathcal P\chi U}\\
+ &\le \|\mathcal P U\|+
+ C b^2\delta^{-2}\ip{\ind_{G_{i-1}}U}{C_{[b,2b]}\ind_{G_{i-1}}U}.
+\end{align*}
+Indeed after subtracting $\ip{\chi^2U}{\mathcal P U}$ the mixed integrand has just the squared difference of cutoffs as multiplier. The last pairing is bounded by $C\ell\,\Pr_U(G_{i-1})$ by the radius bound. Since $\ell b^2/\delta^4\le\ell b^{2-2\rho}$ is bounded by a fixed positive power of $a$, iteration a fixed number of times proves \eqref{c:eq:highprob}.
+
+Multiply $U$ by a cutoff $\chi(P)$ equal to one on $|P-1|\le K\delta$, zero on $|P-1|\ge(K+1)\delta$, linear in between, and renormalize to $V$. Thus $\|U-V\|=O(a^6)$ and $\mathcal L_a(V)\ge c(a)-O(\ell a^6)$. Also
+\begin{equation}\label{c:eq:middlecount}
+ \E_U\#\{x_i\in[b,2b]\}\le C/b,\qquad
+ \int_b^{2b}\ip{b_x V}V\,dx\le C.
+\end{equation}
+For the first inequality use $\int_b^{2b} x\|b_x U\|^2dx\le C$ by \eqref{c:eq:cutoffloss} and the triangle inequality. The second follows in the same way by Cauchy--Schwarz with $dx/x$ and $x\,dx$.
+
+\subsection{Moving the middle interval}
+Work in the coordinates $(R,X)$ where $R=s+|X|$. Temporarily allow arbitrary real $R$ and extend the trials by zero. For $|\theta|\le2\eta$ use the increasing diffeomorphism
+\[
+ \tau_\theta(x)=x+\theta\omega(x).
+\]
+It is the identity outside $[b,2b]$. Write $D_\theta$ for its unitary push-forward in all particle positions, with the factor $\prod_i\tau_\theta'(x_i)^{-1/2}$ at the image point. Keep $R$ fixed in $D_\theta$. Set
+\[
+ \zeta=(K+1)\eta\delta,\qquad
+ V_\theta(R,X)=(D_\theta V)(R-\theta-\zeta,X).
+\]
+For $|\theta|\le\eta$ the image slack is $s+\zeta+\theta(1-P)$, which is nonnegative on the support. Thus these are valid trials in the original space, of mean radius increased by $\zeta+\theta$. Changing variables on each incident pair of configurations gives
+\begin{equation}\label{c:eq:middlemotion}
+ \ip{C_a V_\theta}{V_\theta}
+  =\int_a^\infty \sqrt{1+\theta\omega'(x)}\,\ip{b_x V}V\,dx.
+\end{equation}
+The two configurations have the same total radius, and all factors on common positions cancel. An omitted position only increases slack, so the restriction to the simplex creates no missing term.
+
+We use the estimate
+\begin{equation}\label{c:eq:middleangle}
+ \|D_\theta V-D_{\theta'}V\|^2
+  \le C\big(u/b+u^2/\delta^2\big),\qquad
+ u=|\theta-\theta'|,\qquad |\theta|,|\theta'|\le2\eta .
+\end{equation}
+First use $U$ and take $\theta'\ge\theta$. The map
+$\xi=\tau_{\theta'}^{-1}\tau_\theta$ satisfies
+$\xi(x)\le x$, $|\xi(x)-x|\le C u\omega(x)$ and
+$|\log \xi'(x)|\le C u$ on $[b,2b]$. These follow by the inverse Lipschitz bound, $\|\omega'\|_\infty=O(1)$ and $\|\omega''\|_\infty=O(1/b)$. Changing variables by $\tau_\theta$ in the inner product and using the monotonicity of $U$ at fixed radius yields
+\[
+ \ip{D_\theta U}{D_{\theta'}U}
+ \ge \E_U\exp(-C u\,\#\{x_i\in[b,2b]\})\ge1-C'u/b
+\]
+by \eqref{c:eq:middlecount}. For $\chi U$ move the multiplier to a common side of the difference. Its two arguments, the counts at $X$ and $\xi X$, differ by at most $C u P(X)$. If either cutoff is nonzero both counts are bounded, so the change of multiplier costs $O(u/\delta)$ in norm. This proves \eqref{c:eq:middleangle} after normalization.
+
+
+
+\subsection{Completing the estimate}
+Choose an even smooth function $k$ supported inside $(-1,1)$ of $L^2$ norm one, set $k_\eta(t)=\eta^{-1/2}k(t/\eta)$ and take
+\[
+ W=\left(\int k_\eta(\theta)^2 V_\theta^2\,d\theta\right)^{1/2}.
+\]
+By Cauchy--Schwarz in $\theta$ the mixed pairing for $W$ is at least the average for $V_\theta$. In \eqref{c:eq:middlemotion} the linear term cancels and the error costs $O(\eta^2)$ by \eqref{c:eq:middlecount}. Hence
+\[
+ \mathcal L_a(W)\ge c(a)-C(\ell a^6+\eta^2+\zeta).
+\]
+To compare $P_x W$ with $W$ for $0<x<a$, use the reverse triangle inequality in the averaging variable and align $\theta$ on the shifted side with $\theta+x$ on the other side. At these two parameters the changes of total radius coincide. Applying \eqref{c:eq:middleangle} and the $L^2$ estimate on translation of $k_\eta$ gives
+\[
+ \|P_x W-W\|^2\le C(x^2/\eta^2+x/b+x^2/\delta^2).
+\]
+In this comparison the extra parameter range up to $2\eta$ may be used on the enlarged space with unrestricted $R$. The two actual averages are supported on nonnegative slack, so their distance has not changed.
+
+For a fixed nonnegative trial $W$ of bounded radius and unit norm we have
+\[
+ c\ge\mathcal L_a(W)-\int_0^a\|P_x W-W\|^2\frac{dx}x .
+\]
+For instance use \eqref{c:eq:Jpair} and \eqref{c:eq:Jradius} on both sides with the same $W$, letting the number of positions tend to infinity. Use $\ip{P_x W}W=1-\|P_x W-W\|^2/2$ and dominated convergence for the error when the displayed integral is finite. It follows that
+\[
+ c(a)-c\le C(\ell a^6+\eta^2+\eta\delta+
+                           a^2/\eta^2+a/b+a^2/\delta^2).
+\]
+Here $a^2/\eta^2=a/b=a^\rho$ and $\eta b^{\rho/2}=a^\rho$ since $\rho^2+2\rho=2$. Thus for $G(a)=(c(a)-c)/a^\rho$ we have
+\[
+ G(a)\le C_1(1+\sqrt{G(2a^{1-\rho})})
+\]
+for all sufficiently small $a$. Iteration gives boundedness. Indeed stop the recursion when the argument exits a fixed small interval $(0,c_1)$, so the terminal values are bounded by Theorem~\ref{c:thm:main}. We may take $c_1$ such that $2c_1^{1-\rho}<1$. A large constant dominating those terminal values and at least $C_1$ times one plus its own square root propagates backwards. This proves Theorem~\ref{c:thm:faster}.
+
+
+
+\section{A strict lower correction at the following order}\label{c:sec:next}
+Set $T_0=\log n+c$. The lower bound obtained by division in Section~\ref{c:sec:coefficient} can be improved beyond the natural denominator $T_0$. The improvement uses the energy of the vector giving $\beta$ under the unperturbed cutoff form.
+
+\begin{theorem}\label{c:thm:next}
+We have
+\begin{equation}\label{c:eq:next}
+ \liminf_{n\to\infty}T_0^2\left(M_n-T_0-\frac{\beta}{T_0}\right)
+       \ge \frac{\beta^2}{18}.
+\end{equation}
+In particular the lower limit of
+$(\log n)^2(M_n-\log n-c-\beta/\log n)$ is at least $-c\beta+\beta^2/18>.0707$.
+\end{theorem}
+This is a one-sided estimate. We do not infer that the expression on the left of \eqref{c:eq:next} has a finite limit.
+
+\subsection{An accurate trial for both forms}
+Use $a=L^{-36}$, $\ell=\log(1/a)$, $r=R-1-\ell$, and write
+\[
+ K=C_a-(\ell+c)I,\qquad
+ P=c(a)-1+\ell+R-C_a-C_a^* .
+\]
+Work on $R\le 2\ell$, with auxiliary labels allowed. All these operators preserve the total radius, so the restriction to this set commutes with them. We have $P\ge0$ and $\|K\|+\|P\|=O(\ell)$. There are nonnegative unit vectors $U$ on this space such that, for $W=K U$,
+\begin{align}
+ &\|P U\|+\|(r-c)U\|=O(L^{-10}),\qquad
+ \|W\|^2=\beta+O(L^{-6}),\label{c:eq:betterU}\\
+ &\mathcal L_a(U)\ge c-O(a),\qquad
+ 2W=(C_a-C_a^*)U+O_{L^2}(L^{-10}).\label{c:eq:betterW}
+\end{align}
+Indeed take the transferred vector $Z$ of Section~\ref{c:sec:coefficient} with $m$ so large that $a_m\le a$, $|B_m-\beta|\le a$ and $(1+\ell_m)/\sqrt{\log m}\le a$. The argument for \eqref{c:eq:transport} uses only the ordering of the cutoffs, as in Section~\ref{c:sec:beta}. It gives
+\[
+ \mathcal L_a(Z)\ge c-O(a),\qquad
+ \|K Z\|^2=\beta+O(a^{1/3}),\qquad
+ \E_Z R^3=O(\ell^3).
+\]
+By \eqref{c:eq:farbeta} the squared mass at $R>2\ell$ is $O(a^{2/3}/\ell)$. Removing that part and normalizing increases the first quotient or leaves it unchanged. The squared norm of $K Z$ on the removed part is $O(\ell^2 a^{2/9})$ by \eqref{c:eq:roughR}, H\"older and the third moment. This proves the norm estimate on $W$. Next $\ip U{P U}=O(a^{2/3})$, giving $\|PU\|=O(\sqrt\ell\,a^{1/3})$. The dilation estimate in Lemma~\ref{c:lm:radius}, now with $\E_U\delta_R=O(a^{2/3})$ and $R\le2\ell$, gives the same bound on $\|(r-c)U\|$. Finally
+\[
+ K+K^*=(r-c)I+(c(a)-c)I-P
+\]
+proves \eqref{c:eq:betterW}. We will use also $\ip U W=O(L^{-10})$ and $\|(r-c)W\|=O(L^{-9})$, the latter by commutation.
+
+\subsection{A uniform lower bound on the energy of the correction}
+We claim
+\begin{equation}\label{c:eq:PW}
+ \liminf_{n\to\infty}\ip W{P W}\ge \frac{2\beta^2}{9}.
+\end{equation}
+For an interval $I\subset[a,\infty)$ of finite length, nonnegativity of $U$ gives
+\begin{equation}\label{c:eq:adjcut}
+ \|C_I^*U\|^2\le \|C_I U\|^2+|I| .
+\end{equation}
+To see this work at each radius separately. In the square of the sum of omissions, the equal-index term after integration is
+$\E_U |I\cap[a,s]|$, at most $|I|$ after integrating the remaining variables and radii. In sector $j$ of the original vector, the other terms give
+\[
+ j\int U_j(Y,x) U_j(Y,y)\,
+  \ind_{\{|Y|+x+y\le R\}}\ind_{\{x,y\in I\}}\,dY\,dx\,dy
+\]
+with zero extension and $j-1$ common positions. Dropping the restriction on the sum gives precisely the sector contribution to $\|C_I U\|^2$. Thus \eqref{c:eq:adjcut} holds, and the same comparison with the same error holds after subtracting any common real scalar from both operators.
+
+Take $b=2^{-21}$ and $I=[a,b)$. As in \eqref{c:eq:transport} use \eqref{c:eq:cutoffloss} and \eqref{c:eq:betterW} on intervals of the form $[v/2,v)$, shortening the last one at $a$. The estimate on the piece at $v$ is at most
+$\sqrt{\log 2}\,(K_0 v^{2/3}+O(a))^{1/2}$ in norm. Hence
+\[
+ \limsup\|(C_I-\log(b/a))U\|
+ \le\frac{\sqrt{K_0\log 2}\, b^{1/3}}{1-2^{-1/3}}<.046 .
+\]
+The same strict bound holds for $C_I^*$ by \eqref{c:eq:adjcut} (use $K_0<2.03$, $\log2<.694$, $2^{-1/3}<.794$ and add $b$ to the square). Consequently for $C_b=C_{[b,\infty)}$ we have
+\begin{align}
+ \limsup\ip U{C_b U}
+   &\le 21\log 2+c+.046<14.37,\label{c:eq:Cb1}\\
+ \liminf\ip W{(C_b-C_b^*)U}
+   &\ge 2\beta-.092\sqrt\beta>1.81\beta .\label{c:eq:Cb2}
+\end{align}
+For the first use $\ip U W=o(1)$ and $\log 2<.694$, and for the second use \eqref{c:eq:betterW} and $\beta>.26$.
+
+Let $N_b$ multiply by the number of positions at least $b$. Its norm on the restricted space is $O_b(\ell)$. Directly from the change of count along each edge, with $[X,Y]=XY-YX$,
+\[
+ [N_b,P]=C_b-C_b^*,\qquad
+ [N_b,[P,N_b]]=C_b+C_b^* .
+\]
+The second identity gives
+$\ip{N_b U}{P N_b U}=\ip U{C_b U}+\ip{N_b^2 U}{P U}$.
+The first gives
+$\ip W{(C_b-C_b^*)U}=-\ip W{P N_b U}+o(1)$
+by \eqref{c:eq:betterU}. Thus \eqref{c:eq:Cb1}, \eqref{c:eq:Cb2} and Cauchy--Schwarz in the form of $P$ give the desired bound, since $1.81^2/14.37>2/9$.
+
+
+
+\subsection{Tilting the input of the removal}
+Put $Y=U-W/(2T_0)$ and $Y_0=Y/\|Y\|$. We use $Y_0$ as the input of the quotient in Lemma~\ref{c:lm:lower-quant}. In the present notation the bound is
+\begin{equation}\label{c:eq:Ytest}
+ M_n\ge \frac{\|(T_0+K)Y_0\|^2}{T_0+\E_{Y_0}(r-c)}-o(L^{-2}).
+\end{equation}
+Here is why the different cutoff and the possible sign of $Y_0$ cause no problem. Replace $Y_0$ by $|Y_0|$ before applying the test. The denominator does not change and the numerator cannot decrease since $T_0+K=(L-\ell)I+C_a$ preserves nonnegativity. In \eqref{c:eq:Jpair} use partner $(T_0+K)|Y_0|$ normalized to a unit vector. Both vectors have at most $2\ell/a$ positions, $o(n)$, and radius at most $2\ell$. Smooth both in slack at width $a^{1/2}$. Exactly as in the proof of Lemma~\ref{c:lm:lower-quant}, the pairing is bounded below by the norm of this unnormalized partner less $O(a^{1/2}+L\ell/(na))$, and the radius is bounded above by $L+\E_{Y_0}r+O(a^{1/2}+L/(na))$. The norm of the partner before normalization and the radius denominator are both asymptotic to $L$. Squaring and dividing gives \eqref{c:eq:Ytest}.
+
+Write $p_W=\ip W{P W}=O(\ell)$. The identities after \eqref{c:eq:betterW} and radius preservation give
+\[
+ \E_{Y_0}(r-c)=O(L^{-9}),\qquad
+ \|Y\|^2=1+O(L^{-2}),\qquad
+ 2\ip W{K W}=-p_W+O(L^{-9}).
+\]
+In the quotient subtract $T_0$ first. Its numerator after this subtraction, with denominator unchanged, is
+\[
+ T_0\big(c(a)-c-\ip{Y_0}{P Y_0}\big)+\|K Y_0\|^2.
+\]
+In fact $K+K^*=(r-c)I+(c(a)-c)I-P$. The first term is
+$-p_W/(4T_0)+o(L^{-1})$ by \eqref{c:eq:betterU} and $c(a)-c=O(a^{2/3})$. The second is
+\[
+ \frac{\|W\|^2-\ip W{K W}/T_0+\|K W\|^2/(4T_0^2)}{\|Y\|^2}
+      =\beta+\frac{p_W}{2T_0}+o(L^{-1})
+\]
+since $\|K W\|=O(\ell)$ and $\ell^2=o(L)$. We obtain
+\[
+ M_n\ge T_0+\frac{\beta}{T_0}+\frac{p_W}{4T_0^2}-o(L^{-2}).
+\]
+Together with \eqref{c:eq:PW} this proves Theorem~\ref{c:thm:next}. For the last assertion of the theorem use $1/T_0=1/L-c/L^2+O(L^{-3})$, the numerical bounds on $c$, and $\beta>.26$.
+
+
+
+\appendix
+
+\section{All-dimension lower bound via tilted trials}\label{c:sec:tilt}
+We include a simpler trial with a separate formal verification. Its constant is weaker than the one in Section~\ref{c:sec:lower}. It applies at every finite dimension and has a weighted version.
+
+Put
+\[
+ \alpha=35/74,\qquad b=97/37,\qquad p(x)=1+\alpha x,\qquad H(s)=2+5s .
+\]
+Define
+\[
+ E(a)=\int_0^\infty \frac{e^{-t}}{a+t}\,dt,\qquad
+ J(a)=\int_0^\infty \frac{e^{-t}p(t)^2}{a+t}\,dt
+      =(1-\alpha a)^2 E(a)+2\alpha+\alpha^2(1-a).
+\]
+\begin{theorem}\label{c:thm:tilt}
+For any list of nonnegative weights $u_i$, and any positive $a_i$ with sum $b$, the weighted simplex variational norm satisfies
+\[
+ M(u)\ge\min_i u_i J(a_i).
+\]
+Consequently
+\[
+ M_n\ge J(b/n),\qquad
+ c\ge-\euler+2\alpha+\alpha^2-\log b>-.37136,\qquad
+ M_n>\log n-.37136\quad(n\ge1).
+\]
+\end{theorem}
+\begin{proof}
+In the free slack representation, use the trial
+\[
+ f(s,X)=e^{-(s+|X|)/2}H(s)\prod_i\frac{p(x_i)}{a_i+x_i}
+\]
+on the box $0\le x_i\le L,\ 0\le s\le2L$, and zero elsewhere. At any fixed $X$ in its box write $W=e^{-|X|}\prod_i(p(x_i)/(a_i+x_i))^2$. The radius integral in $s$ costs at most
+\[
+ W\int_0^\infty(s+|X|) e^{-s}H(s)^2\,ds
+       =W(194+74|X|)=74 W\sum_i(a_i+x_i).
+\]
+For the $i$th line term put $x=x_i$, substitute $t$ for $x$, and shift $s$ to $s+x-t$ to preserve the total radius. Keep just $0\le t\le L$ and $t\le s\le t+L$. With $Q(x,t)=74+35(x+t)+25xt$,
+\begin{align*}
+ \int_t^{t+L}e^{-s}H(s)H(s+x-t)\,ds
+ &=e^{-t}\big(Q(t,x)-e^{-L}Q(t+L,x+L)\big)\\
+ &\ge 74 e^{-t}(1-2(1+L)^2e^{-L})p(t)p(x).
+\end{align*}
+Indeed $Q(t,x)\ge74p(t)p(x)$ and $Q(t+L,x+L)\le148(1+L)^2p(t)p(x)$ by expansion. The remaining factor in the line pairing is $W(a_i+x)p(t)/((a_i+t)p(x))$. Therefore the integrated line contribution is at least
+\[
+ 74W(a_i+x_i)(1-2(1+L)^2e^{-L})
+                  \int_0^L \frac{e^{-t}p(t)^2}{a_i+t}\,dt.
+\]
+Sum with the weights and let $L$ increase to infinity. The weighted version of the free radius comparison follows by integrating the variational bound at each radius. This gives the first claim.
+
+Take $a_i=b/n$ and use $E(a)\ge-\euler-\log a$, as in the original library. Passing to the limit gives the bound on $c$, since $a\log a\to0$. For the decimal estimate use $\log b<.9637931$ by the lower exponential series through degree twelve, and $\euler<.577216$. For the latter, the sequence
+$H_k-\log k-1/(2k+1)$ decreases to $\euler$ for $k\ge1$, by $\log(1+1/k)\ge2/(2k+1)$. Here $H_k$ is the harmonic sum. At $k=1024$ use
+\[
+ 10^{12} H_{1024}\le
+  \sum_{i=1}^{1024}(\lfloor10^{12}/i\rfloor+1)
+   =7509175672864,\qquad \log 1024=10\log 2.
+\]
+Finally the bound for all $M_n$ follows from $M_n\ge\log n+c$.
+\end{proof}
+
+The proof in \nolinkurl{lean/Tilt.lean} uses the simplex operators of the project. It applies directly to the original definitions of the weighted norm $M(u)$, the unweighted norm $M_n$ and the limiting constant $c$. The declarations \nolinkurl{weighted_lower}, \nolinkurl{unweighted_lower}, \nolinkurl{constant_lower}, \nolinkurl{constant_numeric} and \nolinkurl{all_dimensions} are in the namespace \nolinkurl{XorOpenProblems.Tilt}. This formal verification covers the present section only.
+
+
+
+\section{Finite-comparison proof of the inverse-logarithmic expansion}\label{c:sec:directbeta}
+
+This section gives an independent proof of the expansion in Theorem~\ref{c:thm:main}. It also gives a slightly stronger lower bound on $\beta$. The comparison, the limit and the positivity argument are formalized in Lean. We only need the symmetric extremizer, the radius scaling, $\log n-1\le M_n\le\log n+1$ and $c_n\to c$ with $c_n\ge c$. In particular, the proof does not use~\eqref{c:eq:inputs} or an asymptotic estimate for the increments.
+
+\begin{theorem}\label{c:thm:leanbeta}
+Let $E_n=(\log n)(M_n-\log n-c)$. Then $E_n\to\beta$ with $\beta>.15481$. For all sufficiently large $n$,
+\begin{equation}\label{c:eq:allscale}
+ \sup_{m\ge n}E_m\le E_n+
+ 404000\frac{(12\log\log n)^3}{\log n}.
+\end{equation}
+If $c\ge-.260869$, then $\beta>.2602$.
+\end{theorem}
+The last implication and the unconditional lower bound are separate Lean theorems. The hypothesis in the last implication is supplied by the external lower certificate in Section~\ref{c:sec:lower}.
+
+\subsection{One interval for both directions}
+
+Use $0<\eta\le1$, $a=\eta^2$, and $h=-\log a$. Call a nonnegative coordinate small if it is less than $a$, and large otherwise. Let $S(X)$ be the sum of the small coordinates, and put $S(x)=x\ind_{[0,a)}(x)$ for a single coordinate. All tests below are nonnegative bounded Borel functions with pointwise symmetry and zero extension. Write $P F$ for the last marginal. For a test of $N$ coordinates on the simplex of radius $T$, symmetry and the norm definition give
+\[
+ N\|P F\|^2\le T M_N\|F\|^2 .
+\]
+The test $F_w$ retains only configurations with $S(X)\le w\le S(X)+\eta$. Its squared norm integrates to $\eta\|F\|^2$ in $w$.
+
+Take $T=M_m$ and let $F$ be an extremizer in dimension $m$. At an output $Y$, $P F_w(Y)=P F(Y)$ throughout the interval $S(Y)+a\le w\le S(Y)+\eta$. Thus $\int\|P F_w\|^2\,dw\ge(\eta-a)\|P F\|^2$. There is a $w\in[0,T+\eta]$ for which $f=F_w$ has positive norm and
+\begin{equation}\label{c:eq:pick}
+ m\|P f\|^2\ge(1-2\eta)T^2\|f\|^2.
+\end{equation}
+Here the spare $a$ of interval length ensures strict room in the averaging argument. Put $R=T+2\eta-w>0$. On the support of $f$ the sum of the large coordinates is at most $R$.
+
+For the converse, let $f$ be any test in dimension $N$ with sum of large coordinates at most $R$. Then $f_w$ has radius at most $R+w$ for $w\ge0$. Integrate the norm bound for $f_w$. The overlap of $[S(Y),S(Y)+\eta]$ with the interval for $(Y,x)$ has length $\eta-S(x)$. Cauchy--Schwarz in $w$ therefore gives
+\begin{equation}\label{c:eq:charged}
+ N\left\|\int_0^\infty (1-S(x)/\eta) f(\cdot,x)\,dx\right\|^2
+ \le M_N\left((R+\eta)\|f\|^2+\int S(X)f(X)^2\,dX\right).
+\end{equation}
+The loss in amplitude is proportional to the individual small coordinate. Replacing $S(x)$ by $a$ throughout would lose a multiple of $\eta\log N$ in the next limiting argument.
+
+\subsection{Compress and insert}
+
+At fixed $R$ a profile $U$ consists of symmetric functions $U_j$ on $j$ large coordinates with sum at most $R$, vanishing off that set. Only $j\le R/a$ are possible. Write
+\[
+ (CU)_j=\sqrt{j+1}\,P U_{j+1},\qquad
+ \|U\|^2=\sum_j\|U_j\|^2 .
+\]
+For a unit profile set
+\[
+ p=\ip{CU}U,\quad V=\|CU\|^2-p^2,\quad l=1-h+2p-R .
+\]
+The following two comparisons use the same $p,V,l$.
+
+\paragraph{Compression.}
+For the window in \eqref{c:eq:pick} take
+\[
+ U_j(X)=\binom mj^{1/2}\ind_{\{\text{all large}\}}(X)
+     \left(\int_{[0,a)^{m-j}} f(X,Z)^2\,dZ\right)^{1/2}/\|f\|.
+\]
+The binomial multiplicities give $\|U\|=1$. Put $b=1/m$, $B=\log(1+ma)$ and $d=(B+1+w)/2$. Then
+\begin{equation}\label{c:eq:compress}
+ (1-2\eta)T^2\le \|dU+CU\|^2=(d+p)^2+V .
+\end{equation}
+Indeed apply the same grouping to $\sqrt m\,P f/\|f\|$ with $m-1$ coordinates. For given $j$ large coordinates take the $L^2$ norm over $k=m-1-j$ small ones inside the marginal integral by Minkowski. The part from inserting $x\ge a$ contributes at most $(CU)_j$, since $m\binom{m-1}j=(j+1)\binom m{j+1}$. In the remaining part, Cauchy--Schwarz with weight $x+b$ costs $B$ in the squared bound. Symmetry in all $k+1$ small coordinates allows $x+b$ to be replaced under the integral by the average of the weights, at most $(w+1)/(k+1)$. Since $m\binom{m-1}j=(k+1)\binom mj$, the contribution is at most $\sqrt{B(w+1)}\,U_j\le dU_j$. Summing squares proves~\eqref{c:eq:compress}.
+
+\paragraph{Insertion.}
+Let $L=\log N$ and suppose
+\begin{equation}\label{c:eq:room}
+ L-h\ge2\eta,\qquad (R+2)(L+2)\le Na\eta .
+\end{equation}
+In particular $R<Na$. For $b=1/N$ put $B=\log(1+Na)$ and
+\[
+ k=\sqrt{b(1+b/a)},\qquad \phi(x)=\frac{k}{b+x}\quad(0\le x<a).
+\]
+The mass under $\phi^2$ is one, the mean coordinate is $b((1+b/a)B-1)$, and the integral $G$ of $(1-x/\eta)\phi(x)$ is at least $k(B-\eta)$. On each cell put
+\[
+ f(X,Z)=\binom Nj^{-1/2}U_j(X)\prod_{z\in Z}\phi(z),
+\]
+where $X$ lists the $j$ large coordinates and $Z$ the others. The weighted marginal in~\eqref{c:eq:charged}, multiplied by $\sqrt N$, now has exact grouped amplitude
+\[
+ (CU)_j+\sqrt{N-j}\,G U_j.
+\]
+Here the large-coordinate part uses $S(x)=0$. In each term both contributions have the very same product of the remaining $\phi$ factors.
+
+The bounds $L-h\le B\le L-h+1/(Na)$ and \eqref{c:eq:room} give $(1+b/a)B-1\le L-h-1+2\eta$. For $ja\le R$ they also give
+$\sqrt{N-j}\,G\ge(1-j/N)(L-h-\eta)\ge L-h-2\eta$.
+Consequently, with $D=L-h-2\eta$,
+\begin{equation}\label{c:eq:returned}
+ (D+p)^2+V\le M_N(L+R-h-1+3\eta).
+\end{equation}
+Subtract the inequality $2M_N(D+p)-M_N^2\le (D+p)^2$ to obtain
+\begin{equation}\label{c:eq:returnV}
+ V\le M_N(c_N-l+7\eta).
+\end{equation}
+The homogeneous version follows by subtracting $\|(D-M_N)U+CU\|^2\ge0$ in the comparison of quadratic forms. Letting $N\to\infty$ at fixed cutoff and radius gives, for every profile,
+\begin{equation}\label{c:eq:press}
+ 2\ip{U}{CU}\le (c-1+h+R+7\eta)\|U\|^2 .
+\end{equation}
+
+\subsection{Uniform comparison of scales}
+
+Now fix $L=\log n$ large, $\eta=L^{-6}$, $a=L^{-12}$ and $h=12\log L$. The inequalities $h\ge120$, $1000h\le L$ and $L^{22}\le n$ suffice below. Choose any $m$ with
+$L\le H=\log m\le L^2$. Use the unit profile of~\eqref{c:eq:compress} in dimension $m$. As $0<R\le T+2\eta\le L^2+3$, we have
+\[
+ p^2+V\le 2hR .
+\]
+Indeed the squared operator norm for removal from sector $j\ge1$ is at most $R M_j\le R(1+\log j)$, and $j\le R/a$ implies $1+\log j\le 2h$. Also $\eta H^3\le1$, and
+\begin{equation}\label{c:eq:dprice}
+ 0\le 2d-(T+H-h+1-R)\le3\eta .
+\end{equation}
+In fact the difference is $2\eta+\log(1+1/(ma))$.
+
+For details of the constants, set $q=R/8+4h$, so $q^2\ge2hR$. By \eqref{c:eq:compress},
+$(1-2\eta)T^2\le(d+q)^2$. Thus $T\le d+q+4$ since $2\eta T\le4$. Using~\eqref{c:eq:dprice} and $T\ge H-1$ gives
+\[
+ R\le200h,\qquad p\le20h,\qquad V\le400h^2,\qquad d+p\ge H-110h .
+\]
+To keep the leading coefficient one on $V$, put $z=T-d-p$. Then
+$2(d+p)z\le V+2\eta T^2$. For $z\ge0$ we first get $Hz\le408h^2$. Substitution back gives
+\[
+ 2H^2z\le HV+2\eta HT^2+220hHz\le HV+90000h^3.
+\]
+The last bound on $2H^2z$ also holds for $z<0$. By \eqref{c:eq:dprice} this proves
+\begin{equation}\label{c:eq:highV}
+ H\big(H(c_m-l)-V\big)\le 100000h^3.
+\end{equation}
+In dimension $n$, the bound on $R$ ensures \eqref{c:eq:room}. From \eqref{c:eq:returnV}, $V\le400h^2$ and $M_n\le L+1$ we have
+\[
+ L\big(V-L(c_n-l+7\eta)\big)\le400h^2 .
+\]
+Combining with \eqref{c:eq:highV}, $H\ge L$ and $l\le c+7\eta$ gives
+\begin{equation}\label{c:eq:compare}
+ L(E_m-E_n)\le101000h^3 \qquad (L\le H\le L^2).
+\end{equation}
+For $n\le m\le n^2$ this applies in particular. On replacing $n$ by $n^2$, the bound $101000h^3/L$ decreases by a factor at most $3/4$. Iterating up to the last such interval containing $m$ proves~\eqref{c:eq:allscale}. Since $E_n\ge0$ and the error tends to zero, the upper and lower limits agree and are finite. This proves the expansion, including the existence of the coefficient.
+
+\subsection{Positivity by a single weighted inequality}
+
+Let $t,y,A>0$ with $t\le1$ and $r\ge0$ satisfy
+\begin{equation}\label{c:eq:rootparams}
+ \frac1y\le .613705\,t+Ar,\qquad A+.227412\,t^2\le1.
+\end{equation}
+We claim
+\begin{equation}\label{c:eq:strongbeta}
+ 4t^2\beta\ \ge\ A(c+1-2\log y-Ar^2).
+\end{equation}
+On a fixed profile use $s=R+a-|X|$, adding one cutoff to the slack so $s\ge a$. Put $Y=\sqrt s\,U$, $J=\ip{Y}{CU}-\ip U{CY}$, and $\Delta=\sqrt s-\sqrt{s-x}$ for $0\le x\le s$. The single-fiber inequality is
+\begin{equation}\label{c:eq:dualone}
+ \int_a^s(1-t\Delta)^2\frac{dx}{x}+A(\sqrt s-r)^2
+ \le s+h+2\log y-2+Ar^2+2t\eta .
+\end{equation}
+Indeed $\Delta/x=1/(\sqrt s+\sqrt{s-x})$ integrates from zero to $s$ to $(2-2\log2)\sqrt s$, and the initial interval costs at most $a/\sqrt s\le\eta$. Also $\Delta^2/x=2\sqrt s\,\Delta/x-1$ integrates over the whole interval to $(3-4\log2)s$. Bound $\log s$ by $2\log y-2+2\sqrt s/y$ and use~\eqref{c:eq:rootparams}.
+
+Apply $2uv\le x v^2+u^2/x$ with $u=(1-t\Delta)U_j(X)$ and $v=\sqrt{j+1}\,U_{j+1}(X,x)$ on $[a,s]$. The insertion term vanishes for $x>s-a$. Summing the $x v^2$ integrals gives exactly $\E_U |X|$, canceling the corresponding part of the slack term in~\eqref{c:eq:dualone}. We obtain
+\begin{equation}\label{c:eq:flow}
+ l+1-2\log y-Ar^2-a-2t\eta+A\|Y-rU\|^2\le 2tJ .
+\end{equation}
+
+To bound $J$ let $\delta=(c+7\eta-l)/2\ge0$. For $0<\epsilon$ with $\epsilon^2(R+a)\le1$, apply~\eqref{c:eq:press} to $U-\epsilon Y\ge0$. Expanding, using $\ip{Y}{CY}\ge0$, $\ip YU\ge0$ and $\|Y\|^2\le R+a$, gives
+\[
+ J\le2\ip{Y-rU}{CU-pU}
+   +\frac{\delta}{\epsilon}+(p+\delta)\epsilon(R+a).
+\]
+Since $\|CU-pU\|^2=V$, the first term times $2t$ is at most
+$A\|Y-rU\|^2+4t^2 V/A$. This cancels the remaining square on the left of~\eqref{c:eq:flow}.
+
+Choose $m=n^{\lfloor L\rfloor}$, so $L^2/2\le H\le L^2$, and use its compressed profile. Equation~\eqref{c:eq:highV} and $c_m\ge c$ give $L^2\delta\le1000h^2$. Take $\epsilon=1/L$. The two error terms in the bound on $J$ then sum to at most $6000h^2/L$. Equation~\eqref{c:eq:returnV} yields $V\le E_n+2400h^2/L$. Thus $l\to c$, and \eqref{c:eq:flow} proves~\eqref{c:eq:strongbeta}.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$t$ & $y$ & $A$ & $r$ & lower bound for $c$ & strict lower bound for $\beta$\\
+\midrule
+$.59$ & $.864$ & $.9208378$ & $.8636934$ & $-.37136$ & $.15481$\\
+$.419$ & $.8954$ & $.9600753$ & $.8954266$ & $-.260869$ & $.2602$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries here are exact rationals. In the two rows it suffices to use $\log y\le-.1461825$ and $\log y\le-.1104847$, respectively. This finishes Theorem~\ref{c:thm:leanbeta}.
+
+\paragraph{Formal counterparts.}
+The Lean proofs use the namespace \nolinkurl{XorOpenProblems.Ladder}. The four statements \nolinkurl{select_window}, \nolinkurl{radius_test}, \nolinkurl{collapse} and \nolinkurl{dressing} give the finite comparisons.
+The main limit is \nolinkurl{coefficient_limit} in \nolinkurl{LadderLimit.lean}. The one-sided estimate is \nolinkurl{eventual_comparison} in \nolinkurl{LadderTail.lean}. The multiplier proof leads to \nolinkurl{beta_dual} in \nolinkurl{RootLimit.lean}. The file \nolinkurl{RootNumeric.lean} proves \nolinkurl{inverse_logarithm}, \nolinkurl{beta_unique} and \nolinkurl{beta_lower_of_trial}. The proofs use only the finite simplices and the bounded profiles described above.
+
+
+
+\section{Real-variable Laplace lower certificate}\label{c:sec:laplace}
+
+The preceding section gives a useful way to test a signed polynomial against a weight in the total radius. We use it to obtain a bound close to that in Section~\ref{c:sec:lower} with a smaller arithmetic proof. The construction uses only real Laplace transforms. In particular no inverse transform or approximation to a point mass is required.
+
+\begin{theorem}\label{c:thm:reallower}
+The original norm constant and the coefficient of the inverse logarithm satisfy
+\[
+     c>-.2648,\qquad \beta>.2548.
+\]
+Both conclusions are proved in \nolinkurl{LapCertified.lean} including the finite calculations.
+\end{theorem}
+
+\subsection{Reduction to finite exponential sums}
+We work with the fixed-radius profiles of Section~\ref{c:sec:directbeta}. Write $a=\eta^2$, $0<\eta\le1$, $s=R-|X|$ and $P=\sum_{x\in X} x^2$. We use the actual slack $s$ here, without the shift in the proof of~\eqref{c:eq:strongbeta}. For a finite list of pairs $i=(i_1,i_2)\in\mathbb N\times\{0,1\}$ and coefficients $v_i$, put
+\[
+ U_j(R,X)=\frac{\ind_{s>0}}{\sqrt{j!}}
+       \prod_{x\in X}\frac{\ind_{x>a}}{x}
+       \sum_i v_i s^{i_1} P^{i_2},\qquad |X|=\sum_{\nu=1}^j X_\nu .
+\]
+The formula uses zero for an excluded factor, including at a zero coordinate. Temporarily keep $0\le j\le J$. For any $c'\ge c$ we have
+\[
+ (1+\log a-c'-7\eta-R)\|U\|^2+2\ip{CU}U\le0
+\]
+at each $R$, by \eqref{c:eq:press} applied to the absolute value. The inequality is trivial at $R\le0$. Multiply by the nonnegative weight
+\begin{equation}\label{c:eq:lapweight}
+ e^{-1/a}\left(\sum_b w_b\exp\big(t_b(-\log a+1-\euler-R)\big)\right)^2 ,
+ \qquad t_b>0,\quad w_b\in\R ,
+\end{equation}
+and integrate in $R$. We will let $J\to\infty$ first and then $a\downarrow0$.
+
+For each rate $z=t_b+t_{b'}$ write
+\[
+ \mu_k=\int_a^\infty x^{k-2} e^{-zx}\,dx,\qquad
+ H_k=k!/z^{k+1},\qquad
+ \lambda=\mu_0,\quad \nu=\mu_1 .
+\]
+The measure on a single position from the squared test and the Laplace weight is $e^{-zx}\,dx/x^2$ above $a$. In the sum over sectors with factor $1/j!$, the integrals of $1,P,P^2$ are $e^\lambda L_0,e^\lambda L_1,e^\lambda L_2$ with
+\[
+ (L_0,L_1,L_2)=(1,\mu_2,\mu_2^2+\mu_4).
+\]
+With the extra factor $|X|$ the integrals are $e^\lambda(\nu L_k+D_k)$, where
+\[
+ (D_0,D_1,D_2)=(0,\mu_3,2\mu_2\mu_3+\mu_5).
+\]
+Indeed distinguish one of the positions in the sum and expand the power of $P$ in the remaining positions. This removes the factor $j$ from the factorial. Iteration reduces the calculation to the exponential series. These formulas also give absolute convergence for each fixed $z,a$.
+
+For the contribution from indices $i=(p,e)$ and $j=(q,f)$ of the polynomial, set $m=p+q$, $k=e+f$. In the mass term translate $R$ by $|X|$. In the edge term with $i$ on the larger sector and $j$ on the smaller, translate $R$ by $|X|+x$ for the newly inserted $x$. The two monomials then give $s^p(s+x)^q(P+x^2)^eP^f$. The new position contributes $e^{-zx}\,dx/x$. Thus the three entries, with $e^\lambda$ suppressed, are
+\begin{align*}
+ G_{ij}&=H_m L_k,\\
+ R_{ij}&=\nu G_{ij}+H_{m+1}L_k+H_m D_k,\\
+ C_{ij}&=\sum_{l=0}^q\binom ql H_{m-l}
+                  (\mu_{l+1}L_k+e\,\mu_{l+3}L_f).
+\end{align*}
+These identities follow from Fubini for finitely many monomials in each sector, followed by the convergent sector sums. They are proved before the specialization to the numerical polynomial.
+
+The only divergent term in $C_{ij}$ is $\nu G_{ij}$. In the combined expression the coefficient of $G_{ij}$ is therefore $1+\log a+\nu-c'-7\eta$. By real integration by parts
+\[
+ \nu+\log a\longrightarrow-\euler-\log z,\qquad
+ \lambda=e^{-za}/a-z\nu,\qquad
+ \exp\big(\lambda-1/a+z(-\log a+1-\euler)\big)\longrightarrow z^z .
+\]
+For example at $z=1$ the first integral is
+$\nu=\int_a^\infty e^{-x}\log x\,dx-e^{-a}\log a$, and other positive rates follow by substitution. For $k\ge0$, $\mu_{k+2}\to H_k$. Write $G(1/z)$ for the limit of $\sum v_i v_j G_{ij}$, and $E(1/z)$ for that of
+\[
+ \sum_{i,j}v_i v_j\big[2(C_{ij}-\nu G_{ij})-(R_{ij}-\nu G_{ij})\big].
+\]
+Both are polynomials in $1/z$ with integer coefficients when all $v_i$ are integers. The integrated inequality becomes
+\begin{equation}\label{c:eq:laptest}
+ \sum_{b,b'} w_b w_{b'} z^z
+ \big[(1-\euler-c'-\log z)G(1/z)+E(1/z)\big]\le0,\qquad z=t_b+t_{b'} .
+\end{equation}
+This is the content of \nolinkurl{Laplace.Pencil.test} for the general trial.
+
+\subsection{Arithmetic in the kernel}
+Choose the polynomial with its coefficients in ascending powers of $s$ as follows:
+\[
+\begin{array}{c|rrrrrr}
+ &0&1&2&3&4&5\\ \hline
+ P^0 &1831276&6586105&-6409336&3091730&-829225&89415\\
+ P^1 &-31106&-519138&-79467&55301&0&0
+\end{array}
+\]
+The rates are $t_b=1/2+b/4$ for $0\le b\le72$. The $73$ signed integers $w_b$ are the list \nolinkurl{coeffs} in \nolinkurl{LapData.lean}. Their selection by numerical optimization is immaterial to the proof. The two polynomials in \nolinkurl{LapPolys.lean} are derived by exact expansion. If $c\le-.2648$, take $c'=.577216-\euler-.2648$, using Section~\ref{c:sec:tilt}. This makes the constant $1-\euler-c'$ in \eqref{c:eq:laptest} exactly $.687584$.
+
+Collect terms with $m=b+b'+4$, and let $C_m$ be the corresponding sum of $w_b w_{b'}$. Use $S=10^{110}$ and $p_0=10^7$. The auxiliary list \nolinkurl{endpoints} gives integers $Z,L$ for each of the $145$ rates. Lean verifies
+\[
+ Z\le S z^z\le Z+1,\qquad L\le S\log z\le L+p_0,\qquad z=m/4.
+\]
+The first test raises the inequality to the fourth power, since $(z^z)^4=z^m$. For the second, put $x=L/(4S)\le1$ and form
+\[
+ T_0=S,\quad T_{j+1}=\left\lfloor\frac{T_j L}{4S(j+1)}\right\rfloor,\qquad
+ H=\sum_{j=0}^{89}T_j .
+\]
+Induction gives $0\le Sx^j/j!-T_j\le j$. The exponential remainder times $S$ is less than one, so $H\le S e^x\le H+8101$. The lower endpoint of the logarithm uses $4(H+8101)^4\le m S^4$, with $z=1$ handled exactly. The upper endpoint uses $m S^4\le4(H+p_0/4)^4$ and $e^{x+y}\ge e^x+y$ for $x,y\ge0$.
+
+Finally let $A=m^{12}G(4/m)$, $B=m^{12}E(4/m)$, $Y=A(.687584S-L)+BS$. The integer
+\[
+ \left\lfloor
+  \frac{C_m ZY-|C_m|\big(|Y|+(Z+1)|A|p_0\big)}{m^{12}}
+ \right\rfloor
+\]
+bounds the contribution from this rate in \eqref{c:eq:laptest} times $S^2$ from below. The sum of the $145$ integers is strictly positive, a contradiction. The checks \nolinkurl{endpoint_certificate} and \nolinkurl{floor_certificate} use kernel reduction. Applying \eqref{c:eq:strongbeta} with the second row of the table in Section~\ref{c:sec:directbeta} gives $\beta>.2548$.
+
+
+
+\section{Finite-mesh integer upper certificate}\label{c:sec:mesh}
+
+The tighter decimal interval in Sections~\ref{c:sec:lower} and~\ref{c:sec:upper} uses external rational calculations. We give a second certificate to determine the rounding of $c$ to two decimal places with the Lean kernel. All its parameters are independent of the simplex dimension.
+
+\begin{theorem}\label{c:thm:mesh}
+For the unweighted simplex norm and the coefficient of \eqref{c:eq:exp},
+\[
+ -0.2648<c\le-0.25501,\qquad
+ \left|c+0.26\right|<0.005,\qquad \beta>0.2548 .
+\]
+\end{theorem}
+
+The lower estimates are from Section~\ref{c:sec:laplace}. We describe the upper witness and how its finite inequalities imply the continuum statement. Throughout this section take $d=-25501/100000$, $f(s)=d+s-1-\log s$ and $F(t,z)=z/(1+tz)$.
+
+\subsection{The test on the whole quadrant}
+Use $s_i=i/100$, $p_j=j/80$ for $0\le i,j\le400$. The arrays $H,B,C$ in \nolinkurl{MeshBook.lean} have entries $x/10^8-1$ for integer digits $x$. Use bilinear interpolation and extend rows constantly to the right for auxiliary evaluations. The actual test is the interpolant of $H$ on $[0,4]\times[0,5]$, zero for $s\ge4$. For $p\ge5$ interpolate in $s$ only, with values
+\[
+ h(s_i,p)=
+ \begin{cases}
+ \min(1/20,1/p)&i=0,\\
+ -.54/p&1\le i<300,\\
+ 0&300\le i\le400 .
+ \end{cases}
+\]
+The checked seam values agree. At all nodes $-.3\le C\le B\le H\le10$, and $H_{ij}\min(j+1,400)/80\ge-.56$. The initial row and the rows $i\ge300$ of $H$ are nonnegative. These conditions yield $-.56\le ph\le80$. For $0\le x^{3/2}\le p$, use $h\ge-.3$ for $x\le1$ and $\sqrt x\le p$ for $x\ge1$ to obtain $1+\sqrt x h\ge1/8$. Moreover $ph$ is Lipschitz with constant $16000$ in the sum metric by the row and column bounds. Thus the regularity and motion hypotheses of Proposition~\ref{c:prop:directprice} hold.
+
+For $p\ge5$ the integrand in \eqref{c:eq:two} is at least $-.12$, since $p+t^3-.54t\ge4.5$. The three lower bounds for $f(s)-.24\sqrt s$ are $1$ for $s\le.01$, $-.54$ for all $s>0$, and $0$ for $s\ge2.99$. Use respectively a constant logarithm bound, $\log\sqrt s\le\sqrt s-1$, and the tangent of $\log s$ at $3$. These suffice by the displayed extension. For $s\ge4$ and any $p\ge0$, the integrand is nonnegative up to $t=1$ and at least $-14/(11t^3)$ afterwards by $ph\ge-.56$. Hence the integral including its factor two is at least $-14/11$, covered by $f(4)$.
+
+\subsection{Interpolation and the singular endpoint}
+Inside the rectangle, every translated $p+t^3$ is at most $13$, so the clamped extension of $H$ is a lower bound on the actual test in the integral. The two arrays $B,C$ implement the translation inequality of Section~\ref{c:sec:upper}. Their lowerings along $p,s$, respectively, are at least those in \eqref{c:eq:lowernodes} at the interior nodes and at the clamped right edge in $p$. The initial $s$-row of $B$ is nonnegative, nonincreasing in $p$, agrees with that of $C$ and dominates row one of $B$. These checks justify the extension to negative slack by a constant row. With $t\le2$, all denominators are at least $.4$. When the integral is extended to $2$, the subtracted tail is controlled by monotonicity of $F(t,B(0,p+t^3))$ and concavity of the square root. This proves both interpolation steps, including the interval adjacent to zero.
+
+For cell $i$ use the affine lower support
+\[
+ d+\log A_i+(1-A_i)s,\qquad
+ A_0=144,\quad A_1=69.3,\quad A_i=\frac{200}{2i+1}\quad(i\ge2).
+\]
+Let $Q=10^{11}$, and let $L_i$ denote the signed integer stored in the lower array. The two endpoints of each cell are checked so that $L_j/Q+2\sqrt{s_j}$ lies below the support for $j=i,i+1$. The check uses a rational upper square root, a lower bound on $\log(4A_i)$ from the exponential majorant in Section~\ref{c:sec:laplace}, and $\log4\le1.38629436112$. It applies also to the artificial value at zero. Writing $D_{ij}$ for the interpolation penalty of Section~\ref{c:sec:upper} with denominator $320$, it remains to check
+\begin{equation}\label{c:eq:meshgoal}
+ p_jH_{ij}+D_{ij}\le \frac{L_i}{Q}
+   +2\int_0^{\sqrt{s_i}}\big(1+F(t,C(s_i-t^2,p_j+t^3))\big)\,dt .
+\end{equation}
+
+\subsection{Rational intervals and a one-sided rule}
+The added one makes each contribution nonnegative. Indeed $F(t,z)\ge-.75$ for the ranges of $t,z$ here. Set $\Lambda_k(x)=(1-|x-k|)_+$ and let $\Lambda^*_l=\Lambda_l$ for $l<400$, $\Lambda^*_{400}(y)=\min(1,(y-399)_+)$. At node $(i,j)$, concavity in $z$ bounds the integral in \eqref{c:eq:meshgoal}, including its factor two, below by the sum for $0\le k\le i$, $0\le l\le400$ of
+\[
+ \int_0^{\sqrt{s_i}} w(t)(1+F(t,z))\,dt,\qquad
+ w(t)=2\Lambda_k(100t^2)\Lambda_l^*(80t^3),\quad
+ z=C_{i-k,\min(j+l,400)} .
+\]
+We retain disjoint rational intervals within each support, allowing gaps. Endpoints are multiples of $10^{-12}$ and the side conditions on the two tents are checked by squaring and cubing. The cap is $\sqrt{(k+1)/100}$ for $k<i$ and $\sqrt{k/100}$ for $k=i$. The clamped part of the final tent is constant. On each interval the weight is $2(a+bt^2)(c'+et^3)$. Its mass and first moment are evaluated by polynomial antiderivatives with common denominator $420(10^{12})^7$.
+
+Write $W_0,W_1$ for the retained mass and first moment for a pair $(k,l)$. A rule supplies an integer $w_0\ge0$ and rational $a_0,M,J,b_0$ on the scale $10^{-10}$. All retained intervals lie in $[a_0,b_0]$. The checked conditions are
+\begin{align*}
+ w_0/Q&\le W_0,\quad W_1\le MW_0,\quad
+ 0\le a_0\le M\le J\le b_0\le2,\\
+ (b_0-M)(M-a_0)&\le(J-M)(3-b_0-a_0+M).
+\end{align*}
+For $z\ge0$ the tangent in $t$ at $M$ gives $F(t,z)\ge F(M,z)+\alpha(M-t)$ with $\alpha=z^2/(1+Mz)^2$. For $z<0$ use
+\[
+ F(t,z)\ge F(J,z)+\frac{z^2}{(1+a_0z)(1+b_0z)}(M-t).
+\]
+Indeed the chord has the displayed slope in $M-t$. At $M$ it is at least $F(J,z)$ by the last checked inequality and $z\ge-1/3$. Integrating cancels the need for a two-sided approximation to the mean. With $T=M$ or $J$ as appropriate, one may therefore credit the integer
+$\lfloor w_0(1+F(T,z))\rfloor$ in units of $1/Q$. Both natural subtractions in this computation have nonnegative mathematical differences by \nolinkurl{MeshPay.lean}.
+
+The column indices of the paid rules are strictly increasing at fixed $k$. The sum thus counts no contribution twice. The complete nodal proof uses $401^2=160801$ inequalities. The 64 files in \nolinkurl{lean/Mesh} partition this single verification into blocks for the kernel. They use \nolinkurl{decide +kernel}. The array guards, logarithm supports and interval rules have their own checks. The analytic implication is \nolinkurl{PriceTable.upper_of_checked} in \nolinkurl{MeshFee.lean}. The final statements in \nolinkurl{MeshResult.lean} combine it with \nolinkurl{MeshAll.lean} and the real lower certificate.
+
+
+
+\section*{Code Availability and AI Disclosure}
+
+Companion Lean~4 formalizations (covering the inverse-logarithmic expansion with unique $\beta > 0$ and the self-contained bounds $-0.2648 < c \le -0.25501$, $\beta > 0.2548$, and $M_n > \log n - 0.37136$ of Appendices~\ref{c:sec:tilt}--\ref{c:sec:mesh}) together with the external exact rational verification scripts for Sections~\ref{c:sec:lower}--\ref{c:sec:upper} (\nolinkurl{scripts/paper5_certificates/verify_lower.py}, \nolinkurl{audit_lower.py}, and \nolinkurl{verify_upper.cpp}) are archived at \url{https://github.com/fbhou/maynard-tao-sieve-lean}. The cutoff variational representation, Poisson/Laguerre formulas, $O(a^{\sqrt{3}-1})$ rate, individual increment asymptotic, upper bound $\beta < 4.84$, and third-order lower correction are traditional written proofs.
+
+\subsection*{AI Disclosure and Attribution}
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Contributor:} Quanxi Ju (problem formulation, research direction, multi-model research and review coordination, and repository submission responsibility).
+\item \emph{Declared AI tools:} Gemini~4~Neon and GPT-6.3~Astra (primary mathematical derivations, exact certificate design, LaTeX drafting, and companion code).
+\item \emph{Text origin:} Primarily AI-generated text and proofs developed under human direction and iterative cross-model auditing. Correspondence between the LaTeX prose, the certificate data, and the companion formalization has not yet been verified line by line by a human mathematician.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Ju2026I}
+Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.2~Sol),
+\emph{Real-analytic maximizers, exact essential spectrum, and convex geometry of the Maynard--Tao sieve operator},
+companion preprint (2026), \texttt{hexagon:2612.00877}.
+
+\bibitem{Ju2026III}
+Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.3~Astra),
+\emph{Weighted deletion, block compression, and universal clique collapse in the Maynard--Tao sieve},
+companion preprint (2026).
+
+\bibitem{Ju2026IV}
+Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.3~Astra),
+\emph{Empirical product structure, weighted transitions, and the universal implicit formula for the Maynard--Tao sieve operator},
+companion preprint (2026).
+
+\bibitem{Ju2026VI}
+Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.3~Astra),
+\emph{Upper spectral structure, finiteness of isolated eigenvalues, and critical-weight transitions for the Maynard--Tao sieve operator},
+companion preprint (2026).
+
+\end{thebibliography}
+
+\end{document}

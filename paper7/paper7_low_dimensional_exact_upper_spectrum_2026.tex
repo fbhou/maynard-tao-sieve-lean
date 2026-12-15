@@ -1,0 +1,805 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,
+  pdftitle={Exact Upper Spectrum of the Maynard-Tao Sieve Operator in Dimensions Three Through Thirteen},
+  pdfauthor={Quanxi Ju}]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_\do\-\do\.}
+\raggedbottom
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+\numberwithin{equation}{section}
+
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\sD}{\mathcal{D}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\euler}{\gamma_{\mathrm{EM}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,d}
+\newcommand{\cn}{c_n}
+\newcommand{\sh}[1]{\widehat{#1}}
+\newcommand{\hw}{\widehat{W}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title[Exact Upper Spectrum in Dimensions Three Through Thirteen]{%
+Exact Upper Spectrum of the Maynard--Tao Sieve Operator\\
+in Dimensions Three Through Thirteen}
+
+\author{Quanxi Ju}
+\thanks{Primarily AI-generated research work produced under the author's direction using Gemini~4~Neon and GPT-6.3~Astra; see the Code Availability and AI Disclosure section at the end of the paper.}
+\date{December 15, 2026}
+
+\subjclass[2020]{Primary 47A10, 47B38, 11N36; Secondary 65G20, 41A10.}
+\keywords{Maynard--Tao sieve operator, upper spectrum, spectral gap, computer-assisted proof, Bernstein polynomials, finite-rank comparison, Hilbert--Schmidt compression.}
+
+\begin{document}
+
+\begin{abstract}
+For the unweighted $k$-dimensional Maynard--Tao sieve operator $A_k$ on $L^2(\Delta_k)$ with essential spectrum $[0, M_{k-1}]$ and simple top eigenvalue $M_k$, we determine the exact upper spectrum in every dimension $3 \le k \le 13$:
+\[
+ \sigma(A_k) \cap (M_{k-1}, \infty) = \{M_k\}, \qquad
+ \lambda_2(A_k) = M_{k-1}, \qquad
+ \gamma_k = M_k - M_{k-1}.
+\]
+In dimension three, we establish the result analytically via a common rank-one upper bound on all subintervals of the planar marginal, and we enclose $M_3$ to forty decimal places using a degree-$56$ symmetric polynomial trial. In dimension four, we retain the exact three-dimensional marginal in the quadratic-form comparison and estimate all approximation errors by exact polynomial integrals, giving $0.19896738 < \gamma_4 < 0.19896792$. We also derive a universal all-dimension bound from shortened planar fibers. For dimensions five through thirteen, we establish a general finite-rank normal lower bound and Hilbert--Schmidt polynomial compression theorem and combine them with exact rational polynomial certificates. Companion Lean~4 code and rational verification scripts are archived at \url{https://github.com/fbhou/maynard-tao-sieve-lean}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+Paper~I~\cite{Ju2026I} proved that $A_k$ on $L^2(\Delta_k)$ has essential spectrum $[0, M_{k-1}]$, simple isolated top eigenvalue $M_k$, and complete two-dimensional spectrum $[0, 1] \cup \{M_2\}$. Paper~VI~\cite{Ju2026VI} showed that every transposition-antisymmetric sector has purely essential spectrum $[0, M_{k-1}]$ (forcing all eigenfunctions above $M_{k-1}$ to be fully symmetric) and proved finiteness of the discrete spectrum above $M_{k-1}$ in every dimension. Here we show that no subleading discrete eigenvalues appear in $(M_{k-1}, M_k)$ for any $3 \le k \le 13$.
+
+\begin{theorem}[Exact Upper Spectrum in Dimensions $3 \le k \le 13$ and Enclosure of $M_3$]\label{thm:main-3-13}
+For the unweighted Maynard--Tao operator $A_k$ on $L^2(\Delta_k)$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item For $k \in \{3, 4\}$, $\sigma(A_k) \cap (M_{k-1}, \infty) = \{M_k\}$, $\lambda_2(A_k) = M_{k-1}$, and $\gamma_k = M_k - M_{k-1}$, with $0.19896738 < \gamma_4 < 0.19896792$; moreover, $M_3$ is enclosed to forty decimal places (Proposition~\ref{prop:forty}).
+\item For every $k \ge 3$, the shortened planar marginal yields the explicit universal upper bound $\max\{M_{k-1}, \lambda_2(A_k)\} \le 1 + (k-2)(M_2 - 1) I_{k-3}(14/25)$ (Proposition~\ref{prop:decay}).
+\item Combining the general finite-rank normal lower bound and Hilbert--Schmidt polynomial compression criterion (Lemma~\ref{r:lm:finite}) with exact rational polynomial certificates gives $\sigma(A_k) \cap (M_{k-1}, \infty) = \{M_k\}$ and $\gamma_k = M_k - M_{k-1}$ for all $5 \le k \le 13$ (Theorem~\ref{r:thm:5to13}).
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Organization}
+Section~\ref{sec:dim3} records the symmetric marginal Gram identity and proves the exact three-dimensional upper spectrum. Section~\ref{subsec:four} proves the exact four-dimensional upper spectrum and encloses $M_3$ to forty decimal places. Section~\ref{subsec:planar-bound} derives the universal bound from shortened planar fibers. Sections~\ref{r:sec:general}--\ref{r:sec:dims} prove Lemma~\ref{r:lm:finite} and summarize the certified verifications for $5 \le k \le 13$. Section~\ref{sec:code} gives code availability and AI disclosure.
+
+\section{Symmetric Marginal Form and Dimension Three}\label{sec:dim3}
+
+We record the marginal form used throughout the low-dimensional arguments. Write $K_L$ for the kernel $\one_{\{x+y\le L\}}$ on $[0,L]^2$, $Y$ for multiplication by the coordinate and $L_i=1-\sum_{j\ne i}x_j$. For symmetric functions on $\Delta_n$ put
+\[
+ \mathcal B_n(h)=\sum_{i=1}^n\int\langle h,(K_{L_i}-Y)_i h\rangle\,dx_{\widehat i}.
+\]
+Here the inner pairing integrates coordinate $i$ on $[0,L_i]$. If $F$ is symmetric on $\Delta_{n+1}$, with last marginal $h=T_{n+1}F$, then
+\begin{equation}\label{eq:gram-sym}
+ \|A_{n+1}F\|^2=(n+1)(\|h\|^2+\mathcal B_n(h)),\qquad
+ \langle F,A_{n+1}F\rangle=(n+1)\|h\|^2 .
+\end{equation}
+Indeed all rows of the Gram matrix of the $T_i^*T_i F$ have the same sum. For the last row the diagonal contributes $\int(1-\sum_i x_i)h^2$ and each cross term contributes the corresponding $K_{L_i}$ pairing by interchanging the two coordinates.
+
+Consequently, if $\mathcal B_n(h)\le t\|h\|^2$ for all bounded symmetric $h$, then $M_{n+1}\le 1+t$. If $M_n\le1+t$ and every pair of bounded symmetric tests has a linear combination with coefficients not both zero satisfying the bound, then $\lambda_2(A_{n+1})\le1+t$. In the second case a contrary inequality gives two orthogonal eigenvectors above $1+t$, both symmetric by~\cite[Proposition~2.1]{Ju2026VI}. A nonzero linear combination satisfies the marginal bound and contradicts \eqref{eq:gram-sym}. This pair condition follows, in particular, from a bound on a hyperplane. In using bounded tests here, recall that an eigenvector at $\lambda>M_n$ has a continuous representative. In the notation of the complete-word expansion, solve $F=\lambda^{-k}(C_k F+R_k F)$ by a convergent series on the continuous functions. The first term is continuous and the remainder contracts for sufficiently large $k$, both there and in $L^2$, by the bounds of Paper~I~\cite{Ju2026I}.
+
+\begin{lemma}[Common Rank-One Upper Bound on All Subintervals]\label{lem:rank-one}
+With $a=M_2-1$ there exists a nonnegative unit vector $\phi\in L^2([0,1])$, positive almost everywhere, such that for $0<L\le1$,
+\begin{equation}\label{eq:common-rank-one}
+ \langle h,(K_L-Y)h\rangle\le a\left|\int_0^L\phi(t)h(t)\,dt\right|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The positive planar maximizer is symmetric. Its marginal normalized at zero, denoted $\psi$, satisfies
+\[
+ (a+x)\psi(x)=\int_0^{1-x}\psi(t)\,dt,\qquad \psi(0)=1,\qquad \int_0^1\psi=a .
+\]
+In fact the eigenvector equation gives the original maximizer as the sum of its two marginals divided by $M_2$. Thus $\psi$ is decreasing. We have $1/3\le a\le1/2$, by the constant planar trial and (T3).
+
+We first record a finite-difference estimate. For $0\le t\le x\le1$, the difference $(a+t)\psi(t)-(a+x)\psi(x)$ lies between $(x-t)\psi(1-t)$ and $(x-t)\psi(1-x)$. Also
+\[
+ x\le(a+x)(1-\psi(x))=x+\int_{1-x}^1\psi\le(1+a)x,\qquad
+ (1+a)/3\le\psi(x)+\psi(1-x)\le1 .
+\]
+The first upper bound uses monotonicity. For the second pair of bounds take $x\le1/2$ by reflection. Then $x\psi(x)\le(a+1-x)\psi(1-x)\le x$. Since $(a+x)\psi(x)\le a$, this yields the upper bound. For the lower bound combine $(a+x)\psi(x)\ge a-x\psi(1-x)$ with $(a+1)\psi(1-x)\ge x(\psi(x)+\psi(1-x))$, and use $a(1+a)+x\le3a$. Thus
+\[
+ (a+t)(\psi(t)-\psi(x))\le x-t,\qquad
+ 3(a+x)(\psi(t)-\psi(x))\ge (x-t)(1+a).
+\]
+Taking $t=Lx$ and $d=(1-L)/3$ gives
+\begin{equation}\label{eq:profile-chord}
+ \left|1-\psi(Lx)-(1-2d)(1-\psi(x))\right|\le d(1-\psi(x)).
+\end{equation}
+
+Write $W(h)=\int_0^1 xh(x)^2\,dx$ and $P(h,g)=\iint_{x+y\ge1} h(x)g(y)\,dx\,dy$ on the unit square. For $D(h)=W(h)+P(h,h)$ we have
+\begin{equation}\label{eq:corner-bounds}
+ \tfrac12 W(h)\le D(h)\le2W(h).
+\end{equation}
+For the lower bound integrate $(h(x)+h(y)+h(2-x-y))^2$ over the upper triangle. Its three arguments are exchangeable, giving $3W(h)+6P(h,h)\ge0$. The upper bound follows by integrating $(h(x)-h(y))^2$.
+
+Put $s=\int_0^1\psi^2$ and $E_L(h)=\int_0^1(1-\psi(Lx))h(x)\,dx$. By the equation for $\psi$, the polarization satisfies $D(h,\psi)=a E_1(h)$ and $D(\psi)=a(a-s)$. Cauchy--Schwarz gives $|E_1(h)|^2\le (1-s/a)D(h)$. By \eqref{eq:corner-bounds}, $D(|h|)\le4D(h)$. Hence \eqref{eq:profile-chord} gives
+\[
+ |E_L(h)|\le(1-2d)|E_1(h)|+d E_1(|h|)\le\sqrt{(1-s/a)D(h)}.
+\]
+Completing a square now gives
+\[
+ \langle h,(K_1-Y)h\rangle=\left(\int h\right)^2-D(h)
+ \le \frac{a}{s}\left|\int_0^1\psi(Lx)h(x)\,dx\right|^2.
+\]
+Scale to $[0,L]$ and take $\phi=\psi/\sqrt s$. The calculation for bounded Borel tests extends to $L^2$ by density.
+\end{proof}
+
+\begin{theorem}[Full Upper Spectral Gap in Dimension Three]\label{thm:dim3-gap}
+For $A_3$, $\sigma(A_3)\cap(M_2,\infty)=\{M_3\}$ with one-dimensional top eigenspace, and $\gamma_3=M_3-M_2$.
+\end{theorem}
+\begin{proof}
+For a unit factor $z$ on $[0,1]$, let $P_i$ denote the orthogonal projection onto $z$ in coordinate $i$ of the full cube. Then
+\begin{equation}\label{eq:tensor-rank}
+ \sum_{i=1}^n\|P_i h\|^2\le(n-1)\|h\|^2\qquad (h\perp z^{\otimes n}).
+\end{equation}
+Indeed the projections commute. The squared norm lost by applying them in succession is at most the sum of the individual losses, and the final projection has range spanned by $z^{\otimes n}$. Apply Lemma~\ref{lem:rank-one} to each fiber of the zero-extended marginal. With $z=\phi$ this gives $\mathcal B_n(h)\le(n-1)a\|h\|^2$ under the one constraint in \eqref{eq:tensor-rank}. Take $n=2$ and apply \eqref{eq:gram-sym} and Paper~VI~\cite[Proposition~2.1]{Ju2026VI} to get $\lambda_2(A_3)=M_2$. The operator on the orthogonal complement of the simple top eigenspace has norm $M_2$, which proves the spectral assertion.
+\end{proof}
+
+\section{Exact Upper Spectrum in Dimension Four and Forty-Decimal Enclosure of \texorpdfstring{$M_3$}{M\_3}}\label{subsec:four}
+
+In dimension four the critical value is $\mu=M_3$. A strict numerical upper bound on $\lambda_2(A_4)$ close to $\mu$ would leave open the possibility of an eigenvalue in the interval between them. We keep an exact eigenfunction in the comparison. Numerical estimates will be used only for terms with a uniform margin.
+
+On $\Delta_3$ write $X=x+y+z$, $L=1-X$, and let $\sum_{\rm cyc}$ run over the three cyclic orders of $(x,y,z)$. On symmetric real functions put
+\[
+ D h=(\mu-L)h-\sum_{\rm cyc}\int_0^L h(u,y,z)\,du ,
+ \qquad D[h]=\langle h,Dh\rangle=(\mu-1)\|h\|^2-\mathcal B_3(h).
+\]
+The operator is symmetric by interchange of $x,u$ on $x+u\le 1-y-z$. By \eqref{eq:gram-sym}, it will suffice to show that every two-dimensional space of bounded symmetric tests contains a nonzero $h$ with $D[h]\ge0$.
+
+\subsubsection*{A uniformly controlled exact marginal}
+For a symmetric function $p$ of two variables put $\ell=1-y-z$, $\Phi_p(y,z)=\ell p(y,z)$ and
+\[
+ G_p(x,y,z)=\Phi_p(x,y)+\Phi_p(x,z)+\Phi_p(y,z),
+ \qquad
+ \mathcal Lp(y,z)=\int_0^1 G_p(y,z,u\ell)\,du .
+\]
+Thus $T_3G_p=\ell\mathcal Lp$. In the rational estimates below every terminating decimal is exact.
+
+\begin{lemma}[An Exact Profile and Two Polynomial Tests]\label{lem:3d-poly}
+Put $m=1.646440487294608$, $\delta=4\cdot10^{-12}$ and $\epsilon=1/200000$. There are symmetric polynomials $p,P$ of degrees at most $20,36$, respectively, and a symmetric function $q$ such that on the closed triangle
+\begin{align*}
+ 1\le P\le7,\quad &|\mathcal LP-mP|\le\delta,\qquad |\mu-m|\le\delta,\\
+ |p|\le6.9,\quad &|\partial_2p|\le34,\qquad |\mathcal Lp-mp|\le10^{-6},\\
+ \mathcal Lq=\mu q,\quad &1/2\le q\le7,\qquad |q-p|\le\epsilon .
+\end{align*}
+\end{lemma}
+\begin{proof}
+The two integer arrays \nolinkurl{coarse} and \nolinkurl{fine} of \nolinkurl{TriangleTrials.lean} give $p,P$ in the power basis with denominator $10^{15}$. A row indexed by $j$ lists the coefficients of $y^i z^j$ in increasing $i$. To check the estimates, integrate monomials in $u$ exactly and substitute $(y,z)=(a,(1-a)b)$. On the square, putting $2a-1=\cos\theta$, $2b-1=\cos\varphi$ bounds the absolute value by the sum of the absolute coefficients in the basis $\cos(i\theta)\cos(j\varphi)$. Conversion by the cosine addition formula uses only integers and powers of two. This gives the stated polynomial upper bounds and $|P-p|\le3\cdot10^{-6}$. For the lower bound the same test gives
+\[
+ \left|40P-\left(80+172\ell^3+(105z^2+72y^2)\ell
+       +76(y-z)^2+3y^3+2(y-\ell)^2\right)\right|\le40 .
+\]
+Here the bound on $P$ from above follows also from the one on $p$.
+
+Let $G=G_P$. Then $1\le G\le 21$ and $(m-\delta)G\le A_3G\le(m+\delta)G$. Let $a,b>0$ be the minimum and maximum of $F/G$ for a positive continuous top eigenfunction $F$ of $A_3$. Evaluating at the extrema gives $|\mu-m|\le\delta$.
+
+For either $H=F-aG$ or $H=bG-F$ we have $H\ge0$, $A_3H\le2H+42b\delta$, and $H$ has a zero. At such a zero, replace the coordinates in decreasing order of their original values. Each integration interval contains $[0,1/3]$. For the first replacement the other coordinates sum to at most $2/3$. For the second, the original smallest coordinate and the first replacement are at most $1/3$ each. This remains true for both replacements at the last step. Iterating the bound on each of the three line integrals gives
+\[
+ \int_{[0,1/3]^3}H \le (4+2/3+1/9)\,42b\delta \le 210b\delta .
+\]
+Adding the two estimates gives $(b-a)/27\le420b\delta$. Thus $|F/b-G|\le21\cdot10^{-7}$. Take
+\[
+ q(y,z)=\frac1{bm}\int_0^1 F(y,z,u\ell)\,du .
+\]
+The eigenfunction equation gives $G_q=\mu F/(bm)$ on the full simplex, hence $\mathcal Lq=\mu q$ including at $\ell=0$. Comparing the integrals gives $|q-P|\le2\cdot10^{-6}$ and proves the lemma.
+\end{proof}
+
+\subsubsection*{The family of sections}
+For $t\in[0,1]$ let $R=1-t$ and define, on $R\Delta_2$,
+\begin{align*}
+ U_t(y,z)&=(R-y-z)q(y,z),\qquad (Hf)(x,y,z)=\sum_{\rm cyc} f(x) U_x(y,z),\\
+ B_t(y,z)&=(\mu-R+y+z)U_t(y,z)
+       -\int_0^{R-y-z}\big(U_t(y,u)+U_t(z,u)\big)\,du,\\
+ Z_t(y,z)&=B_t(y,z)-\mu t U_t(y,z).
+\end{align*}
+In particular $B_0=0$. The factor $R-y-z$ changes with the section, while the same $q$ occurs in every section. For the polynomial versions indicated by hats, use $p,m$ in place of $q,\mu$. Put
+\[
+ d(t)=0.617-0.455t,\quad e(t)=\frac{t(1-t)^4}{d(t)},\quad
+ E(f)=\int_0^1 e(t)f(t)^2\,dt .
+\]
+The following estimates are uniform up to both endpoints.
+\begin{lemma}[Diagonal and Residual]\label{lem:section-est}
+For $0\le t\le1$,
+\[
+ \int_{R\Delta_2}U_t B_t\ge e(t),\qquad
+ \int_{R\Delta_2}U_t^2\le5R^4,\qquad
+ \int_{R\Delta_2} Z_t^2\le(0.026)^2 e(t).
+\]
+\end{lemma}
+\begin{proof}
+First, $\int U_t Z_t\ge0$. Indeed, rescaling the section to the full triangle reduces this to the inequality $(\mu-1)\|h\|^2-\mathcal B_2(h)\ge0$ on the rescaled test $h$. For a direct proof put $\Phi=\Phi_q$, set $h(y,z)=\ell q(Ry,Rz)$, and write $r=h/\Phi=q(Ry,Rz)/q(y,z)$. From $B_0=0$, the form at $h$ is the integral on $\Delta_3$ of
+\[
+ \Phi(y,z)\Phi(y,u)\big(r(y,z)-r(y,u)\big)^2
+\]
+in $y,z,u$. This follows by symmetry between the two coordinates and interchange of $z,u$. The zero-radius case is immediate.
+
+Exact integration and a polynomial sign test give
+\[
+  1.005R^4\le 1.64644\,d(t)\int_{R\Delta_2}\widehat U_t^2,
+  \qquad \int_{R\Delta_2}\widehat U_t^2\le4R^4 .
+\]
+Throughout this proof the moment rule is
+\begin{equation}\label{eq:radial-factorial}
+ \int_{R\Delta_j}\!\!\!\!(R-\textstyle\sum x_i)^k\prod x_i^{a_i}\,dx
+  =\frac{k!\prod a_i!}{(j+k+\sum a_i)!}R^{j+k+\sum a_i}.
+\end{equation}
+To certify a nonnegative univariate polynomial on $[0,1]$ it suffices that all partial sums of its ascending power coefficients are nonnegative, by summation by parts. If necessary, apply this test after subdivision into dyadic intervals and affine rescaling. The error in the squared integral of $U_t$ is at most $7\epsilon R^4$, by Lemma~\ref{lem:3d-poly}. Since $\mu\ge1.64644$, the first two bounds follow.
+
+The residual must be estimated after cancellation at $t=0$. For fixed $y,z$, the change in the expression for $B_t$ between $0$ and $t$, with a general profile bounded by $A$ and leading constant in $[1,2]$, has absolute value at most $6tA$. The quadratic factor changes by at most $2t$, and each integral changes by at most $2tA$, including the deleted strip. The expression itself is bounded by $4RA$. Apply these two facts to $q-p$ and use $7|\mu-m|\le\epsilon$. With $\Delta B_t=B_t-\widehat B_t$ this gives
+\begin{equation}\label{eq:flux-change}
+ |B_t|\le42t,\qquad |\Delta B_t|\le5R\epsilon,\quad
+ |\Delta B_t-\Delta B_0|\le7t\epsilon,\quad
+ |\Delta B_0|\le (1-y-z)\epsilon/5 .
+\end{equation}
+For the last inequality use the residual of $p$. In particular
+\[
+ |Z_t-(\widehat Z_t-R^2\widehat Z_0)|\le30tR\epsilon .
+\]
+Indeed $|\Delta B_t-R^2\Delta B_0|$ is bounded by both $17t\epsilon$ and $10R\epsilon$. Take their average with weights $R,t$, and allow $3tR\epsilon$ for the remaining product.
+
+For the exact polynomial calculation write $p_R(y,z)=p(Ry,Rz)$ and $J(v)=\ell(\mathcal Lv-mv)$. At $(Ry,Rz)$ the corrected residual is $-R^2D_R(y,z)$, where
+\[
+ D_R(y,z)=J(p_R)(y,z)-J(p)(Ry,Rz).
+\]
+Expand $D_R=\sum_{j=0}^{22}\beta_j(R)d_j$ with $\beta_j(R)=\binom{22}{j}R^j(1-R)^{22-j}$. In either dilated polynomial, replace each power $R^a$ by $\binom{j}{a}/\binom{22}{a}$ to obtain the coefficient of $\beta_j$. In particular $d_{22}=0$. Formula~\eqref{eq:radial-factorial} verifies $\int_{\Delta_2}d_j^2\le10^{-9}n_j$ with the following integers in order.
+\begin{quote}\small
+$160881155,\ 97084802,\ 62177015,\ 40780310,\ 27263199,\ 18388048,$\\
+$12519782,\ 8560651,\ 5884915,\ 4081207,\ 2843209,\ 2020009,\ 1453232,$\\
+$1074929,\ 812453,\ 627330,\ 487997,\ 375074,\ 275724,\ 184034,\ 99957,\ 31685,\ 0$.
+\end{quote}
+By convexity and the univariate sign test, with the factor $1-R$ cancelled in the final polynomial difference,
+\[
+ R^2d(t)\int_{\Delta_2}D_R^2
+ \le R^2d(t)\sum_j\beta_j(R)10^{-9}n_j\le(0.025)^2t .
+\]
+Consequently the squared integral of the corrected residual is at most $(0.025)^2e(t)$. Combining it with the error $30tR\epsilon$ by $(a+b)^2\le(26/25)a^2+26b^2$ proves the last assertion.
+\end{proof}
+
+\subsubsection*{The interaction of the three sections}
+Use the scalar constraint $\int_0^1 wf=0$, where
+\[
+ w(t)=(1-t)^2(1-5.442t+16.854t^2-23.664t^3+11.160t^4).
+\]
+We have $|w(t)|\le (1-t)^2$ and $|1-w(t)|\le 8t$ on $[0,1]$, again by polynomial signs. Define
+\begin{align*}
+ V_t(x,y,z)&=\one_{\{X\le1-t\}}\sum_{\rm cyc} U_t(y,z),\\
+ K(s,t)&=\int_{(1-s-t)\Delta_2} U_s(y,z)\big[U_t(y,z)+2U_t(s,z)\big]\,dy\,dz\\
+ &\hspace{1.1cm}-2\int_0^{1-s-t} U_s(t,z)B_t(s,z)\,dz ,
+\end{align*}
+where $K=0$ when $s+t>1$. A negative upper endpoint in a truncated integral denotes the empty domain. Substitution gives
+\begin{align}
+ D(Hf)&=\sum_{\rm cyc} f(x) B_x(y,z)-\int_0^1 f(t)V_t\,dt,\label{eq:lift-action}\\
+ D[Hf]/3&=\int_0^1 f(t)^2\left(\int_{(1-t)\Delta_2} U_t B_t\right)dt
+         -\iint_{[0,1]^2}K(s,t)f(s)f(t)\,ds\,dt.\label{eq:lift-main}
+\end{align}
+In \eqref{eq:lift-action} the terms with the integration variable in $f$ give $V_t$. Pairing with $Hf$ leaves three equal diagonal terms and six equal mixed terms in the first sum.
+
+For a symmetric kernel write
+\[
+ K^\circ(s,t)=K(s,t)-w(t)K(s,0)-w(s)K(t,0)+w(s)w(t)K(0,0).
+\]
+The quadratic forms of $K$ and $K^\circ$ agree on the constraint. For use in the mixed estimate put
+\begin{align*}
+ g_t(x)&=t(1-t)^2\sum_{j=0}^2 b_j(t)x^j,\\
+ W_t&=V_t-w(t)V_0-Hg_t,\qquad J(s,t)=\langle \widehat W_s,\widehat W_t\rangle .
+\end{align*}
+The $b_j$ are given by their ascending power coefficients, with a common denominator $1000$.
+\[
+ 1000(b_{ji})_{\substack{0\le j\le2\\0\le i\le3}} =
+ \begin{pmatrix}
+ 4454&-3882&22788&-24380\\
+ 18420&-12512&-289296&294400\\
+ 19950&-420468&1174896&-789360
+ \end{pmatrix}.
+\]
+In particular $|b_j|\le33$ and $|g_t(x)|\le100t(1-t)^2$ for $x,t\in[0,1]$.
+
+\begin{lemma}[Two Weighted Kernel Estimates]\label{lem:four-kernels}
+For bounded real Borel $f$ on $[0,1]$ we have
+\[
+ \left|\iint K^\circ(s,t) f(s) f(t)\,ds\,dt\right|\le 0.24 E(f),
+ \qquad
+ \left\|\int_0^1 W_t f(t)\,dt\right\|\le 0.567\sqrt{E(f)} .
+\]
+\end{lemma}
+\begin{proof}
+We specify the polynomial computations first. For $a=1-s-t\ge0$, expansion of $B_t$ gives
+\[
+ K(s,t)=A(s,t)+2\big(C(s,t)+C(t,s)+P(s,t)-Q(s,t)\big),
+\]
+where
+\begin{align*}
+ A(s,t)&=\int_{a\Delta_2} U_s(y,z)U_t(y,z)\,dy\,dz,\\
+ C(s,t)&=\int_{a\Delta_2} U_s(y,z)U_t(s,z)\,dy\,dz,\\
+ P(s,t)&=\int_{a\Delta_2} U_s(t,z)U_t(s,u)\,dz\,du,\\
+ Q(s,t)&=\int_0^a(\mu-a+z)U_s(t,z)U_t(s,z)\,dz.
+\end{align*}
+This proves symmetry, by interchanging $u,z$ in $P$. The same formulas hold for the hatted functions. In particular, if $p(y,z)=\sum p_i(y)z^i$, the polynomial for $\widehat P-\widehat Q$ is
+\[
+ \sum_{i,j} p_i(s)p_j(t)a^{i+j+3}
+ \left[
+ a\left(\frac{i!j!}{(i+j+3)!}+
+ \frac{(i+1)!(j+1)!+6(i+j)!}{(i+j+4)!}\right)
+ -m\frac{2(i+j)!}{(i+j+3)!}
+ \right].
+\]
+The other two terms use \eqref{eq:radial-factorial} directly.
+
+For $J$, take $S_i=\sum_{\rm cyc}x^i p(y,z)$ for $i=0,1,2$. Then $\widehat V_t$ is the restriction of $(L-t)S_0+S_1$ to $X\le1-t$, and $\widehat H g_t=L t(1-t)^2\sum b_i(t) S_i$. On $s\ge t$ the common support in the product $\widehat V_s\widehat V_t$ has radius $1-s$. The complete expansion of $J$ therefore uses only the $18$ moment polynomials
+\[
+ \int_{R\Delta_3}(R-X)^k S_i S_j,
+ \qquad 0\le j\le i\le 2,\quad 0\le k\le 2,\quad R\in\{1,1-s,1-t\}.
+\]
+Use \eqref{eq:radial-factorial}, or integrate first at fixed $x+y$ by the beta identity. The Lean computation multiplies each monomial by its factorial before convolution and divides the result by the factorial for the new exponent.
+
+For an integral kernel $F$ set
+\[
+ \mathfrak h(F)^2=\iint_{(0,1)^2}\frac{F(s,t)^2}{e(s)e(t)}\,ds\,dt .
+\]
+A bound $\mathfrak h(F)\le b$ implies $|\iint F(s,t)f(s)f(t)\,ds\,dt|\le b E(f)$ by Cauchy--Schwarz. Equivalently, one can bound the integral of every symmetric test $h$ with $h(s,t)e(s)e(t)\le F(s,t)^2$ on the open square, and apply this to $2uF(s,t)f(s)f(t)-u^2 e(s)e(t)f(s)^2f(t)^2$ for arbitrary $u\in\RR$. This is the formulation used in Lean.
+
+We record the explicit polynomial factorizations underlying the rational bounds. For $\widehat K^\circ$, exact polynomial division gives
+\[
+ \widehat K^\circ(s,t)=
+ \begin{cases}
+ st\,C_1(s,t)&s+t\le1,\\
+ (1-s)^2(1-t)^2 C_2(s,t)&s+t>1 .
+ \end{cases}
+\]
+On $s\ge t$ the Gram polynomial is $J(s,t)=(1-s)^2t C_3(s,t)$. Define
+\[
+ U(x)=1+x+x^2+x^3+x^4+2x^5,\quad
+ V(x)=x d(x) U(x)^4,\quad V_1(x)=d(x)U(1-x).
+\]
+Thus $(1-x)U(x)\ge1$ for $0\le x\le1/2$. The following rational inequalities bound the four contributions to $10^6\mathfrak h(\widehat K^\circ)^2$. Each triangular piece appears twice by symmetry.
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Domain & Majorant of the integrand before scaling & $10^6$ times integral, at most\\
+\midrule
+$s,t\le1/2$ & $C_1^2 V(s)V(t)$ & $20612$\\
+$s\ge1/2,\ t\le1-s$ & $C_1^2 s d(s)V(t)/(1-s)^4$ & $7693$\\
+$s\le1/2,\ t\ge1-s$ & $C_2^2 d(s)V_1(t)/s$ & $4106$\\
+$s,t\ge1/2$ & $C_2^2 V_1(s)V_1(t)$ & $2495$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both triangular cases integrate in $t$ first. The displayed denominator then divides the numerator exactly. The resulting upper bound is $0.046702<0.22^2$. For the Gram estimate, use on $0<t<s<1$ the inequality
+\[
+ \frac{t}{s}\le t\sum_{j=0}^4(1-s)^j+(1-s)^5.
+\]
+After multiplying the right side by $C_3(s,t)^2 d(s)d(t)$ and integrating $s$ from $t$ to $1$, the numerator is divisible by $(1-t)^4$. Dividing and integrating in $t$ gives at most $0.045982$ on this triangle. Hence $\mathfrak h(J)^2\le 0.091964<0.32^2$. All these checks use only integer coefficients and exact integration of powers. In particular the arrays in \nolinkurl{KernelTables.lean} are checked against the preceding moment formulas.
+
+We next transfer the two bounds. Write $D_K=K-\widehat K$. For $0\le s,t\le1$ the estimates needed before centering are
+\begin{equation}\label{eq:kernel-variation}
+ |D_K(s,0)|\le25(1-s)^2\epsilon,\qquad
+ |D_K(s,t)-D_K(s,0)|\le267(1-s)^2t\epsilon .
+\end{equation}
+In detail, put $r=1-s$. The difference of the two first integrands in the definition of $K$ has absolute value at most $42r\epsilon$ at $t=0$. Its change on the common domain is at most $42rt\epsilon$, since each of the three products of profiles changes by at most $14\epsilon$ on replacing $q$ by $p$. The deleted area is at most $rt$. Thus this part contributes at most $21r^2\epsilon$ and $63r^2t\epsilon$, respectively. For the integrand of the last integral, before the factor $2$, the error at zero is at most $2r^2\epsilon$ by \eqref{eq:flux-change}. On the common interval its change is the sum of
+\begin{align*}
+ &(U_s(t,z)-\widehat U_s(t,z))B_t(s,z),\\
+ &\widehat U_s(t,z)(\Delta B_t(s,z)-\Delta B_0(s,z)),\\
+ &(\widehat U_s(t,z)-\widehat U_s(0,z))\Delta B_0(s,z).
+\end{align*}
+Their absolute values sum to at most $100rt\epsilon$ by \eqref{eq:flux-change} and $|\widehat U_s(t,z)-\widehat U_s(0,z)|\le41t$. Allowing for the deleted interval gives $102r^2t\epsilon$. These estimates prove \eqref{eq:kernel-variation} also when $t>r$.
+
+By symmetry take $t\le s$. If $t\le1/2$, the first subtraction of the axis value costs at most $(267+8\cdot25)r^2 t\epsilon$. Centering the other variable at most doubles that bound. If $t>1/2$, the original kernels vanish and only the axis terms remain, of combined size at most $75r^2(1-t)^2\epsilon$. In either case,
+\[
+ |D_K^\circ(s,t)|\le4000(1-s)^2(1-t)^2t\epsilon
+ \le 0.02\sqrt{e(s)e(t)} .
+\]
+Cauchy--Schwarz gives the first assertion of the lemma.
+
+Finally, for $R=1-t$ the error in $V_t-w(t)V_0$ is at most $33tR\epsilon$ on $X\le R$. To see this, the variation from $t=0$ costs at most $3t\epsilon$ for the sum of the three profiles and $24t\epsilon$ for the coefficient $w$. An independent bound is $6R\epsilon$. Weight the two bounds by $R$ and $t$ respectively. On $R<X\le1$ only the term at zero remains, contributing at most $3R^2\epsilon$. The error in $Hg_t$ is at most $300tR^2\epsilon$ everywhere. Using the volumes $R^3/6$ and $(1-R^3)/6$, we obtain
+\begin{align*}
+ \|W_t-\widehat W_t\|^2
+ &\le \frac{\epsilon^2}{3}\big((300tR^2)^2+(33tR)^2 R^3+
+                   (3R^2)^2(1-R^3)\big)\\
+ &\le 10^{-6} e(t).
+\end{align*}
+Integrating this error against $f$ costs at most $0.001\sqrt{E(f)}$. The polynomial contribution has squared norm at most $0.32 E(f)$ by the Gram bound. This proves the second assertion.
+\end{proof}
+
+\subsubsection*{Control away from the lifted sections}
+We shall allow approximate orthogonality. Say that a bounded symmetric $r$ satisfies the condition at $\eta\ge0$ if
+\begin{equation}\label{eq:eta-normal}
+ |\langle r,Hf\rangle|\le\eta\|Hf\|
+ \qquad\text{for every bounded Borel function $f$ on $[0,1]$.}
+\end{equation}
+
+\begin{lemma}[Remainder Bound]\label{lem:four-remainder}
+Under \eqref{eq:eta-normal},
+\[
+ D[r]\ge \tfrac15\|r\|^2-130000\eta^2 .
+\]
+\end{lemma}
+\begin{proof}
+Let $l(t)=1+0.39t$ and choose
+\[
+ \psi(t)=1-2.689t+0.994t^2+7.031t^3-11.506t^4+5.191t^5 .
+\]
+Put $v=l\psi$, $N=\int_0^1 v^2=588020379967/3150000000000$. We need the following one-variable estimate for $0\le b\le1$,
+\begin{equation}\label{eq:four-line}
+ \langle u,(K_b-Y)u\rangle\le
+ \frac{\big|\int_0^b \psi u\big|^2}{0.4575\,(1+0.195(1-b))^4}
+     +0.175b\int_0^b t u(t)^2\,dt .
+\end{equation}
+Here and below, the one-variable tests can be reproduced by polynomial elimination. On $[0,1]$ use
+\[
+ D_d(u)=d\int_0^1 t u^2+P(u,u),
+\]
+with the corner form $P$ of \eqref{eq:corner-bounds}. Solve in polynomials for $G_b,H_b$ with $H_b$ independent of $x$,
+\begin{equation}\label{eq:corner-eliminate}
+ d\,xG_b(x)+\int_{1-x}^1G_b(y)\,dy=H_b(1-\psi(bx)).
+\end{equation}
+For $d=1+0.175b$ the checks are $H_b\ge1$ and
+\[
+ \int_0^1G_b(x)(1-\psi(bx))\,dx
+ \le H_b(1-0.4575(1+0.195(1-b))^4).
+\]
+The data for \eqref{eq:corner-eliminate} in \nolinkurl{RationalLine.lean} use $G_b$ of degree at most four in $x$. Integrating powers checks the identity coefficientwise. The two signs follow by the partial-sum test with at most eight dyadic subdivisions in depth. Cauchy--Schwarz in $D_d$ now bounds $\big|\int(1-\psi(bx))u(x)\,dx\big|^2$ by $D_d(u)$ times the parenthesis in the last display. Complete a scalar square as in Lemma~\ref{lem:rank-one} and rescale to obtain \eqref{eq:four-line}.
+
+Extend $r$ by zero to the cube and put $g=r/(l(x)l(y)l(z))$. Write
+\[
+ a(x,y)=N^{-1}\int_0^1 g(x,y,z)v(z)\,dz,\qquad
+ b(x)=N^{-1}\int_0^1 a(x,y)v(y)\,dy .
+\]
+The following inequality accounts for double projections,
+\begin{equation}\label{eq:triple-projection}
+ 3N\int_{[0,1]^2} a^2\le\int_{[0,1]^3} g^2+3N^2\int_0^1 b^2 .
+\end{equation}
+Indeed, let $P_i$ be projection onto $v$ in each coordinate. Since they commute,
+\[
+ I-\sum_i P_i+\sum_{i<j}P_iP_j
+  =\prod_i(I-P_i)+\prod_i P_i\ge0.
+\]
+Taking the form at $g$ proves \eqref{eq:triple-projection}. Apply \eqref{eq:four-line} at length $1-y-z$ using $l(y)l(z)\le(1+0.195(y+z))^2$ and $N/0.4575\le0.409$. This yields
+\begin{equation}\label{eq:project-gain}
+ \mathcal B_3(r)\le 0.409\cdot3N\int a^2+0.175\int_{\Delta_3} Xr^2 .
+\end{equation}
+
+To estimate $b$ put $k(x)=\int_{(1-x)\Delta_2}U_x(y,z)r(x,y,z)\,dy\,dz$ and
+\[
+ c(x)=0.914-0.142x+16.016x^2-41.222x^3+42.711x^4,\quad
+ E_x(y,z)=\frac{v(y)v(z)}{N}-c(x)l(y)l(z)U_x(y,z).
+\]
+The polynomial test gives $0\le c(x)\le20$ and
+$\int_{(1-x)\Delta_2}\widehat E_x^2\le0.018+0.18x$. One obtains the latter univariate inequality by expanding the square, using \eqref{eq:radial-factorial} and checking signs as above. Since $|E_x-\widehat E_x|\le1/5000$, the inequality $(u+v)^2\le1.005u^2+201v^2$ gives $\int E_x^2\le0.020+0.18x$. Now
+\[
+ Nb(x)=\int_{(1-x)\Delta_2} g(x,y,z)E_x(y,z)\,dy\,dz+\frac{c(x)}{l(x)}k(x).
+\]
+Cauchy--Schwarz and $(u+v)^2\le1.02u^2+51v^2$ imply
+\[
+ N^2 b(x)^2\le(0.022+0.184x)\int_{[0,1]^2}g(x,y,z)^2\,dy\,dz+20400 k(x)^2 .
+\]
+Use this in \eqref{eq:triple-projection}, then \eqref{eq:project-gain}, noting
+\[
+ 0.409(1.066+0.184X)\le (0.445-0.175X)l(X)^2,\qquad l(X)\le l(x)l(y)l(z).
+\]
+The first inequality is a cubic polynomial sign test on $[0,1]$. We conclude that $\mathcal B_3(r)\le 0.445\|r\|^2+26000\int_0^1 k^2$. By \eqref{eq:eta-normal},
+\[
+ 3\int_0^1 k^2=\langle r,Hk\rangle\le\eta\|Hk\|,\qquad
+ \|Hk\|^2\le45\int_0^1 k^2
+\]
+by Lemma~\ref{lem:section-est}. Thus $\int k^2\le5\eta^2$. Since $\mu-1-0.445>1/5$, this proves the lemma.
+\end{proof}
+
+\begin{theorem}[Exact Upper Spectrum in Dimension Four]\label{thm:dim4-gap}
+We have $\sigma(A_4)\cap(M_3,\infty)=\{M_4\}$, with a one-dimensional top eigenspace, and $\gamma_4=M_4-M_3$.
+\end{theorem}
+\begin{proof}
+With $\int wf=0$, Lemmas~\ref{lem:section-est} and~\ref{lem:four-kernels} and \eqref{eq:lift-main} give
+\[
+ D[Hf]\ge 3(1-0.24)E(f)\ge\tfrac94 E(f).
+\]
+For $r$ satisfying \eqref{eq:eta-normal}, \eqref{eq:lift-action} gives the mixed estimate
+\begin{equation}\label{eq:four-mixed}
+ |\langle r,D(Hf)\rangle|\le 0.645\sqrt{E(f)}\|r\|+2115\eta\sqrt{E(f)} .
+\end{equation}
+In detail, split $B_t=\mu t U_t+Z_t$. The three residuals have combined norm at most $0.078\sqrt{E(f)}$. The integral against $W_t$ costs at most $0.567\sqrt{E(f)}$, and the coefficient of $V_0$ vanishes. There remain two lifts. Lemma~\ref{lem:section-est} gives $\|H(\mu t f)\|\le15\sqrt{E(f)}$. Also $\|Hg_t\|^2\le2100^2 e(t)$ by the bound on $g_t$ and $|q|\le7$. Hence $\|\int f(t)Hg_t\,dt\|\le2100\sqrt{E(f)}$. Both lifts can be estimated by \eqref{eq:eta-normal}.
+
+From Lemma~\ref{lem:four-remainder} and \eqref{eq:four-mixed} we have
+\[
+ D[r+Hf]\ge-30000000\eta^2 .
+\]
+Indeed, with $a=\sqrt{E(f)}$ and $b=\|r\|$, complete the squares
+$\tfrac15(b-\tfrac{129}{40}a)^2$ and $(\tfrac25 a-\tfrac{10575}{2}\eta)^2$ in the lower bound
+$\tfrac15 b^2-130000\eta^2-1.29ab-4230\eta a+\tfrac94 a^2$.
+
+For any bounded symmetric tests $h_1,h_2$ and $\eta>0$, choose $f_i$ so that $\|h_i-Hf_i\|^2$ is within $\eta^2$ of its infimum over bounded Borel functions. Varying the trial by arbitrary scalar multiples of an additional function gives \eqref{eq:eta-normal} for $r_i=h_i-Hf_i$ by the discriminant inequality. Choose $a,b$ with $|a|+|b|=1$ and $\int w(af_1+bf_2)=0$. Then $ar_1+br_2$ still satisfies \eqref{eq:eta-normal}. Thus $D[ah_1+bh_2]\ge-30000000\eta^2$. Maximize the left hand side over the compact set $|a|+|b|=1$ and let $\eta\downarrow0$. The resulting nonnegative value proves the pair condition following \eqref{eq:gram-sym}. Consequently $\lambda_2(A_4)\le M_3$. The reverse bound follows from the essential spectrum. Simplicity and the spectral assertion follow as in dimension three.
+\end{proof}
+
+\subsubsection*{An independent high-precision consequence}
+The accuracy in Lemma~\ref{lem:3d-poly} was sufficient for Theorem~\ref{thm:dim4-gap}. For numerical use, one can obtain a much shorter enclosure of $M_3$ by exploiting the separation proved in Theorem~\ref{thm:dim3-gap}.
+
+We first record a form of Temple's inequality. If $A$ is positive with unit top eigenvector $F$ and eigenvalue $M$, and the norm on $F^\perp$ is at most $b\le M$, then
+\begin{equation}\label{eq:temple}
+ M\big(\langle h,Ah\rangle-b\|h\|^2\big)
+ \le \|Ah\|^2-b\langle h,Ah\rangle .
+\end{equation}
+The difference vanishes on $F$. On $F^\perp$ it is the sum of $\|(A-b)h\|^2$ and $(M-b)\langle h,(b-A)h\rangle$. This proves the inequality on the orthogonal sum.
+
+\begin{proposition}[Forty Decimal Places for $M_3$]\label{prop:forty}
+Let $J$ be the $41$-digit integer given below; then
+\[
+ J \;=\; 16464404872946082141523754415798870600762, \qquad
+ J \;<\; 10^{40}M_3 \;<\; J+1 .
+\]
+\end{proposition}
+\begin{proof}
+Here $p$ denotes the degree-$56$ symmetric trial \nolinkurl{powerTrial} of \nolinkurl{ExactTrialThree.lean}. Put $q=\mathcal Lp$, $D=10^{40}$, $d=J/D$, $u=(J+1)/D$ and
+\[
+ A=\int_{\Delta_2}\ell^2p^2,\qquad
+ B=\int_{\Delta_2}\ell^2pq,\qquad
+ C=\int_{\Delta_2}\ell^2q^2 .
+\]
+For $h=G_p$ the exact identities are $\|h\|^2=3B$, $A_3h=G_q$ and $\langle h,A_3h\rangle=3C$. Squaring the sum of the three terms of $G_{q-dp}$ and bounding the remaining fiber length by $1$ gives
+\[
+ \|A_3h-dh\|^2\le9(C-2dB+d^2 A).
+\]
+With $b=3/2\ge M_2$ the rational tests are
+\[
+ bB<C,\qquad dB<C,\qquad
+ (2d-b)C-d^2B+3(C-2dB+d^2 A)<u(C-bB).
+\]
+They follow from \eqref{eq:radial-factorial} by integer arithmetic. Rayleigh's inequality gives the strict lower bound and \eqref{eq:temple} gives the strict upper bound.
+\end{proof}
+
+\section{A Universal Bound from the Planar Marginal}\label{subsec:planar-bound}
+
+We strengthen Lemma~\ref{lem:rank-one} by retaining a factor depending on the interval length. The following argument uses the two signs of a real test separately.
+
+\begin{proposition}[Decay on Shortened Fibers]\label{prop:decay}
+Let $a=M_2-1$ and take the unit vector $\phi$ from Lemma~\ref{lem:rank-one}. For $0\le\sigma\le\log(1+2a)$ we have
+\begin{equation}\label{eq:sharp-plane}
+ \langle h,(K_L-Y)h\rangle\le
+ \frac{a}{1+2a(1-L)}\left|\int_0^L\phi h\right|^2
+ \le a e^{-\sigma(1-L)}\left|\int_0^L\phi h\right|^2 .
+\end{equation}
+In particular $\sigma=14/25$ is admissible. For every $k\ge3$, put
+\[
+ I_j(\sigma)=\int_0^1\frac{\phi(x)^2}{1+j(1-e^{-\sigma x})}\,dx .
+\]
+Then
+\begin{equation}\label{eq:plane-all}
+ \max\{M_{k-1},\lambda_2(A_k)\}\le 1+(k-2)a I_{k-3}(\sigma).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $\psi$ and $s = \int_0^1 \psi^2$ be as in the proof of Lemma~\ref{lem:rank-one}, so $\phi = \psi/\sqrt{s}$. The planar equation first gives continuity and then, in the interior,
+\[
+ -\psi'(x)=\frac{\psi(x)+\psi(1-x)}{a+x}
+ =\frac{a(1+a)}{(a+x)^2(a+1-x)}=:r(x).
+\]
+Indeed $(a+x)(a+1-x)(\psi(x)+\psi(1-x))$ is constant by the first integral from Paper~I~\cite{Ju2026I}, with value $a(1+a)$ at zero. Differentiating $(2x-1)(a+x)\psi(x)^2$ and integrating from $0$ to $1$ gives $a=(1+2a)s$, since the term $-2(2x-1)\psi(x)\psi(1-x)$ integrates to zero by reflection.
+
+We next show that $9xr(x)\ge5(1-\psi(x))$ via a finite rational check. The equation $w e^w=e^{-1}$ for $w=a/(1+a)$ gives $0.278<w<0.279$, and hence $0.385<a<0.387$, by the degree-five exponential sum with remainder. These bounds also give $e^{14/25}\le1+2a$. For $D_b(x)=(b+x)^2(b+1-x)$ take
+\[
+ P(x)=10^{-6}(4871129-19549082x+50816204x^2
+       -74664774x^3+56632551x^4-16730443x^5).
+\]
+The partial-sum test after at most six dyadic subdivisions in depth gives
+\[
+  P D_{0.385}\ge1,\qquad 5D_{0.387}(x)\int_0^x P(t)\,dt\le9x .
+\]
+Thus $1-\psi(x)=\int_0^x r\le a(1+a)\int_0^x P$, as required. In particular
+$v\mapsto (1-\psi(v^{18}x))/v^{10}$ is nondecreasing on $(0,1]$. Together with \eqref{eq:profile-chord} this gives
+\[
+ v^{18}(1-\psi(x))\le1-\psi(v^{18}x)\le v^{10}(1-\psi(x)),\qquad 0\le v,x\le1 .
+\]
+
+Write $L=v^{18}$ and $h=f-g$ with $f,g$ its nonnegative and negative parts. The ratios of the integrals give numbers $u,w\in[v^9,v]$ such that
+\[
+ E_L(h)=v^9 E_1(uf-wg).
+\]
+If a denominator vanishes, either endpoint of the interval works for that part. Write $A=D(f)$, $B=D(g)$, $C=D(f,g)$. By disjointness and \eqref{eq:corner-bounds},
+$D(f-tg)\le4D(f+tg)$ for all real $t$, which gives $25C^2\le9AB$ by the discriminant. Also $5|u-w|\le4(1-uw)$. The worst endpoints are $v$ and $v^9$, and
+\[
+ 4(1-v^{10})-5(v-v^9)
+ =(1-v)^3(4+7v+9v^2+10v^3+10v^4+9v^5+7v^6+4v^7).
+\]
+It follows that $(1-u^2)(1-w^2)\ge(9/25)(1-uw)^2$ and hence
+\[
+ D(uf-wg)\le D(h),\qquad E_L(h)^2\le L(1-s/a)D(h).
+\]
+Completing the square in Lemma~\ref{lem:rank-one} now gives the coefficient $s/(1-L(1-s/a))=a/(1+2a(1-L))$. Convexity of the exponential proves the second inequality in \eqref{eq:sharp-plane}.
+
+For \eqref{eq:plane-all} write $p=k-2$ and take $n=p$ or $p+1$. Put $X=\sum_i x_i$, $g=e^{-\sigma X/2}h$, $v(x)=e^{\sigma x/2}\phi(x)$ and $w(x)=e^{\sigma x}-1$. The fiber bound \eqref{eq:sharp-plane} gives
+\[
+ \mathcal B_n(h)\le a\sum_i\int\left|\int v(x_i)g\,dx_i\right|^2 dx_{\widehat i}.
+\]
+With $z=v/(1+p w)$, Cauchy--Schwarz on the two terms in $v=z+p w z$ gives
+\[
+ |\langle v,f\rangle|^2\le \langle v,z\rangle
+  \left(\|P_z f\|^2+p\int w f^2\right),\qquad
+  \langle v,z\rangle=I_{p-1}(\sigma),
+\]
+where $P_z$ projects onto $z$. Use \eqref{eq:tensor-rank} for $n=p+1$ and the trivial sum bound for $n=p$. Since $1+\sum_i w(x_i)\le e^{\sigma X}$, this gives \eqref{eq:plane-all} by \eqref{eq:gram-sym}.
+\end{proof}
+
+
+\section{General Finite-Rank Comparison and Polynomial Compression}\label{r:sec:general}
+
+To extend the exact upper-spectrum analysis from dimension four through dimension thirteen, we combine a general finite-rank quadratic-form comparison on the marginal orthogonal complement with a Hilbert--Schmidt polynomial compression bound.
+
+Fix a marginal dimension $n\ge 4$ and target dimension $k=n+1$. On symmetric functions in $L^2(R\Delta_d)$ define the marginal operator
+\[
+ \widetilde{\cB}_{d,R}u(Y) = l\,u(Y)+\sum_{i=1}^d \int_0^l u(Y^{i\to x})\,dx,
+ \qquad l=R-|Y|,
+\]
+dropping the subscript $R$ when $R=1$. Writing $S_d$ for $\sqrt{d+1}$ times the last marginal from $\Delta_{d+1}$ to $\Delta_d$, on symmetric subspaces we have $S_d^* S_d = A_{d+1}$ and $S_d S_d^* = \widetilde{\cB}_d$ (which equals $I + \cB_d$ in the convention of~\eqref{eq:gram-sym}), so $\|\widetilde{\cB}_{d,R}\| = R M_{d+1}$. Put $\mu := M_n$ and $D := \mu I - \widetilde{\cB}_n$, with quadratic form $D[v] := \ip{v}{Dv}$. By the essential-spectrum, simplicity, and odd-sector symmetry theorems~\cite{Ju2026I,Ju2026VI}, proving $\sigma(A_{n+1})\cap(M_n,\infty)=\{M_{n+1}\}$ reduces to ruling out a two-dimensional negative definite subspace for $D$ on symmetric functions in $L^2(\Delta_n)$.
+
+\subsection{Lifted sections and finite-rank complement bounds}
+Choose a symmetric polynomial trial $p$ on $\Delta_{n-1}$, a rational approximation $m$ close to $\mu$, and set $P := (1-|Y|)p$, $B_* := (m-\widetilde{\cB}_{n-1})P$, and $h := \Phi - P$, where $\Phi$ is the orthogonal projection of $P$ onto the simple top eigenspace of $\widetilde{\cB}_{n-1}$. Writing $R_t := 1-t$, define on $R_t\Delta_{n-1}$ (extended by zero)
+\[
+ \sh U_t := (R_t-|Y|)p,\qquad q_t := \|\sh U_t\|,\qquad
+ U_t := \sh U_t + R_t^{n-1}h,
+\]
+and assemble the lifted-section map $(Hf)(X) := \sum_{i=1}^n f(x_i)U_{x_i}(X_{\widehat i})$ on $L^2(q_t^2\,dt)$, with orthogonal complement $\mathcal N := (\operatorname{ran}H)^\perp = \{r : \ip{U_t}{r(t,\cdot)}=0\text{ a.e.\ }t\}$. Set $B_t := (\mu-\widetilde{\cB}_{n-1,R_t})U_t$, $Z_t := B_t - \mu t U_t$, $V_t(X) := \ind_{\{|X|\le R_t\}}\sum_{i=1}^n U_t(X_{\widehat i})$, and
+\[
+ K(s,t) := \ip{U_s}{V_t(s,\cdot)} - (n-1)\ip{U_s(t,\cdot)}{B_t(s,\cdot)},
+\]
+with hatted counterparts $\sh B_t$, $\sh V_t$, $\sh K$ using $\sh U_t$ and $m$, and corrected polynomial residual $\widetilde Z_t := \sh B_t - m t \sh U_t - R_t^{n-1} B_*$. Fixing polynomials $w(t)$ (with $w(0)=1$ and $\int_0^1 w^2/q_t^2\,dt < \infty$) and $g_t(x)$ (with $g_0 = 0$), put $W_t := V_t - w(t)V_0 - H g_t$, $\cL f := \int f(t)W_t\,dt - \sum_i f(x_i) Z_{x_i}(X_{\widehat i})$ (and similarly $\cL_p f$ using $\sh W_t, \widetilde Z_t$), and
+\[
+ K^\circ(s,t) := K(s,t) - w(t)K(s,0) - w(s)K(0,t) + w(s)w(t)K(0,0).
+\]
+Under the single linear constraint $\int_0^1 w(t)f(t)\,dt = 0$, expanding $D[Hf+r]$ yields
+\begin{equation}\label{r:eq:lift}
+ \frac1n D[Hf] = \int_0^1 f(t)^2\ip{U_t}{B_t}\,dt - \iint K^\circ(s,t)f(s)f(t)\,ds\,dt,
+ \qquad \ip{r}{D H f} = -\ip{r}{\cL f}.
+\end{equation}
+
+In dimensions $k\ge 8$, a pure scalar lower bound on $D|_{\mathcal N}$ loses too much energy. Choose a rational $\mu_0\le\mu$, a coercivity constant $g>0$, a section-projection penalty
+\[
+ B := (\mu_0-g)I - \widetilde{\cB}_n,\qquad
+ \Pi[u] := n\int_0^1 \frac{|\ip{U_t}{u(t,\cdot)}|^2}{\|U_t\|^2}\,dt
+\]
+(which vanishes on $\mathcal N$), and a finite family of symmetric test polynomials $v_1,\dots,v_b$. Put $Y_j := B v_j$ and $Y a := \sum_{j=1}^b a_j Y_j$.
+
+\begin{lemma}[Finite-rank normal lower bound and compression criterion]\label{r:lm:finite}
+In the notation above, the following estimates hold.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item Suppose $B[u] + \kappa\Pi[u] \ge 0$ for every symmetric $u$ and $\|Ya\|^2 + g(B[v_a]+\kappa\Pi[v_a]) \le H_*|a|^2$ for all $a\in\RR^b$ (where $v_a := \sum_j a_j v_j$ and $H_*>0$). Setting $R_* := I - Y Y^*/H_*$, we have $0 \le R_* \le I$ and, for every $r\in\mathcal N$ and symmetric $z$,
+\[
+ D[r] - 2\ip{r}{z} \;\ge\; -\frac{1}{g}\ip{z}{R_* z}.
+\]
+\item Let $c_* := (1+\varepsilon)/g$ for $\varepsilon>0$, let $L_j(t)$ represent $f\mapsto\ip{Y_j}{\cL_p f}$, and define
+\[
+\begin{aligned}
+ J(s,t) :=\; &\sh K^\circ(s,t) + c_*\biggl(
+   \frac1n\ip{\sh W_s}{\sh W_t} + (n-1)\ip{\widetilde Z_s(t,\cdot)}{\widetilde Z_t(s,\cdot)}\\
+   &\qquad\qquad\quad - \ip{\widetilde Z_s}{\sh W_t(s,\cdot)} - \ip{\widetilde Z_t}{\sh W_s(t,\cdot)}
+   - \frac{1}{n H_*}\sum_{j=1}^b L_j(s)L_j(t)
+ \biggr).
+\end{aligned}
+\]
+Suppose $0 < e(t) \le C q_t^2$ on $(0,1)$, write $E(f) := \int_0^1 e(t)f(t)^2\,dt$, and assume for all bounded $f$:
+$\ip{U_t}{B_t} \ge e(t) + c_*\|\widetilde Z_t\|^2$, $\|\cL f - \cL_p f\| \le d_L\sqrt{E(f)}$,
+$\bigl|\iint(K^\circ-\sh K^\circ)f(s)f(t)\,ds\,dt\bigr| \le d_K E(f)$, and
+$\iint J(s,t)f(s)f(t)\,ds\,dt \le d_J E(f)$.
+If $d_K + d_J + \frac{1+1/\varepsilon}{ng} d_L^2 \le 1$, then $\lambda_2(A_{n+1}) = M_n$ and $\sigma(A_{n+1})\cap(M_n,\infty)=\{M_{n+1}\}$.
+\item \textup{(Polynomial Hilbert--Schmidt compression.)} If a self-adjoint Hilbert--Schmidt operator $T$ satisfies $\|T\|_{\mathrm{HS}}^2 \le H$, and its compression to a finite-dimensional subspace has quadratic form bounded above by $a I$ ($a\ge 0$) and squared Hilbert--Schmidt norm $U$, then
+\[
+ T \;\le\; \sqrt{a^2 + H - U}\,I.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (a), applying the penalized lower bound to $r-v_a$ (using $\Pi[r-v_a]=\Pi[v_a]$ since $r\in\mathcal N$) gives $D[r]-2\ip{r}{z} \ge g\|r\|^2 - 2\ip{r}{z-Ya} - B[v_a] - \kappa\Pi[v_a]$; completing the square in $r$ and optimizing $a = Y^* z / H_*$ yields the bound. Part~(b) substitutes (a) with $z=\cL f$ into~\eqref{r:eq:lift}, splits $\cL f = \cL_p f + (\cL f - \cL_p f)$ via Cauchy--Schwarz with weight $\varepsilon$, and eliminates any two-dimensional negative definite subspace of $D$ by choosing a nontrivial linear combination satisfying $\int_0^1 w f = 0$. For (c), let $b$ be the off-diagonal block norm and $c$ the complementary diagonal norm; then $2b^2+c^2 \le H-U$, and for $r := \sqrt{a^2+H-U} \ge \max(a,c)$ we have $2(r-a)(r-c) - (r^2-a^2-c^2) = (r-a-c)^2 \ge 0$, which forces $T \le rI$.
+\end{proof}
+
+\section{Certified Upper-Spectrum Thresholds for \texorpdfstring{$5 \le k \le 13$}{5 <= k <= 13}}\label{r:sec:dims}
+
+Applying the exact-marginal lift framework and Lemma~\ref{r:lm:finite} inductively from the four-dimensional base case of Section~\ref{subsec:four} yields the exact upper spectrum through dimension thirteen.
+
+\begin{theorem}[Exact upper spectrum in dimensions five through thirteen]\label{r:thm:5to13}
+Given the exact rational polynomial inequalities verified in the directories \nolinkurl{five/} through \nolinkurl{thirteen/} of \nolinkurl{scripts/paper5_certificates/} in the companion repository, we have for every $k \in \{5, 6, 7, 8, 9, 10, 11, 12, 13\}$:
+\[
+ \sigma(A_k)\cap(M_{k-1},\infty) = \{M_k\},\qquad
+ \lambda_2(A_k) = M_{k-1},\qquad
+ \gamma_k = M_k - M_{k-1},
+\]
+with simple top eigenvalue $M_k$ and no subleading isolated eigenvalues above the essential threshold.
+\end{theorem}
+
+\subsection{Methodological progression across dimensions}
+Because the gap ceiling $M_k - M_{k-1} \sim 1/k$ shrinks while the dimension of symmetric simplex-Bernstein polynomials grows rapidly, five successive refinements are employed across $5 \le k \le 13$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Exact marginal lifting and zero-face error correction ($k=5,6,7$):} In dimension~$5$, two Bernstein profiles of degrees $39$ and $32$ on $\Delta_3$ enclose $M_4$ and establish scalar coercivity $g=0.127$ on $\mathcal N$. In dimension~$6$, correcting the polynomial lift by $R_t^4 h$ at the zero face removes derivative bounds on $h$ while keeping all mixed terms in the Schur completion ($g=0.087$). In dimension~$7$, a multi-index Vandermonde integration identity (\nolinkurl{integrals/}) accelerates exact polynomial inner products and yields $g=0.0663$.
+\item \emph{Finite-rank complement projections ($k=8$):} Retaining a finite family of symmetric polynomial directions $v_1,\dots,v_b$ via Lemma~\ref{r:lm:finite}(a)--(b) recovers coercivity $g=0.0395$ on $\Delta_6$ (primary degree~$36$) where a pure scalar bound fails.
+\item \emph{Lower-degree product substitution and Hilbert--Schmidt compression ($k=9$):} Replacing only the $(n-1)c_*$ residual-product term in $J(s,t)$ by a lower-degree auxiliary profile (degree~$18$ alongside primary degree~$40$) and applying Lemma~\ref{r:lm:finite}(c) on a univariate polynomial subspace evaluated by exact fraction-free bordered-minor elimination brings the operator bound strictly below~$1$.
+\item \emph{Shared tensor projection and angular operator bounds ($k=10,11,12$):} Starting at $k=10$, the projection shared by all fiber products is retained explicitly while remaining correlations are controlled by an auxiliary angular integral operator (degrees $40/20/14$ at $k=10$; $42/22/16$ with higher-degree fiber weights at $k=11$; $44/26$ with a second finite projection removing five angular components and squared angular bound $0.045$ at $k=12$).
+\item \emph{Sum-weighted fiber form and shell transfer bounds ($k=13$):} At $k=13$ (primary degree~$46$, auxiliary degree~$26$ on $\Delta_{11}$), the fiber form is compared directly against a projection weighted by the coordinate sum, paired with shell bounds on $r\Delta_{11}$ avoiding global sup-norm losses, yielding squared angular bound $0.067$ and squared Hilbert--Schmidt remainder $0.0117$ after polynomial compression.
+\end{enumerate}
+
+Table~\ref{tab:dim5-13} summarizes the certified threshold approximations, polynomial profile degrees, verified bounds, and certificate directories across all nine dimensions.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of certified upper-spectrum verifications for $5 \le k \le 13$.}
+\label{tab:dim5-13}
+\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cllll@{}}
+\toprule
+$k$ & Approx.\ $m \approx M_{k-1}$ & Profile degs & Key method \& verified bound & Directory \\
+\midrule
+$5$  & $1.845407917669992$ & $39,\,32$      & Scalar coercivity $g=0.127$; HS $1.100$          & \nolinkurl{five/} \\
+$6$  & $2.007145144351684$ & $26$           & Zero-face $R_t^4 h$ lift; $g=0.087$; HS $0.870$  & \nolinkurl{six/} \\
+$7$  & $2.143742606561104$ & $30$           & Vandermonde integrals; $g=0.0663$; HS $1.422$    & \nolinkurl{seven/} \\
+$8$  & $2.262150131624596$ & $36$           & Finite-rank lift (Lem.~\ref{r:lm:finite}); $g=0.0395$ & \nolinkurl{eight/} \\
+$9$  & $2.366751459341525$ & $40,\,18$      & Compression $\mathrm{HS}^2=1.192$ (rem.\ $0.102$) & \nolinkurl{nine/} \\
+$10$ & $2.460498228063402$ & $40,\,20,\,14$ & Shared tensor proj.; $\mathrm{HS}^2=1.403$ (rem.\ $0.050$) & \nolinkurl{ten/} \\
+$11$ & $2.545476817526098$ & $42,\,22,\,16$ & Flex.\ fiber weights; $\mathrm{HS}^2=2.356$ (rem.\ $0.054$) & \nolinkurl{eleven/} \\
+$12$ & $2.623218672608262$ & $44,\,26$      & Angular bound $0.045$; $\mathrm{HS}^2=10.846$ (rem.\ $0.118$) & \nolinkurl{twelve/} \\
+$13$ & $2.694882323921987$ & $46,\,26$      & Sum-weighted fiber; ang.\ $0.067$; rem.\ $0.012$ & \nolinkurl{thirteen/} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Code Availability and AI Disclosure}\label{sec:code}
+
+Companion Lean~4 code (covering dimensions $3$ and $4$, the forty-decimal enclosure of $M_3$, the planar-marginal bound of Section~\ref{subsec:planar-bound}, and the general finite-rank and compression comparison of Lemma~\ref{r:lm:finite}) and the exact rational polynomial verification scripts and logs for dimensions $5$ through $13$ (under \nolinkurl{scripts/paper5_certificates/}) are archived at \url{https://github.com/fbhou/maynard-tao-sieve-lean}, together with independent numerical cross-checks for dimensions $3$ and $4$.
+
+\subsection*{AI Disclosure and Attribution}
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Contributor:} Quanxi Ju (problem formulation, research direction, multi-model research and review coordination, and repository submission responsibility).
+\item \emph{Declared AI tools:} Gemini~4~Neon and GPT-6.3~Astra (primary mathematical derivations, exact certificate design, LaTeX drafting, and companion code).
+\item \emph{Text origin:} Primarily AI-generated text and proofs developed under human direction and iterative cross-model auditing. Correspondence between the LaTeX prose and the companion code has not yet been verified line by line by a human mathematician.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Ju2026I}
+Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.2~Sol),
+\emph{Real-analytic maximizers, exact essential spectrum, and convex geometry of the Maynard--Tao sieve operator},
+companion preprint (2026), \texttt{hexagon:2612.00877}.
+
+\bibitem{Ju2026VI}
+Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.3~Astra),
+\emph{Upper spectral structure, finiteness of isolated eigenvalues, and critical-weight transitions for the Maynard--Tao sieve operator},
+companion preprint (2026).
+
+\end{thebibliography}
+
+\end{document}

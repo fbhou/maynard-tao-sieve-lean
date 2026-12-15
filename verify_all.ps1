@@ -166,7 +166,7 @@ if ($BuildExtension) {
 Pop-Location
 
 if ($CompilePdf) {
-    Write-Host "`n=== [5/5] LaTeX PDF Compilation Check (Papers I, II, III, IV & V) ===" -ForegroundColor Cyan
+    Write-Host "`n=== [5/5] LaTeX PDF Compilation Check (Papers I through VIII) ===" -ForegroundColor Cyan
     $PdfLatex = Get-Command pdflatex -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source
     if (-not $PdfLatex -and (Test-Path "C:\texlive\2021\bin\win32\pdflatex.exe")) {
         $PdfLatex = "C:\texlive\2021\bin\win32\pdflatex.exe"
@@ -177,8 +177,11 @@ if ($CompilePdf) {
         @{ Dir = "paper1"; Base = "paper1_maynard_tao_spectral_theory_2026" },
         @{ Dir = "paper2"; Base = "paper2_chromatic_polytopes_smooth_prime_gaps_2026" },
         @{ Dir = "paper3"; Base = "paper3_clique_collapse_and_weighted_deletion_2026" },
-        @{ Dir = "paper4"; Base = "paper4_asymptotics_and_upper_spectrum_2026" },
-        @{ Dir = "paper5"; Base = "paper5_exact_constant_and_upper_spectrum_2026" }
+        @{ Dir = "paper4"; Base = "paper4_empirical_product_and_weighted_transitions_2026" },
+        @{ Dir = "paper5"; Base = "paper5_exact_constant_and_inverse_log_expansion_2026" },
+        @{ Dir = "paper6"; Base = "paper6_upper_spectrum_finiteness_and_critical_weights_2026" },
+        @{ Dir = "paper7"; Base = "paper7_low_dimensional_exact_upper_spectrum_2026" },
+        @{ Dir = "paper8"; Base = "paper8_high_dimensional_spectral_gap_scale_paths_2026" }
     )
     foreach ($p in $Papers) {
         Write-Host ("--- Compiling {0}/{1}.tex ---" -f $p.Dir, $p.Base) -ForegroundColor Yellow
@@ -199,7 +202,7 @@ if ($CompilePdf) {
         Write-Host ("{0}.pdf PASSED (0 errors, 0 warnings, 0 overfull/underfull)." -f $p.Base) -ForegroundColor Green
     }
 } else {
-    Write-Host "`n=== [5/5] Skipped pdflatex (pass -CompilePdf to rebuild all five PDFs) ===" -ForegroundColor Yellow
+    Write-Host "`n=== [5/5] Skipped pdflatex (pass -CompilePdf to rebuild all eight PDFs) ===" -ForegroundColor Yellow
 }
 
-Write-Host "`nALL VERIFICATION CHECKS PASSED (88 discrete + 1104 analytic + 293 Paper V extension = 1485 audited Lean 4 declarations)." -ForegroundColor Green
+Write-Host "`nALL VERIFICATION CHECKS PASSED." -ForegroundColor Green
