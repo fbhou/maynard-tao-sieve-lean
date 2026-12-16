@@ -81,7 +81,7 @@ First, combining quantile-scale localization at $b = n M_n$ with complete-word c
  \qquad\text{and}\qquad
  \frac{1}{N}\sum_{N \le n < 2N}\log\frac{1}{\gamma_n} \;=\; O\!\left(N^{11/19}(\log N)^5\right).
 \]
-Companion code for the baseline bound is archived at \url{https://github.com/fbhou/maynard-tao-sieve-lean}.
+Combined with the critical-weight bridge of~\cite{Ju2026VI}, these bounds imply $q_{d,2}^{-1} - 1 = o(d/(\log d)^5)$ (equivalently $d\,q_{d,2}/(\log d)^5 \to \infty$) and $\frac{1}{N}\sum_{N \le d < 2N} q_{d,2}^{-1} = O(N^{11/19}(\log N)^4)$ for the critical appended weight $q_{d,2} = q_*(1^d)$. Companion code for the baseline bound is archived at \url{https://github.com/fbhou/maynard-tao-sieve-lean}.
 \end{abstract}
 
 \maketitle
@@ -105,6 +105,7 @@ For all sufficiently large $n$ and $N$,
  \qquad
  \frac{1}{N}\sum_{N \le n < 2N}\log\frac{1}{\gamma_n} \;=\; O\!\left(N^{11/19}(\log N)^5\right).
 \]
+In particular, by the sharp critical-weight bridge of Paper~VI~\cite{Ju2026VI}, the critical appended weight $q_{d,2} := q_*(1^d)$ satisfies $q_{d,2}^{-1} - 1 = o(d/(\log d)^5)$ (equivalently $d\,q_{d,2}/(\log d)^5 \to \infty$) and $\frac{1}{N}\sum_{N \le d < 2N} q_{d,2}^{-1} = O(N^{11/19}(\log N)^4)$ (Corollary~\ref{g:cor:critical-weight}).
 \end{enumerate}
 \end{theorem}
 
@@ -1208,19 +1209,22 @@ Here $p=p_{r,v}$ and $g=\partial_v\log p$. Since $S\asymp L$, the bound on $g$ g
 \end{equation}
 Indeed, by symmetry of $\Pi$ we can use twice the square estimate for the first term of \eqref{g:eq:fluxnew}. Integrating the new variable $z$ contributes at most $2S/(n\sqrt{p(y)})$ relative to $U_t^2$. For the old variable apply the one-position bound after Lemma~\ref{g:lm:sum}. Summing over at most $n$ choices gives $C n^2\dot v^2/L$ times the supremum over $r$ of $\int_0^B p^{3/2}g^2$, proving the bound by comparability and \eqref{g:eq:pcost}.
 
-Define the residual $D_t$ on the positive support by
+Define the divergence residual $D_t$ on the positive support of $U_t$ by
 \[
- U_t(X)^2 D_t(X)\,dX=\partial_t(U_t(X)^2)\,dX-2\int j_t(X,Y)\,d\Pi(X,Y).
+ U_t(X)^2 D_t(X)\,dX=\partial_t(U_t(X)^2)\,dX-2\int j_t(X,Y)\,d\Pi(X,Y),
 \]
-It is zero elsewhere. We claim there is a nonnegative integrable function $d(t)$ with
+and set $D_t(X) := 0$ elsewhere (all statements concerning differentiation in time may ignore null sets of times).
+
+\begin{lemma}[Pathwise Divergence-Residual Estimate]\label{g:lm:div-residual}
+Under the uniform relative slack-derivative bounds~\eqref{g:eq:sder} on the displacement scale $B/n = o(h)$, the comparability $p \asymp p_0$ with zero-mass/first-moment conservation $\int_0^B \partial_v p = \int_0^B y\,\partial_v p = 0$ and $\int_0^B |\partial_v p| \le C$, the omitted-variable sum density comparison after Lemma~\ref{g:lm:sum}, and the parameter relations $h \ge u^{-8}$, $h \ge n^{-1/4}\Delta$, $B/(nh) \le u^{-7}$, $B^2 L/(nh) \le u^{-3}L$, and $n u^{-21} = u^{-2}$, there exists a nonnegative integrable function $d(t)$ on $[0, t_*]$ such that
 \begin{equation}\label{g:eq:residual}
- \int_0^{t_*} d(t)dt=o(1),\quad
+ \int_0^{t_*} d(t)\,dt=o(1),\qquad
  \int_{\{|D_t|>d(t)\}}U_t^2\le n^{-60},\qquad
  \|D_t\|_\infty\le C n^3 .
 \end{equation}
-All statements concerning differentiation in time may ignore sets of times of measure zero.
-
-To check the claim, except on the negligible set $s<B/n$ there is no slack restriction on a moving edge. Dividing twice the outgoing flux by $\dot v U_t^2$ gives the sum over moving positions $y$ of
+\end{lemma}
+\begin{proof}
+Except on the negligible set $s<B/n$ there is no slack restriction on a moving edge. Dividing twice the outgoing flux by $\dot v U_t^2$ gives the sum over moving positions $y$ of
 \[
  \int_0^B K(y,z)\frac{W_l(s+(y-z)/n,X_{\rm large})}{W_l(s,X_{\rm large})}\,dz,\qquad
  K(y,z)=g(y)\nu(z)-\frac{\nu(y)}{p(y)}\,\partial_v p(z) .
@@ -1242,7 +1246,7 @@ By Bernstein's inequality and the omitted-variable argument after Lemma~\ref{g:l
  C\big(B^i\|g\|_{L^2(p)}\sqrt{nL}+B^{i+1}L\big),\qquad
  \sum\big(|g(y)|+\nu(y)/p(y)\big)\le Cn.
 \]
-For the second sum each variable has bounded first absolute moment and is at most $CB$; the missing term is harmless in both estimates. The bounds on all the derivatives in \eqref{g:eq:sder} are relative and the displacement is at most $B/n=o(h)$. The Taylor coefficients are common to all moving positions on a configuration. Thus the following is a choice for $d(t)$:
+For the second sum each variable has bounded first absolute moment and is at most $CB$; the missing term is harmless in both estimates. The bounds on all the derivatives in \eqref{g:eq:sder} are relative and the displacement is at most $B/n=o(h)$. The Taylor coefficients are common to all moving positions on a configuration. Thus the following is an admissible choice for $d(t)$:
 \[
  C|\dot v|\left\{
  \sum_{i=1}^2
@@ -1253,7 +1257,8 @@ For its integral, the first term with $i=1$ is bounded by
 \[
  C\sqrt L\,\frac{B(e+\Delta)}{\sqrt n\,h}=o(1)
 \]
-since $h\ge u^{-8}$ for the $e$ part and $h\ge n^{-1/4}\Delta$ for the other. Also $B^2L/(nh)\le u^{-3}L$, $B/(nh)\le u^{-7}$ and $n u^{-21}=u^{-2}$. This proves the first two assertions of \eqref{g:eq:residual}. For the last, on all valid edges use the bound two on the ratio and $\int|K(y,z)|dz\le CB$, even when the integration interval is shortened.
+since $h\ge u^{-8}$ for the $e$ part and $h\ge n^{-1/4}\Delta$ for the other. Also $B^2L/(nh)\le u^{-3}L$, $B/(nh)\le u^{-7}$ and $n u^{-21}=u^{-2}$. This proves the first two assertions of \eqref{g:eq:residual}. For the last, on all valid edges use the bound two on the ratio and $\int|K(y,z)|\,dz\le CB$, even when the integration interval is shortened.
+\end{proof}
 
 
 
@@ -1299,13 +1304,13 @@ All integrals are over $\mathcal X$ unless restricted. The support is independen
 \]
 For the first use $|\log Z(t)|\le C n^3$ from the initial bounds and the $L^\infty$ row bound $2nT$. Also $U_t\le\exp(Cn L)$, and where $U_t\le\exp(-n^2)$ use the smallness of $U_t\log U_t$ and the volume upper bound $(2T)^{n+1}$. For the second use $\log^+ v\le v$ and Cauchy--Schwarz.
 
-Apply the same exponential tangent inequality as in Section~\ref{g:sec:consequence}. The term from differentiating $-\log U_t$ is canceled by the added mass derivative. The term from the divergence is now exact up to $\int U_t^2 D_t w$, by antisymmetry. The exceptional set in \eqref{g:eq:residual} costs at most $Cn^{-24}$ by Cauchy--Schwarz. Thus
+Apply the same exponential tangent inequality as in Section~\ref{g:sec:consequence}. The term from differentiating $-\log U_t$ is canceled by the added mass derivative. The term from the divergence is now exact up to $\int U_t^2 D_t w$, by antisymmetry. The exceptional set in Lemma~\ref{g:lm:div-residual} costs at most $Cn^{-24}$ by Cauchy--Schwarz. Thus
 \[
  \mathcal J'(t)\ge -\ip{U_t}{(Tr-A)U_t}
      -2\iint j_t^2\,d\Pi
      -d(t)\big(C\sqrt L-\mathcal J(t)\big)-O(n^{-24})
 \]
-with an enlarged constant, using \eqref{g:eq:massnew}. By \eqref{g:eq:endnew} and $\|U_t w\|_2\le Cn^3$, $\mathcal J(0)\ge-Cn\mathcal E$. Clipping the initial value causes no problem since $\|U_t\|_\infty\le\exp(Cn L)$. Integrate with factor $\exp(-\int_0^t d)$ and use \eqref{g:eq:enew}, \eqref{g:eq:jcostnew} and \eqref{g:eq:residual}. This gives $\mathcal H(t_*)\ge-Cn\mathcal E$.
+with an enlarged constant, using \eqref{g:eq:massnew}. By \eqref{g:eq:endnew} and $\|U_t w\|_2\le Cn^3$, $\mathcal J(0)\ge-Cn\mathcal E$. Clipping the initial value causes no problem since $\|U_t\|_\infty\le\exp(Cn L)$. Integrate with factor $\exp(-\int_0^t d)$ and use \eqref{g:eq:enew}, \eqref{g:eq:jcostnew}, and Lemma~\ref{g:lm:div-residual}. This gives $\mathcal H(t_*)\ge-Cn\mathcal E$.
 
 On the terminal good set the squared mass is $1+o(1)$ by \eqref{g:eq:massnew}. Restricting to that set costs $o(1)$ in the entropy by the same square-integral bound. Jensen's inequality there and \eqref{g:eq:endnew} give
 \[
@@ -1317,6 +1322,40 @@ using positivity to undo the clipping and contractivity to discard the small reg
  \ip{H_2}{\exp\left(\tfrac rT t_*(A_n(T)-T^2)\right) H_1},
 \]
 by dilation. The last estimate of Section~\ref{g:sec:consequence} bounds each integrand by $Cn^2\sqrt{\gamma_n}+2\exp(-n^2)$ uniformly, since the time increases by at most a factor of two. This proves \eqref{g:eq:goal2}. Averaging and using \eqref{g:eq:slopesnew} proves Theorem~\ref{g:thm:mean2}.
+
+\subsection{Consequences for the critical appended weight}
+Combining Theorems~\ref{g:thm:large} and~\ref{g:thm:mean2} with the sharp critical-weight bridge of Paper~VI~\cite[Theorem~18.1]{Ju2026VI} yields immediate individual and dyadic-average lower bounds on the critical appended weight $q_{d,2} := q_*(1^d) \in (0, 1]$ (the largest $q \in (0, 1]$ for which $\sigma(A_{(1^d, q)}) \cap (M_d, \infty) = \{M(1^d, q)\}$).
+
+\begin{corollary}[High-Dimensional Bounds on the Critical Appended Weight]\label{g:cor:critical-weight}
+As $d \to \infty$ and $N \to \infty$,
+\begin{equation}\label{g:eq:crit-weight-cor}
+ q_{d,2}^{-1} - 1 \;=\; o\!\left(\frac{d}{(\log d)^5}\right)
+ \qquad\text{\textup{(}equivalently, } \frac{d\, q_{d,2}}{(\log d)^5} \to \infty\text{\textup{)}},
+\end{equation}
+and on dyadic averages,
+\begin{equation}\label{g:eq:crit-weight-avg}
+ \frac{1}{N}\sum_{N \le d < 2N} \frac{1}{q_{d,2}} \;=\; O\!\left(N^{11/19}(\log N)^4\right).
+\end{equation}
+\end{corollary}
+\begin{proof}
+By Paper~VI~\cite[Theorem~18.1]{Ju2026VI} (taken at $j = 2$, where $g_2 = \gamma_d$),
+\[
+ M_d\bigl(q_{d,2}^{-1} - 1\bigr) \;=\; \log\frac{1}{d\gamma_d} + o(1) \qquad (d \to \infty).
+\]
+Since $0 < d\gamma_d < 1$ (from~\cite{Ju2026III,Ju2026VI}) and $M_d = \log d + O(1)$ (from~\cite{Ju2026III,Ju2026V}), we have $0 < \log\frac{1}{d\gamma_d} = \log\frac{1}{\gamma_d} - \log d < \log\frac{1}{\gamma_d}$ and $M_d \sim \log d$. Dividing by $M_d$ and substituting Theorem~\ref{g:thm:large} ($\log(1/\gamma_d) = o(d/(\log d)^4)$) yields $q_{d,2}^{-1} - 1 = o(d/(\log d)^5)$. Because $0 < q_{d,2} \le 1$ and $1 = o(d/(\log d)^5)$, this is equivalent to $q_{d,2}^{-1} = o(d/(\log d)^5)$, i.e.\ $d\,q_{d,2}/(\log d)^5 \to \infty$, proving~\eqref{g:eq:crit-weight-cor}.
+
+For~\eqref{g:eq:crit-weight-avg}, for all sufficiently large $N$ and every $N \le d < 2N$ we have $M_d \ge \frac{1}{2}\log N$ and $\log(1/(d\gamma_d)) + o(1) \le \log(1/\gamma_d)$ (as $\log d \ge \log N \to \infty$ absorbs the $o(1)$ error). Therefore
+\[
+ \frac{1}{q_{d,2}} \;=\; 1 + \frac{\log(1/(d\gamma_d)) + o(1)}{M_d}
+ \;\le\; 1 + \frac{2}{\log N}\log\frac{1}{\gamma_d}.
+\]
+Averaging over $N \le d < 2N$ and applying Theorem~\ref{g:thm:mean2} yields
+\[
+ \frac{1}{N}\sum_{N \le d < 2N}\frac{1}{q_{d,2}}
+ \;\le\; 1 + \frac{2}{\log N}\cdot O\!\left(N^{11/19}(\log N)^5\right)
+ \;=\; O\!\left(N^{11/19}(\log N)^4\right). \qedhere
+\]
+\end{proof}
 
 \section{Code Availability and AI Disclosure}\label{sec:code}
 

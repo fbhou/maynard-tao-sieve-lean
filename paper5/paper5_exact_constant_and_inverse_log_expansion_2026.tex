@@ -88,7 +88,30 @@ for a unique constant $\beta > 0$, sharpen the individual increment asymptotic t
 
 In~\cite{Ju2026III} we proved that the unweighted Maynard--Tao sieve norms $M_n$ obey $0 < M_n - M_{n-1} < 1/n$ and admit a finite limit $c := \lim_{n \to \infty}(M_n - \log n) \in [-\euler, 0]$, and in~\cite{Ju2026IV} we obtained $M_n = \log n + c + O(\frac{\log\log n}{\log n})$ with $c < 0$ together with uniform moment bounds for top eigenfunctions. Here we characterize $c$ intrinsically, determine its numerical value rigorously, and establish the sharp next-order inverse-logarithmic term $\beta/\log n$ together with third-order lower bounds.
 
-To keep the mathematical exposition streamlined, Sections~\ref{c:sec:part1-inputs}--\ref{c:sec:next} present the primary analytic theory (the cutoff variational problem, the $\beta/\log n$ expansion, individual increments, finite-matrix and exact rational bounds, Poisson and Laguerre representations, the variational formula for $\beta$, the $O(a^{\sqrt{3}-1})$ cutoff rate, and the $(\log n)^{-2}$ lower correction). Appendices~\ref{c:sec:tilt}--\ref{c:sec:mesh} collect the alternative finite-comparison and real/integer mesh arguments used in the companion Lean~4 library.
+To keep the logical architecture transparent across analytic derivations and rational certificates, the paper is organized into three clearly separated proof layers summarized in Table~\ref{tab:paper5-roadmap}.
+
+\begin{table}[htbp]
+\centering
+\caption{Proof-layer roadmap for the main results and appendices.}
+\label{tab:paper5-roadmap}
+\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+Proof layer & Sections & Principal conclusions \\
+\midrule
+Cutoff analytic theory & \S\ref{c:sec:part1-inputs}--\ref{c:sec:individual},\ \S\ref{c:sec:beta}--\ref{c:sec:next} &
+  $c = \inf_{a>0} c(a)$ with $O(a^{2/3})$ and $O(a^{\sqrt{3}-1})$ error; $\beta/\log n$ expansion; $1 - n(M_n - M_{n-1}) \sim \beta/(\log n)^2$; variational formula for $\beta$; $(\log n)^{-2}$ lower limit. \\
+Cutoff-free representations & \S\ref{c:sec:poisson}--\ref{c:sec:laguerre} &
+  Poisson point-process and Laguerre matrix representations of $c + \euler$. \\
+Primary rational certificates & \S\ref{c:sec:grid}--\ref{c:sec:upper} &
+  Finite-matrix and real-argument rational certificates fixing $-0.260869 < c \le -0.257650$ and $0.2602 < \beta < 4.84$. \\
+Formalization appendices & App.~\ref{c:sec:tilt}--\ref{c:sec:mesh} &
+  Independent finite-comparison proof of $\beta/\log n$ (App.~\ref{c:sec:directbeta}) and real/integer mesh bounds $-0.2648 < c \le -0.25501$, $\beta > 0.2548$. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Setup, inputs, and cutoff formulation}\label{c:sec:part1-inputs}
 For $n\ge1$ the simplex of radius $r>0$ is the set of $x\in[0,\infty)^n$ with $|x|=\sum_i x_i\le r$.

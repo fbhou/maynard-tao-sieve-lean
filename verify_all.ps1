@@ -59,6 +59,8 @@ if ($LASTEXITCODE -ne 0) { throw "Python verification failed: wcnt_96_12_37smoot
 if ($LASTEXITCODE -ne 0) { throw "Python verification failed: verify_paper3_clique_collapse.py." }
 & $PythonExe "verify_paper3_3d_poly.py"
 if ($LASTEXITCODE -ne 0) { throw "Python verification failed: verify_paper3_3d_poly.py." }
+& $PythonExe "verify_paper7_dim4_chebyshev.py"
+if ($LASTEXITCODE -ne 0) { throw "Python verification failed: verify_paper7_dim4_chebyshev.py." }
 Push-Location (Join-Path (Get-Location) "paper5_certificates")
 & $PythonExe -B "verify_lower.py"
 if ($LASTEXITCODE -ne 0) { throw "Python verification failed: paper5_certificates/verify_lower.py." }

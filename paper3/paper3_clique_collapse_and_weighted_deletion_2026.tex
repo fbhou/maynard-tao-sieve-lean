@@ -388,6 +388,29 @@ r A + \max\Bigl\{s X^2 + R_2,\ \max_{2 \le \ell \le \lfloor 1/(1-a_s)\rfloor} (s
 Exact rational evaluation in \nolinkurl{verify_paper3_clique_collapse.py} verifies that this sum is strictly below $0.993$ ($5 \le w \le 10$), $0.890$ ($11 \le w \le 20$), $0.965$ ($21 \le w \le 32$), and $0.9981$ ($33 \le w \le 36$)—hence $< 1$ in all $560$ pairs $(w, s)$—so Lemma~\ref{lem:fiber-block} yields $M(1^r, u) \le L(w) \le M_w$.
 \end{proof}
 
+\begin{lemma}[Quantitative Heavy-Weight Compression Margin for $4 \le s \le 36$]\label{lem:heavy-cap-margin}
+Let $\kappa := 10^{-6}$. For every integer $4 \le s \le 36$, let $a_s = \mathrm{num}_s/1000$ be the cap in Theorem~\ref{thm:collapse-36}, and set $c_s := 1 - \kappa(1 - a_s)$. With the rational upper bound $U_s \ge \frac{s}{s-1}\log s \ge M_s$ and split $z_s \in (0, 1)$ verified in \nolinkurl{verify_paper3_clique_collapse.py}, exact rational evaluation of $E(z) := \sum_{i=0}^{14} z^i/i!$ checks
+\begin{equation}\label{eq:heavy-cap-cert}
+z_s\, E\!\left(\frac{c_s(1 - z_s)}{a_s}\right) \;>\; 1, \qquad
+(1 - z_s)\, E\!\left(\frac{c_s z_s}{(1 - a_s) U_s}\right) \;>\; 1
+\end{equation}
+for all $4 \le s \le 36$. Consequently, for every $4 \le s \le 36$ and every $a \in [a_s, 1]$,
+\begin{equation}\label{eq:heavy-cap-margin}
+M\bigl(a,\, (1 - a) M_s\bigr) \;\le\; 1 - \kappa(1 - a).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $4 \le s \le 36$. Because $E(z) < e^z$ for all $z > 0$, the two rational inequalities in~\eqref{eq:heavy-cap-cert} imply $z_s \exp(c_s(1 - z_s)/a_s) > 1$ and $(1 - z_s) \exp(c_s z_s/((1 - a_s) U_s)) > 1$, which rearrange to
+\[
+\frac{a_s \log(1/z_s)}{1 - z_s} \;<\; c_s, \qquad
+\frac{(1 - a_s) U_s \log\bigl(1/(1 - z_s)\bigr)}{z_s} \;<\; c_s.
+\]
+Applying Lemma~\ref{lem:fiber-block} with fiber sizes $(s_1, s_2) = (z_s, 1 - z_s)$ and using $M_s \le U_s$ yields $M(a_s, (1 - a_s) M_s) \le M(a_s, (1 - a_s) U_s) \le c_s = 1 - \kappa(1 - a_s)$. Writing any $a \in [a_s, 1]$ as $a = (1 - \theta) a_s + \theta$ ($\theta \in [0, 1]$) so that $1 - a = (1 - \theta)(1 - a_s)$, convexity of $t \mapsto M(t, (1 - t) M_s)$ (from Paper~I~\cite{Ju2026I}) together with $M(1, 0) = 1$ gives
+\[
+M\bigl(a,\, (1 - a) M_s\bigr) \;\le\; (1 - \theta) c_s + \theta \;=\; 1 - \kappa(1 - \theta)(1 - a_s) \;=\; 1 - \kappa(1 - a). \qedhere
+\]
+\end{proof}
+
 \subsection{Explicit Lower Estimates, Linear Ramsey Bounds, and Threshold Rounding}
 
 \begin{lemma}[Explicit Lower Estimate for Rounding]\label{lem:rounding-lower}
@@ -517,7 +540,7 @@ Setting $r = 0$, $s = \omega(\Gamma)$ yields $\cM(\Gamma) \le M_{\omega(\Gamma)}
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:stability}]
-Every regime above satisfies the tightened margin $\kappa = 10^{-6}$: above the cap $a_0$, $M(a, (1-a)M_s) \le 1 - \kappa(1-a)$ (by convexity from $a = a_0$ and $a = 1$, verified explicitly for $s \in \{2, 3\}$ via the strict fiber bounds in Proposition~\ref{prop:unit-norm-le3}, for $w = s = 4$ via $(9/10)(11/10)$ and $(8/5)(7/5)(41/100)$, for $5 \le w \le 36$ via the tightened certificate assertions in Theorem~\ref{thm:collapse-36} and Lemma~\ref{lem:three-krylov}, for $4 \le s < 10{,}000$ in Proposition~\ref{prop:res-4-9999}, and for $s \ge 10{,}000$ in Proposition~\ref{prop:res-ge-10000}); below the cap $a_0$, $M(1^r, u) \le M_w - \kappa\Delta M_w$ (for $s \in \{2, 3\}$ every bin in Proposition~\ref{prop:unit-norm-le3} actually has norm $\le 9999/10000$, and interpolating one weight to $1$ loses at least $10^{-4}\Delta M_w$; for $w = s = 4$, $\frac{384}{217} - \frac{7}{4} > \kappa$; for $5 \le w \le 36$, $M_w - L(w) \ge 10^{-4}$; for $4 \le s < 10{,}000$, $(1 - 0.666)\Delta M_w$; and for $s \ge 10{,}000$, $\frac{1}{2}\Delta M_w$). For $s = 1$, $\sum u_i \le 1$: if $a = \max u_i \ge 1/2$, $M(u) \le M(a, 1-a) \le 1 - (2 - M_2)(1-a)$; if $a \le 1/2$, $2u$ lies in the convex hull of sets of size $\le 2$, so $M(u) \le M_2/2 < 0.7$; interpolating the compressed residual block gives $M_w - M(1^r, u) \ge \kappa(1-a)\Delta M_w$.
+Every regime above satisfies the tightened margin $\kappa = 10^{-6}$: above the cap $a_0$, $M(a, (1-a)M_s) \le 1 - \kappa(1-a)$ (by convexity from $a = a_0$ and $a = 1$, verified explicitly for $s \in \{2, 3\}$ via the strict fiber bounds in Proposition~\ref{prop:unit-norm-le3}, for $w = s = 4$ via $(9/10)(11/10)$ and $(8/5)(7/5)(41/100)$, for $5 \le w \le 36$ by Lemma~\ref{lem:heavy-cap-margin}, for $4 \le s < 10{,}000$ in Proposition~\ref{prop:res-4-9999}, and for $s \ge 10{,}000$ in Proposition~\ref{prop:res-ge-10000}); below the cap $a_0$, $M(1^r, u) \le M_w - \kappa\Delta M_w$ (for $s \in \{2, 3\}$ every bin in Proposition~\ref{prop:unit-norm-le3} actually has norm $\le 9999/10000$, and interpolating one weight to $1$ loses at least $10^{-4}\Delta M_w$; for $w = s = 4$, $\frac{384}{217} - \frac{7}{4} > \kappa$; for $5 \le w \le 36$, $M_w - L(w) \ge 10^{-4}$ by Lemma~\ref{lem:three-krylov}; for $4 \le s < 10{,}000$, $(1 - 0.666)\Delta M_w$; and for $s \ge 10{,}000$, $\frac{1}{2}\Delta M_w$). For $s = 1$, $\sum u_i \le 1$: if $a = \max u_i \ge 1/2$, $M(u) \le M(a, 1-a) \le 1 - (2 - M_2)(1-a)$; if $a \le 1/2$, $2u$ lies in the convex hull of sets of size $\le 2$, so $M(u) \le M_2/2 < 0.7$; interpolating the compressed residual block gives $M_w - M(1^r, u) \ge \kappa(1-a)\Delta M_w$.
 
 Now trace the induction at fixed $w = r + s$: stop if the residual graph is empty (loss $\ge \Delta M_w$) or if the sub-cap bound applies (loss $\ge \kappa\Delta M_w$). Otherwise compress $\{v\} \cup B$ to $c \le 1 - \kappa(1-a)$; interpolating $c$ and applying~\eqref{eq:uniform-prefix} twice yields
 \[

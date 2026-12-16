@@ -79,19 +79,19 @@ For the unweighted $k$-dimensional Maynard--Tao sieve operator $A_k$ on $L^2(\De
  \lambda_2(A_k) = M_{k-1}, \qquad
  \gamma_k = M_k - M_{k-1}.
 \]
-In dimension three, we establish the result analytically via a common rank-one upper bound on all subintervals of the planar marginal, and we enclose $M_3$ to forty decimal places using a degree-$56$ symmetric polynomial trial. In dimension four, we retain the exact three-dimensional marginal in the quadratic-form comparison and estimate all approximation errors by exact polynomial integrals, giving $0.19896738 < \gamma_4 < 0.19896792$. We also derive a universal all-dimension bound from shortened planar fibers. For dimensions five through thirteen, we establish a general finite-rank normal lower bound and Hilbert--Schmidt polynomial compression theorem and combine them with exact rational polynomial certificates. Companion Lean~4 code and rational verification scripts are archived at \url{https://github.com/fbhou/maynard-tao-sieve-lean}.
+In dimension three, we establish the result analytically via a common rank-one upper bound on all subintervals of the planar marginal, and we enclose $M_3$ to forty decimal places using a degree-$56$ symmetric polynomial trial. In dimension four, we retain the exact three-dimensional marginal in the quadratic-form comparison and estimate all approximation errors by exact polynomial integrals; combining the resulting separation $\lambda_2(A_4) = M_3$ with a degree-$13$ Chebyshev Krylov trial and Temple's inequality tightens the enclosures to $1.84540790386 < M_4 < 1.84540798911$ and $0.19896741656 < \gamma_4 < 0.19896750182$. We also derive a universal all-dimension bound from shortened planar fibers. For dimensions five through thirteen, we establish a general finite-rank normal lower bound and Hilbert--Schmidt polynomial compression theorem and combine them with exact rational polynomial certificates. Companion Lean~4 code and rational verification scripts are archived at \url{https://github.com/fbhou/maynard-tao-sieve-lean}.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction and Main Results}\label{sec:intro}
 
-Paper~I~\cite{Ju2026I} proved that $A_k$ on $L^2(\Delta_k)$ has essential spectrum $[0, M_{k-1}]$, simple isolated top eigenvalue $M_k$, and complete two-dimensional spectrum $[0, 1] \cup \{M_2\}$. Paper~VI~\cite{Ju2026VI} showed that every transposition-antisymmetric sector has purely essential spectrum $[0, M_{k-1}]$ (forcing all eigenfunctions above $M_{k-1}$ to be fully symmetric) and proved finiteness of the discrete spectrum above $M_{k-1}$ in every dimension. Here we show that no subleading discrete eigenvalues appear in $(M_{k-1}, M_k)$ for any $3 \le k \le 13$.
+Paper~I~\cite{Ju2026I} proved that $A_k$ on $L^2(\Delta_k)$ has essential spectrum $[0, M_{k-1}]$, simple isolated top eigenvalue $M_k$, and complete two-dimensional spectrum $[0, 1] \cup \{M_2\}$. Paper~VI~\cite{Ju2026VI} showed that every transposition-antisymmetric sector has spectrum coinciding with its essential spectrum $[0, M_{k-1}]$ (forcing all eigenfunctions above $M_{k-1}$ to be fully symmetric) and proved finiteness of the discrete spectrum above $M_{k-1}$ in every dimension. Here we show that no subleading discrete eigenvalues appear in $(M_{k-1}, M_k)$ for any $3 \le k \le 13$.
 
-\begin{theorem}[Exact Upper Spectrum in Dimensions $3 \le k \le 13$ and Enclosure of $M_3$]\label{thm:main-3-13}
+\begin{theorem}[Exact Upper Spectrum in Dimensions $3 \le k \le 13$ and Enclosures of $M_3, M_4$]\label{thm:main-3-13}
 For the unweighted Maynard--Tao operator $A_k$ on $L^2(\Delta_k)$:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
-\item For $k \in \{3, 4\}$, $\sigma(A_k) \cap (M_{k-1}, \infty) = \{M_k\}$, $\lambda_2(A_k) = M_{k-1}$, and $\gamma_k = M_k - M_{k-1}$, with $0.19896738 < \gamma_4 < 0.19896792$; moreover, $M_3$ is enclosed to forty decimal places (Proposition~\ref{prop:forty}).
+\item For $k \in \{3, 4\}$, $\sigma(A_k) \cap (M_{k-1}, \infty) = \{M_k\}$, $\lambda_2(A_k) = M_{k-1}$, and $\gamma_k = M_k - M_{k-1}$; moreover, $M_3$ is enclosed to forty decimal places (Proposition~\ref{prop:forty}), and $1.84540790386 < M_4 < 1.84540798911$ with $0.19896741656 < \gamma_4 < 0.19896750182$ (Proposition~\ref{prop:dim4-chebyshev}).
 \item For every $k \ge 3$, the shortened planar marginal yields the explicit universal upper bound $\max\{M_{k-1}, \lambda_2(A_k)\} \le 1 + (k-2)(M_2 - 1) I_{k-3}(14/25)$ (Proposition~\ref{prop:decay}).
 \item Combining the general finite-rank normal lower bound and Hilbert--Schmidt polynomial compression criterion (Lemma~\ref{r:lm:finite}) with exact rational polynomial certificates gives $\sigma(A_k) \cap (M_{k-1}, \infty) = \{M_k\}$ and $\gamma_k = M_k - M_{k-1}$ for all $5 \le k \le 13$ (Theorem~\ref{r:thm:5to13}).
 \end{enumerate}
@@ -138,7 +138,15 @@ The first upper bound uses monotonicity. For the second pair of bounds take $x\l
  (a+t)(\psi(t)-\psi(x))\le x-t,\qquad
  3(a+x)(\psi(t)-\psi(x))\ge (x-t)(1+a).
 \]
-Taking $t=Lx$ and $d=(1-L)/3$ gives
+Set $g(x) := 1 - \psi(x)$ and $d := (1 - L)/3$. Taking $t = Lx$ in the second display and comparing against $(a+x)g(x) \le (1+a)x$ immediately yields
+\[
+ g(x) - g(Lx) \;=\; \psi(Lx) - \psi(x) \;\ge\; \frac{1-L}{3}\cdot\frac{(1+a)x}{a+x} \;\ge\; d\,g(x),
+\]
+so $g(Lx) \le (1-d)g(x)$. For the matching lower bound $g(Lx) \ge L g(x) = (1-3d)g(x)$, differentiate $(a+x)\psi(x) = \int_0^{1-x}\psi$ on $(0,1)$ to get $(a+x)\psi'(x) = -(\psi(x) + \psi(1-x))$; replacing $x$ by $1-x$ shows that $(a+x)(a+1-x)(\psi(x)+\psi(1-x))$ has vanishing derivative and hence equals its value $a(1+a)$ at $x=0$ (as $\psi(0)=1$, $\psi(1)=0$). Thus
+\[
+ g'(x) \;=\; -\psi'(x) \;=\; \frac{a(1+a)}{(a+x)^2(a+1-x)} \;=:\; r(x).
+\]
+Since $-r'(x)/r(x) = \frac{2}{a+x} - \frac{1}{a+1-x} = \frac{a+2-3x}{(a+x)(a+1-x)}$, $r$ decreases on $[0, x_0]$ and increases on $[x_0, 1]$ where $x_0 = (a+2)/3 \in (0, 1)$. Consequently $h(x) := x r(x) - g(x)$ has derivative $h'(x) = x r'(x)$, so $h$ decreases on $[0, x_0]$ and increases on $[x_0, 1]$, attaining its maximum at an endpoint: $h(0) = 0$ and $h(1) = r(1) - g(1) = \frac{1}{1+a} - 1 = -\frac{a}{1+a} < 0$. Hence $(g(x)/x)' = h(x)/x^2 \le 0$ on $(0, 1]$, so $g(Lx) \ge L g(x) = (1-3d)g(x)$. Combining $1-3d \le g(Lx)/g(x) \le 1-d$ proves
 \begin{equation}\label{eq:profile-chord}
  \left|1-\psi(Lx)-(1-2d)(1-\psi(x))\right|\le d(1-\psi(x)).
 \end{equation}
@@ -582,6 +590,29 @@ With $b=3/2\ge M_2$ the rational tests are
 They follow from \eqref{eq:radial-factorial} by integer arithmetic. Rayleigh's inequality gives the strict lower bound and \eqref{eq:temple} gives the strict upper bound.
 \end{proof}
 
+\begin{proposition}[Tightened Four-Dimensional Norm and Spectral Gap]\label{prop:dim4-chebyshev}
+We have
+\[
+ 1.84540790386 \;<\; M_4 \;<\; 1.84540798911,
+ \qquad
+ 0.19896741656 \;<\; \gamma_4 \;<\; 0.19896750182.
+\]
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{thm:dim4-gap} and Proposition~\ref{prop:forty}, $\lambda_2(A_4) = M_3 < b := \frac{1647}{1000}$ and $\gamma_4 = M_4 - M_3$. Let $\mathcal{T}_{13}$ denote the degree-$13$ Chebyshev polynomial of the first kind, and take the degree-$13$ Krylov trial $h := \mathcal{T}_{13}\!\left(\frac{2}{b} A_4 - I\right)1 = \sum_{j=0}^{13} c_j A_4^j 1$ on $\Delta_4$. Using the exact divided-monomial recurrence of~\cite[Lemma~3.3]{Ju2026III}, compute the exact rational moments $m_d := 4!\langle 1, A_4^d 1\rangle$ for $0 \le d \le 28$, and hence the exact rational quantities
+\begin{align*}
+ N_0 &:= 4!\|h\|^2 = \sum_{i,j=0}^{13} c_i c_j m_{i+j}, \qquad
+ N_1 := 4!\langle h, A_4 h\rangle = \sum_{i,j=0}^{13} c_i c_j m_{i+j+1}, \\
+ N_2 &:= 4!\|A_4 h\|^2 = \sum_{i,j=0}^{13} c_i c_j m_{i+j+2}.
+\end{align*}
+Exact rational arithmetic in \nolinkurl{scripts/verify_paper7_dim4_chebyshev.py} checks $N_1 > b N_0$,
+\[
+ 1.84540790386 \;<\; \frac{N_1}{N_0}, \qquad
+ \frac{N_2 - b N_1}{N_1 - b N_0} \;<\; 1.84540798911.
+\]
+Rayleigh's inequality gives $M_4 \ge N_1/N_0$, and Temple's inequality~\eqref{eq:temple} (valid because $\lambda_2(A_4) = M_3 < b < N_1/N_0 \le M_4$) gives $M_4 \le (N_2 - b N_1)/(N_1 - b N_0)$. Subtracting the forty-decimal enclosure of $M_3$ from Proposition~\ref{prop:forty} yields the stated bounds on $\gamma_4 = M_4 - M_3$.
+\end{proof}
+
 \section{A Universal Bound from the Planar Marginal}\label{subsec:planar-bound}
 
 We strengthen Lemma~\ref{lem:rank-one} by retaining a factor depending on the interval length. The following argument uses the two signs of a real test separately.
@@ -743,13 +774,13 @@ with simple top eigenvalue $M_k$ and no subleading isolated eigenvalues above th
 Because the gap ceiling $M_k - M_{k-1} \sim 1/k$ shrinks while the dimension of symmetric simplex-Bernstein polynomials grows rapidly, five successive refinements are employed across $5 \le k \le 13$:
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
 \item \emph{Exact marginal lifting and zero-face error correction ($k=5,6,7$):} In dimension~$5$, two Bernstein profiles of degrees $39$ and $32$ on $\Delta_3$ enclose $M_4$ and establish scalar coercivity $g=0.127$ on $\mathcal N$. In dimension~$6$, correcting the polynomial lift by $R_t^4 h$ at the zero face removes derivative bounds on $h$ while keeping all mixed terms in the Schur completion ($g=0.087$). In dimension~$7$, a multi-index Vandermonde integration identity (\nolinkurl{integrals/}) accelerates exact polynomial inner products and yields $g=0.0663$.
-\item \emph{Finite-rank complement projections ($k=8$):} Retaining a finite family of symmetric polynomial directions $v_1,\dots,v_b$ via Lemma~\ref{r:lm:finite}(a)--(b) recovers coercivity $g=0.0395$ on $\Delta_6$ (primary degree~$36$) where a pure scalar bound fails.
+\item \emph{Finite-rank complement projections ($k=8$):} Retaining a finite family of symmetric polynomial directions $v_1,\dots,v_b$ via Lemma~\ref{r:lm:finite}(a)--(b) recovers raw coercivity $0.0395$ on $\Delta_6$ (primary degree~$36$), yielding effective coercivity $g=0.034$ after subtracting the angular transfer error, where a pure scalar bound fails.
 \item \emph{Lower-degree product substitution and Hilbert--Schmidt compression ($k=9$):} Replacing only the $(n-1)c_*$ residual-product term in $J(s,t)$ by a lower-degree auxiliary profile (degree~$18$ alongside primary degree~$40$) and applying Lemma~\ref{r:lm:finite}(c) on a univariate polynomial subspace evaluated by exact fraction-free bordered-minor elimination brings the operator bound strictly below~$1$.
 \item \emph{Shared tensor projection and angular operator bounds ($k=10,11,12$):} Starting at $k=10$, the projection shared by all fiber products is retained explicitly while remaining correlations are controlled by an auxiliary angular integral operator (degrees $40/20/14$ at $k=10$; $42/22/16$ with higher-degree fiber weights at $k=11$; $44/26$ with a second finite projection removing five angular components and squared angular bound $0.045$ at $k=12$).
 \item \emph{Sum-weighted fiber form and shell transfer bounds ($k=13$):} At $k=13$ (primary degree~$46$, auxiliary degree~$26$ on $\Delta_{11}$), the fiber form is compared directly against a projection weighted by the coordinate sum, paired with shell bounds on $r\Delta_{11}$ avoiding global sup-norm losses, yielding squared angular bound $0.067$ and squared Hilbert--Schmidt remainder $0.0117$ after polynomial compression.
 \end{enumerate}
 
-Table~\ref{tab:dim5-13} summarizes the certified threshold approximations, polynomial profile degrees, verified bounds, and certificate directories across all nine dimensions.
+Table~\ref{tab:dim5-13} summarizes the certified threshold approximations, polynomial profile degrees, verified bounds, and certificate directories across all nine dimensions, and Table~\ref{tab:dim5-13-margins} records the exact Lemma~\ref{r:lm:finite}(b) coercivity, error components, and strict safety margins below~$1$.
 
 \begin{table}[htbp]
 \centering
@@ -765,7 +796,7 @@ $k$ & Approx.\ $m \approx M_{k-1}$ & Profile degs & Key method \& verified bound
 $5$  & $1.845407917669992$ & $39,\,32$      & Scalar coercivity $g=0.127$; HS $1.100$          & \nolinkurl{five/} \\
 $6$  & $2.007145144351684$ & $26$           & Zero-face $R_t^4 h$ lift; $g=0.087$; HS $0.870$  & \nolinkurl{six/} \\
 $7$  & $2.143742606561104$ & $30$           & Vandermonde integrals; $g=0.0663$; HS $1.422$    & \nolinkurl{seven/} \\
-$8$  & $2.262150131624596$ & $36$           & Finite-rank lift (Lem.~\ref{r:lm:finite}); $g=0.0395$ & \nolinkurl{eight/} \\
+$8$  & $2.262150131624596$ & $36$           & Finite-rank lift (Lem.~\ref{r:lm:finite}); $g=0.034$ & \nolinkurl{eight/} \\
 $9$  & $2.366751459341525$ & $40,\,18$      & Compression $\mathrm{HS}^2=1.192$ (rem.\ $0.102$) & \nolinkurl{nine/} \\
 $10$ & $2.460498228063402$ & $40,\,20,\,14$ & Shared tensor proj.; $\mathrm{HS}^2=1.403$ (rem.\ $0.050$) & \nolinkurl{ten/} \\
 $11$ & $2.545476817526098$ & $42,\,22,\,16$ & Flex.\ fiber weights; $\mathrm{HS}^2=2.356$ (rem.\ $0.054$) & \nolinkurl{eleven/} \\
@@ -775,10 +806,35 @@ $13$ & $2.694882323921987$ & $46,\,26$      & Sum-weighted fiber; ang.\ $0.067$;
 \end{tabular}
 \end{table}
 
+\begin{table}[htbp]
+\centering
+\caption{Certified Lemma~\ref{r:lm:finite}(b) error budgets and strict safety margins below~$1$ for $5 \le k \le 13$ ($n = k - 1$).}
+\label{tab:dim5-13-margins}
+\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}ccrrrrrrrc@{}}
+\toprule
+$k$ & $n$ & $g$ & $\varepsilon$ & $d_K$ & $d_J$ & $d_L$ & Residual$^\dagger$ & Total & Margin $1-\text{Total}$ \\
+\midrule
+$5$  & $4$  & $0.1270$ & $0.010$ & $0.022$ & $0.930$ & $0.00050$ & $0.00006$ & $0.9521$ & $0.0479$ \\
+$6$  & $5$  & $0.0870$ & $0.010$ & $0.220$ & $0.720$ & $0.00130$ & $0.00040$ & $0.9404$ & $0.0596$ \\
+$7$  & $6$  & $0.0663$ & $0.001$ & $0.032$ & $0.954$ & $0.00008$ & $0.00002$ & $0.9861$ & $0.0139$ \\
+$8$  & $7$  & $0.0340$ & $0.010$ & $0.120$ & $0.800$ & $0.00008$ & $0.00001$ & $0.9201$ & $0.0799$ \\
+$9$  & $8$  & $0.0140$ & $0.005$ & $0.150$ & $0.680$ & $0.00020$ & $0.00008$ & $0.8301$ & $0.1699$ \\
+$10$ & $9$  & $0.0160$ & $0.005$ & $0.150$ & $0.620$ & $0.00200$ & $0.00559$ & $0.7756$ & $0.2244$ \\
+$11$ & $10$ & $0.0150$ & $0.005$ & $0.220$ & $0.670$ & $0.00034$ & $0.00016$ & $0.8902$ & $0.1098$ \\
+$12$ & $11$ & $0.0120$ & $0.005$ & $0.100$ & $0.720$ & $0.00090$ & $0.00124$ & $0.8213$ & $0.1787$ \\
+$13$ & $12$ & $0.0210$ & $0.005$ & $0.130$ & $0.720$ & $0.00360$ & $0.01034$ & $0.8604$ & $0.1396$ \\
+\bottomrule
+\multicolumn{10}{@{}l@{}}{\footnotesize $^\dagger$Upper bound on $\frac{1+1/\varepsilon}{ng}d_L^2$ (factor $6/5$ at $k=5$ from separated $W_t$-residual splitting); Totals rounded up.}
+\end{tabular}
+\end{table}
+
 
 \section{Code Availability and AI Disclosure}\label{sec:code}
 
-Companion Lean~4 code (covering dimensions $3$ and $4$, the forty-decimal enclosure of $M_3$, the planar-marginal bound of Section~\ref{subsec:planar-bound}, and the general finite-rank and compression comparison of Lemma~\ref{r:lm:finite}) and the exact rational polynomial verification scripts and logs for dimensions $5$ through $13$ (under \nolinkurl{scripts/paper5_certificates/}) are archived at \url{https://github.com/fbhou/maynard-tao-sieve-lean}, together with independent numerical cross-checks for dimensions $3$ and $4$.
+Companion Lean~4 code (covering dimensions $3$ and $4$, the forty-decimal enclosure of $M_3$, the planar-marginal bound of Section~\ref{subsec:planar-bound}, and the general finite-rank and compression comparison of Lemma~\ref{r:lm:finite}), the exact rational four-dimensional Chebyshev script \nolinkurl{scripts/verify_paper7_dim4_chebyshev.py} (Proposition~\ref{prop:dim4-chebyshev}), and the exact rational polynomial verification scripts and logs for dimensions $5$ through $13$ (under \nolinkurl{scripts/paper5_certificates/}) are archived at \url{https://github.com/fbhou/maynard-tao-sieve-lean}, together with independent numerical cross-checks for dimensions $3$ and $4$.
 
 \subsection*{AI Disclosure and Attribution}
 \begin{itemize}[leftmargin=1.8em]
@@ -794,6 +850,11 @@ Companion Lean~4 code (covering dimensions $3$ and $4$, the forty-decimal enclos
 Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.2~Sol),
 \emph{Real-analytic maximizers, exact essential spectrum, and convex geometry of the Maynard--Tao sieve operator},
 companion preprint (2026), \texttt{hexagon:2612.00877}.
+
+\bibitem{Ju2026III}
+Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.3~Astra),
+\emph{Weighted deletion, block compression, and universal clique collapse in the Maynard--Tao sieve},
+companion preprint (2026).
 
 \bibitem{Ju2026VI}
 Q.~Ju (with AI assistance from Gemini~4~Neon and GPT-6.3~Astra),
